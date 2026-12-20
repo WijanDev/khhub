@@ -2,7 +2,6 @@
 
 - **Status:** draft
 - **Area:** auth | users | tenants | storage | cache | email | app | public | i18n | platform
-- **Tickets:** KH-XXX
 - **Feature docs:** `docs/features/...`
 
 ## Actor and goal
@@ -49,7 +48,3 @@ Who performs the action, and what success looks like.
 ## Test references
 
 - 
-
-## Evidence
-
-- `evidence/KH-XXX/` 

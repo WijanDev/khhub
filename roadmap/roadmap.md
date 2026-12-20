@@ -26,7 +26,7 @@ Every implementation ticket starts at [`plan-feature`](../.agents/skills/plan-fe
 
 Ticket IDs are `KH-XXX`. Priority is `P0` (must do before real data), `P1` (needed for a usable admin), `P2` (product completeness), `P3` (later).
 
-`roadmap/` is the ticket store. There is no external tracker yet.
+Local `roadmap/` tickets stay until a later ticket remaps ids and retires those files. The orchestrator writes the live ticket contract to Jira with [`write-jira-ticket`](../.agents/skills/write-jira-ticket/SKILL.md). Later agents receive the Jira key.
 
 ## Current phase
 
@@ -99,7 +99,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| — | None |
+| [KH-112](./in-progress/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
 
 ## Done
 

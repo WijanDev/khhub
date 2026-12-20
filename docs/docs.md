@@ -11,16 +11,18 @@ This folder is the source of truth for how the product is built **today**. Roadm
 | [docs.md](./docs.md) | High-level product, architecture, stack, and current status |
 | [stack/](./stack/) | One file per stack area: tools, versions, and how they are wired |
 | [architecture/](./architecture/) | Design of the monorepo, API layers, frontend, data, auth, and tenancy |
-| [features/](./features/) | One markdown file per detected feature, with source paths |
-| [use-cases/](./use-cases/README.md) | Required behavior, authorization, and acceptance-test status |
+| [features/](./features/) | One markdown file per detected feature, named by feature, with source paths |
+| [use-cases/](./use-cases/README.md) | Product documentation for required behavior, authorization, and acceptance-test status, named by use case |
 | [`../evidence/`](../evidence/README.md) | Proof that a ticket is resolved |
+
+Documentation lives in this `docs/` tree. Agents start at `docs/docs.md`, then `docs/features/` and `docs/use-cases/`. Name those files by feature or use-case name.
 
 ## Development workflow
 
-Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/SKILL.md). That orchestrator writes [`../roadmap/plans/KH-XXX.md`](../roadmap/plans/README.md), waits for human confirmation, then launches a separate implementer. Roles are in [`../.agents/roles.md`](../.agents/roles.md). The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer. The rest of the loop is:
+Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/SKILL.md). That orchestrator writes the plan, defines the contract with the human, writes the contract to Jira with [`write-jira-ticket`](../.agents/skills/write-jira-ticket/SKILL.md), waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. Roles are in [`../.agents/roles.md`](../.agents/roles.md). The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer. The rest of the loop is:
 
 1. Check dependencies and block or unify cyclic tickets
-2. Write or update the use case. If scope is unclear, ask the human before locking it
+2. Keep `docs/use-cases/` as product documentation. If the Jira contract or acceptance criteria are unclear, ask the human before locking them
 3. Review industry and project practices, and report differences
 4. Implement with TDD
 5. Cover new or changed use cases with tests and run them
@@ -176,7 +178,7 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 
 ## Related roadmap
 
-Open work is tracked under `roadmap/`:
+Local tickets remain under `roadmap/` until a later ticket retires those files. The live ticket contract is the Jira work item. Open local work is tracked under `roadmap/`:
 
 - `backlog/` — identified, not scheduled
 - `todo/` — next to pick up

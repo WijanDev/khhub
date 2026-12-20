@@ -2,14 +2,14 @@
 
 Use this loop for every implementation, bugfix, refactor, or migration ticket. Do not start coding from a vague request.
 
-Roles: [roles.md](roles.md). Humans start at [skills/plan-feature/SKILL.md](skills/plan-feature/SKILL.md). The orchestrator writes use cases and [`roadmap/plans/KH-XXX.md`](../roadmap/plans/README.md), waits for human confirmation, then launches a separate implementer. The implementer runs [skills/develop-feature/SKILL.md](skills/develop-feature/SKILL.md). A new reviewer runs [skills/review-change/SKILL.md](skills/review-change/SKILL.md) on every attempt. After a pass, the orchestrator launches [skills/synchronize/SKILL.md](skills/synchronize/SKILL.md).
+Roles: [roles.md](roles.md). Humans start at [skills/plan-feature/SKILL.md](skills/plan-feature/SKILL.md). The orchestrator defines the contract with the human, writes it to Jira with [skills/write-jira-ticket/SKILL.md](skills/write-jira-ticket/SKILL.md), saves the plan, waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. The implementer runs [skills/develop-feature/SKILL.md](skills/develop-feature/SKILL.md). A new reviewer runs [skills/review-change/SKILL.md](skills/review-change/SKILL.md) on every attempt. After a pass, the orchestrator launches [skills/synchronize/SKILL.md](skills/synchronize/SKILL.md).
 
 Copy and track:
 
 ```
 - [ ] 0. Plan, dependencies, and human confirmation
 - [ ] 1. Intake and ticket
-- [ ] 2. Use case
+- [ ] 2. Jira contract and product docs
 - [ ] 3. Practices review
 - [ ] 4. Implementation (TDD)
 - [ ] 5. Tests
@@ -27,15 +27,15 @@ Copy and track:
 3. `Parent` is a tracker, not a blocking dependency. Do not implement a parent as one slice.
 4. Write the plan to `roadmap/plans/KH-XXX.md` from [templates/feature-plan.md](templates/feature-plan.md).
 5. If a product decision is missing, keep the plan file, move the ticket to `roadmap/blocked/`, and stop.
-6. Show the human the plan and use cases. Wait for confirmation. Do not launch the implementer in that same turn.
-7. After confirmation, launch one implementer and pass `roadmap/plans/KH-XXX.md`. The orchestrator does not implement.
+6. Show the human the plan and the Jira contract. Wait for confirmation. Do not launch the implementer in that same turn.
+7. After confirmation, launch one implementer and pass `roadmap/plans/KH-XXX.md` and the Jira key. The orchestrator does not implement.
 
 A self-scored confidence percentage is not confirmation.
 
 ## 1. Intake and ticket
 
 1. Read [`AGENTS.md`](../AGENTS.md), [`docs/docs.md`](../docs/docs.md), and [`roadmap/roadmap.md`](../roadmap/roadmap.md).
-2. Find the matching ticket under `roadmap/todo/` or `roadmap/backlog/`. If none exists, create one from [templates/ticket.md](templates/ticket.md).
+2. Find the matching local ticket under `roadmap/todo/` or `roadmap/backlog/` while those files remain. The live contract is the Jira work item. If a local ticket is still required and none exists, create one from [templates/ticket.md](templates/ticket.md).
 3. The implementer moves the ticket file to `roadmap/in-progress/`, sets `Status: in-progress`, and updates `roadmap/roadmap.md`.
 4. If the ticket is blocked on a product decision or an unfinished dependency, it stays in `roadmap/blocked/`.
 
@@ -43,21 +43,19 @@ One ticket at a time unless the user asks for a batch.
 
 Open `feat/KH-XXX-slug` from `main` as described in [git-flow.md](git-flow.md).
 
-## 2. Use case
+## 2. Jira contract and product docs
 
-The orchestrator writes or updates use cases. The implementer never calls `write-use-case`.
+The orchestrator defines the contract with the human and writes it to Jira with [skills/write-jira-ticket/SKILL.md](skills/write-jira-ticket/SKILL.md). The implementer never calls `write-use-case` and never invents ticket scope. Later agents receive the Jira key.
 
 If the work adds or changes user-visible or server behavior:
 
-1. Follow [skills/write-use-case/SKILL.md](skills/write-use-case/SKILL.md).
-2. Create or update a file under [`docs/use-cases/`](../docs/use-cases/README.md) from [templates/use-case.md](templates/use-case.md).
-3. Give it a stable ID (`UC-AREA-NNN`).
-4. List actors, preconditions, main flow, failure flows, authorization, and acceptance tests.
-5. If any of those points is unclear, ask the human before locking the use case.
+1. Write the Jira work item with actor, goal, in/out of scope, authorization when private, acceptance criteria, and dependencies.
+2. Keep [`docs/use-cases/`](../docs/use-cases/README.md) as product documentation, named by use-case name.
+3. If actor, goal, scope, authorization, acceptance criteria, or definitions are unclear, ask the human before locking the contract.
 
-Do not implement a new use case that has no written acceptance criteria.
+Do not implement new behavior that has no written acceptance criteria on the Jira work item.
 
-A chore with no behavior change may skip a new use case. Say so in the ticket notes. It still leaves evidence of the chore unless the notes record why nothing is observable.
+A chore with no behavior change may skip a new use-case doc. Say so in the ticket notes. It still leaves evidence of the chore unless the notes record why nothing is observable.
 
 ## 3. Practices review
 
@@ -69,7 +67,7 @@ Before writing code, follow [skills/review-practices/SKILL.md](skills/review-pra
 
 ## 4. Implementation
 
-- Change only what the confirmed use case, ticket, and plan require.
+- Change only what the confirmed Jira contract, ticket, and plan require.
 - Follow the architecture target in [`roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md) for new work, unless a reported difference is still open.
 - Keep authorization on the server boundary.
 - Do not leave debug logs, unused Hono routes, or placeholder handlers.
@@ -123,11 +121,11 @@ In the same change set:
 - Update [`roadmap/roadmap.md`](../roadmap/roadmap.md) tables
 - Add follow-up tickets for leftover work instead of silently expanding scope
 
-`roadmap/` is the ticket store. There is no external tracker yet.
+The live ticket contract is the Jira work item. Local `roadmap/` tickets stay until a later ticket remaps ids and retires those files.
 
 ## 9. Independent review
 
-The implementer launches a **new** reviewer for each attempt. Follow [skills/review-change/SKILL.md](skills/review-change/SKILL.md).
+The implementer launches a **new** reviewer for each attempt and passes the plan path, the Jira key, and the attempt number. Follow [skills/review-change/SKILL.md](skills/review-change/SKILL.md).
 
 The reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md` and does not fix the code.
 
@@ -141,7 +139,7 @@ Repeat until a reviewer writes `pass`. Do not commit a failing review. Do not re
 
 ## 10. Synchronize
 
-After a pass, the orchestrator launches the synchronizer.
+After a pass, the orchestrator launches the synchronizer and passes the Jira key with the plan path.
 
 1. Commit if needed, push, open a pull request against `main`
 2. Wait for CI
@@ -154,8 +152,8 @@ The ticket is not done when the PR opens. It is done when `main` contains the me
 
 The synchronizer can move the ticket to `roadmap/done/` only when:
 
-- Use case acceptance criteria are met or explicitly deferred in a new ticket
-- Tests for new/changed use cases pass
+- Jira acceptance criteria are met or explicitly deferred in a new ticket
+- Tests for new or changed acceptance criteria pass
 - Evidence exists under `evidence/<ticket-id>/`, or a recorded skip
 - Docs match the code
 - An independent reviewer wrote a passing review file

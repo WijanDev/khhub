@@ -6,7 +6,8 @@
 - **Parent:**
 - **Depends on:**
 - **Branch:** `feat/KH-XXX-slug`
-- **Use cases:** UC-AREA-NNN
+- **Jira:** KH-N
+- **Use-case docs:** named product docs, or none for a chore
 - **Orchestrator:** `plan-feature`
 - **Implementer:** separate agent
 - **Reviewer:** new agent per attempt
@@ -24,11 +25,18 @@
 - Blocking tickets and whether each is in `done/`
 - Cycle check
 
-## Use cases
+## Jira contract
 
-| ID | Change |
+- Key:
+- Work type:
+- Outcome:
+- Acceptance criteria:
+
+## Use-case docs
+
+| Name | Change |
 | --- | --- |
-| UC-AREA-NNN | create / update |
+| feature or use-case name | create / update / none |
 
 ## Practices and libraries
 
@@ -53,14 +61,14 @@
 ## Open decisions
 
 - None / list blockers
-- Use-case questions for the human, if any
+- Jira-contract questions for the human, if any
 - Practices differences waiting on the human, if any
 
 ## Human confirmation
 
 - Plan confirmed / waiting
-- Use cases confirmed / waiting
+- Jira contract confirmed / waiting
 
 ## Handoff
 
-The orchestrator writes this file, waits for human confirmation, then launches one implementer with this path. The implementer follows `develop-feature`. Reviewers write `roadmap/reviews/KH-XXX/attempt-N.md`. The synchronizer opens the PR after a pass.
+The orchestrator writes this file, writes the Jira contract, waits for human confirmation, then launches one implementer with this path and the Jira key. The implementer follows `develop-feature`. Reviewers write `roadmap/reviews/KH-XXX/attempt-N.md` until ids are remapped. The synchronizer opens the PR after a pass and uses the Jira key in the PR title.

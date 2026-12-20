@@ -1,0 +1,24 @@
+Jira Cloud and MCP lookup — 2026-12-20
+
+Site: wijandev.atlassian.net
+Project: KH
+Work types from listJiraProjectIssueTypesMetadata:
+- Epic id 10001
+- Subtask id 10002
+- Tarea id 10003
+- Historia id 10004
+
+Link types from listJiraIssueLinkTypes:
+- Blocks, inward "is blocked by", outward "blocks"
+
+MCP createJiraIssue fields observed:
+- cloudId, projectKey, summary, issueType, description, labels, parent, priority
+
+MCP createJiraIssueLink:
+- linkType Blocks: inwardIssue blocks outwardIssue
+
+REST create fields observed:
+- summary, description, issuetype, labels, project, parent (Historia/Tarea), priority
+
+KH-43 status after implementation start: En curso
+Existing KH work items were not rewritten.
