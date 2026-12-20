@@ -10,6 +10,7 @@ Gestor interno de congregación.
 - Feature entry skill: [.agents/skills/plan-feature/SKILL.md](.agents/skills/plan-feature/SKILL.md)
 - Feature plans: [roadmap/plans/](roadmap/plans/README.md)
 - Roadmap: [roadmap/roadmap.md](roadmap/roadmap.md)
+- Git flow: [.agents/git-flow.md](.agents/git-flow.md). `main` is the live integration line. Ticket branches are `feat/KH-XXX-slug`. Pull requests target `main`.
 
 ## Local development
 

@@ -23,7 +23,7 @@ Do not invent a second docs or ticket system.
 
 Cursor also applies [`.cursor/rules/development-loop.mdc`](.cursor/rules/development-loop.mdc).
 
-Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). Ticket branches are `feat/KH-XXX-slug`. PRs target `main`. Cloudflare Preview is staging. Merge to `main` deploys production.
+Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). `main` is the live integration line and the GitHub default branch. Ticket branches are `feat/KH-XXX-slug`. PRs target `main`. Cloudflare Preview and production deploy wait for [KH-014](roadmap/backlog/KH-014-cloudflare-deploy.md).
 
 ## Human entry point
 

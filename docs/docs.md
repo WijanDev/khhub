@@ -30,7 +30,7 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 9. Review the change recursively until no findings remain
 10. Commit, open a pull request, and notify the user with the PR URL
 
-A change is incomplete if tests, evidence, docs, roadmap, review, commit, or PR were skipped. The implementing agent never merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): PRs target `main`, Cloudflare Preview is staging, and merge to `main` deploys production. Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
+A change is incomplete if tests, evidence, docs, roadmap, review, commit, or PR were skipped. The implementing agent never merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Cloudflare Preview and production deploy wait for [KH-014](../roadmap/backlog/KH-014-cloudflare-deploy.md). Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
 
 ## Product status
 

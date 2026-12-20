@@ -42,7 +42,7 @@ npm run test:coverage
 
 ## CI
 
-On push to `development` and on pull requests:
+On push to `main` and on pull requests:
 
 1. `npm ci --ignore-scripts`
 2. Build `@khhub/shared`
