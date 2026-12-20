@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start Worker scaffold now lives beside those apps so later unification tickets have a home. The current apps remain the running product until cutover.
 
 This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -71,6 +71,8 @@ Shared contracts: @khhub/shared (Zod schemas and TypeScript types)
 ```
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
+
+A separate root Start scaffold listens on `localhost:3000` with `npm run dev:start`. It is a placeholder Worker, not the product UI. `npm run dev` still starts the current apps on ports 5173 and 8787.
 
 ## Stack at a glance
 
@@ -158,6 +160,7 @@ From the repository root, after `npm install`:
 1. Copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and fill secrets.
 2. Apply local D1 migrations: `npm run db:migrate`.
 3. Start both apps: `npm run dev` (API on port 8787, web on 5173).
+4. Optional: start the root Start scaffold with `npm run dev:start` on port 3000.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 
@@ -187,4 +190,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The next coding work is KH-020 / KH-021 once the user asks to start unification.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Remaining unification work is flattening shared schemas, porting the server domain, and recreating current URLs.

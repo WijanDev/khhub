@@ -1,0 +1,9 @@
+$ npm run dev  # script remains turbo run dev
+dev= turbo run dev
+dev:start= vite dev --port 3000
+workspaces= apps/*,packages/*
+
+Old apps currently running:
+web localhost:5173 200
+api localhost:8787/health 200
+start localhost:3000 200

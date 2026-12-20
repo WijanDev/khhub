@@ -55,7 +55,6 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | ID | Title | Priority |
 | --- | --- | --- |
 | [KH-020](./todo/KH-020-unify-tanstack-start.md) | Unify the app on TanStack Start | P1 |
-| [KH-021](./todo/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app | P1 |
 | [KH-004](./todo/KH-004-admin-bootstrap.md) | Add a real admin bootstrap and stop open privilege escalation | P0 |
 
 ## Blocked
@@ -99,7 +98,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| — | None |
+| [KH-021](./in-progress/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app |
 
 ## Done
 

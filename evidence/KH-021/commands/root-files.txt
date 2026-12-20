@@ -1,0 +1,38 @@
+$ ls package.json vite.config.ts wrangler.jsonc src/routes/__root.tsx src/router.tsx src/routes/index.tsx tsconfig.json
+-rw-r--r-- 1 ubuntu ubuntu 1595 Dec 20 18:28 package.json
+-rw-r--r-- 1 ubuntu ubuntu  347 Dec 20 18:25 src/router.tsx
+-rw-r--r-- 1 ubuntu ubuntu  186 Dec 20 18:25 src/routes/index.tsx
+-rw-r--r-- 1 ubuntu ubuntu  716 Dec 20 18:25 src/routes/__root.tsx
+-rw-r--r-- 1 ubuntu ubuntu  275 Dec 20 18:25 tsconfig.json
+-rw-r--r-- 1 ubuntu ubuntu  374 Dec 20 18:25 vite.config.ts
+-rw-r--r-- 1 ubuntu ubuntu  209 Dec 20 18:28 wrangler.jsonc
+
+$ cat wrangler.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khhub",
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry"
+}
+
+$ grep -n "routeFileIgnorePattern\\|cloudflare\\|tanstackStart\\|port" vite.config.ts apps/web/vite.config.ts
+vite.config.ts:1:import { defineConfig } from 'vite';
+vite.config.ts:2:import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+vite.config.ts:3:import { cloudflare } from '@cloudflare/vite-plugin';
+vite.config.ts:4:import react from '@vitejs/plugin-react';
+vite.config.ts:6:export default defineConfig({
+vite.config.ts:8:    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+vite.config.ts:9:    tanstackStart(),
+vite.config.ts:13:    port: 3000,
+apps/web/vite.config.ts:1:import { defineConfig } from 'vite';
+apps/web/vite.config.ts:2:import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+apps/web/vite.config.ts:3:import { cloudflare } from '@cloudflare/vite-plugin';
+apps/web/vite.config.ts:4:import react from '@vitejs/plugin-react';
+apps/web/vite.config.ts:5:import tailwindcss from '@tailwindcss/vite';
+apps/web/vite.config.ts:6:import { resolve } from 'node:path';
+apps/web/vite.config.ts:8:export default defineConfig({
+apps/web/vite.config.ts:10:    tanstackStart({
+apps/web/vite.config.ts:12:        routeFileIgnorePattern: '.+', // Ignore all files to effectively disable file-based routing logic for now
+apps/web/vite.config.ts:15:    cloudflare(),
+apps/web/vite.config.ts:32:    port: 5173,

@@ -18,7 +18,10 @@ Root manifest: [`package.json`](../../package.json). Pipeline: [`turbo.json`](..
 khhub
 ├── apps/api          @khhub/api     Hono Worker
 ├── apps/web          @khhub/web     TanStack Start app
-└── packages/shared   @khhub/shared  Zod schemas and shared types
+├── packages/shared   @khhub/shared  Zod schemas and shared types
+├── src/              root Start scaffold (placeholder; not cutover)
+├── vite.config.ts
+└── wrangler.jsonc    root Start Worker
 ```
 
 `@khhub/api` and `@khhub/web` depend on `@khhub/shared` with `"*"`. The web app also imports `ApiType` from `@khhub/api` so the Hono RPC client stays typed. The API package exports TypeScript source (`./src/index.ts`), not a compiled bundle.
@@ -33,7 +36,9 @@ Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router 
 | --- | --- |
 | `npm run dev` | `turbo run dev` — API `wrangler dev`, web `vite`, shared `tsup --watch` |
 | `npm run dev:api` / `dev:web` | Same, filtered |
+| `npm run dev:start` | Root Start scaffold on port 3000 |
 | `npm run build` | Shared first (`^build`), then apps |
+| `npm run build:start` | Root Start Worker build |
 | `npm run typecheck` | `tsc --noEmit` in each workspace that defines it |
 | `npm run lint` | `eslint src/` in api and web — **ESLint is not installed and has no config** |
 | `npm test` | Root Vitest projects, **not** Turbo |
@@ -44,7 +49,7 @@ Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router 
 
 ## TypeScript layout
 
-- Root has **no** `tsconfig.json`; apps extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
+- Root [`tsconfig.json`](../../tsconfig.json) covers the Start scaffold `src/`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
 - `packages/shared/tsconfig.json` is standalone and does not extend the base.
 - Path aliases are duplicated in each app’s `tsconfig.json`, Vite config, and Vitest config.
 
