@@ -48,7 +48,7 @@ function VerifyEmailPage() {
             }
         };
 
-        verify();
+        void verify();
     }, [search.token, t]);
 
     if (status === 'loading') {

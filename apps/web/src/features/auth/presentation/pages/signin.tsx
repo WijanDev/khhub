@@ -60,7 +60,7 @@ function SignInPage() {
                     return;
                 }
 
-                navigate({ to: '/app/dashboard' });
+                await navigate({ to: '/app/dashboard' });
             } catch (error: any) {
                 // Check if error is related to email verification
                 const errorMessage = error?.message || error?.toString() || '';
