@@ -31,7 +31,7 @@ The next engineering phase is unifying the monorepo into TanStack Start: one `sr
 Recommended order:
 
 1. Agent workflow is in place ([KH-106](./done/KH-106-agent-workflow.md)): follow [`AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md)
-2. Establish trunk-based git flow on `main` ([KH-111](./in-progress/KH-111-establish-git-flow.md)) before unification branches
+2. Trunk-based git flow on `main` is in place ([KH-111](./done/KH-111-establish-git-flow.md))
 3. Record is done: follow [unify-tanstack-start.md](./unify-tanstack-start.md)
 4. Scaffold and flatten (KH-021–KH-024)
 5. Same-origin auth, server functions, and storage routes, with P0 security on that boundary (KH-025–KH-027, KH-001–KH-003)
@@ -93,7 +93,6 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | ID | Title |
 | --- | --- |
 | [KH-107](./in-progress/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, review, commit, and PR |
-| [KH-111](./in-progress/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 
 ## Done
 
@@ -106,6 +105,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-104](./done/KH-104-web-shell-and-i18n.md) | Web shell, auth pages, lists, and i18n |
 | [KH-105](./done/KH-105-project-documentation.md) | `docs/` analysis and this roadmap |
 | [KH-106](./done/KH-106-agent-workflow.md) | Agent operating system, use cases, and E2E development loop |
+| [KH-111](./done/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 
 ## Out of scope until KH-005
 
