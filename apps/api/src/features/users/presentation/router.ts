@@ -1,17 +1,8 @@
 import { Hono } from 'hono';
 import type { Env, Variables } from '@shared/domain/types';
 import { validateJson, validateParam, IdParamSchema, IdTenantParamSchema } from '@shared/infrastructure/http/middleware/validation';
-import { AddUserToTenantSchema, UpdateUserRoleSchema } from '@khhub/shared';
-import { z } from 'zod';
+import { AddUserToTenantSchema, UpdateUserRoleSchema, UpdateUserSchema } from '@khhub/shared';
 import { getUseCases } from '@users/application/use-cases/users-use-cases';
-
-// User update schema (specific to this API)
-const UpdateUserApiSchema = z.object({
-    name: z.string().min(2).max(100).optional(),
-    image: z.url().optional(),
-    role: z.enum(['user', 'admin']).optional(),
-    banned: z.boolean().optional(),
-});
 
 const usersRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 
@@ -46,7 +37,7 @@ usersRoutes
         }
     })
     // Update user (invalidates cache)
-    .put('/:id', validateParam(IdParamSchema), validateJson(UpdateUserApiSchema), async (c) => {
+    .put('/:id', validateParam(IdParamSchema), validateJson(UpdateUserSchema), async (c) => {
         const { id: userId } = c.req.valid('param');
         try {
             const { name, image, role, banned } = c.req.valid('json');

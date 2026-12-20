@@ -12,7 +12,7 @@ Create, read, update, and delete tenant records.
 | Layer | Path |
 | --- | --- |
 | API router | [`apps/api/src/features/tenants/presentation/router.ts`](../../../apps/api/src/features/tenants/presentation/router.ts) |
-| Schemas | [`packages/shared/src/types/tenant.ts`](../../../packages/shared/src/types/tenant.ts) (`CreateTenantSchema`, `UpdateTenantSchema`, `TenantSchema`) |
+| Schemas | [`src/shared/types/tenant.ts`](../../../src/shared/types/tenant.ts) (`CreateTenantSchema`, `UpdateTenantSchema`, `TenantSchema`) |
 | Use cases | [`create-tenant.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/create-tenant.use-case.ts), [`get-tenant-by-id.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/get-tenant-by-id.use-case.ts), [`update-tenant.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/update-tenant.use-case.ts), [`delete-tenant.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/delete-tenant.use-case.ts) |
 | Factory | [`tenants-use-cases.ts`](../../../apps/api/src/features/tenants/application/use-cases/tenants-use-cases.ts) |
 | Table | [`apps/api/src/shared/infrastructure/db/schema.ts`](../../../apps/api/src/shared/infrastructure/db/schema.ts) (`tenants`) |

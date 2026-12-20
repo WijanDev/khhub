@@ -82,7 +82,7 @@ R2 is not relational. Isolation is by key prefix only. Download/delete APIs acce
 
 ## Shared TypeScript model vs database
 
-`@khhub/shared` `UserSchema` still describes `avatarUrl` and `status`. The live `user` table uses Better Auth fields. API responses follow the database, not the stale shared entity schema.
+`UserSchema` in `src/shared` describes Better Auth fields `image`, `role`, and `banned`. Date fields in the shared schemas are still strings, while D1 auth timestamps are integers.
 
 ## Congregation domain
 

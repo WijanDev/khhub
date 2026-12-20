@@ -14,7 +14,7 @@
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
 
-Root Vitest: [`vitest.config.ts`](../../vitest.config.ts) loads `apps/*/vitest.config.ts` and `packages/*/vitest.config.ts`.
+Root Vitest: [`vitest.config.ts`](../../vitest.config.ts) loads `apps/*/vitest.config.ts`, `packages/*/vitest.config.ts`, and `tests/vitest.config.ts`.
 
 ## How tests are organized
 
@@ -22,7 +22,8 @@ Root Vitest: [`vitest.config.ts`](../../vitest.config.ts) loads `apps/*/vitest.c
 | --- | --- | --- |
 | API | Node | `apps/api/tests/**` mirroring `src/` |
 | Web | jsdom | `apps/web/tests/**` |
-| Shared | Node | `packages/shared/src/**/__tests__` |
+| Shared | Node | `tests/shared/**` plus remaining `packages/shared/src/**/__tests__` while the shim exists |
+| Root scaffold | Node | `tests/scaffold/**` |
 | Browser E2E | Vitest browser mode after KH-109 | Same Vitest suite; Playwright provider |
 | Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<ticket-id>/` |
 

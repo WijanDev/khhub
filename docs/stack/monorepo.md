@@ -18,8 +18,9 @@ Root manifest: [`package.json`](../../package.json). Pipeline: [`turbo.json`](..
 khhub
 ├── apps/api          @khhub/api     Hono Worker
 ├── apps/web          @khhub/web     TanStack Start app
-├── packages/shared   @khhub/shared  Zod schemas and shared types
-├── src/              root Start scaffold (placeholder; not cutover)
+├── packages/shared   @khhub/shared  re-export shim for root src/shared
+├── src/              root Start scaffold and shared schemas (placeholder UI; not cutover)
+│   └── shared/       Zod schemas and shared types
 ├── vite.config.ts
 └── wrangler.jsonc    root Start Worker
 ```
@@ -49,8 +50,8 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 
 ## TypeScript layout
 
-- Root [`tsconfig.json`](../../tsconfig.json) covers the Start scaffold `src/`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
-- `packages/shared/tsconfig.json` is standalone and does not extend the base.
+- Root [`tsconfig.json`](../../tsconfig.json) covers the Start scaffold and `src/shared`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
+- `packages/shared/tsconfig.json` is standalone, does not extend the base, and typechecks the shim plus root `src/shared`.
 - Path aliases are duplicated in each app’s `tsconfig.json`, Vite config, and Vitest config.
 
 ## Quality extras that are only partly wired
@@ -67,6 +68,6 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 
 ## How packages build
 
-`@khhub/shared` is the only package with a real compile step (`tsup` → `dist/`). Apps import the built package. Turbo `build.dependsOn: ["^build"]` and CI both build shared before tests.
+`@khhub/shared` is the only package with a real compile step (`tsup` → `dist/`). The package re-exports root `src/shared`. Apps import the built package. Turbo `build.dependsOn: ["^build"]` and CI both build shared before tests.
 
 The API `build` script is `echo 'No build needed for Workers'`. Wrangler bundles `src/index.ts` at deploy/dev time.

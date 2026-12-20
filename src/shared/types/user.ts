@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UserStatusSchema, UserRoleSchema } from './common';
+import { UserRoleSchema } from './common';
 
 /**
  * User related schemas and types
@@ -11,9 +11,10 @@ export const UserSchema = z.object({
   id: z.string(),
   email: z.email(),
   name: z.string(),
-  avatarUrl: z.string().nullable(),
+  image: z.string().nullable(),
   emailVerified: z.boolean(),
-  status: UserStatusSchema,
+  role: z.enum(['user', 'admin']),
+  banned: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -30,8 +31,9 @@ export type CreateUserInput = z.infer<typeof CreateUserSchema>;
 // Update User (admin)
 export const UpdateUserSchema = z.object({
   name: z.string().min(2, 'validation.name.minLength').max(100, 'validation.name.maxLength').optional(),
-  avatar_url: z.url('validation.url.invalid').optional(),
-  status: UserStatusSchema.optional(),
+  image: z.url('validation.url.invalid').optional(),
+  role: z.enum(['user', 'admin']).optional(),
+  banned: z.boolean().optional(),
 });
 export type UpdateUserInput = z.infer<typeof UpdateUserSchema>;
 

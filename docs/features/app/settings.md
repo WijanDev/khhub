@@ -14,7 +14,7 @@ Let the signed-in user manage profile, language, password, and account deletion.
 | Page | [`apps/web/src/features/settings/presentation/pages/settings.tsx`](../../../apps/web/src/features/settings/presentation/pages/settings.tsx) |
 | Routing | [`apps/web/src/features/settings/presentation/routing.tsx`](../../../apps/web/src/features/settings/presentation/routing.tsx) |
 | Language switcher | [`apps/web/src/shared/infrastructure/ui/language-switcher.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher.tsx) |
-| Shared schemas (unused here) | [`packages/shared/src/types/auth.ts`](../../../packages/shared/src/types/auth.ts) (`ChangePasswordSchema`), [`user.ts`](../../../packages/shared/src/types/user.ts) (`UpdateProfileSchema`) |
+| Shared schemas (unused here) | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ChangePasswordSchema`), [`user.ts`](../../../src/shared/types/user.ts) (`UpdateProfileSchema`) |
 | Tests | [`apps/web/tests/routes/app/settings.test.tsx`](../../../apps/web/tests/routes/app/settings.test.tsx) |
 
 ## Behavior

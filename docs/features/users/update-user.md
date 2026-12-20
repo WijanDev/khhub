@@ -12,10 +12,10 @@ Change a user’s name, image URL, global role, or ban flag.
 | Layer | Path |
 | --- | --- |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `PUT /users/:id` |
-| Local body schema | same file, `UpdateUserApiSchema` |
+| Body schema | [`src/shared/types/user.ts`](../../../src/shared/types/user.ts) (`UpdateUserSchema`) |
 | Use case | [`apps/api/src/features/users/application/use-cases/update-user.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/update-user.use-case.ts) |
 | Repository | [`apps/api/src/features/users/infrastructure/persistence/user.repository.ts`](../../../apps/api/src/features/users/infrastructure/persistence/user.repository.ts) |
-| Stale shared schema | [`packages/shared/src/types/user.ts`](../../../packages/shared/src/types/user.ts) (`UpdateUserSchema`) |
+| Shared schema home | [`src/shared/types/user.ts`](../../../src/shared/types/user.ts) (`UpdateUserSchema`) |
 | Tests | [`apps/api/tests/features/users/presentation/router.test.ts`](../../../apps/api/tests/features/users/presentation/router.test.ts) |
 
 ## Behavior

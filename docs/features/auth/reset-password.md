@@ -14,7 +14,7 @@ Set a new password from a reset token delivered by email.
 | --- | --- |
 | Page | [`apps/web/src/features/auth/presentation/pages/reset-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/reset-password.tsx) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`resetPassword`) |
-| Shared schemas | [`packages/shared/src/types/auth.ts`](../../../packages/shared/src/types/auth.ts) (`ResetPasswordSchema`, `ResetPasswordWithConfirmSchema` — page uses local Zod) |
+| Shared schemas | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ResetPasswordSchema`, `ResetPasswordWithConfirmSchema` — page uses local Zod) |
 | Tests | [`apps/web/tests/routes/auth/reset-password.test.tsx`](../../../apps/web/tests/routes/auth/reset-password.test.tsx) |
 
 ## Behavior

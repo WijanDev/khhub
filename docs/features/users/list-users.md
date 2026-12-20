@@ -34,4 +34,4 @@ Show every user account to an administrator.
 - No API auth or admin check
 - Invite button has no handler
 - No pagination, search, or filters (`PaginationParamsSchema` is unused)
-- Shared `UserSchema` does not match the response shape
+- Shared `UserSchema` matches the Better Auth `image`, `role`, and `banned` fields; date fields are still strings

@@ -16,7 +16,7 @@ Authenticate an existing user with email and password, then send them to the app
 | Auth layout guard | [`apps/web/src/features/auth/presentation/layout.tsx`](../../../apps/web/src/features/auth/presentation/layout.tsx) |
 | Form primitives | [`apps/web/src/features/auth/presentation/ui/`](../../../apps/web/src/features/auth/presentation/ui/) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) |
-| Schema | [`packages/shared/src/types/auth.ts`](../../../packages/shared/src/types/auth.ts) (`SignInSchema`) |
+| Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignInSchema`) |
 | API | [`apps/api/src/features/auth/presentation/router.ts`](../../../apps/api/src/features/auth/presentation/router.ts) → Better Auth |
 | Server config | [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts) |
 | Tests | [`apps/web/tests/routes/auth/signin.test.tsx`](../../../apps/web/tests/routes/auth/signin.test.tsx) |
