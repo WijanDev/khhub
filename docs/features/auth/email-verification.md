@@ -24,6 +24,7 @@ Confirm ownership of the signup email before password sign-in is allowed.
 
 - Sign-in is rejected until `emailVerified` is true
 - Email link targets `{WEB_APP_URL}/auth/verify-email?token=...`
+- Start verification links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - The verify page reads `token` and optional `redirectTo` (default `/auth/signin`) and calls `verifyEmail` on mount
 - Users can request another verification email from the sign-in / sign-up success UI
 

@@ -43,7 +43,8 @@ On `apps/web`, `appIndexRoute` (redirect `/app` → `/app/dashboard`) is defined
 | Area | Layout | Guard |
 | --- | --- | --- |
 | Public | [`PublicLayout`](../../apps/web/src/features/public/presentation/ui/public-layout.tsx) and root copy | None |
-| Auth | [`AuthLayout`](../../apps/web/src/features/auth/presentation/layout.tsx) and root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. Loader does **not** forward SSR cookies |
+| Auth | [`AuthLayout`](../../apps/web/src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. `apps/web` loader does **not** forward SSR cookies |
+| Auth | root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. The root loader forwards SSR cookies |
 | App | [`AppLayout`](../../apps/web/src/features/app/presentation/layout.tsx) and root [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | Missing session → `/auth/signin`. SSR forwards request headers |
 
 There are no role guards and no tenant-context guards. Any signed-in user sees Users, Tenants, and Settings.

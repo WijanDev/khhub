@@ -2,7 +2,7 @@
 
 Current product UI: [`apps/web`](../../apps/web) (`@khhub/web`).
 
-A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and still calls the Hono API. It does not replace `apps/web` yet.
+A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users and tenants still call the Hono API. It does not replace `apps/web` yet.
 
 ## Frameworks and libraries
 
@@ -98,7 +98,7 @@ Vite plugin order on the root app:
 
 Dev server port is **3000**. Scripts: `npm run dev:start`, `npm run build:start`, and `npm run preview:start`. `npm run dev` still starts the current apps.
 
-The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). It has no D1, KV, or R2 bindings yet. Root `package.json` declares the Start toolchain plus the UI packages the copied pages need. Same-origin auth and server functions stay later tickets. `apps/web` still uses code-based routing.
+The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). D1 is bound for Better Auth. KV and R2 stay unbound. Root `package.json` declares the Start toolchain plus the UI packages the copied pages need. Server functions stay later tickets. `apps/web` still uses code-based routing and the API origin.
 
 ## Tests
 

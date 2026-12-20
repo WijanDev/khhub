@@ -85,7 +85,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(wrangler.compatibility_flags).toContain('nodejs_compat');
     expect(wrangler.pages_build_output_dir).toBeUndefined();
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/dist\/client/);
-    expect(wrangler.d1_databases).toBeUndefined();
+    expect(wrangler.d1_databases).toBeDefined();
     expect(wrangler.kv_namespaces).toBeUndefined();
     expect(wrangler.r2_buckets).toBeUndefined();
   });

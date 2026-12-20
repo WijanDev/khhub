@@ -37,12 +37,14 @@ A registered user signs in and reaches `/app/dashboard`.
 
 - [x] Form render and validation — `apps/web/tests/routes/auth/signin.test.tsx`
 - [ ] Unverified email path covered as a dedicated acceptance test
-- [ ] Same-origin session after Start unification (KH-025)
+- [x] Same-origin session on the root Start app — `tests/auth/same-origin-better-auth.test.ts` and `evidence/KH-025/`
 
 ## Code references
 
 - [`apps/web/src/features/auth/presentation/pages/signin.tsx`](../../../apps/web/src/features/auth/presentation/pages/signin.tsx)
 - [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts)
+- [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
+- [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 
 ## Test references
 

@@ -73,7 +73,7 @@ Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
 
-A root Start app listens on `localhost:3000` with `npm run dev:start`. It now serves the current product URLs as file routes and still calls the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
+A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, and other JSON calls on that app still go to the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
 
 ## Stack at a glance
 
@@ -159,9 +159,10 @@ A root Start app listens on `localhost:3000` with `npm run dev:start`. It now se
 From the repository root, after `npm install`:
 
 1. Copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and fill secrets.
-2. Apply local D1 migrations: `npm run db:migrate`.
-3. Start both apps: `npm run dev` (API on port 8787, web on 5173).
-4. Optional: start the root Start app with `npm run dev:start` on port 3000.
+2. Copy `.dev.vars.example` to `.dev.vars` for the root Start app. `AUTH_SECRET` is required there.
+3. Apply local D1 migrations: `npm run db:migrate` for the API, and `npm run db:migrate:start` for the root Start Worker.
+4. Start both apps: `npm run dev` (API on port 8787, web on 5173).
+5. Optional: start the root Start app with `npm run dev:start` on port 3000.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 
@@ -191,4 +192,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Remaining unification work is mounting same-origin auth and moving data access onto the Start server boundary.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth now runs as a same-origin server route on that Start app. Remaining unification work is moving users, tenants, cache, and storage onto the Start server boundary.

@@ -22,6 +22,7 @@ End the Better Auth session and return the user to the public site.
 - Available from the authenticated sidebar
 - Calls `signOut`, then navigates to `/`
 - Session cookie is cleared by Better Auth
+- On the root Start app, sign-out posts to `/api/auth` on the same origin
 
 ## Gaps
 

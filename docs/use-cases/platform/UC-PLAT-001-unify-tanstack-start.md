@@ -32,7 +32,7 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Acceptance tests
 
-- [ ] Sign-in works on the unified origin
+- [x] Sign-in works on the unified origin as a same-origin Better Auth server route. This use case is not implemented as a whole.
 - [ ] Users and tenants load through server functions
 - [ ] Anonymous private calls fail
 - [ ] No remaining Hono imports
@@ -43,4 +43,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, and the current product URLs now exist as root file routes. This use case is not implemented.
+- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, and Better Auth now runs as a same-origin server route. This use case is not implemented.

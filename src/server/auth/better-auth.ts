@@ -15,7 +15,17 @@ interface AuthOptions {
     emailService: EmailService;
     webAppUrl?: string;
     environment?: string;
+    basePath?: string;
+    trustedOrigins?: string[];
 }
+
+const API_TRUSTED_ORIGINS = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:4173',
+    'http://localhost:3000',
+    'https://khhub-web.pages.dev',
+];
 
 export function createAuth(d1: D1Database, options: AuthOptions) {
     const db = drizzle(d1, { schema });
@@ -31,7 +41,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
             },
         }),
         baseURL: options.baseURL,
-        basePath: '/auth', // Use /auth instead of default /api/auth
+        basePath: options.basePath ?? '/auth',
         secret: options.secret,
         // Advanced configuration for Cloudflare Workers
         advanced: {
@@ -73,13 +83,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
             expiresIn: 60 * 60 * 24 * 7, // 7 days
             updateAge: 60 * 60 * 24, // 1 day
         },
-        trustedOrigins: [
-            'http://localhost:5173',
-            'http://localhost:5174',
-            'http://localhost:4173',
-            'http://localhost:3000',
-            'https://khhub-web.pages.dev',
-        ],
+        trustedOrigins: options.trustedOrigins ?? API_TRUSTED_ORIGINS,
     });
 }
 
@@ -97,6 +101,31 @@ export function getAuth(c: { env: Env; req: { url: string } }): Auth {
         emailService,
         webAppUrl: c.env.WEB_APP_URL,
         environment: c.env.ENVIRONMENT,
+        basePath: '/auth',
+    });
+}
+
+/**
+ * Get Better Auth for the Start Worker.
+ * Requires AUTH_SECRET in every environment and mounts /api/auth.
+ */
+export function getStartAuth(env: Env, requestUrl: string): Auth {
+    if (!env.AUTH_SECRET) {
+        throw new Error('AUTH_SECRET is required');
+    }
+
+    const emailService = createEmailServiceFromEnv(env);
+    const baseURL = getBaseURL(requestUrl);
+    const startOrigin = env.WEB_APP_URL || baseURL;
+
+    return createAuth(env.DB, {
+        baseURL,
+        secret: env.AUTH_SECRET,
+        emailService,
+        webAppUrl: env.WEB_APP_URL,
+        environment: env.ENVIRONMENT,
+        basePath: '/api/auth',
+        trustedOrigins: [startOrigin],
     });
 }
 

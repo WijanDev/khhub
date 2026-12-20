@@ -37,6 +37,8 @@ A user who forgot the password sets a new one from an email link.
 - [x] Forgot password page — `apps/web/tests/routes/auth/forgot-password.test.tsx`
 - [x] Reset password page — `apps/web/tests/routes/auth/reset-password.test.tsx`
 
+Start reset links use the Start `WEB_APP_URL`.
+
 ## Code references
 
 - [`apps/web/src/features/auth/presentation/pages/forgot-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/forgot-password.tsx)

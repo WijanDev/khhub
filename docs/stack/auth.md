@@ -14,27 +14,37 @@
 Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts).
 
 - Drizzle adapter, SQLite provider, explicit table mapping
-- `basePath: '/auth'` (not Better Auth’s default `/api/auth`)
+- Hono keeps `basePath: '/auth'`. The Start Worker uses `basePath: '/api/auth'`
 - Email + password enabled
 - `requireEmailVerification: true`
 - Password length 8–128
 - Session lifetime 7 days, refresh daily
 - Admin plugin enabled (`role`, ban fields on `user`)
 - `disableOriginCheck` when `ENVIRONMENT !== 'production'`
-- Trusted origins: localhost 5173/5174/4173 and `https://khhub-web.pages.dev`
+- Trusted origins on the Hono path: localhost 5173/5174/4173/3000 and `https://khhub-web.pages.dev`
+- The Start Worker trusts the Start origin (`WEB_APP_URL`, local `http://localhost:3000`)
 - Verification and reset emails go through the email feature; links use `WEB_APP_URL`
 
-A new Better Auth instance is created per request in `getAuth()`. If `AUTH_SECRET` is missing, the code falls back to `'development-secret-change-in-production'`.
+A new Better Auth instance is created per request. Hono `getAuth()` still falls back to `'development-secret-change-in-production'` when `AUTH_SECRET` is missing. Start `getStartAuth()` requires `AUTH_SECRET` in local and production.
 
-HTTP mount: [`apps/api/src/features/auth/presentation/router.ts`](../../apps/api/src/features/auth/presentation/router.ts) handles `ALL /auth/*`.
+HTTP mounts:
+
+- Hono: [`apps/api/src/features/auth/presentation/router.ts`](../../apps/api/src/features/auth/presentation/router.ts) handles `ALL /auth/*`
+- Start: [`src/routes/api/auth/$.ts`](../../src/routes/api/auth/$.ts) forwards `auth.handler` for GET and POST at `/api/auth/$`
 
 ## Web configuration
 
-Source: [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts).
+`apps/web` source: [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts).
 
 - `baseURL` = API origin
 - `basePath: '/auth'`
 - Cookies sent with Better Auth’s default credentialed fetch
+
+Root Start source: [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/infrastructure/lib/auth-client.ts).
+
+- `baseURL` = Start origin (`window.location.origin`, SSR `http://localhost:3000`)
+- `basePath: '/api/auth'`
+- Session cookies are first-party on port 3000
 
 Route guards:
 
@@ -43,7 +53,7 @@ Route guards:
 
 ## Session model
 
-Better Auth stores sessions in D1 (`session.token`) and identifies the browser with a cookie. The web app never stores JWTs. Cross-origin cookies require API CORS `credentials: true` and matching origins.
+Better Auth stores sessions in D1 (`session.token`) and identifies the browser with a cookie. The web app never stores JWTs. `apps/web` still uses cross-origin cookies against the API, which require CORS `credentials: true` and matching origins. The root Start app uses first-party cookies on the same origin.
 
 CORS allows `https://khhub.app` and `https://www.khhub.app`. Better Auth `trustedOrigins` currently does **not** include those two hosts. See [../architecture/auth.md](../architecture/auth.md).
 

@@ -34,12 +34,15 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Acceptance tests
 
 - [x] App layout redirects anonymous users — `apps/web/tests/routes/app.test.tsx`
+- [x] Root Start session cookies are first-party on the Start origin — `evidence/KH-025/`
 - [ ] Private server functions reject anonymous callers
 
 ## Code references
 
 - [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx)
 - [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
+- [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
+- [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 
 ## Test references
 

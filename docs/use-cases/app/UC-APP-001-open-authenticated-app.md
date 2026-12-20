@@ -36,6 +36,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 - [x] App guard — `apps/web/tests/routes/app.test.tsx` and `tests/routes/guards.test.ts`
 - [x] `/app` index redirect is mounted on the root Start app — `tests/routes/adapters.test.ts`
 - [x] Root `/app/users`, `/app/tenants`, and `/app/settings` have no trailing slash
+- [x] Root `/app` guard reads the same-origin session — `tests/routes/guards.test.ts` and `evidence/KH-025/`
 
 ## Code references
 

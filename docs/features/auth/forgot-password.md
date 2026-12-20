@@ -24,6 +24,7 @@ Let a user request a password-reset email.
 - Route: `/auth/forgot-password`
 - User submits an email
 - Better Auth sends a reset link to `{WEB_APP_URL}/auth/reset-password?token=...`
+- Start reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - UI shows a success state after the request (it does not reveal whether the email exists)
 
 ## Gaps

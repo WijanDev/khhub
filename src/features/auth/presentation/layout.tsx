@@ -2,8 +2,20 @@ import { Outlet, redirect } from '@tanstack/react-router';
 import { authClient } from '@/shared/infrastructure/lib/auth-client';
 
 export const authLoader = async () => {
+    let headers: HeadersInit | undefined;
+
+    // Only fetch headers on the server
+    if (import.meta.env.SSR) {
+        const { getRequestHeaders } = await import('@tanstack/react-start/server');
+        headers = getRequestHeaders();
+    }
+
     // If user is already logged in, redirect to app
-    const { data: session } = await authClient.getSession();
+    const { data: session } = await authClient.getSession({
+        fetchOptions: {
+            headers,
+        },
+    });
     if (session) {
         throw redirect({ to: '/app/dashboard' });
     }

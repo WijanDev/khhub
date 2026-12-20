@@ -34,7 +34,7 @@ Contracts: src/shared, re-exported as @khhub/shared
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
 
-A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and still calls `@khhub/api`. `apps/web` remains the code-based product UI until later unification tickets.
+A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users and tenants still call `@khhub/api`. `apps/web` remains the code-based product UI until later unification tickets.
 
 ## Repository layout
 
@@ -59,7 +59,7 @@ packages/shared/src/            re-export shim for root src/shared
 
 src/                            root Start app
   router.tsx                    generated file-route tree, Query wrap
-  routes/                       thin file-route adapters
+  routes/                       thin file-route adapters, including `/api/auth/$`
   features/                     copied public, auth, app, users, tenants, settings UI
   shared/                       Zod schemas, UI kit, i18n, API/auth clients
   server/                       Drizzle, use cases, email, KV, R2, Better Auth config

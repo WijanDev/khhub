@@ -23,10 +23,11 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 
 ## Behavior
 
-- `GET /auth/session` (Better Auth) returns the current user + session when the cookie is valid
+- `apps/web` reads `GET /auth/session` on the API origin. The root Start app reads `GET /api/auth/get-session` on the same origin
 - App loader forwards SSR request headers so the cookie is visible on the server
-- Auth loader calls `getSession()` without forwarding SSR cookies
+- Root auth loader forwards SSR cookies. `apps/web` auth loader still calls `getSession()` without those headers
 - Public layout uses `useSession` to swap Sign in / Sign up for “Go to Dashboard”
+- Root Start session cookies stay first-party on port 3000 and are not sent to port 8787
 
 ## Gaps
 
