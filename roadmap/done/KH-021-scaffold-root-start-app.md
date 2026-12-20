@@ -1,6 +1,6 @@
 # KH-021 — Scaffold a single root TanStack Start app
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** architecture
 - **Parent:** KH-020

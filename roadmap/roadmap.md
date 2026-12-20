@@ -98,7 +98,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| [KH-021](./in-progress/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app |
+| — | None |
 
 ## Done
 
@@ -114,6 +114,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-107](./done/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, independent review, PR, CI, and merge sync |
 | [KH-111](./done/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 | [KH-112](./done/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
+| [KH-021](./done/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app |
 
 ## Out of scope until KH-005
 
