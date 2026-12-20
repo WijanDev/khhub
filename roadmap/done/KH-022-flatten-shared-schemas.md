@@ -1,6 +1,6 @@
 # KH-022 — Flatten shared schemas into `src/shared`
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** shared
 - **Parent:** KH-020
@@ -23,3 +23,4 @@ Contracts live in [`packages/shared`](../../packages/shared) and are imported as
 
 - [docs/stack/shared.md](../../docs/stack/shared.md)
 - [KH-010](../backlog/KH-010-align-shared-user-schema.md)
+- Evidence: [`evidence/KH-022/`](../../evidence/KH-022/)

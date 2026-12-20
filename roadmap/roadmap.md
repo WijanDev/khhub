@@ -97,7 +97,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| [KH-022](./in-progress/KH-022-flatten-shared-schemas.md) | Flatten shared schemas into `src/shared` |
+| — | None |
 
 ## Done
 
@@ -114,6 +114,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-111](./done/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 | [KH-112](./done/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
 | [KH-021](./done/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app |
+| [KH-022](./done/KH-022-flatten-shared-schemas.md) | Flatten shared schemas into `src/shared` |
 
 ## Out of scope until KH-005
 
