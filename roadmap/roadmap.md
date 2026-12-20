@@ -92,9 +92,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-| ID | Title | Priority |
-| --- | --- | --- |
-| [KH-025](./in-progress/KH-025-same-origin-better-auth.md) | Mount Better Auth as a same-origin server route | P0 |
+No tickets are in progress.
 
 ## Done
 
@@ -114,6 +112,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-022](./done/KH-022-flatten-shared-schemas.md) | Flatten shared schemas into `src/shared` |
 | [KH-023](./done/KH-023-port-server-domain.md) | Port the server domain off Hono Context |
 | [KH-024](./done/KH-024-file-based-routing.md) | Switch to file-based routing and layouts |
+| [KH-025](./done/KH-025-same-origin-better-auth.md) | Mount Better Auth as a same-origin server route |
 
 ## Out of scope until KH-005
 

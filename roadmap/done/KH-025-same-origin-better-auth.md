@@ -1,6 +1,6 @@
 # KH-025 — Mount Better Auth as a same-origin server route
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P0
 - **Area:** auth
 - **Parent:** KH-020
