@@ -141,7 +141,7 @@ Ticket: [KH-022](./done/KH-022-flatten-shared-schemas.md)
 
 ### 3. Port the server domain off Hono
 
-Ticket: [KH-023](./in-progress/KH-023-port-server-domain.md)
+Ticket: [KH-023](./done/KH-023-port-server-domain.md)
 
 - Move Drizzle schema, migrations usage, use cases, repositories, email, KV, R2 into `src/server`
 - Replace `getUseCases(c: Context)` with env/bindings

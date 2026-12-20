@@ -1,6 +1,6 @@
 # KH-023 — Port the server domain off Hono Context
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** server
 - **Parent:** KH-020
