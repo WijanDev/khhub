@@ -1,6 +1,7 @@
 {
   "name": "khhub",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -9,9 +10,12 @@
     "dev": "turbo run dev",
     "dev:api": "turbo run dev --filter=@khhub/api",
     "dev:web": "turbo run dev --filter=@khhub/web",
+    "dev:start": "vite dev --port 3000",
     "build": "turbo run build",
     "build:api": "turbo run build --filter=@khhub/api",
     "build:web": "turbo run build --filter=@khhub/web",
+    "build:start": "vite build",
+    "preview:start": "vite preview --port 3000",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "vitest run",
