@@ -122,7 +122,7 @@ Keep the old apps runnable until the new root app can sign in and load users/ten
 
 ### 1. Scaffold the root Start app
 
-Ticket: [KH-021](./in-progress/KH-021-scaffold-root-start-app.md)
+Ticket: [KH-021](./done/KH-021-scaffold-root-start-app.md)
 
 - Root Vite + TanStack Start + local Worker plugin
 - Enable file-based routing (today [`apps/web/vite.config.ts`](../apps/web/vite.config.ts) sets `routeFileIgnorePattern: '.+'`)
