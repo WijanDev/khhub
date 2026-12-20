@@ -13,24 +13,24 @@ This folder is the source of truth for how the product is built **today**. Roadm
 | [architecture/](./architecture/) | Design of the monorepo, API layers, frontend, data, auth, and tenancy |
 | [features/](./features/) | One markdown file per detected feature, with source paths |
 | [use-cases/](./use-cases/README.md) | Required behavior, authorization, and acceptance-test status |
-| [`../evidence/`](../evidence/README.md) | Visual proof for user-visible tickets |
+| [`../evidence/`](../evidence/README.md) | Proof that a ticket is resolved |
 
 ## Development workflow
 
-Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/SKILL.md). That skill writes [`../roadmap/plans/KH-XXX.md`](../roadmap/plans/README.md), then launches a separate implementer agent with that path. The implementer runs the rest of the loop in [`../AGENTS.md`](../AGENTS.md):
+Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/SKILL.md). That orchestrator writes [`../roadmap/plans/KH-XXX.md`](../roadmap/plans/README.md), waits for human confirmation, then launches a separate implementer. Roles are in [`../.agents/roles.md`](../.agents/roles.md). The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer. The rest of the loop is:
 
-1. Move the roadmap ticket to `in-progress`
-2. Write or update the use case
-3. Review industry and project practices
-4. Implement the ticket scope
+1. Check dependencies and block or unify cyclic tickets
+2. Write or update the use case. If scope is unclear, ask the human before locking it
+3. Review industry and project practices, and report differences
+4. Implement with TDD
 5. Cover new or changed use cases with tests and run them
-6. Leave visual evidence under `evidence/<ticket-id>/` for user-visible work
+6. Leave evidence under `evidence/<ticket-id>/`
 7. Update implicated `docs/` files
-8. Update the ticket and [`../roadmap/roadmap.md`](../roadmap/roadmap.md)
-9. Review the change recursively until no findings remain
-10. Commit, open a pull request, and notify the user with the PR URL
+8. Keep the ticket `in-progress` and update [`../roadmap/roadmap.md`](../roadmap/roadmap.md)
+9. A new independent reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md` on every attempt
+10. The synchronizer opens a pull request, checks CI, waits for the human merge to `main`, then moves the ticket to `done/`
 
-A change is incomplete if tests, evidence, docs, roadmap, review, commit, or PR were skipped. The implementing agent never merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Cloudflare Preview and production deploy wait for [KH-014](../roadmap/backlog/KH-014-cloudflare-deploy.md). Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
+A change is incomplete if tests, evidence, docs, roadmap, independent review, PR, CI, or merge were skipped. No agent merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
 
 ## Product status
 

@@ -7,7 +7,7 @@
 
 ## Decided
 
-The implementation stack is the current TypeScript app on Cloudflare, unified as **one TanStack Start Worker** at the repo root. See [unify-tanstack-start.md](../unify-tanstack-start.md).
+The implementation stack is the current TypeScript app, unified as **one TanStack Start app** at the repo root. See [unify-tanstack-start.md](../unify-tanstack-start.md). Public hosting stays parked until that app is stable and secure.
 
 The Go + Gin + Hetzner plan is not the active direction. The separate Hono API is also not the target shape.
 

@@ -9,6 +9,11 @@
 
 Who performs the action, and what success looks like.
 
+## Scope
+
+- In:
+- Out:
+
 ## Preconditions
 
 - 

@@ -1,4 +1,4 @@
-# KH-107 — Extend the agent loop with evidence, review, commit, and PR
+# KH-107 — Extend the agent loop with evidence, independent review, PR, CI, and merge sync
 
 - **Status:** in-progress
 - **Priority:** P1
@@ -8,27 +8,39 @@
 
 ## Problem
 
-The agent loop stops at docs and roadmap. It does not require visual proof, a recursive review, a commit, or a pull request.
+The agent loop needs independent review, evidence beyond screenshots, and ticket completion only after merge to `main`.
 
 ## Outcome
 
-- User-visible work leaves evidence under `evidence/<ticket-id>/`
-- The change is reviewed in a loop until no findings remain
-- After a clean review the loop commits and opens a PR
-- The user is notified with the PR URL
-- Git flow is trunk-based: Preview on the PR, automatic production deploy on merge to `main`
+- Four roles: orchestrator, implementer, reviewer, synchronizer ([`.agents/roles.md`](../../.agents/roles.md))
+- The orchestrator is a proposing model: effort at least `high`, minimum Grok, not Composer
+- Implementer, reviewer, and synchronizer may use any model that stays faithful to the confirmed plan
+- The human confirms the plan and use cases before implementation
+- The implementer uses TDD and never calls `write-use-case`
+- Each review attempt is a new reviewer that writes `roadmap/reviews/KH-XXX/attempt-N.md`
+- Evidence is any proof of resolution; prefer more proof and E2E proof
+- The synchronizer opens the PR, checks CI, waits for the human merge, then moves the ticket to `done/`
 - Target after Start unification: Vite+ and Vitest browser mode ([KH-109](../backlog/KH-109-migrate-vite-plus.md), [KH-108](../backlog/KH-108-playwright-evidence.md))
-- Human entry point is `plan-feature`: save `roadmap/plans/KH-XXX.md`, then launch a separate implementer with that path
-- Merge stays human until [KH-110](../backlog/KH-110-enable-github-automerge.md); the implementing agent never merges
+- Merge stays human until [KH-110](../backlog/KH-110-enable-github-automerge.md)
 
 ## Test plan
 
 - Docs-only chore; no application tests
+- Run `npm test` to confirm the existing suite still passes
+
+## Plan
+
+- `roadmap/plans/KH-107.md`
+
+## Evidence
+
+- `evidence/KH-107/`
 
 ## Docs to update
 
 - `AGENTS.md`
 - `.agents/workflow.md`
+- `.agents/roles.md`
 - `.cursor/rules/development-loop.mdc`
 - `docs/docs.md`
 - `docs/stack/testing.md`

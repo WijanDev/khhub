@@ -1,4 +1,4 @@
-# KH-100 — TypeScript monorepo on Cloudflare
+# KH-100 — TypeScript monorepo platform
 
 - **Status:** done
 - **Priority:** —

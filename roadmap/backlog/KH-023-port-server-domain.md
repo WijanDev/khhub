@@ -3,6 +3,7 @@
 - **Status:** backlog
 - **Priority:** P1
 - **Area:** server
+- **Parent:** KH-020
 - **Depends on:** KH-021, KH-022
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 3
 
@@ -13,7 +14,7 @@ Use-case factories take Hono `Context` and read `c.env` ([`users-use-cases.ts`](
 ## Outcome
 
 - Drizzle, use cases, repositories, email, KV, and R2 live in `src/server`
-- Factories take Cloudflare bindings or a small env object
+- Factories take runtime bindings or a small env object
 - Use-case classes stay; Hono routers are not required for this ticket
 
 ## References

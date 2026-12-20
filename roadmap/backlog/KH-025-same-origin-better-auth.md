@@ -3,6 +3,7 @@
 - **Status:** backlog
 - **Priority:** P0
 - **Area:** auth
+- **Parent:** KH-020
 - **Depends on:** KH-023, KH-024
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 5
 

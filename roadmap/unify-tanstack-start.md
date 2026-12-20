@@ -16,7 +16,7 @@ Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001
 | App data | `createServerFn` server functions |
 | HTTP leftovers | Server routes only where a real HTTP contract is required |
 | Auth | Better Auth, same origin |
-| Hosting | Cloudflare Workers + D1 + KV + R2 |
+| Hosting | Local Worker + D1 + KV + R2. Public hosting stays parked in KH-014 until the app is stable and secure |
 | Remove | Hono, `@hono/zod-validator`, `hono/client`, `ApiType`, workspaces, Turborepo app split |
 
 Hono is not the web framework today. It is the separate API on `api.khhub.app` / `localhost:8787`. Unification removes that second origin.
@@ -112,9 +112,9 @@ Attach Start server middleware to those functions. Do **not** spend a cycle moun
 
 [KH-001](./backlog/KH-001-enforce-api-auth.md), [KH-002](./backlog/KH-002-protect-secrets-and-storage.md), and [KH-003](./backlog/KH-003-production-auth-config.md) keep their outcomes and land **during** KH-025–KH-027 on the new server boundary.
 
-Use-case factories currently take Hono `Context` ([`users-use-cases.ts`](../apps/api/src/features/users/application/use-cases/users-use-cases.ts)). After the port they take Cloudflare bindings or a small server env object.
+Use-case factories currently take Hono `Context` ([`users-use-cases.ts`](../apps/api/src/features/users/application/use-cases/users-use-cases.ts)). After the port they take runtime bindings or a small server env object.
 
-On Workers, read env and bindings per request (`cloudflare:workers` or the Start request context). Do not read secrets at module scope.
+On the Worker, read env and bindings per request. Do not read secrets at module scope.
 
 ## Phases
 
@@ -124,7 +124,7 @@ Keep the old apps runnable until the new root app can sign in and load users/ten
 
 Ticket: [KH-021](./todo/KH-021-scaffold-root-start-app.md)
 
-- Root Vite + TanStack Start + Cloudflare plugin
+- Root Vite + TanStack Start + local Worker plugin
 - Enable file-based routing (today [`apps/web/vite.config.ts`](../apps/web/vite.config.ts) sets `routeFileIgnorePattern: '.+'`)
 - Create empty `src/routes/__root.tsx`
 - One Wrangler config targeting Workers, not Pages `dist/client`
@@ -188,12 +188,12 @@ Ticket: [KH-028](./backlog/KH-028-remove-hono-client.md)
 - Loaders and Query hooks call server functions
 - Delete `api-client.ts`, `hono`, `@hono/zod-validator`, `@khhub/api` types
 
-### 9. Unify tooling and deploy
+### 9. Unify local tooling
 
 Ticket: [KH-029](./backlog/KH-029-unify-tooling-deploy.md)
 
-- One Vitest config, one Wrangler, root scripts
-- Real D1/KV IDs and `khhub.app` ([KH-014](./backlog/KH-014-cloudflare-deploy.md))
+- One Vitest config, one local Wrangler config, root scripts
+- Public hosting IDs and domains stay parked in [KH-014](./backlog/KH-014-park-public-hosting.md)
 - CI no longer builds workspace packages first unless still needed
 - Cache purge prefix bug can be fixed here or in KH-026 ([KH-015](./backlog/KH-015-fix-cache-purge-and-ssr-cookies.md))
 
@@ -223,7 +223,7 @@ Ticket: [KH-030](./backlog/KH-030-rewrite-docs-unified-app.md)
 
 ## What this process does not decide
 
-- Congregation product scope beyond “this is the TypeScript/Cloudflare app” ([KH-005](./blocked/KH-005-product-and-stack-direction.md))
+- Congregation product scope beyond “this is the TypeScript app” ([KH-005](./blocked/KH-005-product-and-stack-direction.md))
 - Central D1 vs per-tenant databases ([KH-006](./blocked/KH-006-tenancy-model.md))
 - Invite-only onboarding ([KH-013](./backlog/KH-013-invite-only-onboarding.md))
 

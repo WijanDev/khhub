@@ -16,11 +16,11 @@
 | --- | --- |
 | T1 |  |
 
-## Visual evidence
+## Evidence
 
-| Case | Screenshot |
+| Case | Proof |
 | --- | --- |
-| T1 | `evidence/KH-XXX/screenshots/01-main-path.png` |
+| T1 | `evidence/KH-XXX/` — tests, HTTP transcript, screenshot, or other artifact |
 
 ## Out of scope
 

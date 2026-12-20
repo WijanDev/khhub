@@ -3,7 +3,8 @@
 - **Status:** todo
 - **Priority:** P1
 - **Area:** architecture
-- **Depends on:** KH-020
+- **Parent:** KH-020
+- **Depends on:** KH-111
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 1
 - **Use cases:** [UC-PLAT-001](../../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md)
 - **Agent loop:** [AGENTS.md](../../AGENTS.md)
