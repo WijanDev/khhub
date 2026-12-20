@@ -33,13 +33,13 @@ vi.mock('better-auth/plugins', () => ({
   admin: vi.fn(() => ({ name: 'admin' })),
 }));
 
-vi.mock('@email/service', () => ({
+vi.mock('@server/email/service', () => ({
   createEmailServiceFromEnv: vi.fn(() => ({
     sendEmail: vi.fn(),
   })),
 }));
 
-vi.mock('@email/infrastructure/factory', () => ({
+vi.mock('@server/email/application/templates', () => ({
   EmailTemplates: {
     passwordReset: vi.fn((name, url) => `Password reset for ${name}: ${url}`),
     emailVerification: vi.fn((name, url) => `Verify email for ${name}: ${url}`),

@@ -68,6 +68,7 @@ Hono Worker (@khhub/api)
   └── Email adapters → Resend / Mailgun / Unosend
 
 Shared contracts: src/shared (Zod schemas and TypeScript types), re-exported as @khhub/shared
+Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config)
 ```
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
@@ -190,4 +191,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Shared schemas live under root `src/shared`. Remaining unification work is porting the server domain and recreating current URLs.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Remaining unification work is recreating current URLs and mounting same-origin auth.

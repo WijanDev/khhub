@@ -18,7 +18,7 @@ Authenticate an existing user with email and password, then send them to the app
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignInSchema`) |
 | API | [`apps/api/src/features/auth/presentation/router.ts`](../../../apps/api/src/features/auth/presentation/router.ts) → Better Auth |
-| Server config | [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts) |
+| Server config | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
 | Tests | [`apps/web/tests/routes/auth/signin.test.tsx`](../../../apps/web/tests/routes/auth/signin.test.tsx) |
 
 ## Behavior

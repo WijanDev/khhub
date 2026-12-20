@@ -12,8 +12,8 @@ Load one user and the tenants they belong to.
 | Layer | Path |
 | --- | --- |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `GET /users/:id` |
-| Use case | [`apps/api/src/features/users/application/use-cases/get-user-by-id.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/get-user-by-id.use-case.ts) |
-| Repository | [`apps/api/src/features/users/infrastructure/persistence/user.repository.ts`](../../../apps/api/src/features/users/infrastructure/persistence/user.repository.ts) (`findByIdWithTenants`) |
+| Use case | [`src/server/users/application/use-cases/get-user-by-id.use-case.ts`](../../../src/server/users/application/use-cases/get-user-by-id.use-case.ts) |
+| Repository | [`src/server/users/infrastructure/persistence/user.repository.ts`](../../../src/server/users/infrastructure/persistence/user.repository.ts) (`findByIdWithTenants`) |
 | Query hooks | [`apps/web/src/shared/infrastructure/lib/queries/users.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/users.ts) (`useUser`, `useUserSuspense` — unused by a page) |
 | Cache key | `user:{id}` |
 

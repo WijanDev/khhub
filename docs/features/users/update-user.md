@@ -13,8 +13,8 @@ Change a user’s name, image URL, global role, or ban flag.
 | --- | --- |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `PUT /users/:id` |
 | Body schema | [`src/shared/types/user.ts`](../../../src/shared/types/user.ts) (`UpdateUserSchema`) |
-| Use case | [`apps/api/src/features/users/application/use-cases/update-user.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/update-user.use-case.ts) |
-| Repository | [`apps/api/src/features/users/infrastructure/persistence/user.repository.ts`](../../../apps/api/src/features/users/infrastructure/persistence/user.repository.ts) |
+| Use case | [`src/server/users/application/use-cases/update-user.use-case.ts`](../../../src/server/users/application/use-cases/update-user.use-case.ts) |
+| Repository | [`src/server/users/infrastructure/persistence/user.repository.ts`](../../../src/server/users/infrastructure/persistence/user.repository.ts) |
 | Shared schema home | [`src/shared/types/user.ts`](../../../src/shared/types/user.ts) (`UpdateUserSchema`) |
 | Tests | [`apps/api/tests/features/users/presentation/router.test.ts`](../../../apps/api/tests/features/users/presentation/router.test.ts) |
 

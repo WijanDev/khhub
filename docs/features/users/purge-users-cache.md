@@ -12,8 +12,8 @@ Drop cached user list data from KV.
 | Layer | Path |
 | --- | --- |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `POST /users/cache/purge` |
-| Use case | [`apps/api/src/features/users/application/use-cases/purge-users-cache.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/purge-users-cache.use-case.ts) |
-| KV helper | [`apps/api/src/features/cache/infrastructure/kv-cache.ts`](../../../apps/api/src/features/cache/infrastructure/kv-cache.ts) (`purgeByType('users')`) |
+| Use case | [`src/server/users/application/use-cases/purge-users-cache.use-case.ts`](../../../src/server/users/application/use-cases/purge-users-cache.use-case.ts) |
+| KV helper | [`src/server/cache/infrastructure/kv-cache.ts`](../../../src/server/cache/infrastructure/kv-cache.ts) (`purgeByType('users')`) |
 | Related UI | Users page actually calls **global** [`POST /cache/purge`](../cache/purge.md), not this endpoint |
 
 ## Behavior

@@ -15,8 +15,8 @@ function createMockR2Bucket(): R2Bucket {
     return {} as R2Bucket;
 }
 
-vi.mock('@storage/infrastructure/r2-storage', async () => {
-    const actual = await vi.importActual('@storage/infrastructure/r2-storage');
+vi.mock('@server/storage/infrastructure/r2-storage', async () => {
+    const actual = await vi.importActual('@server/storage/infrastructure/r2-storage');
     return {
         ...actual,
         createStorageManager: vi.fn(() => ({

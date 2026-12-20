@@ -11,13 +11,13 @@ Send transactional email through a configurable provider.
 
 | Layer | Path |
 | --- | --- |
-| Env helper | [`apps/api/src/features/email/service.ts`](../../../apps/api/src/features/email/service.ts) |
-| Factory | [`apps/api/src/features/email/infrastructure/factory.ts`](../../../apps/api/src/features/email/infrastructure/factory.ts) |
-| Types | [`apps/api/src/features/email/domain/types.ts`](../../../apps/api/src/features/email/domain/types.ts) |
-| Base adapter | [`adapters/base.ts`](../../../apps/api/src/features/email/infrastructure/adapters/base.ts) |
-| Resend | [`adapters/resend.ts`](../../../apps/api/src/features/email/infrastructure/adapters/resend.ts) |
-| Mailgun | [`adapters/mailgun.ts`](../../../apps/api/src/features/email/infrastructure/adapters/mailgun.ts) |
-| Unosend | [`adapters/unosend.ts`](../../../apps/api/src/features/email/infrastructure/adapters/unosend.ts) |
+| Env helper | [`src/server/email/service.ts`](../../../src/server/email/service.ts) |
+| Factory | [`src/server/email/infrastructure/factory.ts`](../../../src/server/email/infrastructure/factory.ts) |
+| Types | [`src/server/email/domain/types.ts`](../../../src/server/email/domain/types.ts) |
+| Base adapter | [`adapters/base.ts`](../../../src/server/email/infrastructure/adapters/base.ts) |
+| Resend | [`adapters/resend.ts`](../../../src/server/email/infrastructure/adapters/resend.ts) |
+| Mailgun | [`adapters/mailgun.ts`](../../../src/server/email/infrastructure/adapters/mailgun.ts) |
+| Unosend | [`adapters/unosend.ts`](../../../src/server/email/infrastructure/adapters/unosend.ts) |
 | Local env example | [`apps/api/.dev.vars.example`](../../../apps/api/.dev.vars.example) |
 | Tests | [`apps/api/tests/features/email/`](../../../apps/api/tests/features/email/) |
 

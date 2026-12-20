@@ -41,7 +41,7 @@ An administrator deletes a user account and the user is notified by email.
 
 ## Code references
 
-- [`apps/api/src/features/users/application/use-cases/delete-user.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/delete-user.use-case.ts)
+- [`src/server/users/application/use-cases/delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts)
 
 ## Test references
 

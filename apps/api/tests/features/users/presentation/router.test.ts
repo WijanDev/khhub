@@ -31,8 +31,8 @@ const mockDb = {
     delete: mockDeleteDb,
 };
 
-vi.mock('@cache/infrastructure/kv-cache', async () => {
-    const actual = await vi.importActual('@cache/infrastructure/kv-cache');
+vi.mock('@server/cache/infrastructure/kv-cache', async () => {
+    const actual = await vi.importActual('@server/cache/infrastructure/kv-cache');
     return {
         ...actual,
         createCacheManager: vi.fn(() => ({
@@ -44,16 +44,16 @@ vi.mock('@cache/infrastructure/kv-cache', async () => {
     };
 });
 
-vi.mock('@shared/infrastructure/db', async () => {
-    const actual = await vi.importActual('@shared/infrastructure/db');
+vi.mock('@server/db', async () => {
+    const actual = await vi.importActual('@server/db');
     return {
         ...actual,
         createDb: vi.fn(() => mockDb),
     };
 });
 
-vi.mock('@email/service', async () => {
-    const actual = await vi.importActual('@email/service');
+vi.mock('@server/email/service', async () => {
+    const actual = await vi.importActual('@server/email/service');
     return {
         ...actual,
         createEmailServiceFromEnv: vi.fn(() => ({

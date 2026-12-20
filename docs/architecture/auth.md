@@ -49,7 +49,7 @@ Banned users are not checked. Tenant membership is not checked. `X-Tenant-ID` is
 
 API CORS ([`index.ts`](../../apps/api/src/index.ts)) allows credentials from local Vite ports, Pages, and `khhub.app` / `www.khhub.app`.
 
-Better Auth `trustedOrigins` ([`better-auth.ts`](../../apps/api/src/features/auth/infrastructure/better-auth.ts)) lists local ports and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks.
+Better Auth `trustedOrigins` ([`better-auth.ts`](../../src/server/auth/better-auth.ts)) lists local ports and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks.
 
 `AUTH_SECRET` is optional in types and code; a development fallback string is used when it is missing.
 

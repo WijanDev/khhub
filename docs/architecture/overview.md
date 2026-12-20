@@ -41,14 +41,14 @@ A root TanStack Start scaffold now sits beside this two-origin system. It serves
 ```
 apps/api/src/
   index.ts                      Worker entry, CORS, route mount
-  shared/                       Env types, Drizzle schema, HTTP middleware
+  shared/                       Hono Variables, HTTP middleware, domain shims
   features/
-    auth/                       Better Auth wiring
-    users/                      User admin + memberships
-    tenants/                    Tenant CRUD + connection metadata
-    storage/                    R2 files and avatars
-    email/                      Provider adapters and templates
-    cache/                      KV manager and purge routes
+    auth/                       Hono Better Auth mount; config lives in src/server/auth
+    users/                      Hono router; domain shims for src/server/users
+    tenants/                    Hono router; domain shims for src/server/tenants
+    storage/                    Hono router; domain shims for src/server/storage
+    email/                      shims for src/server/email
+    cache/                      Hono purge router; domain shims for src/server/cache
 
 apps/web/src/
   client.tsx / ssr.tsx / router.tsx
@@ -62,6 +62,7 @@ src/                            root Start scaffold
   routes/__root.tsx
   routes/index.tsx              placeholder home
   shared/                       Zod schemas and shared types
+  server/                       Drizzle, use cases, email, KV, R2, Better Auth config
 vite.config.ts
 wrangler.jsonc
 ```

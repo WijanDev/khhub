@@ -12,14 +12,14 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 
 | Layer | Path |
 | --- | --- |
-| Server session config | [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts) (`expiresIn` 7 days, `updateAge` 1 day) |
-| Session table | [`apps/api/src/shared/infrastructure/db/schema.ts`](../../../apps/api/src/shared/infrastructure/db/schema.ts) (`session`) |
+| Server session config | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`expiresIn` 7 days, `updateAge` 1 day) |
+| Session table | [`src/server/db/schema.ts`](../../../src/server/db/schema.ts) (`session`) |
 | Web client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`useSession`) |
 | App guard | [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx) |
 | Auth guard | [`apps/web/src/features/auth/presentation/layout.tsx`](../../../apps/web/src/features/auth/presentation/layout.tsx) |
 | Public header | [`apps/web/src/features/public/presentation/ui/public-layout.tsx`](../../../apps/web/src/features/public/presentation/ui/public-layout.tsx) |
 | API middleware (unused) | [`apps/api/src/shared/infrastructure/http/middleware/auth.ts`](../../../apps/api/src/shared/infrastructure/http/middleware/auth.ts) |
-| Session type | [`apps/api/src/shared/domain/types.ts`](../../../apps/api/src/shared/domain/types.ts), [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) |
+| Session type | [`src/server/env.ts`](../../../src/server/env.ts), [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) |
 
 ## Behavior
 

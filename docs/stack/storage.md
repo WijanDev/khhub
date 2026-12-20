@@ -4,7 +4,7 @@
 
 Cloudflare R2, Worker binding `STORAGE`, bucket name `khhub-storage` in [`apps/api/wrangler.json`](../../apps/api/wrangler.json).
 
-Adapter: [`apps/api/src/features/storage/infrastructure/r2-storage.ts`](../../apps/api/src/features/storage/infrastructure/r2-storage.ts).  
+Adapter: [`src/server/storage/infrastructure/r2-storage.ts`](../../src/server/storage/infrastructure/r2-storage.ts).  
 HTTP: [`apps/api/src/features/storage/presentation/router.ts`](../../apps/api/src/features/storage/presentation/router.ts).
 
 ## How it is mounted

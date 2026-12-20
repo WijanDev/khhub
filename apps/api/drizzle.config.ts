@@ -22,7 +22,7 @@ const isProduction = !!process.env.CLOUDFLARE_API_TOKEN;
 
 const config: Config = isProduction
   ? {
-    schema: './src/shared/infrastructure/db/schema.ts',
+    schema: '../../src/server/db/schema.ts',
     out: './migrations',
     dialect: 'sqlite',
     driver: 'd1-http',
@@ -33,7 +33,7 @@ const config: Config = isProduction
     },
   }
   : {
-    schema: './src/shared/infrastructure/db/schema.ts',
+    schema: '../../src/server/db/schema.ts',
     out: './migrations',
     dialect: 'sqlite',
     dbCredentials: {

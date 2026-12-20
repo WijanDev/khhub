@@ -112,7 +112,7 @@ Attach Start server middleware to those functions. Do **not** spend a cycle moun
 
 [KH-001](./backlog/KH-001-enforce-api-auth.md), [KH-002](./backlog/KH-002-protect-secrets-and-storage.md), and [KH-003](./backlog/KH-003-production-auth-config.md) keep their outcomes and land **during** KH-025–KH-027 on the new server boundary.
 
-Use-case factories currently take Hono `Context` ([`users-use-cases.ts`](../apps/api/src/features/users/application/use-cases/users-use-cases.ts)). After the port they take runtime bindings or a small server env object.
+Use-case factories take `Env` ([`users-use-cases.ts`](../src/server/users/users-use-cases.ts)). Hono routers in `apps/api` still wrap those factories with `c.env` until cutover.
 
 On the Worker, read env and bindings per request. Do not read secrets at module scope.
 
@@ -141,7 +141,7 @@ Ticket: [KH-022](./done/KH-022-flatten-shared-schemas.md)
 
 ### 3. Port the server domain off Hono
 
-Ticket: [KH-023](./backlog/KH-023-port-server-domain.md)
+Ticket: [KH-023](./in-progress/KH-023-port-server-domain.md)
 
 - Move Drizzle schema, migrations usage, use cases, repositories, email, KV, R2 into `src/server`
 - Replace `getUseCases(c: Context)` with env/bindings

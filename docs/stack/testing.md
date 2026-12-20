@@ -23,6 +23,7 @@ Root Vitest: [`vitest.config.ts`](../../vitest.config.ts) loads `apps/*/vitest.c
 | API | Node | `apps/api/tests/**` mirroring `src/` |
 | Web | jsdom | `apps/web/tests/**` |
 | Shared | Node | `tests/shared/**` plus remaining `packages/shared/src/**/__tests__` while the shim exists |
+| Server domain | Node | `tests/server/**` |
 | Root scaffold | Node | `tests/scaffold/**` |
 | Browser E2E | Vitest browser mode after KH-109 | Same Vitest suite; Playwright provider |
 | Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<ticket-id>/` |

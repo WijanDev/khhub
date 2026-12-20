@@ -1,24 +1,14 @@
 import { Hono } from 'hono';
 import type { Env, Variables } from '@shared/domain/types';
-import { createCacheManager } from '@cache/infrastructure/kv-cache';
-import { PurgeAllCacheUseCase } from '@cache/application/use-cases/purge-all-cache.use-case';
-import { PurgeCacheByTypeUseCase } from '@cache/application/use-cases/purge-cache-by-type.use-case';
+import { getCacheUseCases } from '../../../../../../src/server/cache/cache-use-cases';
 
 const cacheRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
-
-const getUseCases = (c: any) => {
-    const cacheManager = createCacheManager(c.env.CACHE);
-    return {
-        purgeAllCache: new PurgeAllCacheUseCase(cacheManager),
-        purgeCacheByType: new PurgeCacheByTypeUseCase(cacheManager),
-    };
-};
 
 cacheRoutes
     // Cache management endpoints
     .post('/purge', async (c) => {
         try {
-            const useCases = getUseCases(c);
+            const useCases = getCacheUseCases(c.env);
             const deletedCount = await useCases.purgeAllCache.execute();
 
             return c.json({
@@ -38,7 +28,7 @@ cacheRoutes
                 return c.json({ error: 'Invalid cache type. Must be: users, tenants, or sessions' }, 400);
             }
 
-            const useCases = getUseCases(c);
+            const useCases = getCacheUseCases(c.env);
             const deletedCount = await useCases.purgeCacheByType.execute(type);
 
             return c.json({

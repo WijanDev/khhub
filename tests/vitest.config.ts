@@ -5,6 +5,10 @@ export default defineConfig({
     name: 'khhub-root',
     globals: true,
     environment: 'node',
-    include: ['scaffold/**/*.{test,spec}.{ts,tsx}', 'shared/**/*.{test,spec}.{ts,tsx}'],
+    include: [
+      'scaffold/**/*.{test,spec}.{ts,tsx}',
+      'shared/**/*.{test,spec}.{ts,tsx}',
+      'server/**/*.{test,spec}.{ts,tsx}',
+    ],
   },
 });

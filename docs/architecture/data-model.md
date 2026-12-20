@@ -8,7 +8,7 @@
 | Cache | KV `CACHE` | JSON read models |
 | Files | R2 `khhub-storage` | Tenant files and user avatars |
 
-Schema source: [`apps/api/src/shared/infrastructure/db/schema.ts`](../../apps/api/src/shared/infrastructure/db/schema.ts).
+Schema source: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).
 
 ## Entity relationship
 

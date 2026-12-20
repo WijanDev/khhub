@@ -11,10 +11,10 @@ Avoid repeat D1 reads for user and tenant lists/details.
 
 | Layer | Path |
 | --- | --- |
-| KV manager | [`apps/api/src/features/cache/infrastructure/kv-cache.ts`](../../../apps/api/src/features/cache/infrastructure/kv-cache.ts) |
-| Example use case | [`get-all-users.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/get-all-users.use-case.ts) |
-| Users factory | [`users-use-cases.ts`](../../../apps/api/src/features/users/application/use-cases/users-use-cases.ts) |
-| Tenants factory | [`tenants-use-cases.ts`](../../../apps/api/src/features/tenants/application/use-cases/tenants-use-cases.ts) |
+| KV manager | [`src/server/cache/infrastructure/kv-cache.ts`](../../../src/server/cache/infrastructure/kv-cache.ts) |
+| Example use case | [`get-all-users.use-case.ts`](../../../src/server/users/application/use-cases/get-all-users.use-case.ts) |
+| Users factory | [`users-use-cases.ts`](../../../src/server/users/users-use-cases.ts) |
+| Tenants factory | [`tenants-use-cases.ts`](../../../src/server/tenants/tenants-use-cases.ts) |
 | Tests | [`apps/api/tests/features/cache/infrastructure/kv-cache.test.ts`](../../../apps/api/tests/features/cache/infrastructure/kv-cache.test.ts) |
 
 ## Behavior
