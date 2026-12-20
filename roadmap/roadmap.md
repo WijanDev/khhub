@@ -99,7 +99,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| [KH-112](./in-progress/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
+| — | None |
 
 ## Done
 
@@ -114,6 +114,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-106](./done/KH-106-agent-workflow.md) | Agent operating system, use cases, and E2E development loop |
 | [KH-107](./done/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, independent review, PR, CI, and merge sync |
 | [KH-111](./done/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
+| [KH-112](./done/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
 
 ## Out of scope until KH-005
 

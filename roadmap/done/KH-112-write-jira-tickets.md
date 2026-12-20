@@ -1,6 +1,6 @@
 # KH-112 — Add a skill that writes Jira tickets with acceptance criteria
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** tooling
 - **Depends on:** KH-107
