@@ -94,9 +94,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-| ID | Title |
-| --- | --- |
-| [KH-023](./in-progress/KH-023-port-server-domain.md) | Port the server domain off Hono Context |
+No tickets are in progress.
 
 ## Done
 
@@ -114,6 +112,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-112](./done/KH-112-write-jira-tickets.md) | Add a skill that writes Jira tickets with acceptance criteria |
 | [KH-021](./done/KH-021-scaffold-root-start-app.md) | Scaffold a single root TanStack Start app |
 | [KH-022](./done/KH-022-flatten-shared-schemas.md) | Flatten shared schemas into `src/shared` |
+| [KH-023](./done/KH-023-port-server-domain.md) | Port the server domain off Hono Context |
 
 ## Out of scope until KH-005
 
