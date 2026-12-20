@@ -8,7 +8,7 @@
 | Turborepo | `^2.7.3` | Orchestrates `dev`, `build`, `lint`, `typecheck`, and D1 tasks |
 | TypeScript | `^5.9.3` | Shared compiler; base config in `tsconfig.base.json` |
 | Node | `engines.node`: `>=20`; `.nvmrc` is `20`; CI uses Node 24 | Runtime for tooling |
-| Zod | override `^4.3.4` | Forced to one version across workspaces |
+| Zod | override `4.3.5`; nested `3.25.76` for Miniflare and TanStack router packages | Forced to the versions already on `main` so declaring the root Start toolchain does not lift Zod and break Wrangler |
 
 Root manifest: [`package.json`](../../package.json). Pipeline: [`turbo.json`](../../turbo.json). TypeScript base: [`tsconfig.base.json`](../../tsconfig.base.json).
 
@@ -18,14 +18,17 @@ Root manifest: [`package.json`](../../package.json). Pipeline: [`turbo.json`](..
 khhub
 ├── apps/api          @khhub/api     Hono Worker
 ├── apps/web          @khhub/web     TanStack Start app
-└── packages/shared   @khhub/shared  Zod schemas and shared types
+├── packages/shared   @khhub/shared  Zod schemas and shared types
+├── src/              root Start scaffold (placeholder; not cutover)
+├── vite.config.ts
+└── wrangler.jsonc    root Start Worker
 ```
 
 `@khhub/api` and `@khhub/web` depend on `@khhub/shared` with `"*"`. The web app also imports `ApiType` from `@khhub/api` so the Hono RPC client stays typed. The API package exports TypeScript source (`./src/index.ts`), not a compiled bundle.
 
 Workspace alias `@shared` inside each app points at that app’s own `src/shared`, **not** at `@khhub/shared`.
 
-Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router SSR Query as root dependencies. Those are consumed by the web app through hoisting; they are not declared in `apps/web/package.json`.
+Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, and Wrangler. The current web app still consumes some of those packages through hoisting. The root Start scaffold declares the Worker toolchain on the hybrid root manifest while workspaces remain.
 
 ## Scripts
 
@@ -33,7 +36,9 @@ Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router 
 | --- | --- |
 | `npm run dev` | `turbo run dev` — API `wrangler dev`, web `vite`, shared `tsup --watch` |
 | `npm run dev:api` / `dev:web` | Same, filtered |
+| `npm run dev:start` | Root Start scaffold on port 3000 |
 | `npm run build` | Shared first (`^build`), then apps |
+| `npm run build:start` | Root Start Worker build |
 | `npm run typecheck` | `tsc --noEmit` in each workspace that defines it |
 | `npm run lint` | `eslint src/` in api and web — **ESLint is not installed and has no config** |
 | `npm test` | Root Vitest projects, **not** Turbo |
@@ -44,7 +49,7 @@ Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router 
 
 ## TypeScript layout
 
-- Root has **no** `tsconfig.json`; apps extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
+- Root [`tsconfig.json`](../../tsconfig.json) covers the Start scaffold `src/`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
 - `packages/shared/tsconfig.json` is standalone and does not extend the base.
 - Path aliases are duplicated in each app’s `tsconfig.json`, Vite config, and Vitest config.
 

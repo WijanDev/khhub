@@ -43,4 +43,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as KH-021–KH-030 land. No unified-app suite exists yet.
+- Tests will be added as unification tickets land. A root Start scaffold and its acceptance tests exist; this use case is not implemented.

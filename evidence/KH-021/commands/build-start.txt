@@ -1,0 +1,26 @@
+$ npm run build:start
+
+> build:start
+> vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+✓ 139 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/index-HJiaYK8J.js    0.13 kB │ gzip:   0.14 kB
+dist/client/assets/main-xs_4KPd6.js   314.78 kB │ gzip: 100.08 kB
+✓ built in 1.08s
+vite v7.3.1 building ssr environment for production...
+transforming...
+✓ 192 modules transformed.
+rendering chunks...
+dist/server/wrangler.json                                    1.11 kB
+dist/server/.vite/manifest.json                              1.50 kB
+dist/server/assets/start-HYkvq4Ni.js                         0.06 kB
+dist/server/index.js                                         0.21 kB
+dist/server/assets/index-Cqb31aa1.js                         0.31 kB
+dist/server/assets/_tanstack-start-manifest_v-3nJLrZuO.js    0.39 kB
+dist/server/assets/router-ENbht9_A.js                       32.31 kB
+dist/server/assets/worker-entry-BNGxTLHd.js                825.07 kB
+✓ built in 992ms

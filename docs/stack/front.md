@@ -1,6 +1,8 @@
 # Frontend stack
 
-Package: [`apps/web`](../../apps/web) (`@khhub/web`).
+Current product UI: [`apps/web`](../../apps/web) (`@khhub/web`).
+
+A root TanStack Start scaffold also exists at the repository root. It is a placeholder Worker for later unification work. It does not replace `apps/web` yet.
 
 ## Frameworks and libraries
 
@@ -83,6 +85,20 @@ All Hono RPC calls use `credentials: 'include'`.
 
 [`apps/web/wrangler.json`](../../apps/web/wrangler.json) still describes Cloudflare Pages (`pages_build_output_dir: dist/client`) and a placeholder `API_URL`. `package.json` `start` expects `.output/server/index.mjs`. Those three paths are not aligned into one documented deploy flow. See [infra.md](./infra.md).
 
+## Root Start scaffold
+
+Root files: [`vite.config.ts`](../../vite.config.ts), [`wrangler.jsonc`](../../wrangler.jsonc), [`src/router.tsx`](../../src/router.tsx), [`src/routes/__root.tsx`](../../src/routes/__root.tsx), and a placeholder [`src/routes/index.tsx`](../../src/routes/index.tsx).
+
+Vite plugin order on the root app:
+
+1. `@cloudflare/vite-plugin` with `viteEnvironment: { name: "ssr" }`
+2. `tanstackStart()` with file-based routing enabled
+3. `@vitejs/plugin-react`
+
+Dev server port is **3000**. Scripts: `npm run dev:start`, `npm run build:start`, and `npm run preview:start`. `npm run dev` still starts the current apps.
+
+The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). It has no D1, KV, or R2 bindings yet. Root `package.json` declares `@tanstack/react-start`, `@tanstack/react-router`, `@cloudflare/vite-plugin`, `@vitejs/plugin-react`, and `wrangler` at the same ranges as `apps/web`. Current product URLs, auth, and server functions stay on `apps/web` and `apps/api` until later tickets.
+
 ## Tests
 
-Vitest + jsdom + Testing Library. Config: [`apps/web/vitest.config.ts`](../../apps/web/vitest.config.ts). Tests live in `apps/web/tests/`, not next to source.
+Vitest + jsdom + Testing Library. Config: [`apps/web/vitest.config.ts`](../../apps/web/vitest.config.ts). Tests live in `apps/web/tests/`, not next to source. Root scaffold acceptance tests live in [`tests/scaffold/`](../../tests/scaffold/).

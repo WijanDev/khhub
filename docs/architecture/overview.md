@@ -34,6 +34,8 @@ Contracts: @khhub/shared
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
 
+A root TanStack Start scaffold now sits beside this two-origin system. It serves a placeholder document on port 3000. Product traffic still goes through `@khhub/web` and `@khhub/api` until later unification tickets.
+
 ## Repository layout
 
 ```
@@ -54,6 +56,13 @@ apps/web/src/
   shared/                       UI kit, i18n, API/auth clients, query hooks
 
 packages/shared/src/            Zod schemas and shared types
+
+src/                            root Start scaffold
+  router.tsx
+  routes/__root.tsx
+  routes/index.tsx              placeholder home
+vite.config.ts
+wrangler.jsonc
 ```
 
 Feature folders on the API are the unit of backend design. Feature folders on the web are mostly **presentation** (routes, pages, layouts). Data hooks live in `apps/web/src/shared/infrastructure/lib/queries/`.

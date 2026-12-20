@@ -1,10 +1,11 @@
 # KH-021 — Scaffold a single root TanStack Start app
 
-- **Status:** todo
+- **Status:** in-progress
 - **Priority:** P1
 - **Area:** architecture
 - **Parent:** KH-020
 - **Depends on:** KH-111
+- **Plan:** [roadmap/plans/KH-021.md](../plans/KH-021.md)
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 1
 - **Use cases:** [UC-PLAT-001](../../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md)
 - **Agent loop:** [AGENTS.md](../../AGENTS.md)
@@ -25,3 +26,5 @@ Start, Vite, Wrangler, and source live under `apps/web` and `apps/api`. File-bas
 - [`apps/web/vite.config.ts`](../../apps/web/vite.config.ts)
 - [`apps/web/wrangler.json`](../../apps/web/wrangler.json)
 - [`apps/api/wrangler.json`](../../apps/api/wrangler.json)
+- Root scaffold: [`vite.config.ts`](../../vite.config.ts), [`wrangler.jsonc`](../../wrangler.jsonc), [`src/routes/__root.tsx`](../../src/routes/__root.tsx)
+- Evidence: [`evidence/KH-021/`](../../evidence/KH-021/)
