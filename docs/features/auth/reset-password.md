@@ -23,6 +23,7 @@ Set a new password from a reset token delivered by email.
 - Missing token is handled as an invalid/expired link
 - New password must be 8–128 characters and match confirmation
 - Submit calls `resetPassword({ newPassword, token })`
+- Start reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 
 ## Gaps
 

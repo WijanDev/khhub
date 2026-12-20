@@ -12,12 +12,17 @@
 ## Actual request path
 
 ```
-Web sign-in form
+`apps/web` sign-in form
   → authClient.signIn.email
   → POST {API}/auth/sign-in/email
   → Better Auth checks account password + emailVerified
   → Set-Cookie session
   → later requests send the cookie (credentials: include)
+
+Root Start sign-in form
+  → authClient.signIn.email
+  → POST /api/auth/sign-in/email on the same origin
+  → Better Auth writes a first-party session cookie
 ```
 
 Password reset and verification emails contain links back to the web app (`WEB_APP_URL` + token query).
@@ -27,7 +32,8 @@ Password reset and verification emails contain links back to the web app (`WEB_A
 | Guard | File | Behavior |
 | --- | --- | --- |
 | App | [`apps/web` layout](../../apps/web/src/features/app/presentation/layout.tsx) and root [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
-| Auth pages | [`apps/web` layout](../../apps/web/src/features/auth/presentation/layout.tsx) and root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard |
+| Auth pages | [`apps/web` layout](../../apps/web/src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. `apps/web` still skips SSR cookie forwarding |
+| Auth pages | root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. The root loader forwards SSR cookies |
 
 These guards are **UI-only**. They do not protect the JSON API.
 
@@ -49,9 +55,9 @@ Banned users are not checked. Tenant membership is not checked. `X-Tenant-ID` is
 
 API CORS ([`index.ts`](../../apps/api/src/index.ts)) allows credentials from local Vite ports including `http://localhost:3000`, Pages, and `khhub.app` / `www.khhub.app`.
 
-Better Auth `trustedOrigins` ([`better-auth.ts`](../../src/server/auth/better-auth.ts)) lists local ports including `http://localhost:3000` and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks. `WEB_APP_URL` stays `http://localhost:5173`.
+Better Auth `trustedOrigins` on the Hono path lists local ports including `http://localhost:3000` and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks. API `WEB_APP_URL` stays `http://localhost:5173`.
 
-`AUTH_SECRET` is optional in types and code; a development fallback string is used when it is missing.
+The Start Worker trusts the Start origin and sets `WEB_APP_URL` to `http://localhost:3000`. Start `getStartAuth()` refuses a missing `AUTH_SECRET`. Hono `getAuth()` still uses a development fallback when `AUTH_SECRET` is missing.
 
 ## Account lifecycle
 

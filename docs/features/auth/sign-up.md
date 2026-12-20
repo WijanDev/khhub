@@ -26,6 +26,7 @@ Create a new account with name, email, and password. Public registration is enab
 - On success the page shows a verification notice instead of logging the user in
 - Better Auth sends a verification email (`sendOnSignUp: true`)
 - New users get global role `user` and are **not** attached to a tenant
+- Root Start signup posts to `/api/auth` on port 3000
 
 ## Gaps
 

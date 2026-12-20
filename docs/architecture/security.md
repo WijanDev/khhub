@@ -25,7 +25,7 @@ Strengths:
 
 Weaknesses:
 
-- `AUTH_SECRET` fallback to a hardcoded development string
+- Hono `AUTH_SECRET` still falls back to a hardcoded development string. The Start Worker requires `AUTH_SECRET`
 - Local `.dev.vars` still uses the example `AUTH_SECRET` placeholder
 - Better Auth trusted origins omit production apex hosts
 - Auth middleware unused on business routes

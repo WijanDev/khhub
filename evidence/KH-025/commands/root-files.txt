@@ -1,0 +1,15 @@
+src/routes/api/auth/$.ts
+-rw-r--r-- 1 ubuntu ubuntu 529 Dec 20 22:33 src/routes/api/auth/$.ts
+
+root wrangler D1 binding present; KV/R2 absent
+10:    "WEB_APP_URL": "http://localhost:3000"
+12:  "d1_databases": [
+
+apps/web auth client still uses API origin
+3:import { getApiBaseUrl } from '@shared/infrastructure/lib/api-client';
+6:// We're using /auth, so configure basePath
+8:  baseURL: getApiBaseUrl(),
+9:  basePath: '/auth',
+
+Hono still mounts /auth
+51:  .route('/auth', authRoutes)

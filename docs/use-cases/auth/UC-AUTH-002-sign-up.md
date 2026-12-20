@@ -37,9 +37,13 @@ A visitor creates an account and is asked to verify email.
 - [x] Form render and validation — `apps/web/tests/routes/auth/signup.test.tsx`
 - [ ] New user cannot access admin operations
 
+Root Start signup talks to the Start origin at `/api/auth`.
+
 ## Code references
 
 - [`apps/web/src/features/auth/presentation/pages/signup.tsx`](../../../apps/web/src/features/auth/presentation/pages/signup.tsx)
+- [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx)
+- [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 
 ## Test references
 

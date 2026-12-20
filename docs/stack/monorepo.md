@@ -47,7 +47,8 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | `npm run lint` | `eslint src/` in api and web — **ESLint is not installed and has no config** |
 | `npm test` | Root Vitest projects, **not** Turbo |
 | `npm run test:api` / `test:web` | Vitest project filters |
-| `npm run db:migrate` | Local D1 migrations for `khhub-db` |
+| `npm run db:migrate` | Local D1 migrations for API `khhub-db` |
+| `npm run db:migrate:start` | Local D1 migrations for Start `khhub-start-db` |
 | `npm run db:migrate:prod` | Remote D1 migrations |
 | `npm run clean` | `turbo run clean && rm -rf node_modules` — Unix `rm`; Turbo has no `clean` task |
 

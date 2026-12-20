@@ -14,6 +14,7 @@ export default defineConfig({
       'shared/**/*.{test,spec}.{ts,tsx}',
       'server/**/*.{test,spec}.{ts,tsx}',
       'routes/**/*.{test,spec}.{ts,tsx}',
+      'auth/**/*.{test,spec}.{ts,tsx}',
     ],
   },
   resolve: {

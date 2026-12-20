@@ -34,6 +34,8 @@ The account owner confirms the email address so password sign-in can succeed.
 
 - [x] Verify page behavior — `apps/web/tests/routes/auth/verify-email.test.tsx`
 
+Start verification links use the Start `WEB_APP_URL`.
+
 ## Code references
 
 - [`apps/web/src/features/auth/presentation/pages/verify-email.tsx`](../../../apps/web/src/features/auth/presentation/pages/verify-email.tsx)

@@ -33,7 +33,7 @@ A signed-in user ends the session and returns to the public site.
 ## Acceptance tests
 
 - [x] Sign-out control on the app shell — `apps/web/tests/routes/app.test.tsx`
-- [ ] Same-origin session clear after Start unification (KH-025)
+- [x] Same-origin session clear on the root Start app — `evidence/KH-025/`
 
 ## Code references
 

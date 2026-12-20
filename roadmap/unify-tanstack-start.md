@@ -158,7 +158,7 @@ Ticket: [KH-024](./done/KH-024-file-based-routing.md)
 
 ### 5. Same-origin Better Auth
 
-Ticket: [KH-025](./backlog/KH-025-same-origin-better-auth.md)
+Ticket: [KH-025](./in-progress/KH-025-same-origin-better-auth.md)
 
 - Server route for `auth.handler`
 - Same-origin auth client

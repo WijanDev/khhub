@@ -1,12 +1,19 @@
 import { createAuthClient } from 'better-auth/react';
 import { adminClient } from 'better-auth/client/plugins';
-import { getApiBaseUrl } from '@shared/infrastructure/lib/api-client';
 
-// Better Auth by default appends /api/auth to baseURL
-// We're using /auth, so configure basePath
+function getStartAuthBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    return window.location.origin;
+  }
+
+  // SSR fetch needs an absolute URL. Local Start stays on port 3000.
+  return 'http://localhost:3000';
+}
+
+// Same-origin Better Auth on the root Start app.
 export const authClient = createAuthClient({
-  baseURL: getApiBaseUrl(),
-  basePath: '/auth',
+  baseURL: getStartAuthBaseUrl(),
+  basePath: '/api/auth',
   plugins: [adminClient()],
 });
 
@@ -25,4 +32,3 @@ export const {
 // Type exports
 export type Session = typeof authClient.$Infer.Session;
 export type User = Session['user'];
-

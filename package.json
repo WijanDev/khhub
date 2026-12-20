@@ -26,6 +26,7 @@
     "clean": "turbo run clean && rm -rf node_modules",
     "db:generate": "turbo run db:generate --filter=@khhub/api",
     "db:migrate": "turbo run db:migrate --filter=@khhub/api",
+    "db:migrate:start": "wrangler d1 migrations apply khhub-start-db --local",
     "db:migrate:prod": "turbo run db:migrate:prod --filter=@khhub/api",
     "db:push": "turbo run db:push --filter=@khhub/api",
     "db:studio": "turbo run db:studio --filter=@khhub/api"

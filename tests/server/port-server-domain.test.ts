@@ -156,7 +156,7 @@ describe('KH-023 port server domain off Hono Context', () => {
     expect(rootPackage.dependencies?.hono).toBeTruthy();
 
     const wrangler = readRepoFile('wrangler.jsonc');
-    expect(wrangler).not.toContain('d1_databases');
+    expect(wrangler).toContain('d1_databases');
     expect(wrangler).not.toContain('kv_namespaces');
     expect(wrangler).not.toContain('r2_buckets');
 

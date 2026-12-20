@@ -11,7 +11,7 @@ The running code is built for **Cloudflare**:
 | Cache | KV | binding `CACHE`, id placeholder `YOUR_KV_NAMESPACE_ID` |
 | Files | R2 | bucket `khhub-storage` |
 | Web | Vite + TanStack Start + Cloudflare Vite plugin | [`apps/web/wrangler.json`](../../apps/web/wrangler.json) still looks like Pages |
-| Root Start app | Vite + TanStack Start Worker | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub`, no Pages output, no D1/KV/R2 yet |
+| Root Start app | Vite + TanStack Start Worker | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub`, D1 bound, KV/R2 unbound |
 | Email | External SaaS | Resend / Mailgun / Unosend |
 
 Intended public hosts mentioned in code:
@@ -28,21 +28,25 @@ Wrangler configs do **not** declare custom domain routes.
 localhost:5173   web (Vite)
 localhost:8787   api (wrangler dev)
 localhost:3000   root Start app (`npm run dev:start`)
-.wrangler/       local D1 + KV state
-.dev.vars        API secrets (gitignored)
+apps/api/.wrangler/  API local D1 + KV state
+.wrangler/           root Start local D1 state
+.dev.vars            Start secrets (gitignored)
+apps/api/.dev.vars   API secrets (gitignored)
 ```
 
 CORS allows `http://localhost:5173`, `5174`, `4173`, and `3000`.
 
 ## Environment
 
-API local template: [`apps/api/.dev.vars.example`](../../apps/api/.dev.vars.example).
+API local template: [`apps/api/.dev.vars.example`](../../apps/api/.dev.vars.example). Root Start template: [`.dev.vars.example`](../../.dev.vars.example).
 
 Required for a working local auth loop:
 
-- `AUTH_SECRET`
+- `AUTH_SECRET` (required on the Start Worker; the API still has a development fallback)
 - `EMAIL_PROVIDER` and the matching API key
-- `WEB_APP_URL` (local: `http://localhost:5173`)
+- `WEB_APP_URL` (API local: `http://localhost:5173`; Start local: `http://localhost:3000`)
+
+Apply API migrations with `npm run db:migrate`. Apply Start migrations with `npm run db:migrate:start`. The two local D1 databases stay separate.
 
 Web has no `.env` files. API base URL is inferred unless `VITE_API_URL` is set.
 

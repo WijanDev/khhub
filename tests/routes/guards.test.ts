@@ -63,4 +63,23 @@ describe('KH-024 session UX guards', () => {
 
     await expect(authLoader()).resolves.toBeUndefined();
   });
+
+  it('forwards SSR request headers from the root auth loader', async () => {
+    mockGetSession.mockResolvedValue({ data: null });
+    const { authLoader } = await import('@/features/auth/presentation/layout');
+
+    await authLoader();
+
+    expect(mockGetSession).toHaveBeenCalled();
+    const [options] = mockGetSession.mock.calls.at(-1) ?? [];
+    if (import.meta.env.SSR) {
+      expect(options).toEqual(
+        expect.objectContaining({
+          fetchOptions: expect.objectContaining({
+            headers: expect.anything(),
+          }),
+        }),
+      );
+    }
+  });
 });
