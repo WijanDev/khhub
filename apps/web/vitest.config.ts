@@ -31,6 +31,13 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@app': path.resolve(__dirname, './src/features/app'),
+      '@public': path.resolve(__dirname, './src/features/public'),
+      '@settings': path.resolve(__dirname, './src/features/settings'),
+      '@shared': path.resolve(__dirname, './src/shared'),
+      '@auth': path.resolve(__dirname, './src/features/auth'),
+      '@tenants': path.resolve(__dirname, './src/features/tenants'),
+      '@users': path.resolve(__dirname, './src/features/users'),
     },
   },
 });

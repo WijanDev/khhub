@@ -1,0 +1,46 @@
+# UC-AUTH-005 — Keep a signed-in session
+
+- **Status:** partial
+- **Area:** auth
+- **Tickets:** KH-101, KH-001, KH-025
+- **Feature docs:** [docs/features/auth/session.md](../../features/auth/session.md)
+
+## Actor and goal
+
+A signed-in user stays authenticated across page loads until sign-out or expiry.
+
+## Preconditions
+
+- Successful sign-in created a session cookie
+
+## Main flow
+
+1. Browser stores the Better Auth session cookie
+2. `/app` loader reads the session
+3. Private pages render
+4. Sign-out ([UC-AUTH-006](UC-AUTH-006-sign-out.md)) clears the session and returns to `/`
+
+## Failure flows
+
+- Missing or expired session on `/app` → redirect to `/auth/signin`
+- Private server operations without a session must fail (not true on the current Hono API)
+
+## Authorization
+
+- Anonymous: public and auth pages only
+- Signed-in: app shell
+- Server data boundary must enforce the same rule (KH-001)
+
+## Acceptance tests
+
+- [x] App layout redirects anonymous users — `apps/web/tests/routes/app.test.tsx`
+- [ ] Private server functions reject anonymous callers
+
+## Code references
+
+- [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx)
+- [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
+
+## Test references
+
+- [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)

@@ -9,7 +9,7 @@ import {
   IdTenantParamSchema,
   IdConnectionParamSchema,
 } from '@shared/infrastructure/http/middleware/validation';
-import { createMockEnv } from '../../../../test-utils/setup';
+import { createMockEnv } from '@tests/test-utils/setup';
 import type { Env, Variables } from '@shared/domain/types';
 
 describe('validateJson', () => {

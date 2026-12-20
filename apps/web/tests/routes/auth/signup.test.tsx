@@ -699,29 +699,34 @@ describe('SignUpPage', () => {
   it('should clear serverError and resendSuccess at start of onSubmit', async () => {
     render(<route.component />);
 
-    if (mockOnSubmit) {
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
       // First call with error
       (globalThis as any).__mockSignUpEmail__.mockResolvedValueOnce({
         error: { message: 'Error 1' },
       });
-      await mockOnSubmit({
-        value: {
-          name: 'John Doe',
-          email: 'test@example.com',
-          password: TEST_PASSWORD,
-          confirmPassword: TEST_PASSWORD,
-        },
+      await act(async () => {
+        await onSubmit({
+          value: {
+            name: 'John Doe',
+            email: 'test@example.com',
+            password: TEST_PASSWORD,
+            confirmPassword: TEST_PASSWORD,
+          },
+        });
       });
 
       // Second call should clear previous errors
       (globalThis as any).__mockSignUpEmail__.mockResolvedValueOnce({ error: null });
-      await mockOnSubmit({
-        value: {
-          name: 'Jane Doe',
-          email: 'test2@example.com',
-          password: 'password456',
-          confirmPassword: 'password456',
-        },
+      await act(async () => {
+        await onSubmit({
+          value: {
+            name: 'Jane Doe',
+            email: 'test2@example.com',
+            password: 'password456',
+            confirmPassword: 'password456',
+          },
+        });
       });
 
       // Both calls should have been made

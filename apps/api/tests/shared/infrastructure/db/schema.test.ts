@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createDb } from '@shared/infrastructure/db/index';
-import { createMockD1 } from '../../../test-utils/setup';
+import { createMockD1 } from '@tests/test-utils/setup';
 import {
   tenants,
   tenantConnections,

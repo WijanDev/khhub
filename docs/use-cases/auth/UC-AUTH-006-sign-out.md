@@ -1,0 +1,45 @@
+# UC-AUTH-006 — Sign out
+
+- **Status:** implemented
+- **Area:** auth
+- **Tickets:** KH-101, KH-025
+- **Feature docs:** [docs/features/auth/sign-out.md](../../features/auth/sign-out.md)
+
+## Actor and goal
+
+A signed-in user ends the session and returns to the public site.
+
+## Preconditions
+
+- Actor has a valid session
+
+## Main flow
+
+1. User chooses sign out from the authenticated sidebar
+2. Better Auth clears the session cookie
+3. App navigates to `/`
+4. `/app` routes reject the next visit
+
+## Failure flows
+
+- Sign-out request fails → session may remain; user stays in the shell
+- Expired session → app guard already treats the user as anonymous
+
+## Authorization
+
+- Anonymous: no session to end
+- Signed-in user: may sign out
+
+## Acceptance tests
+
+- [x] Sign-out control on the app shell — `apps/web/tests/routes/app.test.tsx`
+- [ ] Same-origin session clear after Start unification (KH-025)
+
+## Code references
+
+- [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx)
+- [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
+
+## Test references
+
+- [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)

@@ -1,11 +1,11 @@
 import { createRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
-import { Button } from '@/shared/infrastructure/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@shared/infrastructure/ui/card';
+import { Button } from '@shared/infrastructure/ui/button';
 import { Building2, Plus, RefreshCw } from 'lucide-react';
-import { useTenantsSuspense, tenantKeys } from '@/shared/infrastructure/lib/queries/tenants';
-import { tenantsRoute } from '../routing';
+import { useTenantsSuspense, tenantKeys } from '@shared/infrastructure/lib/queries/tenants';
+import { tenantsRoute } from '@tenants/presentation/routing';
 
 export const tenantsIndexRoute = createRoute({
     getParentRoute: () => tenantsRoute,

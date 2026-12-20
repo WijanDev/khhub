@@ -2,14 +2,14 @@ import { Link, useNavigate, createRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm } from '@tanstack/react-form';
-import { signIn } from '@/shared/infrastructure/lib/auth-client';
+import { signIn } from '@shared/infrastructure/lib/auth-client';
 import { SignInSchema } from '@khhub/shared';
-import { zodValidator, zodFieldValidator } from '@/shared/infrastructure/lib/form-utils';
-import { EmailVerificationCard } from '@/shared/infrastructure/ui/email-verification-card';
-import { AuthFormSubmit } from '@/features/auth/presentation/ui/auth-form-submit';
-import { BaseAuthForm } from '@/features/auth/presentation/ui/base-auth-form';
-import { BaseAuthField } from '@/features/auth/presentation/ui/base-auth-field';
-import { authRoute } from '../routing';
+import { zodValidator, zodFieldValidator } from '@shared/infrastructure/lib/form-utils';
+import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
+import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';
+import { BaseAuthForm } from '@auth/presentation/ui/base-auth-form';
+import { BaseAuthField } from '@auth/presentation/ui/base-auth-field';
+import { authRoute } from '@auth/presentation/routing';
 
 export const signInRoute = createRoute({
     getParentRoute: () => authRoute,

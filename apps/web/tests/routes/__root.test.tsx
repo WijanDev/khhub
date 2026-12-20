@@ -112,7 +112,7 @@ vi.mock('@tanstack/react-router', async () => {
     },
     Outlet: () => React.createElement('div', { 'data-testid': 'outlet' }, 'Outlet Content'),
     useLocation: () => (globalThis as any).__mockUseLocation__(),
-    HeadContent: () => React.createElement('div', { 'data-testid': 'head-content' }, 'Head Content'),
+    HeadContent: () => React.createElement('title', { 'data-testid': 'head-content' }, 'Head Content'),
     Scripts: () => React.createElement('div', { 'data-testid': 'scripts' }, 'Scripts'),
   };
 });
@@ -175,6 +175,15 @@ describe('RootComponent', () => {
     vi.clearAllMocks();
     (globalThis as any).__mockUseLocation__.mockReturnValue({ pathname: '/' });
     (globalThis as any).__mockGetCurrentLanguage__.mockReturnValue('es');
+
+    // Suppress "In HTML, <html> cannot be a child of <div>" warning
+    // This happens because we are rendering the RootComponent (which returns <html>)
+    // inside a test container <div> provided by @testing-library/react
+    const originalError = console.error;
+    vi.spyOn(console, 'error').mockImplementation((...args) => {
+      if (typeof args[0] === 'string' && args[0].includes('cannot be a child of')) return;
+      originalError(...args);
+    });
   });
 
   it('should call getCurrentLanguage for language normalization', () => {

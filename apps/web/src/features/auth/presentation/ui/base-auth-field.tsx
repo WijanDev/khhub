@@ -1,4 +1,4 @@
-import { AuthFormField } from './auth-form-field';
+import { AuthFormField } from '@auth/presentation/ui/auth-form-field';
 import React from 'react';
 
 interface BaseAuthFieldProps {

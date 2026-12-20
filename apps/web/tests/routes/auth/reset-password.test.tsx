@@ -740,8 +740,11 @@ describe('ResetPasswordPage', () => {
 
     render(<route.component />);
 
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+      });
 
       expect((globalThis as any).__mockResetPassword__).toHaveBeenCalledWith({
         newPassword: TEST_NEW_PASSWORD,
@@ -753,16 +756,21 @@ describe('ResetPasswordPage', () => {
   it('should clear serverError at start of onSubmit', async () => {
     render(<route.component />);
 
-    if (mockOnSubmit) {
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
       // First call with error
       (globalThis as any).__mockResetPassword__.mockResolvedValueOnce({
         error: { message: 'Error 1' },
       });
-      await mockOnSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+      await act(async () => {
+        await onSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+      });
 
       // Second call should clear previous error
       (globalThis as any).__mockResetPassword__.mockResolvedValueOnce({ error: null });
-      await mockOnSubmit({ value: { newPassword: 'newpass456', confirmPassword: 'newpass456' } });
+      await act(async () => {
+        await onSubmit({ value: { newPassword: 'newpass456', confirmPassword: 'newpass456' } });
+      });
 
       // Both calls should have been made
       expect((globalThis as any).__mockResetPassword__).toHaveBeenCalledTimes(2);
@@ -817,8 +825,11 @@ describe('ResetPasswordPage', () => {
 
     render(<route.component />);
 
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { newPassword: TEST_NEW_PASSWORD, confirmPassword: TEST_NEW_PASSWORD } });
+      });
 
       expect((globalThis as any).__mockResetPassword__).toHaveBeenCalled();
     }

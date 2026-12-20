@@ -547,8 +547,11 @@ describe('ForgotPasswordPage', () => {
 
     render(<route.component />);
 
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { email: 'test@example.com' } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { email: 'test@example.com' } });
+      });
     }
 
     // Error should be displayed - we verify the error handling path was executed
@@ -563,8 +566,11 @@ describe('ForgotPasswordPage', () => {
 
     render(<route.component />);
 
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { email: 'test@example.com' } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { email: 'test@example.com' } });
+      });
     }
 
     // Generic error should be used - verify the error handling path
@@ -667,9 +673,10 @@ describe('ForgotPasswordPage', () => {
 
     render(<route.component />);
 
-    if (mockOnSubmit) {
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
       await act(async () => {
-        await mockOnSubmit({ value: { email: 'test@example.com' } });
+        await onSubmit({ value: { email: 'test@example.com' } });
       });
 
       // Verify successful API call
@@ -680,16 +687,21 @@ describe('ForgotPasswordPage', () => {
   it('should clear serverError at start of onSubmit', async () => {
     render(<route.component />);
 
-    if (mockOnSubmit) {
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
       // First call with error
       (globalThis as any).__mockRequestPasswordReset__.mockResolvedValueOnce({
         error: { message: 'Error 1' },
       });
-      await mockOnSubmit({ value: { email: 'test@example.com' } });
+      await act(async () => {
+        await onSubmit({ value: { email: 'test@example.com' } });
+      });
 
       // Second call should clear previous error
       (globalThis as any).__mockRequestPasswordReset__.mockResolvedValueOnce({ error: null });
-      await mockOnSubmit({ value: { email: 'test2@example.com' } });
+      await act(async () => {
+        await onSubmit({ value: { email: 'test2@example.com' } });
+      });
 
       // Both calls should have been made
       expect((globalThis as any).__mockRequestPasswordReset__).toHaveBeenCalledTimes(2);

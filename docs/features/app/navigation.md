@@ -1,0 +1,36 @@
+# App navigation
+
+**Status:** implemented shell; no role or tenant awareness  
+**Group:** app  
+**Use case:** [UC-APP-001](../../use-cases/app/UC-APP-001-open-authenticated-app.md)
+
+## Purpose
+
+Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, and settings.
+
+## Code
+
+| Layer | Path |
+| --- | --- |
+| App layout + guard | [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx) |
+| Routing | [`apps/web/src/features/app/presentation/routing.tsx`](../../../apps/web/src/features/app/presentation/routing.tsx) |
+| Sidebar | [`apps/web/src/features/app/presentation/ui/app-sidebar.tsx`](../../../apps/web/src/features/app/presentation/ui/app-sidebar.tsx) |
+| Nav links | [`apps/web/src/features/app/presentation/ui/app-navigation.tsx`](../../../apps/web/src/features/app/presentation/ui/app-navigation.tsx) |
+| User chip | [`apps/web/src/features/app/presentation/ui/user-info.tsx`](../../../apps/web/src/features/app/presentation/ui/user-info.tsx) |
+| Sign out | [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx) |
+| Root header | [`apps/web/src/shared/presentation/routing/root.tsx`](../../../apps/web/src/shared/presentation/routing/root.tsx) |
+| Sidebar state | [`apps/web/src/shared/application/stores/app-store.ts`](../../../apps/web/src/shared/application/stores/app-store.ts) |
+| Tests | [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx) |
+
+## Behavior
+
+- Anonymous `/app/*` redirects to `/auth/signin`
+- Sidebar shows the signed-in user and four destinations for every role
+- Mobile: overlay + toggle stored in Zustand
+- `/app` index redirect to dashboard exists in code and tests but is not mounted in [`router.tsx`](../../../apps/web/src/router.tsx)
+
+## Gaps
+
+- Users/Tenants are not admin-only in the UI
+- No tenant switcher
+- `console.log("session")` left in the app loader

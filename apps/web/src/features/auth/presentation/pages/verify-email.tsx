@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
 import { CheckCircle, XCircle, Loader2 } from 'lucide-react';
-import { verifyEmail } from '@/shared/infrastructure/lib/auth-client';
-import { authRoute } from '../routing';
+import { verifyEmail } from '@shared/infrastructure/lib/auth-client';
+import { authRoute } from '@auth/presentation/routing';
 
 export const verifyEmailRoute = createRoute({
     getParentRoute: () => authRoute,

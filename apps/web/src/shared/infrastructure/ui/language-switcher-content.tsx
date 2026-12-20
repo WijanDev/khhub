@@ -1,7 +1,7 @@
-import { Flag } from "./flag";
-import { type LanguageCode, languages } from "../i18n";
+import { Flag } from "@shared/infrastructure/ui/flag";
+import { type LanguageCode, languages } from "@shared/infrastructure/i18n";
 import { Check } from "lucide-react";
-import { useAppStore } from "@/shared/application/stores/app-store";
+import { useAppStore } from "@shared/application/stores/app-store";
 
 export function LanguageSwitcherContent() {
     const { closeLanguageSwitcher, setLanguage, settings } = useAppStore();

@@ -1,0 +1,88 @@
+# Frontend stack
+
+Package: [`apps/web`](../../apps/web) (`@khhub/web`).
+
+## Frameworks and libraries
+
+| Concern | Tool | Declared version |
+| --- | --- | --- |
+| UI runtime | React / React DOM | `^19.2.3` |
+| App framework | TanStack Start | `^1.145.3` |
+| Routing | TanStack Router (code-based) | `^1.144.0` |
+| Server state | TanStack Query + Router SSR Query | Query is a **root** dependency `^5.90.16` |
+| Forms | TanStack Form | `^1.27.7` |
+| Validation | Zod 4 + `@khhub/shared` | `^4.3.4` |
+| Auth client | Better Auth React + admin plugin | `^1.4.10` |
+| HTTP | Hono RPC client (`hono/client`) | `^4.11.3` |
+| Styling | Tailwind CSS 4 via `@tailwindcss/vite` | `^4.1.18` |
+| Primitives | Radix UI (checkbox, label, separator, slot) | see [`package.json`](../../apps/web/package.json) |
+| Icons | lucide-react, flag-icons | |
+| i18n | i18next, react-i18next, browser language detector | |
+| Client UI state | Zustand (persisted) | `^5.0.10` |
+| Bundler | Vite 7 | `^7.3.0` |
+| Cloudflare | `@cloudflare/vite-plugin`, Wrangler | |
+
+shadcn/ui is used as a **style convention** (`components.json` style `new-york`), not as a generated component tree. Actual UI files live under `apps/web/src/shared/infrastructure/ui/`. `components.json` still points at stale paths (`src/styles/global.css`, `@/components/ui`).
+
+## How it is mounted
+
+### Vite plugins
+
+[`apps/web/vite.config.ts`](../../apps/web/vite.config.ts):
+
+1. `tanstackStart` with file-based routing disabled (`routeFileIgnorePattern: '.+'`)
+2. `@cloudflare/vite-plugin`
+3. `@vitejs/plugin-react`
+4. `@tailwindcss/vite`
+
+Dev server port is **5173**. There is no Vite proxy: the browser talks to the API origin directly (`localhost:8787` or `api.<host>`).
+
+### SSR and hydration
+
+This is an SSR app, not a client-only SPA.
+
+| File | Role |
+| --- | --- |
+| [`src/ssr.tsx`](../../apps/web/src/ssr.tsx) | Start request handler |
+| [`src/client.tsx`](../../apps/web/src/client.tsx) | `hydrateRoot` + `StartClient` |
+| [`src/router.tsx`](../../apps/web/src/router.tsx) | Code-based route tree, Query wrap, SSR Query integration |
+| [`src/shared/presentation/routing/root.tsx`](../../apps/web/src/shared/presentation/routing/root.tsx) | Document shell (`<html>`, head, scripts) |
+
+### Path aliases
+
+`@`, `@app`, `@auth`, `@public`, `@settings`, `@shared`, `@tenants`, `@users` map to feature folders under `src/`.
+
+### API URL resolution
+
+[`src/shared/infrastructure/lib/api-client.ts`](../../apps/web/src/shared/infrastructure/lib/api-client.ts):
+
+1. `VITE_API_URL` / server `API_URL` if set
+2. Browser localhost → `http://localhost:8787`
+3. Other browser hosts → `https://api.<hostname without www>`
+4. SSR development → `http://localhost:8787`
+5. SSR production default → `https://api.khhub.app`
+
+All Hono RPC calls use `credentials: 'include'`.
+
+### Auth client
+
+[`src/shared/infrastructure/lib/auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts) creates a Better Auth client with `basePath: '/auth'` and the admin plugin. Session cookies come from the API.
+
+### UI and CSS
+
+- Global styles: [`src/shared/infrastructure/styles/global.css`](../../apps/web/src/shared/infrastructure/styles/global.css) (Tailwind v4, OKLCH tokens, dark-as-default palette).
+- The `.dark` class is never toggled.
+- Implemented primitives: button, card, input, label, badge, separator, checkbox, form helpers, language switcher, flag, email verification card.
+- Missing common pieces: dialog, dropdown, table, toast, select, sheet.
+
+### i18n
+
+[`src/shared/infrastructure/i18n/index.ts`](../../apps/web/src/shared/infrastructure/i18n/index.ts) initializes i18next with `es` (default), `en`, `ca`. Detection order: `localStorage` (`khhub-language`), navigator, `htmlTag`. Zustand persist (`app-storage`) also stores language, so two stores exist.
+
+## Deploy config (incomplete)
+
+[`apps/web/wrangler.json`](../../apps/web/wrangler.json) still describes Cloudflare Pages (`pages_build_output_dir: dist/client`) and a placeholder `API_URL`. `package.json` `start` expects `.output/server/index.mjs`. Those three paths are not aligned into one documented deploy flow. See [infra.md](./infra.md).
+
+## Tests
+
+Vitest + jsdom + Testing Library. Config: [`apps/web/vitest.config.ts`](../../apps/web/vitest.config.ts). Tests live in `apps/web/tests/`, not next to source.

@@ -4,7 +4,7 @@
 
 import Mailgun from 'mailgun.js';
 import type { SendEmailOptions, SendEmailResult } from '@email/domain/types';
-import { AbstractEmailService } from './base';
+import { AbstractEmailService } from '@email/infrastructure/adapters/base';
 
 // Type for Mailgun message data - using the SDK's expected structure
 type MailgunMessageData = {

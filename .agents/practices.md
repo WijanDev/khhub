@@ -1,0 +1,75 @@
+# Practices to review before implementation
+
+Review this list at the start of each ticket. Then read the matching `docs/` pages and current library documentation.
+
+## Industry practices
+
+| Practice | How KH Hub applies it |
+| --- | --- |
+| [AGENTS.md](https://agents.md/) | Root [`AGENTS.md`](../AGENTS.md) is the always-on agent contract |
+| [Agent Skills](https://agentskills.io/) | Procedures live in [`.agents/skills/`](skills/) |
+| Use-case driven delivery | Behavior is specified in [`docs/use-cases/`](../docs/use-cases/README.md) before code |
+| Test the use case, not only the unit | Each new UC has acceptance tests for success and key failures |
+| Visual proof | User-visible work leaves screenshots in [`evidence/<ticket-id>/`](../evidence/README.md) |
+| Review until clean | Recursive review fixes findings before commit |
+| Pull request as the handoff | The loop commits, opens a PR, and notifies the user |
+| Docs as code | `docs/` changes in the same ticket as the behavior |
+| Work tracking as code | `roadmap/` ticket folder equals status |
+| Least privilege | Private server functions/routes check session, ban, and role |
+| Defense in depth | UI guards are UX; server checks are mandatory |
+| Secrets hygiene | No secrets in git, docs, or tickets |
+| Same-origin sessions | Target architecture removes cross-origin API cookies |
+| Progressive disclosure | Agents read `AGENTS.md` first, then skills and docs as needed |
+
+## Project practices
+
+- Current code map: [`docs/docs.md`](../docs/docs.md)
+- Target architecture: [`roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md)
+- Auth: Better Auth cookie sessions, email verification required
+- Data: D1 + Drizzle, KV cache, R2 files
+- Validation: Zod schemas; user-facing messages are i18n keys where the UI already does that
+- UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
+- Languages: `es` default, plus `en` and `ca`
+- Tests: Vitest; API tests in Node, web tests in jsdom
+- Visual evidence: `evidence/<ticket-id>/`
+- Target toolchain after Start unification: Vite+ ([KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md))
+- Target browser runner: Vitest browser mode with the Playwright provider ([KH-108](../roadmap/backlog/KH-108-playwright-evidence.md))
+- Until KH-109, keep the current Vitest configs and capture evidence with the available browser tools
+
+## Library lookup
+
+Before using or changing a library API, read current docs (Context7 or official docs) for:
+
+- TanStack Start server functions, server routes, middleware
+- TanStack Router file-based routing
+- Better Auth handlers and session APIs
+- Drizzle / D1
+- Cloudflare Workers bindings
+- Vite+ and Vitest browser mode, once KH-109 starts
+
+Do not rely on memory for framework APIs.
+
+## Security checklist
+
+- [ ] Private operations reject anonymous callers
+- [ ] Banned users cannot act
+- [ ] Admin or tenant role is checked where required
+- [ ] Connection strings and tokens are not returned unless the use case requires it and the caller is authorized
+- [ ] R2 keys are scoped to the caller
+- [ ] Email HTML escapes user-controlled values
+- [ ] `AUTH_SECRET` has no production fallback
+
+## Testing checklist
+
+- [ ] Happy path
+- [ ] Unauthorized / forbidden path for private use cases
+- [ ] Validation or not-found path
+- [ ] Existing tests for touched modules still pass
+- [ ] Visual evidence stored under `evidence/<ticket-id>/` for user-visible work
+
+## Documentation checklist
+
+- [ ] Use case file updated
+- [ ] Feature doc updated
+- [ ] Architecture/stack doc updated if the design changed
+- [ ] `docs/docs.md` updated if the high-level status changed

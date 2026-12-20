@@ -9,12 +9,12 @@ import {
   CardAction,
   CardContent,
   CardFooter,
-} from '../../../../src/shared/infrastructure/ui/card';
+} from '@/shared/infrastructure/ui/card';
 
 describe('Card', () => {
   it('should render a card', () => {
     render(<Card>Card content</Card>);
-    
+
     const card = screen.getByText('Card content');
     expect(card).toBeDefined();
     expect(card.tagName).toBe('DIV');
@@ -23,14 +23,14 @@ describe('Card', () => {
 
   it('should accept custom className', () => {
     render(<Card className="custom-class">Content</Card>);
-    
+
     const card = screen.getByText('Content');
     expect(card.className).toContain('custom-class');
   });
 
   it('should forward additional props', () => {
     render(<Card id="test-card" aria-label="Test card">Content</Card>);
-    
+
     const card = screen.getByText('Content');
     expect(card.getAttribute('id')).toBe('test-card');
     expect(card.getAttribute('aria-label')).toBe('Test card');
@@ -42,7 +42,7 @@ describe('Card', () => {
         <div>Child content</div>
       </Card>
     );
-    
+
     const child = screen.getByText('Child content');
     expect(child).toBeDefined();
   });
@@ -50,12 +50,12 @@ describe('Card', () => {
   it('should handle click events', async () => {
     const handleClick = vi.fn();
     const user = userEvent.setup();
-    
+
     render(<Card onClick={handleClick}>Clickable</Card>);
-    
+
     const card = screen.getByText('Clickable');
     await user.click(card);
-    
+
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 });
@@ -63,7 +63,7 @@ describe('Card', () => {
 describe('CardHeader', () => {
   it('should render a card header', () => {
     render(<CardHeader>Header content</CardHeader>);
-    
+
     const header = screen.getByText('Header content');
     expect(header).toBeDefined();
     expect(header.tagName).toBe('DIV');
@@ -72,14 +72,14 @@ describe('CardHeader', () => {
 
   it('should accept custom className', () => {
     render(<CardHeader className="custom-header">Header</CardHeader>);
-    
+
     const header = screen.getByText('Header');
     expect(header.className).toContain('custom-header');
   });
 
   it('should forward additional props', () => {
     render(<CardHeader id="header-id">Header</CardHeader>);
-    
+
     const header = screen.getByText('Header');
     expect(header.getAttribute('id')).toBe('header-id');
   });
@@ -88,7 +88,7 @@ describe('CardHeader', () => {
 describe('CardTitle', () => {
   it('should render a card title', () => {
     render(<CardTitle>Title</CardTitle>);
-    
+
     const title = screen.getByText('Title');
     expect(title).toBeDefined();
     expect(title.tagName).toBe('DIV');
@@ -97,14 +97,14 @@ describe('CardTitle', () => {
 
   it('should accept custom className', () => {
     render(<CardTitle className="custom-title">Title</CardTitle>);
-    
+
     const title = screen.getByText('Title');
     expect(title.className).toContain('custom-title');
   });
 
   it('should forward additional props', () => {
     render(<CardTitle id="title-id">Title</CardTitle>);
-    
+
     const title = screen.getByText('Title');
     expect(title.getAttribute('id')).toBe('title-id');
   });
@@ -113,7 +113,7 @@ describe('CardTitle', () => {
 describe('CardDescription', () => {
   it('should render a card description', () => {
     render(<CardDescription>Description</CardDescription>);
-    
+
     const description = screen.getByText('Description');
     expect(description).toBeDefined();
     expect(description.tagName).toBe('DIV');
@@ -122,14 +122,14 @@ describe('CardDescription', () => {
 
   it('should accept custom className', () => {
     render(<CardDescription className="custom-desc">Description</CardDescription>);
-    
+
     const description = screen.getByText('Description');
     expect(description.className).toContain('custom-desc');
   });
 
   it('should forward additional props', () => {
     render(<CardDescription id="desc-id">Description</CardDescription>);
-    
+
     const description = screen.getByText('Description');
     expect(description.getAttribute('id')).toBe('desc-id');
   });
@@ -138,7 +138,7 @@ describe('CardDescription', () => {
 describe('CardAction', () => {
   it('should render a card action', () => {
     render(<CardAction>Action</CardAction>);
-    
+
     const action = screen.getByText('Action');
     expect(action).toBeDefined();
     expect(action.tagName).toBe('DIV');
@@ -147,14 +147,14 @@ describe('CardAction', () => {
 
   it('should accept custom className', () => {
     render(<CardAction className="custom-action">Action</CardAction>);
-    
+
     const action = screen.getByText('Action');
     expect(action.className).toContain('custom-action');
   });
 
   it('should forward additional props', () => {
     render(<CardAction id="action-id">Action</CardAction>);
-    
+
     const action = screen.getByText('Action');
     expect(action.getAttribute('id')).toBe('action-id');
   });
@@ -163,7 +163,7 @@ describe('CardAction', () => {
 describe('CardContent', () => {
   it('should render card content', () => {
     render(<CardContent>Content</CardContent>);
-    
+
     const content = screen.getByText('Content');
     expect(content).toBeDefined();
     expect(content.tagName).toBe('DIV');
@@ -172,14 +172,14 @@ describe('CardContent', () => {
 
   it('should accept custom className', () => {
     render(<CardContent className="custom-content">Content</CardContent>);
-    
+
     const content = screen.getByText('Content');
     expect(content.className).toContain('custom-content');
   });
 
   it('should forward additional props', () => {
     render(<CardContent id="content-id">Content</CardContent>);
-    
+
     const content = screen.getByText('Content');
     expect(content.getAttribute('id')).toBe('content-id');
   });
@@ -188,7 +188,7 @@ describe('CardContent', () => {
 describe('CardFooter', () => {
   it('should render a card footer', () => {
     render(<CardFooter>Footer</CardFooter>);
-    
+
     const footer = screen.getByText('Footer');
     expect(footer).toBeDefined();
     expect(footer.tagName).toBe('DIV');
@@ -197,14 +197,14 @@ describe('CardFooter', () => {
 
   it('should accept custom className', () => {
     render(<CardFooter className="custom-footer">Footer</CardFooter>);
-    
+
     const footer = screen.getByText('Footer');
     expect(footer.className).toContain('custom-footer');
   });
 
   it('should forward additional props', () => {
     render(<CardFooter id="footer-id">Footer</CardFooter>);
-    
+
     const footer = screen.getByText('Footer');
     expect(footer.getAttribute('id')).toBe('footer-id');
   });
@@ -229,7 +229,7 @@ describe('Card composition', () => {
         </CardFooter>
       </Card>
     );
-    
+
     expect(screen.getByText('Card Title')).toBeDefined();
     expect(screen.getByText('Card Description')).toBeDefined();
     expect(screen.getByText('Card content goes here')).toBeDefined();
@@ -249,7 +249,7 @@ describe('Card composition', () => {
         <CardFooter>Footer</CardFooter>
       </Card>
     );
-    
+
     expect(screen.getByText('Title').getAttribute('data-slot')).toBe('card-title');
     expect(screen.getByText('Description').getAttribute('data-slot')).toBe('card-description');
     expect(screen.getByText('Action').getAttribute('data-slot')).toBe('card-action');

@@ -1,0 +1,93 @@
+# Security architecture
+
+This document describes the **current** posture, not the desired one. KH Hub will hold congregation personal data; the platform is not ready for that yet.
+
+## Trust boundaries
+
+```
+Untrusted browser
+    → web origin (UI guards only)
+    → API origin (CORS allowlist)
+        → D1 / KV / R2
+        → email provider
+```
+
+Anyone who can reach the API origin can call business routes today. UI login is not a control.
+
+## Authentication
+
+Strengths:
+
+- Passwords handled by Better Auth, not custom hashing in app code
+- Email verification required
+- Session cookies with credentialed CORS
+- Reset/verify tokens stored in `verification`
+
+Weaknesses:
+
+- `AUTH_SECRET` fallback to a hardcoded development string
+- Local `.dev.vars` still uses the example `AUTH_SECRET` placeholder
+- Better Auth trusted origins omit production apex hosts
+- Auth middleware unused on business routes
+- Banned flag unused
+- Public signup with no invite and no remaining admin bootstrap
+
+## Authorization
+
+There is no effective authorization on `/users`, `/tenants`, `/storage`, or `/cache`. Concrete impacts:
+
+- List all users, including emails and ban fields
+- `PUT /users/:id` can set `role: admin` or `banned: true`
+- Delete users
+- Read and write tenant connection strings
+- Upload/download/delete R2 objects by key
+- Purge KV
+
+The web app’s admin screens do not compensate for this.
+
+## Secrets and sensitive fields
+
+| Secret / field | Handling |
+| --- | --- |
+| Email API keys, `AUTH_SECRET` | `.dev.vars` locally; Wrangler secrets in prod |
+| Tenant `connection_string` | Plaintext in D1, JSON responses, and KV |
+| Session tokens | D1 `session.token` |
+| Seed connections | `0001` inserts localhost URLs with `user:pass` |
+
+Connection strings should be treated as credentials. They are not encrypted and not redacted in API responses.
+
+## Input and content risks
+
+- Email templates interpolate user `name` into HTML without escaping
+- Tenant upload filenames are not sanitized
+- Storage download/delete accept arbitrary keys after the route prefix
+- Some routes skip param Zod validation (`GET /users/:id`, several tenant GETs/DELETEs)
+
+## Multi-tenant isolation
+
+No membership check, no current-tenant resolver, no storage ownership check. See [multi-tenancy.md](./multi-tenancy.md).
+
+## Transport and browser
+
+- Production hosts in CORS assume HTTPS on `khhub.app`
+- Cookie `Domain` / `SameSite` for cross-subdomain `khhub.app` ↔ `api.khhub.app` is not configured in app code; it depends on Better Auth defaults and deploy setup
+- SSR loaders that skip cookies will break as soon as APIs require a session
+
+## Operational security
+
+- `.dev.vars` is gitignored
+- CI does not scan for secrets as a dedicated job
+- Wrangler production IDs are placeholders, so a real production deploy is unfinished
+- Debug logs include Better Auth 403 bodies and the web session object
+
+## Minimum bar before real congregation data
+
+1. Mount `requireAuth` / `requireAdmin` (or tenant-role equivalents) on every business route
+2. Stop returning connection strings to unauthorized callers; encrypt or vault them
+3. Scope storage keys to the caller’s tenant/user
+4. Require a strong `AUTH_SECRET` with no fallback in production
+5. Align CORS, trusted origins, and cookie settings for `khhub.app`
+6. Replace public signup with invite-only onboarding and a real admin bootstrap
+7. Escape email HTML and sanitize upload names
+
+Track these as roadmap tickets under `roadmap/todo` and `roadmap/backlog`.

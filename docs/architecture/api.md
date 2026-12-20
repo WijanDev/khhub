@@ -1,0 +1,86 @@
+# HTTP API architecture
+
+## Style
+
+- JSON REST over Hono
+- No `/api` prefix
+- Better Auth owns `/auth/*`
+- Typed for first-party use via `hc<ApiType>` in the web app
+- Errors are small JSON objects (`error`, sometimes `details`)
+
+Base URLs:
+
+- Local: `http://localhost:8787`
+- Production default: `https://api.khhub.app`
+
+## Cross-cutting HTTP
+
+| Concern | Implementation |
+| --- | --- |
+| Logging | Hono `logger()` |
+| CORS | Allowlist + `credentials: true` + `X-Tenant-ID` |
+| Validation | Zod middleware; 400 `{ error: "Validation failed", details }` |
+| Authn/z | Better Auth on `/auth` only |
+| 404 | `{ error: "Not Found" }` |
+| 500 | `{ error: "Internal Server Error" }` at app level; feature routers often return their own 500 message |
+
+## Surface
+
+### Health
+
+| Method | Path | Auth |
+| --- | --- | --- |
+| GET | `/health` | Public |
+| GET | `/hello` | Public |
+
+### Auth (Better Auth)
+
+`ALL /auth/*` — sign-up, sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints.
+
+### Users
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/users` | Cached full user rows |
+| GET | `/users/:id` | User plus tenants |
+| PUT | `/users/:id` | name, image, role, banned |
+| DELETE | `/users/:id` | Deletes user, sends email |
+| POST | `/users/:id/tenants` | Add membership |
+| PUT | `/users/:id/tenants/:tenantId` | Change membership role |
+| DELETE | `/users/:id/tenants/:tenantId` | Remove membership |
+| POST | `/users/cache/purge` | Registered **after** `GET /:id` |
+
+### Tenants
+
+| Method | Path |
+| --- | --- |
+| GET/POST | `/tenants` |
+| GET/PUT/DELETE | `/tenants/:id` |
+| GET/POST | `/tenants/:id/connections` |
+| PUT/DELETE | `/tenants/:id/connections/:connectionId` |
+
+Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses use Drizzle camelCase.
+
+### Storage
+
+| Method | Path |
+| --- | --- |
+| POST/GET | `/storage/tenants/:tenantId/files` |
+| GET | `/storage/files/info/*` |
+| GET/DELETE | `/storage/files/*` |
+| POST/GET/DELETE | `/storage/users/:userId/avatar` |
+
+### Cache
+
+| Method | Path |
+| --- | --- |
+| POST | `/cache/purge` |
+| POST | `/cache/purge/:type` (`users` \| `tenants` \| `sessions`) |
+
+## RPC typing
+
+The web app imports `ApiType` from `@khhub/api`. That works because the API package exports TypeScript source. Chained Hono route definitions are required for inference; routers that break the chain weaken the client types.
+
+## Versioning
+
+There is no `/v1` prefix and no API version header. Compatibility is “same monorepo, deploy together”.

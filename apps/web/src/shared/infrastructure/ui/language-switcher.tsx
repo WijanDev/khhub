@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/shared/infrastructure/ui/button';
-import { useAppStore } from '@/shared/application/stores/app-store';
-import { languages, type LanguageCode } from '@/shared/infrastructure/i18n';
+import { Button } from '@shared/infrastructure/ui/button';
+import { useAppStore } from '@shared/application/stores/app-store';
+import { languages, type LanguageCode } from '@shared/infrastructure/i18n';
 import 'flag-icons/css/flag-icons.min.css';
-import { Flag } from './flag';
-import { LanguageSwitcherContent } from './language-switcher-content';
+import { Flag } from '@shared/infrastructure/ui/flag';
+import { LanguageSwitcherContent } from '@shared/infrastructure/ui/language-switcher-content';
 
 
 

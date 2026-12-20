@@ -12,6 +12,15 @@
       "@/*": [
         "./src/*"
       ],
+      "@app/*": [
+        "./src/features/app/*"
+      ],
+      "@public/*": [
+        "./src/features/public/*"
+      ],
+      "@settings/*": [
+        "./src/features/settings/*"
+      ],
       "@shared/*": [
         "./src/shared/*"
       ],

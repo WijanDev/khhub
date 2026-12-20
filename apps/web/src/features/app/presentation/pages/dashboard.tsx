@@ -11,7 +11,7 @@ import {
     ArrowDownRight,
 } from 'lucide-react';
 import { createRoute } from '@tanstack/react-router';
-import { appRoute } from '../routing';
+import { appRoute } from '@app/presentation/routing';
 
 export const dashboardRoute = createRoute({
     getParentRoute: () => appRoute,

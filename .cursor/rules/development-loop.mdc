@@ -1,0 +1,23 @@
+---
+description: Enforce the KH Hub agent development loop, including use cases, tests, evidence, review, docs, roadmap, commit, and PR
+alwaysApply: true
+---
+
+# Development loop
+
+Follow `AGENTS.md` and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. Save the plan to `roadmap/plans/KH-XXX.md`, then launch a separate implementer with that path. The implementer runs `develop-feature` and loads the specialist skills (`write-use-case`, `review-practices`, `sync-docs-roadmap`, `capture-evidence`, `review-change`, `open-pull-request`).
+
+- Plan the feature before coding
+- Save the plan to `roadmap/plans/KH-XXX.md`
+- Do not implement in the planner agent
+- Move the roadmap ticket to `in-progress` before coding
+- Write or update the use case before new behavior
+- Review `.agents/practices.md` and current library docs
+- Cover new or changed use cases with tests and run them
+- Leave visual evidence under `evidence/<ticket-id>/` for user-visible work
+- Update implicated `docs/` files in the same change
+- Update the ticket file, its status folder, and `roadmap/roadmap.md`
+- Review the change recursively and fix findings until the review is clean
+- Commit after a clean review, open a pull request, and notify the user with the PR URL
+- Do not mark work done if tests, evidence, docs, roadmap, review, commit, or PR were skipped
+- The implementing agent never merges; today a human merges, later auto-merge waits for KH-110

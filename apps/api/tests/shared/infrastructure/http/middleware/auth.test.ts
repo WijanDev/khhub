@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { authMiddleware, requireAuth, requireAdmin } from '@shared/infrastructure/http/middleware/auth';
 import type { AuthSession } from '@shared/domain/types';
-import { createMockEnv } from '../../../../test-utils/setup';
+import { createMockEnv } from '@tests/test-utils/setup';
 
 const mockGetSession = vi.fn();
 
-vi.mock('../../../../../src/features/auth/infrastructure/better-auth', () => ({
+vi.mock('@auth/infrastructure/better-auth', () => ({
   getAuth: vi.fn(() => ({
     api: {
       getSession: mockGetSession,

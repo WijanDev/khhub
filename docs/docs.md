@@ -1,0 +1,188 @@
+# KH Hub documentation
+
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package.
+
+This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
+
+## Start here
+
+| Document | What it covers |
+| --- | --- |
+| [docs.md](./docs.md) | High-level product, architecture, stack, and current status |
+| [stack/](./stack/) | One file per stack area: tools, versions, and how they are wired |
+| [architecture/](./architecture/) | Design of the monorepo, API layers, frontend, data, auth, and tenancy |
+| [features/](./features/) | One markdown file per detected feature, with source paths |
+| [use-cases/](./use-cases/README.md) | Required behavior, authorization, and acceptance-test status |
+| [`../evidence/`](../evidence/README.md) | Visual proof for user-visible tickets |
+
+## Development workflow
+
+Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/SKILL.md). That skill writes [`../roadmap/plans/KH-XXX.md`](../roadmap/plans/README.md), then launches a separate implementer agent with that path. The implementer runs the rest of the loop in [`../AGENTS.md`](../AGENTS.md):
+
+1. Move the roadmap ticket to `in-progress`
+2. Write or update the use case
+3. Review industry and project practices
+4. Implement the ticket scope
+5. Cover new or changed use cases with tests and run them
+6. Leave visual evidence under `evidence/<ticket-id>/` for user-visible work
+7. Update implicated `docs/` files
+8. Update the ticket and [`../roadmap/roadmap.md`](../roadmap/roadmap.md)
+9. Review the change recursively until no findings remain
+10. Commit, open a pull request, and notify the user with the PR URL
+
+A change is incomplete if tests, evidence, docs, roadmap, review, commit, or PR were skipped. The implementing agent never merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): PRs target `main`, Cloudflare Preview is staging, and merge to `main` deploys production. Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
+
+## Product status
+
+The repository still describes the product as a congregation manager, but the implemented domain is a **generic multi-tenant admin platform**:
+
+- Public landing and about pages
+- Email/password authentication with verification and password reset
+- Authenticated app shell (dashboard, users, tenants, settings)
+- REST APIs for users, tenants, tenant database connections, file storage, and cache purge
+- Email delivery through Resend, Mailgun, or Unosend
+- English, Spanish, and Catalan UI strings
+
+Congregation-specific modules (publishers, groups, field service reports, territories, assignments) are **not implemented**. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`).
+
+Treat this `docs/` tree as the current description of the TypeScript/Cloudflare app. Agents start at [`../AGENTS.md`](../AGENTS.md).
+
+## High-level architecture
+
+```
+Browser
+  khhub.app / localhost:5173
+       |
+       | cookies (credentials: include)
+       v
+TanStack Start web app (@khhub/web)
+       |
+       | HTTPS to api.khhub.app / localhost:8787
+       v
+Hono Worker (@khhub/api)
+  ├── Better Auth  → D1 (user, session, account, verification)
+  ├── Users/Tenants use cases → D1 + KV cache
+  ├── Storage use cases → R2
+  └── Email adapters → Resend / Mailgun / Unosend
+
+Shared contracts: @khhub/shared (Zod schemas and TypeScript types)
+```
+
+The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
+
+## Stack at a glance
+
+| Area | Choice | Doc |
+| --- | --- | --- |
+| Monorepo | npm workspaces + Turborepo | [stack/monorepo.md](./stack/monorepo.md) |
+| Language | TypeScript 5.9, Node >= 20 | [stack/monorepo.md](./stack/monorepo.md) |
+| Frontend | React 19, TanStack Start/Router/Query/Form, Tailwind 4 | [stack/front.md](./stack/front.md) |
+| Backend | Hono 4 on Cloudflare Workers | [stack/back.md](./stack/back.md) |
+| Auth | Better Auth 1.4 (email/password, admin plugin) | [stack/auth.md](./stack/auth.md) |
+| Database | Cloudflare D1 + Drizzle ORM | [stack/database.md](./stack/database.md) |
+| Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
+| Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
+| Email | Resend (default), Mailgun, Unosend | [stack/email.md](./stack/email.md) |
+| Validation | Zod 4 in `@khhub/shared` and API middleware | [stack/shared.md](./stack/shared.md) |
+| Tests / CI | Vitest, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
+| Hosting | Wrangler, Workers + Pages/Start | [stack/infra.md](./stack/infra.md) |
+
+## Architecture docs
+
+| Document | Topic |
+| --- | --- |
+| [architecture/overview.md](./architecture/overview.md) | System context and repository layout |
+| [architecture/backend.md](./architecture/backend.md) | Feature modules, use cases, repositories |
+| [architecture/frontend.md](./architecture/frontend.md) | Routing, layouts, data fetching, i18n |
+| [architecture/data-model.md](./architecture/data-model.md) | D1 tables, migrations, cache keys, R2 prefixes |
+| [architecture/auth.md](./architecture/auth.md) | Sessions, cookies, guards, current gaps |
+| [architecture/multi-tenancy.md](./architecture/multi-tenancy.md) | Intended tenant model vs current behavior |
+| [architecture/api.md](./architecture/api.md) | HTTP surface, CORS, RPC typing |
+| [architecture/security.md](./architecture/security.md) | Current security posture and risks |
+
+## Features
+
+### Auth
+
+- [Sign in](./features/auth/sign-in.md)
+- [Sign up](./features/auth/sign-up.md)
+- [Email verification](./features/auth/email-verification.md)
+- [Forgot password](./features/auth/forgot-password.md)
+- [Reset password](./features/auth/reset-password.md)
+- [Sign out](./features/auth/sign-out.md)
+- [Session](./features/auth/session.md)
+
+### Users
+
+- [List users](./features/users/list-users.md)
+- [User detail](./features/users/user-detail.md)
+- [Update user](./features/users/update-user.md)
+- [Delete user](./features/users/delete-user.md)
+- [Tenant membership](./features/users/tenant-membership.md)
+- [Users cache purge](./features/users/purge-users-cache.md)
+
+### Tenants
+
+- [List tenants](./features/tenants/list-tenants.md)
+- [Tenant CRUD](./features/tenants/tenant-crud.md)
+- [Tenant connections](./features/tenants/tenant-connections.md)
+- [Tenant database manager](./features/tenants/tenant-db-manager.md)
+
+### App shell
+
+- [Dashboard](./features/app/dashboard.md)
+- [Navigation](./features/app/navigation.md)
+- [Settings](./features/app/settings.md)
+
+### Public
+
+- [Home](./features/public/home.md)
+- [About](./features/public/about.md)
+
+### Storage, email, cache, i18n
+
+- [Tenant files](./features/storage/tenant-files.md)
+- [Avatars](./features/storage/avatars.md)
+- [Email providers](./features/email/providers.md)
+- [Email templates](./features/email/templates.md)
+- [Read-through cache](./features/cache/read-through.md)
+- [Cache purge](./features/cache/purge.md)
+- [Languages](./features/i18n/languages.md)
+
+## Local development
+
+From the repository root, after `npm install`:
+
+1. Copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and fill secrets.
+2. Apply local D1 migrations: `npm run db:migrate`.
+3. Start both apps: `npm run dev` (API on port 8787, web on 5173).
+
+Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
+
+## What is real vs stub
+
+| Surface | Status |
+| --- | --- |
+| Auth pages and Better Auth flows | Implemented |
+| Users list, delete, cache purge button | Implemented against the API |
+| Tenants list | Implemented against the API |
+| Dashboard metrics and quick actions | Placeholder UI |
+| Tenant create / detail / connections UI | Buttons and hooks exist; pages are incomplete |
+| User invite, role edit, membership UI | Not implemented |
+| Settings save / password / delete account | Display-only |
+| Storage API | Implemented; no web UI |
+| Congregation domain | Not started |
+| API authorization on business routes | Middleware exists; routes do not use it |
+
+## Related roadmap
+
+Open work is tracked under `roadmap/`:
+
+- `backlog/` — identified, not scheduled
+- `todo/` — next to pick up
+- `in-progress/` — currently being worked
+- `blocked/` — waiting on a decision or dependency
+- `done/` — completed tickets
+- `plans/` — feature plans written by `plan-feature`
+
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The next coding work is KH-020 / KH-021 once the user asks to start unification.

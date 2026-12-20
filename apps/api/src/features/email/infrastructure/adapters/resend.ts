@@ -4,7 +4,7 @@
 
 import { Resend } from 'resend';
 import type { SendEmailOptions, SendEmailResult } from '@email/domain/types';
-import { AbstractEmailService } from './base';
+import { AbstractEmailService } from '@email/infrastructure/adapters/base';
 
 export class ResendEmailService extends AbstractEmailService {
   private readonly defaultFrom: string;

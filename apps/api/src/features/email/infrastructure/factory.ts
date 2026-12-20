@@ -3,15 +3,15 @@
  * Provides a unified interface for email sending with multiple provider support
  */
 
-import type { EmailService } from '../domain/types';
-import { UnosendEmailService } from './adapters/unosend';
-import { MailgunEmailService } from './adapters/mailgun';
-import { ResendEmailService } from './adapters/resend';
+import type { EmailService } from '@email/domain/types';
+import { UnosendEmailService } from '@email/infrastructure/adapters/unosend';
+import { MailgunEmailService } from '@email/infrastructure/adapters/mailgun';
+import { ResendEmailService } from '@email/infrastructure/adapters/resend';
 
-export type { EmailService, SendEmailOptions, SendEmailResult } from '../domain/types';
-export { UnosendEmailService } from './adapters/unosend';
-export { MailgunEmailService } from './adapters/mailgun';
-export { ResendEmailService } from './adapters/resend';
+export type { EmailService, SendEmailOptions, SendEmailResult } from '@email/domain/types';
+export { UnosendEmailService } from '@email/infrastructure/adapters/unosend';
+export { MailgunEmailService } from '@email/infrastructure/adapters/mailgun';
+export { ResendEmailService } from '@email/infrastructure/adapters/resend';
 
 /**
  * Create an email service instance based on provider configuration

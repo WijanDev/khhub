@@ -1,7 +1,7 @@
-import { Form } from '@/shared/infrastructure/ui/form';
-import { AuthCard } from './auth-card';
-import { AuthError } from './auth-error';
-import { cn } from '@/shared/infrastructure/lib/utils';
+import { Form } from '@shared/infrastructure/ui/form';
+import { AuthCard } from '@auth/presentation/ui/auth-card';
+import { AuthError } from '@auth/presentation/ui/auth-error';
+import { cn } from '@shared/infrastructure/lib/utils';
 import React from 'react';
 
 interface BaseAuthFormProps {

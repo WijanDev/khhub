@@ -1,0 +1,46 @@
+# UC-PLAT-001 — Use one same-origin TanStack Start app
+
+- **Status:** draft
+- **Area:** platform
+- **Tickets:** KH-020 through KH-030
+- **Feature docs:** [roadmap/unify-tanstack-start.md](../../../roadmap/unify-tanstack-start.md)
+
+## Actor and goal
+
+A developer or signed-in user works against one origin and one Worker. UI data loads through server functions. Hono is gone.
+
+## Preconditions
+
+- Unification tickets are executed in order
+
+## Main flow
+
+1. Root Start app serves UI and server work
+2. Better Auth runs as a same-origin server route
+3. Users, tenants, and cache use authenticated server functions
+4. Storage uses authenticated server routes
+5. Old `apps/` and `packages/` trees are removed
+
+## Failure flows
+
+- Anonymous private server function → unauthorized
+- Missing `AUTH_SECRET` in production → refuse to start
+
+## Authorization
+
+- Same rules as UC-AUTH-005 and UC-USER-001, enforced on the Start server boundary
+
+## Acceptance tests
+
+- [ ] Sign-in works on the unified origin
+- [ ] Users and tenants load through server functions
+- [ ] Anonymous private calls fail
+- [ ] No remaining Hono imports
+
+## Code references
+
+- Target layout in [`roadmap/unify-tanstack-start.md`](../../../roadmap/unify-tanstack-start.md)
+
+## Test references
+
+- Tests will be added as KH-021–KH-030 land. No unified-app suite exists yet.
