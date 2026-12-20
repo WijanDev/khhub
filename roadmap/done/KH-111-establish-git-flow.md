@@ -1,6 +1,6 @@
 # KH-111 — Establish trunk-based git flow on `main`
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** tooling, infra
 - **Depends on:** KH-023 merge of the current integration line
@@ -17,7 +17,7 @@ The adopted git flow is trunk-based: one long-lived `main`, ticket branches `fea
 - CI runs on pushes to `main` and on pull requests
 - The default-branch ruleset requires a pull request and the current CI/Sonar checks
 - Agent docs, README, and stack docs describe the live flow, not the old `development`/`production` pair
-- Cloudflare Preview and production deploy stay in [KH-014](../backlog/KH-014-cloudflare-deploy.md)
+- Public hosting and deploy stay parked in [KH-014](../backlog/KH-014-park-public-hosting.md) until the local app is stable and secure
 - GitHub auto-merge stays in [KH-110](../backlog/KH-110-enable-github-automerge.md)
 
 ## Test plan
@@ -34,7 +34,7 @@ The adopted git flow is trunk-based: one long-lived `main`, ticket branches `fea
 - Pure chore: no product use case.
 - `npm test` skipped because application code is unchanged.
 - Evidence skipped: docs and repository-process chore.
-- Leftover remotes `development` and `production` stay as unused legacy refs.
+- Only `main` remains as a long-lived remote branch.
 - `origin/main` was created from `c49dc66`. GitHub default branch is `main`. The default-branch ruleset requires a pull request, `Run Tests & Coverage`, and `SonarCloud Code Analysis`, with 0 required approvals. Delete-branch-on-merge is enabled.
 
 ## Plan
@@ -55,5 +55,5 @@ The adopted git flow is trunk-based: one long-lived `main`, ticket branches `fea
 ## References
 
 - [`.agents/git-flow.md`](../../.agents/git-flow.md)
-- [KH-014](../backlog/KH-014-cloudflare-deploy.md)
+- [KH-014](../backlog/KH-014-park-public-hosting.md)
 - [KH-110](../backlog/KH-110-enable-github-automerge.md)

@@ -1,23 +1,31 @@
 ---
-description: Enforce the KH Hub agent development loop, including use cases, tests, evidence, review, docs, roadmap, commit, and PR
+description: Enforce the KH Hub agent development loop, including roles, use cases, TDD, evidence, independent review, docs, roadmap, PR, CI, and merge
 alwaysApply: true
 ---
 
 # Development loop
 
-Follow `AGENTS.md` and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. Save the plan to `roadmap/plans/KH-XXX.md`, then launch a separate implementer with that path. The implementer runs `develop-feature` and loads the specialist skills (`write-use-case`, `review-practices`, `sync-docs-roadmap`, `capture-evidence`, `review-change`, `open-pull-request`).
+Follow `AGENTS.md`, `.agents/roles.md`, and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. The orchestrator saves the plan to `roadmap/plans/KH-XXX.md`, waits for human confirmation, then launches a separate implementer. The implementer runs `develop-feature`, uses TDD, and launches a new reviewer for every review attempt. After a passing review, the orchestrator launches `synchronize`.
 
 - Plan the feature before coding
+- The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer
+- Implementer, reviewer, and synchronizer may use any model that stays faithful to the confirmed plan and context
+- Check `Depends on`; block if a dependency is not `done/`; unify cyclic tickets
 - Save the plan to `roadmap/plans/KH-XXX.md`
-- Do not implement in the planner agent
+- Wait for the human to confirm the plan and use cases before launching the implementer
+- Do not implement in the orchestrator
+- The implementer never calls `write-use-case`
 - Move the roadmap ticket to `in-progress` before coding
 - Write or update the use case before new behavior
-- Review `.agents/practices.md` and current library docs
-- Cover new or changed use cases with tests and run them
-- Leave visual evidence under `evidence/<ticket-id>/` for user-visible work
+- If use-case scope is unclear, ask the human before locking it
+- Review `.agents/practices.md` and current library docs; report differences instead of assuming
+- Cover new or changed use cases with tests, using TDD, and run them
+- Leave evidence under `evidence/<ticket-id>/`
 - Update implicated `docs/` files in the same change
-- Update the ticket file, its status folder, and `roadmap/roadmap.md`
-- Review the change recursively and fix findings until the review is clean
-- Commit after a clean review, open a pull request, and notify the user with the PR URL
-- Do not mark work done if tests, evidence, docs, roadmap, review, commit, or PR were skipped
-- The implementing agent never merges; today a human merges, later auto-merge waits for KH-110
+- Keep the ticket `in-progress` until the merge to `main`
+- A reviewer must be a different agent from the implementer, and a new agent on every attempt
+- After a passing review, the synchronizer opens the PR, checks CI, and waits for the human merge
+- Move the ticket to `done/` only after that merge
+- Do not mark work done if tests, evidence, docs, roadmap, review, PR, CI, or merge were skipped
+- No agent merges; today a human merges, later auto-merge waits for KH-110
+- Do not start public hosting or deploy work until the local app is stable and secure

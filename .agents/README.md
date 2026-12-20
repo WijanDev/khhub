@@ -4,12 +4,13 @@ This folder is the vendor-neutral home for KH Hub agent workflow. Cursor, Codex,
 
 | Path | Purpose |
 | --- | --- |
-| [workflow.md](workflow.md) | Autonomous E2E development loop |
+| [roles.md](roles.md) | Orchestrator, implementer, reviewer, synchronizer, and the orchestrator model floor |
+| [workflow.md](workflow.md) | E2E development loop |
 | [practices.md](practices.md) | Industry and project practices the agent must review |
 | [use-cases.md](use-cases.md) | How use cases are written and kept in sync |
-| [git-flow.md](git-flow.md) | Trunk-based branches, Cloudflare Preview, and production deploy |
-| [skills/](skills/) | `plan-feature` writes `roadmap/plans/KH-XXX.md` and launches a separate implementer |
-| [templates/](templates/) | Use case, ticket, test-plan, evidence, and feature-plan templates |
+| [git-flow.md](git-flow.md) | Trunk-based branches, PRs to `main`, human merge |
+| [skills/](skills/) | `plan-feature` is the orchestrator entry point |
+| [templates/](templates/) | Use case, ticket, test-plan, evidence, review, and feature-plan templates |
 
 Always-on contract: [`../AGENTS.md`](../AGENTS.md).
 

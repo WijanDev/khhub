@@ -3,6 +3,7 @@
 - **Status:** backlog
 - **Priority:** P2
 - **Area:** docs
+- **Parent:** KH-020
 - **Depends on:** KH-029
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 11
 

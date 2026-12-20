@@ -10,7 +10,7 @@
 | Testing Library + jsdom | Web component/route tests |
 | Vite+ | Target toolchain after Start unification ([KH-109](../../roadmap/backlog/KH-109-migrate-vite-plus.md)) |
 | Vitest browser mode | Target browser runner after KH-109; Playwright is the provider |
-| Visual evidence | [`evidence/`](../../evidence/README.md) |
+| Ticket evidence | [`evidence/`](../../evidence/README.md) |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
 
@@ -24,9 +24,9 @@ Root Vitest: [`vitest.config.ts`](../../vitest.config.ts) loads `apps/*/vitest.c
 | Web | jsdom | `apps/web/tests/**` |
 | Shared | Node | `packages/shared/src/**/__tests__` |
 | Browser E2E | Vitest browser mode after KH-109 | Same Vitest suite; Playwright provider |
-| Ticket evidence | Screenshots + notes | `evidence/<ticket-id>/` |
+| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<ticket-id>/` |
 
-Test definitions and evidence stay separate: specs live in the test tree; proving screenshots live in `evidence/`.
+Test definitions and evidence stay separate: specs live in the test tree; proving artifacts live in `evidence/`. Prefer more proof, and prefer E2E proof.
 
 API setup mocks D1/KV: [`apps/api/tests/test-utils/setup.ts`](../../apps/api/tests/test-utils/setup.ts).  
 Web setup: [`apps/web/tests/test-utils/setup.ts`](../../apps/web/tests/test-utils/setup.ts).

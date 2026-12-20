@@ -1,21 +1,32 @@
 ---
 name: capture-evidence
-description: Captures visual browser evidence for a KH Hub ticket and stores it under evidence/<ticket-id>/. Use when a change is user-visible, when verifying a use case in the UI, or when the workflow asks for screenshots or browser-mode proof.
+description: Stores proof that a KH Hub ticket is resolved under evidence/<ticket-id>/. Evidence can be tests, command output, API collections, screenshots, or other artifacts. Prefer more proof, and prefer E2E proof.
 ---
 
 # Capture evidence
 
 Read [`evidence/README.md`](../../../evidence/README.md) and copy [`.agents/templates/evidence.md`](../../templates/evidence.md).
 
+Evidence is anything that shows the ticket outcome is true. Use as many kinds as the ticket can support. Prefer end-to-end proof over a single unit assertion or a single screenshot.
+
+## Kinds
+
+- Green automated tests, with the command and result recorded
+- `curl` or other HTTP transcripts against the local app
+- A Postman or similar collection export and its run result
+- Browser screenshots or a recorded user flow
+- CLI output for chores that change process, git, or docs
+- Review files are validation, not a substitute for ticket evidence
+
 ## Steps
 
-1. Create `evidence/<ticket-id>/screenshots/`.
-2. Run the user-visible flow in a real browser against the local app, or against the Cloudflare Preview URL when that exists.
-3. After [KH-109](../../../roadmap/backlog/KH-109-migrate-vite-plus.md), use Vitest browser mode on Vite+. That mode drives Playwright as the provider. Until then, use the available browser tools.
-4. Save screenshots of the happy path and one important failure or empty state when the use case requires it.
-5. Write `evidence/<ticket-id>/README.md` with ticket, use cases, URL, result, and screenshot notes.
-6. Do not commit raw browser artifacts, secrets, or session cookies.
+1. Create `evidence/<ticket-id>/`.
+2. Collect the strongest available proof for the happy path and one important failure or empty state when the use case requires it.
+3. For user-visible work, exercise the flow, do not only capture a still image.
+4. After [KH-109](../../../roadmap/backlog/KH-109-migrate-vite-plus.md), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
+5. Write `evidence/<ticket-id>/README.md` with ticket, use cases, commands or URLs, result, and a note per artifact.
+6. Do not commit secrets, session cookies, raw browser dumps, or `.dev.vars`.
 
 ## Skip
 
-Docs-only chores skip evidence. Record that skip in the ticket notes.
+Skip only when the ticket notes say there is nothing observable to prove. That skip itself is recorded in the ticket and in `evidence/<ticket-id>/README.md`.

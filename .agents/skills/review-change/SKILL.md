@@ -1,29 +1,32 @@
 ---
 name: review-change
-description: Recursively reviews a KH Hub ticket change set and sends the agent back to fix findings until the review is clean. Use before commit, after implementation, or when the workflow asks to review the working tree.
+description: Independent KH Hub review of one ticket attempt. A reviewer agent that did not implement the change inspects the plan, diff, acceptance criteria, and evidence, then writes a review file. Use when the implementer needs a validation pass.
 ---
 
 # Review change
 
-Review the full working tree for the current ticket. Do not commit while findings remain.
+This skill is the **reviewer**. The reviewer is never the implementer and never a reviewer from an earlier attempt on this ticket.
+
+Read the confirmed plan, the use cases, the diff, the tests, and `evidence/KH-XXX/`. Do not edit application code. Do not fix findings.
 
 ## Checklist
 
+- The change matches `roadmap/plans/KH-XXX.md` and the confirmed use cases
 - Ticket scope only; no unrelated files
-- Use case acceptance criteria covered or deferred in a new ticket
+- Acceptance criteria covered or deferred in a named follow-up ticket
 - Tests for new or changed use cases exist and pass
-- Visual evidence exists for user-visible work
-- Docs and roadmap match the code
-- No secrets, `.dev.vars`, debug logs, or raw Playwright dumps
+- Evidence under `evidence/KH-XXX/` actually proves the ticket, with stronger E2E proof preferred
+- Docs and in-progress roadmap state match the code
+- No secrets, `.dev.vars`, debug logs, or raw browser dumps
 - Authorization stays on the server boundary
 - New server work follows the Start unification path
 
-## Loop
+## Output
 
-1. Inspect the diff and the evidence folder
-2. If a finding appears, fix it
-3. Re-run affected tests and refresh evidence when the UI changed
-4. Review again
-5. Stop only when the checklist is clean
+Write `roadmap/reviews/KH-XXX/attempt-N.md` from [`.agents/templates/review.md`](../../templates/review.md).
 
-If a finding needs a product decision, move the ticket to `roadmap/blocked/` and stop.
+- `pass` only when the checklist is clean
+- `fail` with each finding, file, and expected fix
+- If a finding needs a product decision, say so in the file
+
+Return the result and the review file path to the implementer. Do not start the next attempt.

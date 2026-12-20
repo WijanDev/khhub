@@ -3,13 +3,17 @@
 - **Status:** todo
 - **Priority:** P1
 - **Area:** architecture
+- **Parent:** none
+- **Depends on:** KH-111
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md)
 - **Use cases:** [UC-PLAT-001](../../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md)
 - **Agent loop:** [AGENTS.md](../../AGENTS.md)
 
 ## Problem
 
-The product is split across TanStack Start (`apps/web`) and a Hono Worker (`apps/api`) on another origin. That split adds CORS, cross-origin cookies, and two deploys for a single web client.
+The product is split across TanStack Start (`apps/web`) and a Hono API (`apps/api`) on another origin. That split adds CORS, cross-origin cookies, and two local runtimes for a single web client.
+
+KH-020 is a parent tracker. Implement KH-021–KH-030, not this ticket as one slice.
 
 ## Outcome
 

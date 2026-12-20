@@ -20,6 +20,14 @@ Write or update a use case when a ticket:
 
 Skip a new use case only for chores that do not change behavior.
 
+## Human review
+
+The use case is the scope contract. The orchestrator writes it. The implementer does not call `write-use-case` and does not change confirmed scope.
+
+If actor, goal, in/out of scope, authorization, failure results, or acceptance tests are not explicit, follow [write-use-case](skills/write-use-case/SKILL.md) and ask the human before locking the file.
+
+Do not invent the missing product decision. Do not launch an implementer, and do not start coding, until the human has confirmed the use cases and the plan. A self-scored confidence percentage is not confirmation.
+
 ## ID scheme
 
 `UC-<AREA>-<NNN>`
@@ -43,6 +51,7 @@ Use the template. At minimum:
 
 - ID, title, status, related ticket
 - Actor and goal
+- Scope (in / out)
 - Preconditions
 - Main success flow
 - Failure flows

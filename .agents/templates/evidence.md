@@ -2,17 +2,17 @@
 
 - **Ticket:** KH-XXX
 - **Use cases:** UC-AREA-NNN
-- **URL:** http://localhost:5173
 - **Result:** pass | fail
 - **Date:**
 
-## Screenshots
+## Artifacts
 
-| File | What it shows |
+| File or command | What it proves |
 | --- | --- |
+| `npm test` |  |
+| `http/01-main-path.txt` |  |
 | `screenshots/01-main-path.png` |  |
-| `screenshots/02-failure-or-empty.png` |  |
 
 ## Notes
 
-- 
+- Prefer E2E proof when the ticket can show it.

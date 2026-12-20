@@ -10,9 +10,9 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | [Agent Skills](https://agentskills.io/) | Procedures live in [`.agents/skills/`](skills/) |
 | Use-case driven delivery | Behavior is specified in [`docs/use-cases/`](../docs/use-cases/README.md) before code |
 | Test the use case, not only the unit | Each new UC has acceptance tests for success and key failures |
-| Visual proof | User-visible work leaves screenshots in [`evidence/<ticket-id>/`](../evidence/README.md) |
-| Review until clean | Recursive review fixes findings before commit |
-| Pull request as the handoff | The loop commits, opens a PR, and notifies the user |
+| Ticket evidence | Proof of resolution lives in [`evidence/<ticket-id>/`](../evidence/README.md); prefer more proof and E2E proof |
+| Independent review | A new reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md`; the implementer fixes findings |
+| Pull request as the handoff | The synchronizer opens a PR, checks CI, and waits for the human merge |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
 | Work tracking as code | `roadmap/` ticket folder equals status |
 | Least privilege | Private server functions/routes check session, ban, and role |
@@ -31,10 +31,10 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
 - Languages: `es` default, plus `en` and `ca`
 - Tests: Vitest; API tests in Node, web tests in jsdom
-- Visual evidence: `evidence/<ticket-id>/`
+- Ticket evidence: `evidence/<ticket-id>/`
 - Target toolchain after Start unification: Vite+ ([KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md))
 - Target browser runner: Vitest browser mode with the Playwright provider ([KH-108](../roadmap/backlog/KH-108-playwright-evidence.md))
-- Until KH-109, keep the current Vitest configs and capture evidence with the available browser tools
+- Until KH-109, keep the current Vitest configs and collect evidence with the available local tools
 
 ## Library lookup
 
@@ -44,7 +44,7 @@ Before using or changing a library API, read current docs (Context7 or official 
 - TanStack Router file-based routing
 - Better Auth handlers and session APIs
 - Drizzle / D1
-- Cloudflare Workers bindings
+- Runtime bindings and Wrangler
 - Vite+ and Vitest browser mode, once KH-109 starts
 
 Do not rely on memory for framework APIs.
@@ -65,7 +65,7 @@ Do not rely on memory for framework APIs.
 - [ ] Unauthorized / forbidden path for private use cases
 - [ ] Validation or not-found path
 - [ ] Existing tests for touched modules still pass
-- [ ] Visual evidence stored under `evidence/<ticket-id>/` for user-visible work
+- [ ] Evidence stored under `evidence/<ticket-id>/`
 
 ## Documentation checklist
 

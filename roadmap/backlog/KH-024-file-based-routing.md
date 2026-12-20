@@ -3,6 +3,7 @@
 - **Status:** backlog
 - **Priority:** P1
 - **Area:** frontend
+- **Parent:** KH-020
 - **Depends on:** KH-021
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 4
 

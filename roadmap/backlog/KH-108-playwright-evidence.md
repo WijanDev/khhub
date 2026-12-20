@@ -8,7 +8,7 @@
 
 ## Problem
 
-The workflow requires visual evidence. Until Vite+ lands, proof comes from browser captures. The target runner is Vitest browser mode on Vite+, which uses Playwright as the browser provider.
+The workflow requires ticket evidence: any proof that the outcome is true, preferring more proof and E2E proof. Until Vite+ lands, browser captures are one local option among tests, HTTP transcripts, and CLI output. The target runner is Vitest browser mode on Vite+, which uses Playwright as the browser provider.
 
 ## Outcome
 
@@ -16,7 +16,7 @@ The workflow requires visual evidence. Until Vite+ lands, proof comes from brows
 - Playwright is installed as the Vitest browser provider, not as a second test runner
 - Proving screenshots are copied to `evidence/<ticket-id>/`
 - Raw browser artifacts stay gitignored
-- CI can run the browser suite against local or the PR Preview URL
+- CI can run the browser suite against the local app
 - Agent docs already updated by KH-109 stay aligned with the working commands
 
 ## References
