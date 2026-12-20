@@ -1,6 +1,6 @@
 # KH-107 — Extend the agent loop with evidence, independent review, PR, CI, and merge sync
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** tooling
 - **Depends on:** KH-106
