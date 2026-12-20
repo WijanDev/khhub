@@ -22,4 +22,3 @@ Run this only after [review-change](../review-change/SKILL.md) reports no findin
 - Never merge the pull request. Today a human merges. Later auto-merge is a GitHub rule from KH-110, not an agent action
 - Do not commit unrelated dirty files from earlier work
 - Branch names and deploy targets follow [`.agents/git-flow.md`](../../git-flow.md)
-- Until `main` exists, open the PR against the current integration branch

@@ -31,14 +31,15 @@ The next engineering phase is unifying the monorepo into TanStack Start: one `sr
 Recommended order:
 
 1. Agent workflow is in place ([KH-106](./done/KH-106-agent-workflow.md)): follow [`AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md)
-2. Record is done: follow [unify-tanstack-start.md](./unify-tanstack-start.md)
-3. Scaffold and flatten (KH-021–KH-024)
-4. Same-origin auth, server functions, and storage routes, with P0 security on that boundary (KH-025–KH-027, KH-001–KH-003)
-5. Remove Hono and workspaces (KH-028–KH-030)
-6. Migrate the unified toolchain to Vite+ and Vitest browser evidence (KH-109, KH-108)
-7. Enable GitHub auto-merge behind required gates ([KH-110](./backlog/KH-110-enable-github-automerge.md))
-8. Admin bootstrap (KH-004) can proceed in parallel against Better Auth + D1
-9. Then admin UI, tenancy, congregation modules
+2. Establish trunk-based git flow on `main` ([KH-111](./in-progress/KH-111-establish-git-flow.md)) before unification branches
+3. Record is done: follow [unify-tanstack-start.md](./unify-tanstack-start.md)
+4. Scaffold and flatten (KH-021–KH-024)
+5. Same-origin auth, server functions, and storage routes, with P0 security on that boundary (KH-025–KH-027, KH-001–KH-003)
+6. Remove Hono and workspaces (KH-028–KH-030)
+7. Migrate the unified toolchain to Vite+ and Vitest browser evidence (KH-109, KH-108)
+8. Enable GitHub auto-merge behind required gates ([KH-110](./backlog/KH-110-enable-github-automerge.md))
+9. Admin bootstrap (KH-004) can proceed in parallel against Better Auth + D1
+10. Then admin UI, tenancy, congregation modules
 
 Do not invest in mounting auth on the Hono API. That surface is being removed.
 
@@ -92,6 +93,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | ID | Title |
 | --- | --- |
 | [KH-107](./in-progress/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, review, commit, and PR |
+| [KH-111](./in-progress/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 
 ## Done
 

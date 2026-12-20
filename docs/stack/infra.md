@@ -50,7 +50,7 @@ Production secrets are expected via `wrangler secret put` ([`apps/api/README.md`
 
 - D1 and KV IDs are placeholders
 - No deploy scripts or GitHub deploy job
-- Target git flow is [`.agents/git-flow.md`](../../.agents/git-flow.md): Preview on PRs, automatic production deploy on merge to `main`
+- Live git flow is [`.agents/git-flow.md`](../../.agents/git-flow.md): PRs target `main`; Preview on PRs and automatic production deploy on merge wait for [KH-014](../../roadmap/backlog/KH-014-cloudflare-deploy.md)
 - Web Wrangler `pages_build_output_dir: dist/client` vs TanStack Start / Cloudflare plugin output vs `package.json` `start` (`.output/server/index.mjs`)
 - Web Wrangler `API_URL` is `https://khhub-api.your-subdomain.workers.dev`
 - Better Auth trusted origins omit `khhub.app` / `www.khhub.app`

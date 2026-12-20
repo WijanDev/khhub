@@ -38,7 +38,7 @@ Copy and track:
 
 One ticket at a time unless the user asks for a batch.
 
-Open `feat/KH-XXX-slug` from `main` as described in [git-flow.md](git-flow.md). Until `main` exists, keep work on the current integration branch and do not create a second long-lived branch.
+Open `feat/KH-XXX-slug` from `main` as described in [git-flow.md](git-flow.md).
 
 ## 2. Use case
 

@@ -55,7 +55,7 @@ Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router 
 | [`.prettierrc`](../../.prettierrc) | Present; Prettier is not a dependency or script |
 | [`.stylelintrc.json`](../../.stylelintrc.json) | Present; Stylelint is not a dependency or script |
 | [`sonar-project.properties`](../../sonar-project.properties) | SonarCloud project `WijanDev_khhub` |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar on `development` and PRs |
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar on `main` and PRs |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |
 | [`.agents/`](../../.agents/README.md) | Workflow, practices, skills, and templates |
