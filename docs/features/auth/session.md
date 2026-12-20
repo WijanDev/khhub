@@ -31,5 +31,5 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 ## Gaps
 
 - Business APIs do not load or require the session
-- `appLoader` still logs the session object
+- `apps/web` `appLoader` still logs the session object; the root copy drops that log
 - KV key `session:{tokenHash}` is defined and unused

@@ -31,3 +31,4 @@
 - Session cookies are not stored in this folder.
 - A full document request to `/auth/signin` while signed in still shows the form on both the root app and `apps/web`, because the auth loader does not forward SSR cookies. That gap stays KH-015. Client-side navigation to `/auth/signin` while signed in redirects to `/app/dashboard` on both apps.
 - Browser checks confirmed `/app/users/`, `/app/tenants/`, and `/app/settings/` normalize to the no-slash URLs on the root app.
+- `screenshots/anon-app-redirect.png` is the sign-in page after the anonymous `/app` redirect, so it looks the same as `screenshots/signin.png`. The HTTP transcript records the 307 to `/auth/signin`.

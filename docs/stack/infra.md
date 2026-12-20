@@ -63,7 +63,7 @@ Production secrets are expected via `wrangler secret put` ([`apps/api/README.md`
 - Hono `logger()` middleware
 - `console.error` in route catch blocks
 - Better Auth 403 response bodies are logged in the auth router
-- `appLoader` still `console.log`s the session
+- `apps/web` `appLoader` still `console.log`s the session; the root copy drops that log
 - SonarCloud on CI
 
 There is no structured logging, metrics, or tracing product configured.
