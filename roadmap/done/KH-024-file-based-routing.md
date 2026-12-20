@@ -1,6 +1,6 @@
 # KH-024 — Switch to file-based routing and layouts
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** frontend
 - **Parent:** KH-020
