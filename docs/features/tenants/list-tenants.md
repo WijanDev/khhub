@@ -12,8 +12,8 @@ Show every tenant (organization) in the control plane.
 
 | Layer | Path |
 | --- | --- |
-| Web page | [`apps/web/src/features/tenants/presentation/pages/tenants.tsx`](../../../apps/web/src/features/tenants/presentation/pages/tenants.tsx) |
-| Web routing | [`apps/web/src/features/tenants/presentation/routing.tsx`](../../../apps/web/src/features/tenants/presentation/routing.tsx) |
+| Web page | [`apps/web/src/features/tenants/presentation/pages/tenants.tsx`](../../../apps/web/src/features/tenants/presentation/pages/tenants.tsx) and root [`src/features/tenants/presentation/pages/tenants.tsx`](../../../src/features/tenants/presentation/pages/tenants.tsx) |
+| Web routing | [`apps/web/src/features/tenants/presentation/routing.tsx`](../../../apps/web/src/features/tenants/presentation/routing.tsx); root [`src/routes/app.tenants.tsx`](../../../src/routes/app.tenants.tsx) |
 | Query hooks | [`apps/web/src/shared/infrastructure/lib/queries/tenants.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) |
 | API route | [`apps/api/src/features/tenants/presentation/router.ts`](../../../apps/api/src/features/tenants/presentation/router.ts) `GET /tenants` |
 | Use case | [`src/server/tenants/application/use-cases/get-all-tenants.use-case.ts`](../../../src/server/tenants/application/use-cases/get-all-tenants.use-case.ts) |
@@ -22,7 +22,7 @@ Show every tenant (organization) in the control plane.
 
 ## Behavior
 
-- Web route `/app/tenants/` renders cards: name, slug, status, createdAt
+- `apps/web` route `/app/tenants/` renders cards: name, slug, status, createdAt. The root Start app serves `/app/tenants` with no trailing slash.
 - API returns `{ tenants }` and caches `tenants:all` for 15 minutes
 - Refresh invalidates the query
 - Seed data still includes Acme Corp and Stark Industries

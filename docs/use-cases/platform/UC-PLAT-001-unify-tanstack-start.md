@@ -43,4 +43,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as unification tickets land. A root Start scaffold exists, shared schemas live under root `src/shared`, and the server domain lives under root `src/server`. This use case is not implemented.
+- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, and the current product URLs now exist as root file routes. This use case is not implemented.

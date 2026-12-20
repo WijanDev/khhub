@@ -12,7 +12,7 @@ Create a new account with name, email, and password. Public registration is enab
 
 | Layer | Path |
 | --- | --- |
-| Page / route | [`apps/web/src/features/auth/presentation/pages/signup.tsx`](../../../apps/web/src/features/auth/presentation/pages/signup.tsx) |
+| Page / route | [`apps/web/src/features/auth/presentation/pages/signup.tsx`](../../../apps/web/src/features/auth/presentation/pages/signup.tsx) and root [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx) |
 | Confirm password field | [`apps/web/src/features/auth/presentation/ui/confirm-password-field.tsx`](../../../apps/web/src/features/auth/presentation/ui/confirm-password-field.tsx) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`signUp.email`) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignUpSchema`; `SignUpWithConfirmSchema` exists and is unused) |

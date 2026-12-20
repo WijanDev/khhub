@@ -1,0 +1,20 @@
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+ ✓ |khhub-root| routes/file-routes.test.ts (10 tests) 27ms
+stdout | routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| routes/guards.test.ts (4 tests) 336ms
+     ✓ redirects anonymous /app visitors to /auth/signin  320ms
+ ✓ |khhub-root| scaffold/root-start-app.test.ts (8 tests) 11ms
+ ✓ |khhub-root| shared/flatten-shared-schemas.test.ts (9 tests) 9ms
+ ✓ |khhub-root| routes/adapters.test.ts (6 tests) 4ms
+ ✓ |khhub-root| routes/pages.test.tsx (5 tests) 485ms
+ ✓ |khhub-root| server/port-server-domain.test.ts (7 tests) 19ms
+
+ Test Files  7 passed (7)
+      Tests  49 passed (49)
+   Start at  20:58:18
+   Duration  1.26s (transform 814ms, setup 90ms, import 1.22s, tests 891ms, environment 381ms)
+

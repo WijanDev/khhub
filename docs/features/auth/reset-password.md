@@ -12,7 +12,7 @@ Set a new password from a reset token delivered by email.
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/auth/presentation/pages/reset-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/reset-password.tsx) |
+| Page | [`apps/web/src/features/auth/presentation/pages/reset-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/reset-password.tsx) and root [`src/features/auth/presentation/pages/reset-password.tsx`](../../../src/features/auth/presentation/pages/reset-password.tsx) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`resetPassword`) |
 | Shared schemas | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ResetPasswordSchema`, `ResetPasswordWithConfirmSchema` — page uses local Zod) |
 | Tests | [`apps/web/tests/routes/auth/reset-password.test.tsx`](../../../apps/web/tests/routes/auth/reset-password.test.tsx) |

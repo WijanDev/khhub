@@ -26,8 +26,8 @@ Password reset and verification emails contain links back to the web app (`WEB_A
 
 | Guard | File | Behavior |
 | --- | --- | --- |
-| App | [`app/presentation/layout.tsx`](../../apps/web/src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
-| Auth pages | [`auth/presentation/layout.tsx`](../../apps/web/src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard |
+| App | [`apps/web` layout](../../apps/web/src/features/app/presentation/layout.tsx) and root [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
+| Auth pages | [`apps/web` layout](../../apps/web/src/features/auth/presentation/layout.tsx) and root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard |
 
 These guards are **UI-only**. They do not protect the JSON API.
 
@@ -47,9 +47,9 @@ Banned users are not checked. Tenant membership is not checked. `X-Tenant-ID` is
 
 ## Origins and cookies
 
-API CORS ([`index.ts`](../../apps/api/src/index.ts)) allows credentials from local Vite ports, Pages, and `khhub.app` / `www.khhub.app`.
+API CORS ([`index.ts`](../../apps/api/src/index.ts)) allows credentials from local Vite ports including `http://localhost:3000`, Pages, and `khhub.app` / `www.khhub.app`.
 
-Better Auth `trustedOrigins` ([`better-auth.ts`](../../src/server/auth/better-auth.ts)) lists local ports and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks.
+Better Auth `trustedOrigins` ([`better-auth.ts`](../../src/server/auth/better-auth.ts)) lists local ports including `http://localhost:3000` and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks. `WEB_APP_URL` stays `http://localhost:5173`.
 
 `AUTH_SECRET` is optional in types and code; a development fallback string is used when it is missing.
 

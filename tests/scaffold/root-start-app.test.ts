@@ -47,7 +47,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(existsSync(join(repoRoot, 'wrangler.jsonc'))).toBe(true);
     expect(existsSync(join(repoRoot, 'src/routes/__root.tsx'))).toBe(true);
     expect(existsSync(join(repoRoot, 'src/router.tsx'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'src/routes/index.tsx'))).toBe(true);
+    expect(existsSync(join(repoRoot, 'src/routes/_public.index.tsx'))).toBe(true);
     expect(existsSync(join(repoRoot, 'tsconfig.json'))).toBe(true);
   });
 
@@ -151,6 +151,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
 
     expect(srcFiles.length).toBeGreaterThan(0);
     expect(source).not.toMatch(/from ['"]hono['"]/);
+    expect(source).toMatch(/from ['"]hono\/client['"]/);
     expect(source).not.toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/ssr.tsx'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/client.tsx'))).toBe(false);

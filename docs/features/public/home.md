@@ -11,12 +11,12 @@ Public landing page for KH Hub, with a live API status check.
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/public/presentation/pages/home.tsx`](../../../apps/web/src/features/public/presentation/pages/home.tsx) |
-| Routing | [`apps/web/src/features/public/presentation/routing.tsx`](../../../apps/web/src/features/public/presentation/routing.tsx) |
-| Layout | [`apps/web/src/features/public/presentation/ui/public-layout.tsx`](../../../apps/web/src/features/public/presentation/ui/public-layout.tsx) |
-| API client | [`apps/web/src/shared/infrastructure/lib/api-client.ts`](../../../apps/web/src/shared/infrastructure/lib/api-client.ts) |
+| Page | [`apps/web/src/features/public/presentation/pages/home.tsx`](../../../apps/web/src/features/public/presentation/pages/home.tsx) and root [`src/features/public/presentation/pages/home.tsx`](../../../src/features/public/presentation/pages/home.tsx) |
+| Routing | [`apps/web/src/features/public/presentation/routing.tsx`](../../../apps/web/src/features/public/presentation/routing.tsx); root [`src/routes/_public.index.tsx`](../../../src/routes/_public.index.tsx) |
+| Layout | [`apps/web/src/features/public/presentation/ui/public-layout.tsx`](../../../apps/web/src/features/public/presentation/ui/public-layout.tsx) and root copy |
+| API client | [`apps/web/src/shared/infrastructure/lib/api-client.ts`](../../../apps/web/src/shared/infrastructure/lib/api-client.ts) and root copy |
 | Copy | [`apps/web/src/shared/infrastructure/i18n/locales/`](../../../apps/web/src/shared/infrastructure/i18n/locales/) (`landing`) |
-| Tests | [`apps/web/tests/routes/index.test.tsx`](../../../apps/web/tests/routes/index.test.tsx) |
+| Tests | [`apps/web/tests/routes/index.test.tsx`](../../../apps/web/tests/routes/index.test.tsx), [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
 
 ## Behavior
 

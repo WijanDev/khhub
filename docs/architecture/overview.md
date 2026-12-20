@@ -34,7 +34,7 @@ Contracts: src/shared, re-exported as @khhub/shared
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
 
-A root TanStack Start scaffold now sits beside this two-origin system. It serves a placeholder document on port 3000. Product traffic still goes through `@khhub/web` and `@khhub/api` until later unification tickets.
+A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and still calls `@khhub/api`. `apps/web` remains the code-based product UI until later unification tickets.
 
 ## Repository layout
 
@@ -57,11 +57,11 @@ apps/web/src/
 
 packages/shared/src/            re-export shim for root src/shared
 
-src/                            root Start scaffold
-  router.tsx
-  routes/__root.tsx
-  routes/index.tsx              placeholder home
-  shared/                       Zod schemas and shared types
+src/                            root Start app
+  router.tsx                    generated file-route tree, Query wrap
+  routes/                       thin file-route adapters
+  features/                     copied public, auth, app, users, tenants, settings UI
+  shared/                       Zod schemas, UI kit, i18n, API/auth clients
   server/                       Drizzle, use cases, email, KV, R2, Better Auth config
 vite.config.ts
 wrangler.jsonc

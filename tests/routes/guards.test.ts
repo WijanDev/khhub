@@ -1,0 +1,66 @@
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+
+const mockGetSession = vi.fn();
+
+vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
+  authClient: {
+    getSession: (...args: unknown[]) => mockGetSession(...args),
+  },
+}));
+
+vi.mock('@tanstack/react-start/server', () => ({
+  getRequestHeaders: () => ({}),
+}));
+
+vi.mock('@tanstack/react-router', async () => {
+  const actual = await vi.importActual<typeof import('@tanstack/react-router')>(
+    '@tanstack/react-router',
+  );
+  return {
+    ...actual,
+    redirect: vi.fn((config: { to: string }) => {
+      const error = new Error('Redirect') as Error & { to: string };
+      error.to = config.to;
+      throw error;
+    }),
+  };
+});
+
+describe('KH-024 session UX guards', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('redirects anonymous /app visitors to /auth/signin', async () => {
+    mockGetSession.mockResolvedValue({ data: null });
+    const { appLoader } = await import('@/features/app/presentation/layout');
+    const { redirect } = await import('@tanstack/react-router');
+
+    await expect(appLoader()).rejects.toMatchObject({ to: '/auth/signin' });
+    expect(redirect).toHaveBeenCalledWith({ to: '/auth/signin' });
+  });
+
+  it('returns the session for a signed-in /app visitor', async () => {
+    const session = { user: { id: '1', email: 'user@example.com' } };
+    mockGetSession.mockResolvedValue({ data: session });
+    const { appLoader } = await import('@/features/app/presentation/layout');
+
+    await expect(appLoader()).resolves.toEqual({ session });
+  });
+
+  it('redirects a signed-in visitor away from /auth to /app/dashboard', async () => {
+    mockGetSession.mockResolvedValue({ data: { user: { id: '1' } } });
+    const { authLoader } = await import('@/features/auth/presentation/layout');
+    const { redirect } = await import('@tanstack/react-router');
+
+    await expect(authLoader()).rejects.toMatchObject({ to: '/app/dashboard' });
+    expect(redirect).toHaveBeenCalledWith({ to: '/app/dashboard' });
+  });
+
+  it('lets an anonymous visitor stay on /auth', async () => {
+    mockGetSession.mockResolvedValue({ data: null });
+    const { authLoader } = await import('@/features/auth/presentation/layout');
+
+    await expect(authLoader()).resolves.toBeUndefined();
+  });
+});

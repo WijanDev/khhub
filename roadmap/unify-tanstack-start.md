@@ -149,7 +149,7 @@ Ticket: [KH-023](./done/KH-023-port-server-domain.md)
 
 ### 4. File-based routing and layouts
 
-Ticket: [KH-024](./backlog/KH-024-file-based-routing.md)
+Ticket: [KH-024](./in-progress/KH-024-file-based-routing.md)
 
 - Recreate current URLs as files under `src/routes`
 - Public, auth, and app layouts

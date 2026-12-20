@@ -12,8 +12,8 @@ Show every user account to an administrator.
 
 | Layer | Path |
 | --- | --- |
-| Web page | [`apps/web/src/features/users/presentation/pages/users.tsx`](../../../apps/web/src/features/users/presentation/pages/users.tsx) |
-| Web routing | [`apps/web/src/features/users/presentation/routing.tsx`](../../../apps/web/src/features/users/presentation/routing.tsx) |
+| Web page | [`apps/web/src/features/users/presentation/pages/users.tsx`](../../../apps/web/src/features/users/presentation/pages/users.tsx) and root [`src/features/users/presentation/pages/users.tsx`](../../../src/features/users/presentation/pages/users.tsx) |
+| Web routing | [`apps/web/src/features/users/presentation/routing.tsx`](../../../apps/web/src/features/users/presentation/routing.tsx); root [`src/routes/app.users.tsx`](../../../src/routes/app.users.tsx) |
 | Query hooks | [`apps/web/src/shared/infrastructure/lib/queries/users.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/users.ts) |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `GET /users` |
 | Use case | [`src/server/users/application/use-cases/get-all-users.use-case.ts`](../../../src/server/users/application/use-cases/get-all-users.use-case.ts) |
@@ -23,7 +23,7 @@ Show every user account to an administrator.
 
 ## Behavior
 
-- Web route `/app/users/` prefetches the list, then `useUsersSuspense`
+- `apps/web` route `/app/users/` prefetches the list, then `useUsersSuspense`. The root Start app serves `/app/users` with no trailing slash and the same prefetch loader.
 - API returns `{ users: User[] }` with Better Auth fields (`image`, `role`, `banned`, `emailVerified`)
 - List is cached in KV for 15 minutes
 - UI shows avatar/initial, email verification, role, banned/active

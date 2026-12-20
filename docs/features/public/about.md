@@ -11,8 +11,8 @@ Explain the product mission and technology choices.
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/public/presentation/pages/about.tsx`](../../../apps/web/src/features/public/presentation/pages/about.tsx) |
-| Routing | [`apps/web/src/features/public/presentation/routing.tsx`](../../../apps/web/src/features/public/presentation/routing.tsx) |
+| Page | [`apps/web/src/features/public/presentation/pages/about.tsx`](../../../apps/web/src/features/public/presentation/pages/about.tsx) and root [`src/features/public/presentation/pages/about.tsx`](../../../src/features/public/presentation/pages/about.tsx) |
+| Routing | [`apps/web/src/features/public/presentation/routing.tsx`](../../../apps/web/src/features/public/presentation/routing.tsx); root [`src/routes/_public.about.tsx`](../../../src/routes/_public.about.tsx) |
 | Copy | [`apps/web/src/shared/infrastructure/i18n/locales/`](../../../apps/web/src/shared/infrastructure/i18n/locales/) (`about`) |
 | Tests | [`apps/web/tests/routes/about.test.tsx`](../../../apps/web/tests/routes/about.test.tsx) |
 
