@@ -21,4 +21,4 @@ KH-022 aligned `UserSchema` and `UpdateUserSchema` with `image`, `role`, and `ba
 
 - [`src/shared/types/user.ts`](../../src/shared/types/user.ts)
 - [docs/stack/shared.md](../../docs/stack/shared.md)
-- [KH-022](../in-progress/KH-022-flatten-shared-schemas.md)
+- [KH-022](../done/KH-022-flatten-shared-schemas.md)
