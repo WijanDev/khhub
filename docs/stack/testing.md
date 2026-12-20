@@ -47,7 +47,7 @@ On push to `development` and on pull requests:
 1. `npm ci --ignore-scripts`
 2. Build `@khhub/shared`
 3. `npm run test:coverage`
-4. SonarQube scan (`SONARCLOUD_TOKEN`)
+4. SonarQube Cloud secretless analysis (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`)
 
 CI does **not** run lint, typecheck, or production builds. Node version in CI is 24; `.nvmrc` is 20.
 
