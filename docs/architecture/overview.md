@@ -1,0 +1,92 @@
+# Architecture overview
+
+## System context
+
+KH Hub is a two-origin web system on Cloudflare, plus a shared TypeScript package.
+
+```
+                 +----------------------+
+                 |  Browser             |
+                 |  khhub.app :5173     |
+                 +----------+-----------+
+                            | HTML/SSR + credentialed fetch
+                            v
+                 +----------------------+
+                 |  @khhub/web          |
+                 |  TanStack Start      |
+                 +----------+-----------+
+                            | JSON + cookies
+                            v
+                 +----------------------+
+                 |  @khhub/api          |
+                 |  Hono Worker         |
+                 +--+--------+-------+--+
+                    |        |       |
+                    v        v       v
+                   D1       KV      R2
+                    |
+                    +---- Better Auth tables
+                    +---- tenants / connections / memberships
+
+External: Resend, Mailgun, or Unosend for transactional email.
+Contracts: @khhub/shared
+```
+
+The web app is the only first-party client. There is no mobile app and no public third-party API program.
+
+## Repository layout
+
+```
+apps/api/src/
+  index.ts                      Worker entry, CORS, route mount
+  shared/                       Env types, Drizzle schema, HTTP middleware
+  features/
+    auth/                       Better Auth wiring
+    users/                      User admin + memberships
+    tenants/                    Tenant CRUD + connection metadata
+    storage/                    R2 files and avatars
+    email/                      Provider adapters and templates
+    cache/                      KV manager and purge routes
+
+apps/web/src/
+  client.tsx / ssr.tsx / router.tsx
+  features/                     public, auth, app, users, tenants, settings
+  shared/                       UI kit, i18n, API/auth clients, query hooks
+
+packages/shared/src/            Zod schemas and shared types
+```
+
+Feature folders on the API are the unit of backend design. Feature folders on the web are mostly **presentation** (routes, pages, layouts). Data hooks live in `apps/web/src/shared/infrastructure/lib/queries/`.
+
+## Design style
+
+The API is a partial clean architecture:
+
+- Presentation: Hono routers
+- Application: use-case classes
+- Domain: repository interfaces (users, tenants)
+- Infrastructure: Drizzle, KV, R2, email adapters
+
+Auth, storage, and cache skip some of those layers. The web app is feature-sliced at the route level and otherwise a conventional React SSR app.
+
+## Cross-cutting decisions
+
+| Decision | Current choice |
+| --- | --- |
+| API prefix | None; subdomain `api.*` |
+| Browser auth | Cookie session via Better Auth, not JWT |
+| Validation | Zod on API JSON bodies and web forms |
+| Caching | KV cache-aside for user/tenant reads |
+| Files | R2 keys namespaced by tenant or user |
+| i18n | Client i18next, default Spanish |
+| Multi-tenancy | Central D1 + membership table; tenant DBs are metadata only |
+
+## Related docs
+
+- [backend.md](./backend.md)
+- [frontend.md](./frontend.md)
+- [data-model.md](./data-model.md)
+- [auth.md](./auth.md)
+- [multi-tenancy.md](./multi-tenancy.md)
+- [api.md](./api.md)
+- [security.md](./security.md)

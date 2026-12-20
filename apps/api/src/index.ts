@@ -1,12 +1,12 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
-import type { Env, Variables } from './shared/domain/types';
-import authRoutes from './features/auth/infrastructure/http/router';
-import tenantsRoutes from './features/tenants/infrastructure/http/router';
-import usersRoutes from './features/users/infrastructure/http/router';
-import storageRoutes from './features/storage/infrastructure/http/router';
-import cacheRoutes from './features/cache/infrastructure/http/router';
+import type { Env, Variables } from '@shared/domain/types';
+import authRoutes from '@auth/presentation/router';
+import tenantsRoutes from '@tenants/presentation/router';
+import usersRoutes from '@users/presentation/router';
+import storageRoutes from '@storage/presentation/router';
+import cacheRoutes from '@cache/presentation/router';
 
 const app = new Hono<{ Bindings: Env; Variables: Variables }>();
 

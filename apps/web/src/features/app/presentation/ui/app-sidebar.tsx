@@ -1,7 +1,7 @@
-import { UserInfo } from "./user-info";
-import { AppNavigation } from "./app-navigation";
-import { useAppStore } from "@/shared/application/stores/app-store";
-import { SignOut } from "./signout";
+import { UserInfo } from "@app/presentation/ui/user-info";
+import { AppNavigation } from "@app/presentation/ui/app-navigation";
+import { useAppStore } from "@shared/application/stores/app-store";
+import { SignOut } from "@app/presentation/ui/signout";
 
 export function AppSidebar() {
     const { settings } = useAppStore();

@@ -448,8 +448,11 @@ describe('SignInPage', () => {
       error: { message: 'invalid password' }
     });
     render(<route.component />);
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { email: 'test@example.com', password: TEST_PASSWORD } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { email: 'test@example.com', password: TEST_PASSWORD } });
+      });
       await waitFor(() => {
         expect(screen.getByText('Invalid credentials')).toBeDefined();
       });
@@ -459,8 +462,11 @@ describe('SignInPage', () => {
   it('should show generic error when signIn.email throws a generic error', async () => {
     (globalThis as any).__mockSignInEmail__.mockRejectedValue(new Error('Something went wrong'));
     render(<route.component />);
-    if (mockOnSubmit) {
-      await mockOnSubmit({ value: { email: 'test@example.com', password: TEST_PASSWORD } });
+    const onSubmit = mockOnSubmit;
+    if (onSubmit) {
+      await act(async () => {
+        await onSubmit({ value: { email: 'test@example.com', password: TEST_PASSWORD } });
+      });
       await waitFor(() => {
         expect(screen.getByText('An error occurred. Please try again.')).toBeDefined();
       });

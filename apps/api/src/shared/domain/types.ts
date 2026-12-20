@@ -65,4 +65,4 @@ export type {
   NewAccount,
   Verification,
   NewVerification,
-} from '../infrastructure/db/schema';
+} from '@shared/infrastructure/db/schema';

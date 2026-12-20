@@ -1,4 +1,4 @@
-import { type LanguageCode } from "../i18n";
+import { type LanguageCode } from '@shared/infrastructure/i18n';
 
 
 // Map language codes to country codes for flags

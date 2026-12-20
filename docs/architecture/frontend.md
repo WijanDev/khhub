@@ -1,0 +1,92 @@
+# Frontend architecture
+
+## Rendering model
+
+The web app is TanStack Start with SSR and client hydration.
+
+1. A request hits the Start handler ([`ssr.tsx`](../../apps/web/src/ssr.tsx))
+2. [`getRouter()`](../../apps/web/src/router.tsx) builds a **code-based** route tree
+3. Route loaders may prefetch API data
+4. HTML streams to the browser
+5. [`client.tsx`](../../apps/web/src/client.tsx) hydrates the same tree
+
+File-based routing is explicitly disabled in [`vite.config.ts`](../../apps/web/vite.config.ts).
+
+## Route tree
+
+Assembled in `router.tsx`:
+
+```
+root
+├── _public
+│   ├── /                 home
+│   └── /about
+├── /auth
+│   ├── /auth/signin
+│   ├── /auth/signup
+│   ├── /auth/forgot-password
+│   ├── /auth/reset-password
+│   └── /auth/verify-email
+└── /app                  session required
+    ├── /app/dashboard
+    ├── /app/users/
+    ├── /app/tenants/
+    └── /app/settings/
+```
+
+`appIndexRoute` (redirect `/app` → `/app/dashboard`) is defined in [`app/presentation/routing.tsx`](../../apps/web/src/features/app/presentation/routing.tsx) and tested, but **not added** to the live tree.
+
+Root layout: [`shared/presentation/routing/root.tsx`](../../apps/web/src/shared/presentation/routing/root.tsx). It renders the document, i18n `lang`, and the app header only when the path starts with `/app`.
+
+## Layouts and guards
+
+| Area | Layout | Guard |
+| --- | --- | --- |
+| Public | [`PublicLayout`](../../apps/web/src/features/public/presentation/ui/public-layout.tsx) | None |
+| Auth | [`AuthLayout`](../../apps/web/src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. Loader does **not** forward SSR cookies |
+| App | [`AppLayout`](../../apps/web/src/features/app/presentation/layout.tsx) | Missing session → `/auth/signin`. SSR forwards request headers |
+
+There are no role guards and no tenant-context guards. Any signed-in user sees Users, Tenants, and Settings.
+
+Public pages sit under the root padded `<main>` **and** `PublicLayout`’s own header/main/footer. Auth pages are not children of `_public`, so they have no public chrome.
+
+## Data fetching
+
+TanStack Query is provided in the router `Wrap` and integrated with SSR Query.
+
+| Client | File | Used for |
+| --- | --- | --- |
+| Better Auth | [`auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts) | Session and auth mutations |
+| Hono RPC | [`api-client.ts`](../../apps/web/src/shared/infrastructure/lib/api-client.ts) | Users, tenants; `storageApi` unused |
+| Query hooks | [`queries/users.ts`](../../apps/web/src/shared/infrastructure/lib/queries/users.ts), [`queries/tenants.ts`](../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, mutations |
+
+Users index prefetches in the route loader. Tenants page uses suspense queries **without** a prefetch loader, despite a comment that data is prefetched.
+
+SSR Query fetches and most loaders do not forward cookies. That currently works only because list APIs do not require a session.
+
+## Forms
+
+Auth pages use TanStack Form + Zod. Shared helper: [`form-utils.ts`](../../apps/web/src/shared/infrastructure/lib/form-utils.ts). Field errors are i18n keys. Settings and admin tables do not use this form stack.
+
+## Client state
+
+[`app-store.ts`](../../apps/web/src/shared/application/stores/app-store.ts) (Zustand, persisted as `app-storage`) holds sidebar open state and language. i18next also persists language as `khhub-language`.
+
+## i18n and UI kit
+
+See [../stack/front.md](../stack/front.md). Default language is Spanish. Several admin strings remain English-only (delete confirm, settings “Language”).
+
+## Feature completeness on the client
+
+| Page | Real data | Stub |
+| --- | --- | --- |
+| Home / about | Home calls `/hello` | Marketing copy; about project tree is stale |
+| Auth | Full Better Auth flows | — |
+| Dashboard | Session name | Fake stats and inert actions |
+| Users | List, delete, cache purge | Invite |
+| Tenants | List | Create, detail, connections |
+| Settings | Session profile, language | Save, password, delete account |
+
+## What the frontend assumes about the API
+
+The UI behaves as if `/app` is private and `/users` / `/tenants` are admin tools. The API does not enforce that assumption. Closing that gap is an architecture task, not only a UI task. See [auth.md](./auth.md) and [security.md](./security.md).

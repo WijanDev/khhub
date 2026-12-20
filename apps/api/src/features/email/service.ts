@@ -4,8 +4,8 @@
  */
 
 import type { Env } from '@shared/domain/types';
-import { createEmailService } from './infrastructure/factory';
-import type { EmailService } from './domain/types';
+import { createEmailService } from '@email/infrastructure/factory';
+import type { EmailService } from '@email/domain/types';
 
 /**
  * Create email service from environment configuration

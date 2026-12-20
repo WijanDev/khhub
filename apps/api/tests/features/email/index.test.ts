@@ -6,7 +6,7 @@ import {
   ResendEmailService,
 } from '@email/infrastructure/factory';
 
-vi.mock('../../../src/features/email/infrastructure/adapters/unosend', () => ({
+vi.mock('@email/infrastructure/adapters/unosend', () => ({
   UnosendEmailService: class {
     apiKey: string;
     defaultFrom: string;
@@ -19,7 +19,7 @@ vi.mock('../../../src/features/email/infrastructure/adapters/unosend', () => ({
   },
 }));
 
-vi.mock('../../../src/features/email/infrastructure/adapters/mailgun', () => ({
+vi.mock('@email/infrastructure/adapters/mailgun', () => ({
   MailgunEmailService: class {
     apiKey: string;
     domain: string;
@@ -34,7 +34,7 @@ vi.mock('../../../src/features/email/infrastructure/adapters/mailgun', () => ({
   },
 }));
 
-vi.mock('../../../src/features/email/infrastructure/adapters/resend', () => ({
+vi.mock('@email/infrastructure/adapters/resend', () => ({
   ResendEmailService: class {
     apiKey: string;
     defaultFrom: string;

@@ -75,7 +75,7 @@ vi.mock('flag-icons/css/flag-icons.min.css', () => ({}));
 
 // Import component after mocks are set up
 import { useAppStore } from '@/shared/application/stores/app-store';
-import { LanguageSwitcher } from '../../../../src/shared/infrastructure/ui/language-switcher';
+import { LanguageSwitcher } from '@/shared/infrastructure/ui/language-switcher';
 
 describe('LanguageSwitcher', () => {
   let mockI18nInstance: { language: string; changeLanguage: ReturnType<typeof vi.fn> };

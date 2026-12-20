@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { useSession } from '@/shared/infrastructure/lib/auth-client';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
-import { Button } from '@/shared/infrastructure/ui/button';
-import { Input } from '@/shared/infrastructure/ui/input';
-import { Label } from '@/shared/infrastructure/ui/label';
-import { Separator } from '@/shared/infrastructure/ui/separator';
-import { LanguageSwitcher } from '@/shared/infrastructure/ui/language-switcher';
-import { settingsRoute } from '../routing';
+import { useSession } from '@shared/infrastructure/lib/auth-client';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@shared/infrastructure/ui/card';
+import { Button } from '@shared/infrastructure/ui/button';
+import { Input } from '@shared/infrastructure/ui/input';
+import { Label } from '@shared/infrastructure/ui/label';
+import { Separator } from '@shared/infrastructure/ui/separator';
+import { LanguageSwitcher } from '@shared/infrastructure/ui/language-switcher';
+import { settingsRoute } from '@settings/presentation/routing';
 import { createRoute } from '@tanstack/react-router';
 
 export const settingsIndexRoute = createRoute({

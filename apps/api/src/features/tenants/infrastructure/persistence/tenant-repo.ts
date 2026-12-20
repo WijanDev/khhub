@@ -1,4 +1,4 @@
-import type { TenantConnection } from '../../../../shared/domain/types';
+import type { TenantConnection } from '@shared/domain/types';
 
 interface RawTenantConnection {
   id: string;

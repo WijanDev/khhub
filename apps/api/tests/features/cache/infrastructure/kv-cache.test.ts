@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { CacheManager, createCacheManager, CacheKeys, CacheTTL } from '@cache/infrastructure/kv-cache';
-import { createMockKV } from '../../../test-utils/setup';
+import { createMockKV } from '@tests/test-utils/setup';
 
 describe('CacheManager', () => {
   let cache: CacheManager;

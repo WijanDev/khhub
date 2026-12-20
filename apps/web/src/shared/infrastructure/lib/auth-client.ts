@@ -1,6 +1,6 @@
 import { createAuthClient } from 'better-auth/react';
 import { adminClient } from 'better-auth/client/plugins';
-import { getApiBaseUrl } from './api-client';
+import { getApiBaseUrl } from '@shared/infrastructure/lib/api-client';
 
 // Better Auth by default appends /api/auth to baseURL
 // We're using /auth, so configure basePath

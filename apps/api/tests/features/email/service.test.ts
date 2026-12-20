@@ -7,7 +7,7 @@ const mockEmailService = {
   sendSimpleEmail: vi.fn(),
 };
 
-vi.mock('../../../src/features/email/infrastructure/factory', () => ({
+vi.mock('@email/infrastructure/factory', () => ({
   createEmailService: vi.fn(() => mockEmailService),
 }));
 
@@ -18,7 +18,7 @@ describe('createEmailServiceFromEnv', () => {
 
   describe('resend provider', () => {
     it('should create resend service with API key', async () => {
-      const { createEmailService } = await import('../../../src/features/email/infrastructure/factory');
+      const { createEmailService } = await import('@email/infrastructure/factory');
       const env: Env = {
         EMAIL_PROVIDER: 'resend',
         RESEND_API_KEY: 'test-resend-key',
@@ -36,7 +36,7 @@ describe('createEmailServiceFromEnv', () => {
     });
 
     it('should default to resend when EMAIL_PROVIDER is not set', async () => {
-      const { createEmailService } = await import('../../../src/features/email/infrastructure/factory');
+      const { createEmailService } = await import('@email/infrastructure/factory');
       const env: Env = {
         RESEND_API_KEY: 'test-resend-key',
         DB: {} as D1Database,
@@ -68,7 +68,7 @@ describe('createEmailServiceFromEnv', () => {
 
   describe('mailgun provider', () => {
     it('should create mailgun service with API key and domain', async () => {
-      const { createEmailService } = await import('../../../src/features/email/infrastructure/factory');
+      const { createEmailService } = await import('@email/infrastructure/factory');
       const env: Env = {
         EMAIL_PROVIDER: 'mailgun',
         MAILGUN_API_KEY: 'test-mailgun-key',
@@ -131,7 +131,7 @@ describe('createEmailServiceFromEnv', () => {
 
   describe('unosend provider', () => {
     it('should create unosend service with API key', async () => {
-      const { createEmailService } = await import('../../../src/features/email/infrastructure/factory');
+      const { createEmailService } = await import('@email/infrastructure/factory');
       const env: Env = {
         EMAIL_PROVIDER: 'unosend',
         UNOSEND_API_KEY: 'test-unosend-key',

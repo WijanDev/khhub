@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { createDb, Database } from '@shared/infrastructure/db/index';
-import { createMockD1 } from '../../../test-utils/setup';
+import { createMockD1 } from '@tests/test-utils/setup';
 import * as schema from '@shared/infrastructure/db/schema';
 
 describe('Database', () => {
@@ -49,7 +49,7 @@ describe('Database', () => {
 
   describe('Schema re-exports', () => {
     it('should re-export schema tables', async () => {
-      const dbModule = await import('../../../../src/shared/infrastructure/db/index');
+      const dbModule = await import('@shared/infrastructure/db/index');
 
       expect(dbModule).toHaveProperty('tenants');
       expect(dbModule).toHaveProperty('users');
@@ -61,7 +61,7 @@ describe('Database', () => {
     });
 
     it('should re-export schema relations', async () => {
-      const dbModule = await import('../../../../src/shared/infrastructure/db/index');
+      const dbModule = await import('@shared/infrastructure/db/index');
 
       expect(dbModule).toHaveProperty('tenantsRelations');
       expect(dbModule).toHaveProperty('usersRelations');

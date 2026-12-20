@@ -2,9 +2,9 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import es from './locales/es.json';
-import en from './locales/en.json';
-import ca from './locales/ca.json';
+import es from '@shared/infrastructure/i18n/locales/es.json';
+import en from '@shared/infrastructure/i18n/locales/en.json';
+import ca from '@shared/infrastructure/i18n/locales/ca.json';
 
 export const languages = [
   { code: 'es', name: 'Español' },
@@ -22,7 +22,7 @@ const resources = {
   ca: { translation: ca },
 };
 
-i18n
+void i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({

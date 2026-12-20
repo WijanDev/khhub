@@ -3,15 +3,15 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm } from '@tanstack/react-form';
 import { z } from 'zod';
-import { signUp } from '@/shared/infrastructure/lib/auth-client';
+import { signUp } from '@shared/infrastructure/lib/auth-client';
 import { SignUpSchema } from '@khhub/shared';
-import { zodFieldValidator, zodValidator } from '@/shared/infrastructure/lib/form-utils';
-import { EmailVerificationCard } from '@/shared/infrastructure/ui/email-verification-card';
-import { AuthFormSubmit } from '@/features/auth/presentation/ui/auth-form-submit';
-import { BaseAuthForm } from '@/features/auth/presentation/ui/base-auth-form';
-import { BaseAuthField } from '@/features/auth/presentation/ui/base-auth-field';
-import { ConfirmPasswordField } from '@/features/auth/presentation/ui/confirm-password-field';
-import { authRoute } from '../routing';
+import { zodFieldValidator, zodValidator } from '@shared/infrastructure/lib/form-utils';
+import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
+import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';
+import { BaseAuthForm } from '@auth/presentation/ui/base-auth-form';
+import { BaseAuthField } from '@auth/presentation/ui/base-auth-field';
+import { ConfirmPasswordField } from '@auth/presentation/ui/confirm-password-field';
+import { authRoute } from '@auth/presentation/routing';
 
 export const signUpRoute = createRoute({
     getParentRoute: () => authRoute,

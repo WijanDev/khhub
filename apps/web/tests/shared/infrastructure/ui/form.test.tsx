@@ -10,7 +10,7 @@ import {
   FormDescription,
   FormMessage,
   useFormField,
-} from '../../../../src/shared/infrastructure/ui/form';
+} from '@/shared/infrastructure/ui/form';
 
 // Mock TanStack Form field API
 const createMockField = (overrides: Partial<any> = {}) => ({
@@ -25,7 +25,7 @@ const createMockField = (overrides: Partial<any> = {}) => ({
     ...overrides.state,
   },
   ...overrides,
-});
+} as any);
 
 describe('Form', () => {
   it('should render a form element', () => {
@@ -34,7 +34,7 @@ describe('Form', () => {
         <div>Form content</div>
       </Form>
     );
-    
+
     const form = screen.getByText('Form content').closest('form');
     expect(form).toBeDefined();
     expect(form?.tagName).toBe('FORM');
@@ -42,14 +42,14 @@ describe('Form', () => {
 
   it('should accept custom className', () => {
     render(<Form className="custom-form">Content</Form>);
-    
+
     const form = screen.getByText('Content').closest('form');
     expect(form?.className).toContain('custom-form');
   });
 
   it('should forward additional props', () => {
     render(<Form id="test-form" action="/submit">Content</Form>);
-    
+
     const form = screen.getByText('Content').closest('form');
     expect(form?.getAttribute('id')).toBe('test-form');
     expect(form?.getAttribute('action')).toBe('/submit');
@@ -58,16 +58,16 @@ describe('Form', () => {
   it('should handle form submission', async () => {
     const handleSubmit = vi.fn((e) => e.preventDefault());
     const user = userEvent.setup();
-    
+
     render(
       <Form onSubmit={handleSubmit}>
         <button type="submit">Submit</button>
       </Form>
     );
-    
+
     const submitButton = screen.getByRole('button', { name: /submit/i });
     await user.click(submitButton);
-    
+
     expect(handleSubmit).toHaveBeenCalledTimes(1);
   });
 });
@@ -79,7 +79,7 @@ describe('FormItem', () => {
         <div>Item content</div>
       </FormItem>
     );
-    
+
     const item = container.firstChild as HTMLElement;
     expect(item).toBeDefined();
     expect(item.tagName).toBe('DIV');
@@ -87,14 +87,14 @@ describe('FormItem', () => {
 
   it('should accept custom className', () => {
     const { container } = render(<FormItem className="custom-item">Content</FormItem>);
-    
+
     const item = container.firstChild as HTMLElement;
     expect(item.className).toContain('custom-item');
   });
 
   it('should forward additional props', () => {
     const { container } = render(<FormItem id="item-id">Content</FormItem>);
-    
+
     const item = container.firstChild as HTMLElement;
     expect(item.getAttribute('id')).toBe('item-id');
   });
@@ -103,18 +103,18 @@ describe('FormItem', () => {
 describe('FormField', () => {
   it('should provide form field context', () => {
     const mockField = createMockField();
-    
+
     const TestComponent = () => {
       const field = useFormField();
       return <div data-testid="field-info">{field.name}</div>;
     };
-    
+
     render(
       <FormField field={mockField}>
         <TestComponent />
       </FormField>
     );
-    
+
     expect(screen.getByTestId('field-info').textContent).toBe('testField');
   });
 
@@ -127,18 +127,18 @@ describe('FormField', () => {
         },
       },
     });
-    
+
     const TestComponent = () => {
       const field = useFormField();
       return <div data-testid="field-error">{field.error}</div>;
     };
-    
+
     render(
       <FormField field={mockField}>
         <TestComponent />
       </FormField>
     );
-    
+
     expect(screen.getByTestId('field-error').textContent).toBe('Field is required');
   });
 
@@ -151,18 +151,18 @@ describe('FormField', () => {
         },
       },
     });
-    
+
     const TestComponent = () => {
       const field = useFormField();
       return <div data-testid="field-error">{field.error || 'no error'}</div>;
     };
-    
+
     render(
       <FormField field={mockField}>
         <TestComponent />
       </FormField>
     );
-    
+
     expect(screen.getByTestId('field-error').textContent).toBe('no error');
   });
 
@@ -175,18 +175,18 @@ describe('FormField', () => {
         },
       },
     });
-    
+
     const TestComponent = () => {
       const field = useFormField();
       return <div data-testid="field-error">{field.error}</div>;
     };
-    
+
     render(
       <FormField field={mockField}>
         <TestComponent />
       </FormField>
     );
-    
+
     expect(screen.getByTestId('field-error').textContent).toBe('Custom error message');
   });
 
@@ -199,30 +199,30 @@ describe('FormField', () => {
         },
       },
     });
-    
+
     const TestComponent = () => {
       const field = useFormField();
       return <div data-testid="field-error">{field.error}</div>;
     };
-    
+
     render(
       <FormField field={mockField}>
         <TestComponent />
       </FormField>
     );
-    
+
     expect(screen.getByTestId('field-error').textContent).toBe('123');
   });
 
   it('should accept custom className', () => {
     const mockField = createMockField();
-    
+
     render(
       <FormField field={mockField} className="custom-field">
         <div>Content</div>
       </FormField>
     );
-    
+
     const wrapper = screen.getByText('Content').parentElement;
     expect(wrapper?.className).toContain('custom-field');
   });
@@ -231,24 +231,24 @@ describe('FormField', () => {
 describe('FormLabel', () => {
   it('should throw error when used outside FormField', () => {
     // Suppress console.error for this test
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
+
     expect(() => {
       render(<FormLabel>Label</FormLabel>);
     }).toThrow('useFormField must be used within a FormField');
-    
+
     consoleSpy.mockRestore();
   });
 
   it('should render label with field name as htmlFor', () => {
     const mockField = createMockField({ name: 'email' });
-    
+
     render(
       <FormField field={mockField}>
         <FormLabel>Email</FormLabel>
       </FormField>
     );
-    
+
     const label = screen.getByText('Email');
     expect(label.tagName).toBe('LABEL');
     expect(label.getAttribute('for')).toBe('email');
@@ -256,13 +256,13 @@ describe('FormLabel', () => {
 
   it('should use custom htmlFor when provided', () => {
     const mockField = createMockField({ name: 'email' });
-    
+
     render(
       <FormField field={mockField}>
         <FormLabel htmlFor="custom-id">Email</FormLabel>
       </FormField>
     );
-    
+
     const label = screen.getByText('Email');
     expect(label.getAttribute('for')).toBe('custom-id');
   });
@@ -276,26 +276,26 @@ describe('FormLabel', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormLabel>Email</FormLabel>
       </FormField>
     );
-    
+
     const label = screen.getByText('Email');
     expect(label.className).toContain('text-destructive');
   });
 
   it('should accept custom className', () => {
     const mockField = createMockField();
-    
+
     render(
       <FormField field={mockField}>
         <FormLabel className="custom-label">Label</FormLabel>
       </FormField>
     );
-    
+
     const label = screen.getByText('Label');
     expect(label.className).toContain('custom-label');
   });
@@ -303,8 +303,8 @@ describe('FormLabel', () => {
 
 describe('FormControl', () => {
   it('should throw error when used outside FormField', () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
+
     expect(() => {
       render(
         <FormControl>
@@ -312,7 +312,7 @@ describe('FormControl', () => {
         </FormControl>
       );
     }).toThrow('useFormField must be used within a FormField');
-    
+
     consoleSpy.mockRestore();
   });
 
@@ -325,7 +325,7 @@ describe('FormControl', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormControl>
@@ -333,7 +333,7 @@ describe('FormControl', () => {
         </FormControl>
       </FormField>
     );
-    
+
     const input = screen.getByTestId('test-input');
     expect(input.getAttribute('aria-invalid')).toBe('true');
   });
@@ -347,7 +347,7 @@ describe('FormControl', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormControl>
@@ -355,14 +355,14 @@ describe('FormControl', () => {
         </FormControl>
       </FormField>
     );
-    
+
     const input = screen.getByTestId('test-input');
     expect(input.getAttribute('aria-invalid')).toBe('false');
   });
 
   it('should wrap multiple children', () => {
     const mockField = createMockField();
-    
+
     render(
       <FormField field={mockField}>
         <FormControl>
@@ -371,14 +371,14 @@ describe('FormControl', () => {
         </FormControl>
       </FormField>
     );
-    
+
     expect(screen.getByTestId('input1')).toBeDefined();
     expect(screen.getByTestId('input2')).toBeDefined();
   });
 
   it('should handle non-React element children', () => {
     const mockField = createMockField();
-    
+
     render(
       <FormField field={mockField}>
         <FormControl>
@@ -387,7 +387,7 @@ describe('FormControl', () => {
         </FormControl>
       </FormField>
     );
-    
+
     expect(screen.getByTestId('input')).toBeDefined();
   });
 });
@@ -395,7 +395,7 @@ describe('FormControl', () => {
 describe('FormDescription', () => {
   it('should render description text', () => {
     render(<FormDescription>This is a description</FormDescription>);
-    
+
     const description = screen.getByText('This is a description');
     expect(description).toBeDefined();
     expect(description.tagName).toBe('P');
@@ -403,14 +403,14 @@ describe('FormDescription', () => {
 
   it('should accept custom className', () => {
     render(<FormDescription className="custom-desc">Description</FormDescription>);
-    
+
     const description = screen.getByText('Description');
     expect(description.className).toContain('custom-desc');
   });
 
   it('should forward additional props', () => {
     render(<FormDescription id="desc-id">Description</FormDescription>);
-    
+
     const description = screen.getByText('Description');
     expect(description.getAttribute('id')).toBe('desc-id');
   });
@@ -418,12 +418,12 @@ describe('FormDescription', () => {
 
 describe('FormMessage', () => {
   it('should throw error when used outside FormField', () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
+
     expect(() => {
       render(<FormMessage />);
     }).toThrow('useFormField must be used within a FormField');
-    
+
     consoleSpy.mockRestore();
   });
 
@@ -436,13 +436,13 @@ describe('FormMessage', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormMessage />
       </FormField>
     );
-    
+
     const message = screen.getByText('Field is required');
     expect(message).toBeDefined();
     expect(message.tagName).toBe('P');
@@ -457,13 +457,13 @@ describe('FormMessage', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormMessage>Custom error message</FormMessage>
       </FormField>
     );
-    
+
     const message = screen.getByText('Custom error message');
     expect(message).toBeDefined();
     // Should not show the context error when children are provided
@@ -479,13 +479,13 @@ describe('FormMessage', () => {
         },
       },
     });
-    
+
     const { container } = render(
       <FormField field={mockField}>
         <FormMessage />
       </FormField>
     );
-    
+
     // FormMessage should return null, so no paragraph should be rendered
     const messages = container.querySelectorAll('p');
     expect(Array.from(messages).filter(p => p.textContent === '')).toHaveLength(0);
@@ -500,13 +500,13 @@ describe('FormMessage', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormMessage className="custom-message" />
       </FormField>
     );
-    
+
     const message = screen.getByText('Error');
     expect(message.className).toContain('custom-message');
   });
@@ -520,13 +520,13 @@ describe('FormMessage', () => {
         },
       },
     });
-    
+
     render(
       <FormField field={mockField}>
         <FormMessage id="message-id" />
       </FormField>
     );
-    
+
     const message = screen.getByText('Error');
     expect(message.getAttribute('id')).toBe('message-id');
   });
@@ -534,17 +534,17 @@ describe('FormMessage', () => {
 
 describe('useFormField hook', () => {
   it('should throw error when used outside FormField', () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
+
     const TestComponent = () => {
       useFormField();
       return null;
     };
-    
+
     expect(() => {
       render(<TestComponent />);
     }).toThrow('useFormField must be used within a FormField');
-    
+
     consoleSpy.mockRestore();
   });
 });
@@ -552,7 +552,7 @@ describe('useFormField hook', () => {
 describe('Form composition', () => {
   it('should render complete form structure', () => {
     const mockField = createMockField({ name: 'email' });
-    
+
     render(
       <Form>
         <FormItem>
@@ -567,7 +567,7 @@ describe('Form composition', () => {
         </FormItem>
       </Form>
     );
-    
+
     expect(screen.getByText('Email')).toBeDefined();
     expect(screen.getByText('Enter your email address')).toBeDefined();
     expect(screen.getByTestId('email-input')).toBeDefined();
@@ -583,7 +583,7 @@ describe('Form composition', () => {
         },
       },
     });
-    
+
     render(
       <Form>
         <FormItem>
@@ -597,7 +597,7 @@ describe('Form composition', () => {
         </FormItem>
       </Form>
     );
-    
+
     expect(screen.getByText('Email is required')).toBeDefined();
     expect(screen.getByTestId('email-input').getAttribute('aria-invalid')).toBe('true');
     expect(screen.getByText('Email').className).toContain('text-destructive');

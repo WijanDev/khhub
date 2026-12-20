@@ -19,7 +19,7 @@ const mockRouter = {
   update: vi.fn(),
 } as any;
 
-vi.mock('../../src/router', () => ({
+vi.mock('@/router', () => ({
   getRouter: vi.fn(() => mockRouter),
 }));
 
@@ -31,7 +31,7 @@ describe('client.tsx', () => {
 
   it('should call hydrateRoot with document as the first argument', async () => {
     // Import the module to trigger side effects
-    await import('../../src/client');
+    await import('@/client');
 
     // Verify hydrateRoot was called
     expect(mockHydrateRoot).toHaveBeenCalledTimes(1);
@@ -42,7 +42,7 @@ describe('client.tsx', () => {
   });
 
   it('should call hydrateRoot with StartClient component as the second argument', async () => {
-    await import('../../src/client');
+    await import('@/client');
 
     // Verify StartClient was used in the hydrateRoot call
     const callArgs = mockHydrateRoot.mock.calls[0];
@@ -54,7 +54,7 @@ describe('client.tsx', () => {
   });
 
   it('should pass StartClient component without props', async () => {
-    await import('../../src/client');
+    await import('@/client');
 
     const callArgs = mockHydrateRoot.mock.calls[0];
     const reactElement = callArgs[1] as React.ReactElement;
@@ -72,7 +72,7 @@ describe('client.tsx', () => {
     mockHydrateRoot.mockClear();
 
     // Import the module
-    await import('../../src/client');
+    await import('@/client');
 
     // Verify it was called exactly once
     expect(mockHydrateRoot).toHaveBeenCalledTimes(1);

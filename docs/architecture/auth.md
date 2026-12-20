@@ -1,0 +1,78 @@
+# Authentication and authorization architecture
+
+## Intended model
+
+- Browser users authenticate with email and password
+- The API issues a Better Auth session cookie
+- Email must be verified before password sign-in succeeds
+- Global role is `user` or `admin` (Better Auth admin plugin)
+- Tenant role is `owner` / `admin` / `member` / `viewer` on `user_tenants`
+- The web app hides `/app` from anonymous visitors
+
+## Actual request path
+
+```
+Web sign-in form
+  → authClient.signIn.email
+  → POST {API}/auth/sign-in/email
+  → Better Auth checks account password + emailVerified
+  → Set-Cookie session
+  → later requests send the cookie (credentials: include)
+```
+
+Password reset and verification emails contain links back to the web app (`WEB_APP_URL` + token query).
+
+## Web guards
+
+| Guard | File | Behavior |
+| --- | --- | --- |
+| App | [`app/presentation/layout.tsx`](../../apps/web/src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
+| Auth pages | [`auth/presentation/layout.tsx`](../../apps/web/src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard |
+
+These guards are **UI-only**. They do not protect the JSON API.
+
+## API guards (implemented, unused)
+
+[`apps/api/src/shared/infrastructure/http/middleware/auth.ts`](../../apps/api/src/shared/infrastructure/http/middleware/auth.ts):
+
+| Middleware | Behavior |
+| --- | --- |
+| `authMiddleware` | Attach session if present; always continue |
+| `requireAuth` | 401 if no session |
+| `requireAdmin` | 401 if no session; 403 if role is not `admin` |
+
+None of the users, tenants, storage, or cache routers call these middlewares. A grep of `apps/api/src` finds them only in `auth.ts`.
+
+Banned users are not checked. Tenant membership is not checked. `X-Tenant-ID` is unused.
+
+## Origins and cookies
+
+API CORS ([`index.ts`](../../apps/api/src/index.ts)) allows credentials from local Vite ports, Pages, and `khhub.app` / `www.khhub.app`.
+
+Better Auth `trustedOrigins` ([`better-auth.ts`](../../apps/api/src/features/auth/infrastructure/better-auth.ts)) lists local ports and Pages only. Production apex domains can pass CORS and still fail Better Auth origin checks.
+
+`AUTH_SECRET` is optional in types and code; a development fallback string is used when it is missing.
+
+## Account lifecycle
+
+| Step | Implementation |
+| --- | --- |
+| Register | Public `/auth/signup` |
+| Verify email | Token link → `/auth/verify-email` |
+| Sign in | Blocked until verified |
+| Reset password | Email link → `/auth/reset-password?token=` |
+| Bootstrap admin | No remaining seed; signup creates `role: user` |
+| Ban / impersonate | Schema and admin plugin exist; no UI and no route protection |
+
+## Authorization matrix (today)
+
+| Action | Web | API |
+| --- | --- | --- |
+| Open `/app` | Session required | n/a |
+| List/update/delete users | Any signed-in UI user | Anyone, including anonymous |
+| Promote `role` to `admin` or ban | No UI | `PUT /users/:id` with no auth |
+| Tenant CRUD and connection strings | List UI for signed-in users | Anyone |
+| Storage read/write | No UI | Anyone with a key or tenant id |
+| Cache purge | Users page button | Anyone |
+
+Closing this matrix is the highest-priority architecture fix. See [security.md](./security.md).

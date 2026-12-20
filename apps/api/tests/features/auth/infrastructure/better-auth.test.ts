@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createAuth, getAuth, type Auth } from '@auth/infrastructure/better-auth';
-import { createMockD1, createMockEnv } from '../../../test-utils/setup';
+import { createMockD1, createMockEnv } from '@tests/test-utils/setup';
 import type { EmailService } from '@email/domain/types';
 import { EmailTemplates } from '@email/application/templates';
 
@@ -33,13 +33,13 @@ vi.mock('better-auth/plugins', () => ({
   admin: vi.fn(() => ({ name: 'admin' })),
 }));
 
-vi.mock('../../../../src/features/email/service', () => ({
+vi.mock('@email/service', () => ({
   createEmailServiceFromEnv: vi.fn(() => ({
     sendEmail: vi.fn(),
   })),
 }));
 
-vi.mock('../../../../src/features/email/infrastructure/factory', () => ({
+vi.mock('@email/infrastructure/factory', () => ({
   EmailTemplates: {
     passwordReset: vi.fn((name, url) => `Password reset for ${name}: ${url}`),
     emailVerification: vi.fn((name, url) => `Verify email for ${name}: ${url}`),

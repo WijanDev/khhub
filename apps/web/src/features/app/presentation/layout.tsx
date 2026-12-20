@@ -6,7 +6,7 @@ import {
     Menu,
     X,
 } from 'lucide-react';
-import { AppSidebar } from './ui/app-sidebar';
+import { AppSidebar } from '@app/presentation/ui/app-sidebar';
 
 export const appLoader = async () => {
     let headers: HeadersInit | undefined;

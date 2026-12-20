@@ -1,31 +1,31 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { testClient } from 'hono/testing';
-import app from '../src/index';
-import { createMockEnv, createMockKV } from './test-utils/setup';
-import type { Env } from '../src/shared/domain/types';
+import app from '@/index';
+import { createMockEnv, createMockKV } from '@tests/test-utils/setup';
+import type { Env } from '@/shared/domain/types';
 
-vi.mock('../src/features/auth/infrastructure/http/router', () => {
+vi.mock('@auth/presentation/router', () => {
   const { Hono } = require('hono');
   return {
     default: new Hono().get('/test', (c: any) => c.json({ message: 'auth route' })),
   };
 });
 
-vi.mock('../src/features/tenants/infrastructure/http/router', () => {
+vi.mock('@tenants/presentation/router', () => {
   const { Hono } = require('hono');
   return {
     default: new Hono().get('/test', (c: any) => c.json({ message: 'tenants route' })),
   };
 });
 
-vi.mock('../src/features/users/infrastructure/http/router', () => {
+vi.mock('@users/presentation/router', () => {
   const { Hono } = require('hono');
   return {
     default: new Hono().get('/test', (c: any) => c.json({ message: 'users route' })),
   };
 });
 
-vi.mock('../src/features/storage/infrastructure/http/router', () => {
+vi.mock('@storage/presentation/router', () => {
   const { Hono } = require('hono');
   return {
     default: new Hono().get('/test', (c: any) => c.json({ message: 'storage route' })),
@@ -262,7 +262,7 @@ describe('API Index', () => {
 
   describe('API Exports', () => {
     it('should export app and apiRoutes', async () => {
-      const module = await import('../src/index');
+      const module = await import('@/index');
       expect(module).toHaveProperty('apiRoutes');
       expect(module).toHaveProperty('app');
       expect(module.apiRoutes).toBeDefined();

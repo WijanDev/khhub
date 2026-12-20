@@ -3,7 +3,7 @@
  */
 
 import type { SendEmailOptions, SendEmailResult } from '@email/domain/types';
-import { AbstractEmailService } from './base';
+import { AbstractEmailService } from '@email/infrastructure/adapters/base';
 
 interface UnosendErrorResponse {
   error?: {

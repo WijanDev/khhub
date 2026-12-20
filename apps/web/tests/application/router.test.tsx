@@ -100,7 +100,7 @@ describe('getRouter', () => {
   });
 
   it('should create router with routeTree', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -115,7 +115,7 @@ describe('getRouter', () => {
     };
     mockGetContext.mockReturnValue(mockContext);
 
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -124,7 +124,7 @@ describe('getRouter', () => {
   });
 
   it('should create router with defaultPreload set to "intent"', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -133,7 +133,7 @@ describe('getRouter', () => {
   });
 
   it('should create router with Wrap component', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -143,7 +143,7 @@ describe('getRouter', () => {
   });
 
   it('should Wrap component be a function', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -154,7 +154,7 @@ describe('getRouter', () => {
   });
 
   it('should Wrap component return React element with Provider', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     const mockContext = {
       queryClient: mockQueryClient,
@@ -179,7 +179,7 @@ describe('getRouter', () => {
   });
 
   it('should Wrap component return React element', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     const mockContext = {
       queryClient: mockQueryClient,
@@ -198,7 +198,7 @@ describe('getRouter', () => {
   });
 
   it('should setup SSR query integration', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     getRouter();
 
@@ -210,7 +210,7 @@ describe('getRouter', () => {
   });
 
   it('should return router instance', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     const router = getRouter();
 
@@ -218,7 +218,7 @@ describe('getRouter', () => {
   });
 
   it('should call getContext before creating router', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     // Clear any previous calls
     mockGetContext.mockClear();
@@ -234,7 +234,7 @@ describe('getRouter', () => {
   });
 
   it('should call setupRouterSsrQueryIntegration after creating router', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     // Clear any previous calls
     mockCreateRouter.mockClear();
@@ -250,7 +250,7 @@ describe('getRouter', () => {
   });
 
   it('should create a new router instance on each call', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     mockCreateRouter.mockClear();
 
@@ -261,7 +261,7 @@ describe('getRouter', () => {
   });
 
   it('should use the same queryClient from context for SSR integration', async () => {
-    const { getRouter } = await import('../../src/router');
+    const { getRouter } = await import('@/router');
 
     const mockContext = {
       queryClient: mockQueryClient,

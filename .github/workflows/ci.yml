@@ -10,6 +10,9 @@ jobs:
   test:
     name: Run Tests & Coverage
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
 
     steps:
       - name: Checkout code
@@ -32,7 +35,8 @@ jobs:
       - name: Run tests with coverage
         run: npm run test:coverage
 
+      - name: Authenticate to SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@v1
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v7
-        env:
-          SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}
