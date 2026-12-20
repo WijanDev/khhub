@@ -1,0 +1,83 @@
+src/server files:
+src/server/auth/better-auth.ts
+src/server/cache/application/use-cases/purge-all-cache.use-case.ts
+src/server/cache/application/use-cases/purge-cache-by-type.use-case.ts
+src/server/cache/cache-use-cases.ts
+src/server/cache/infrastructure/kv-cache.ts
+src/server/db/index.ts
+src/server/db/schema.ts
+src/server/email/application/templates.ts
+src/server/email/domain/types.ts
+src/server/email/infrastructure/adapters/base.ts
+src/server/email/infrastructure/adapters/mailgun.ts
+src/server/email/infrastructure/adapters/resend.ts
+src/server/email/infrastructure/adapters/unosend.ts
+src/server/email/infrastructure/factory.ts
+src/server/email/service.ts
+src/server/env.ts
+src/server/storage/application/use-cases/delete-avatar.use-case.ts
+src/server/storage/application/use-cases/delete-file.use-case.ts
+src/server/storage/application/use-cases/download-file.use-case.ts
+src/server/storage/application/use-cases/get-avatar.use-case.ts
+src/server/storage/application/use-cases/get-file-info.use-case.ts
+src/server/storage/application/use-cases/list-tenant-files.use-case.ts
+src/server/storage/application/use-cases/upload-avatar.use-case.ts
+src/server/storage/application/use-cases/upload-tenant-file.use-case.ts
+src/server/storage/infrastructure/r2-storage.ts
+src/server/storage/storage-use-cases.ts
+src/server/tenants/application/use-cases/create-connection.use-case.ts
+src/server/tenants/application/use-cases/create-tenant.use-case.ts
+src/server/tenants/application/use-cases/delete-connection.use-case.ts
+src/server/tenants/application/use-cases/delete-tenant.use-case.ts
+src/server/tenants/application/use-cases/get-all-tenants.use-case.ts
+src/server/tenants/application/use-cases/get-tenant-by-id.use-case.ts
+src/server/tenants/application/use-cases/get-tenant-connections.use-case.ts
+src/server/tenants/application/use-cases/update-connection.use-case.ts
+src/server/tenants/application/use-cases/update-tenant.use-case.ts
+src/server/tenants/domain/repositories/tenant.repository.ts
+src/server/tenants/infrastructure/persistence/tenant.repository.ts
+src/server/tenants/infrastructure/persistence/tenant-repo.ts
+src/server/tenants/tenants-use-cases.ts
+src/server/users/application/use-cases/add-user-to-tenant.use-case.ts
+src/server/users/application/use-cases/delete-user.use-case.ts
+src/server/users/application/use-cases/get-all-users.use-case.ts
+src/server/users/application/use-cases/get-user-by-id.use-case.ts
+src/server/users/application/use-cases/purge-users-cache.use-case.ts
+src/server/users/application/use-cases/remove-user-from-tenant.use-case.ts
+src/server/users/application/use-cases/update-user-role.use-case.ts
+src/server/users/application/use-cases/update-user.use-case.ts
+src/server/users/domain/repositories/user.repository.ts
+src/server/users/infrastructure/persistence/user.repository.ts
+src/server/users/users-use-cases.ts
+
+Factory signatures:
+src/server/users/users-use-cases.ts:15:export const getUsersUseCases = (env: Env) => {
+src/server/tenants/tenants-use-cases.ts:15:export const getTenantsUseCases = (env: Env) => {
+src/server/storage/storage-use-cases.ts:11:export const getStorageUseCases = (env: Env) => {
+src/server/cache/cache-use-cases.ts:6:export const getCacheUseCases = (env: Env) => {
+
+Hono imports under src/server:
+none
+
+API factory wrappers:
+import type { Context } from 'hono';
+import { getUsersUseCases } from '../../../../../../../src/server/users/users-use-cases';
+
+export const getUseCases = (c: Context) => getUsersUseCases(c.env);
+
+import { getTenantsUseCases } from '../../../../../../../src/server/tenants/tenants-use-cases';
+
+export const getUseCases = (c: { env: Parameters<typeof getTenantsUseCases>[0] }) => getTenantsUseCases(c.env);
+
+import type { Context } from 'hono';
+import { getStorageUseCases } from '../../../../../../../src/server/storage/storage-use-cases';
+
+export const getUseCases = (c: Context) => getStorageUseCases(c.env);
+
+Cache router factory call:
+3:import { getCacheUseCases } from '../../../../../../src/server/cache/cache-use-cases';
+11:            const useCases = getCacheUseCases(c.env);
+31:            const useCases = getCacheUseCases(c.env);
+
+Root package hono dependency:
+none

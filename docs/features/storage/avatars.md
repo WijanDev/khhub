@@ -12,8 +12,8 @@ Store a user’s profile image in R2 and serve it back.
 | Layer | Path |
 | --- | --- |
 | Router | [`apps/api/src/features/storage/presentation/router.ts`](../../../apps/api/src/features/storage/presentation/router.ts) `/storage/users/:userId/avatar` |
-| Use cases | [`upload-avatar.use-case.ts`](../../../apps/api/src/features/storage/application/use-cases/upload-avatar.use-case.ts), [`get-avatar.use-case.ts`](../../../apps/api/src/features/storage/application/use-cases/get-avatar.use-case.ts), [`delete-avatar.use-case.ts`](../../../apps/api/src/features/storage/application/use-cases/delete-avatar.use-case.ts) |
-| Key helper | [`r2-storage.ts`](../../../apps/api/src/features/storage/infrastructure/r2-storage.ts) (`StoragePaths.userAvatar`) |
+| Use cases | [`upload-avatar.use-case.ts`](../../../src/server/storage/application/use-cases/upload-avatar.use-case.ts), [`get-avatar.use-case.ts`](../../../src/server/storage/application/use-cases/get-avatar.use-case.ts), [`delete-avatar.use-case.ts`](../../../src/server/storage/application/use-cases/delete-avatar.use-case.ts) |
+| Key helper | [`r2-storage.ts`](../../../src/server/storage/infrastructure/r2-storage.ts) (`StoragePaths.userAvatar`) |
 | User image field | Better Auth `user.image` — **not updated** by the avatar routes |
 
 ## Behavior

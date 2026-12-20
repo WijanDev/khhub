@@ -1,19 +1,2 @@
-import type { ITenantRepository } from '@tenants/domain/repositories/tenant.repository';
-import { CacheKeys, type CacheManager } from '@cache/infrastructure/kv-cache';
-import type { Tenant } from '@shared/infrastructure/db/schema';
-
-export class CreateTenantUseCase {
-    constructor(
-        private readonly tenantRepository: ITenantRepository,
-        private readonly cacheManager: CacheManager
-    ) { }
-
-    async execute(data: { name: string; slug: string }): Promise<Tenant> {
-        const tenant = await this.tenantRepository.create(data);
-
-        // Invalidate cache
-        await this.cacheManager.delete(CacheKeys.allTenants());
-
-        return tenant;
-    }
-}
+// Re-export the root server domain. This shim stays until workspaces are deleted.
+export * from '../../../../../../../src/server/tenants/application/use-cases/create-tenant.use-case';

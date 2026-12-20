@@ -11,9 +11,9 @@ Intended helper for loading a tenant’s active connections and opening a client
 
 | Layer | Path |
 | --- | --- |
-| Manager | [`apps/api/src/features/tenants/infrastructure/persistence/tenant-repo.ts`](../../../apps/api/src/features/tenants/infrastructure/persistence/tenant-repo.ts) |
+| Manager | [`src/server/tenants/infrastructure/persistence/tenant-repo.ts`](../../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) |
 | Tests | [`apps/api/tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts`](../../../apps/api/tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts) |
-| Live CRUD instead | [`tenant.repository.ts`](../../../apps/api/src/features/tenants/infrastructure/persistence/tenant.repository.ts) |
+| Live CRUD instead | [`tenant.repository.ts`](../../../src/server/tenants/infrastructure/persistence/tenant.repository.ts) |
 
 ## Behavior
 

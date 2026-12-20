@@ -1,0 +1,121 @@
+npm run dev remains turbo run dev
+turbo run dev
+
+API start:
+@khhub/api:dev: env.AUTH_SECRET        Environment Variable    local
+@khhub/api:dev:   "(hidden)"
+@khhub/api:dev: env.UNOSEND_API_KEY    Environment Variable    local
+@khhub/api:dev:   "(hidden)"
+@khhub/api:dev: env.MAILGUN_API_KEY    Environment Variable    local
+@khhub/api:dev:   "(hidden)"
+@khhub/api:dev: env.MAILGUN_DOMAIN     Environment Variable    local
+@khhub/api:dev:   "(hidden)"
+@khhub/api:dev: env.RESEND_API_KEY     Environment Variable    local
+@khhub/api:dev:   "(hidden)"
+@khhub/api:dev:
+@khhub/api:dev: ╭───────────────────────────────────────────────────────────────
+───────╮
+@khhub/api:dev: │  [b] open a browser [d] open devtools [c] clear console [x] to
+ exit  │
+@khhub/api:dev: ╰───────────────────────────────────────────────────────────────
+───────╯
+@khhub/api:dev: ⎔ Starting local server...
+@khhub/api:dev: [wrangler:info] Ready on http://localhost:8787
+@khhub/api:dev: <-- GET /health
+@khhub/api:dev: --> GET /health 200 1ms
+@khhub/api:dev: [wrangler:info] GET /health 200 OK (9ms)
+@khhub/api:dev: <-- GET /hello
+@khhub/api:dev: --> GET /hello 200 0ms
+@khhub/api:dev: [wrangler:info] GET /hello 200 OK (2ms)
+@khhub/api:dev: <-- GET /users
+@khhub/api:dev: --> GET /users 200 18ms
+@khhub/api:dev: [wrangler:info] GET /users 200 OK (21ms)
+@khhub/api:dev: <-- GET /tenants
+@khhub/api:dev: --> GET /tenants 200 5ms
+@khhub/api:dev: [wrangler:info] GET /tenants 200 OK (7ms)
+@khhub/api:dev: <-- HEAD /
+@khhub/api:dev: --> HEAD / 404 0ms
+@khhub/api:dev: [wrangler:info] HEAD / 404 Not Found (3ms)
+@khhub/api:dev: <-- HEAD /
+@khhub/api:dev: --> HEAD / 404 0ms
+@khhub/api:dev: <-- GET /hello
+@khhub/api:dev: --> GET /hello 200 0ms
+@khhub/api:dev: [wrangler:info] GET /hello 200 OK (2ms)
+@khhub/api:dev: <-- HEAD /
+@khhub/api:dev: --> HEAD / 404 0ms
+@khhub/api:dev: <-- HEAD /
+@khhub/api:dev: --> HEAD / 404 0ms
+
+
+Web start:
+
+> dev:web
+> turbo run dev --filter=@khhub/web
+
+• turbo 2.7.3
+• Packages in scope: @khhub/web
+• Running dev in 1 packages
+• Remote caching disabled
+@khhub/web:dev: cache bypass, force executing 8416c7e5be6c349b
+@khhub/web:dev:
+@khhub/web:dev: > @khhub/web@0.1.0 dev
+@khhub/web:dev: > vite
+@khhub/web:dev:
+Error: ENOENT: no such file or directory, scandir '/agent/repos/khhub/apps/web/s
+rc/routes'
+@khhub/web:dev:     at file:///agent/repos/khhub/node_modules/@tanstack/router-g
+enerator/dist/esm/generator.js:153:19
+@khhub/web:dev:     at async generate (file:///agent/repos/khhub/node_modules/@t
+anstack/router-plugin/dist/esm/core/router-generator-plugin.js:41:7)
+@khhub/web:dev:     at async BasicMinimalPluginContext.configResolved (file:///a
+gent/repos/khhub/node_modules/@tanstack/router-plugin/dist/esm/core/router-gener
+ator-plugin.js:59:9)
+@khhub/web:dev:     at async Promise.all (index 3)
+@khhub/web:dev:     at async resolveConfig (file:///agent/repos/khhub/node_modul
+es/vite/dist/node/chunks/config.js:35675:2)
+@khhub/web:dev:     at async _createServer (file:///agent/repos/khhub/node_modul
+es/vite/dist/node/chunks/config.js:25362:67)
+@khhub/web:dev:     at async CAC.<anonymous> (file:///agent/repos/khhub/node_mod
+ules/vite/dist/node/cli.js:572:18)
+@khhub/web:dev: Default inspector port 9229 not available, using 9231 instead
+@khhub/web:dev:
+@khhub/web:dev:
+@khhub/web:dev:   VITE v7.3.1  ready in 1948 ms
+@khhub/web:dev:
+@khhub/web:dev:   ➜  Local:   http://localhost:5173/
+@khhub/web:dev:   ➜  Network: use --host to expose
+@khhub/web:dev:   ➜  press h + enter to show help
+@khhub/web:dev: [vite] connected.
+
+
+Start scaffold:
+
+> dev:start
+> vite dev --port 3000
+
+Default inspector port 9229 not available, using 9230 instead
+
+
+  VITE v7.3.1  ready in 4112 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: use --host to expose
+  ➜  Debug:   http://localhost:3000/__debug
+  ➜  press b + enter to list configured Cloudflare bindings
+  ➜  press h + enter to show help
+Uncaught exception: workerd/jsg/_virtual_includes/iterator/workerd/jsg/value.h:1
+480: failed: remote.jsg.TypeError: Fetch API cannot load: /
+stack: /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/workerd@
+2c93030 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/workerd
+@2c93c2e /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/worker
+d@4e8eb8a /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/worke
+rd@2aac090 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/work
+erd@2aac660 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/wor
+kerd@2aad600 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/wo
+rkerd@2aae040 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/w
+orkerd@1fce20c /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin/
+workerd@34913f8 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bin
+/workerd@34926df /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/bi
+n/workerd@34931c1 /agent/repos/khhub/node_modules/@cloudflare/workerd-linux-64/b
+in/workerd@3457660
+

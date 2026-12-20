@@ -4,14 +4,14 @@
 
 | Provider key | Adapter | Transport |
 | --- | --- | --- |
-| `resend` (default) | [`resend.ts`](../../apps/api/src/features/email/infrastructure/adapters/resend.ts) | Resend SDK `^6.6.0` |
-| `mailgun` | [`mailgun.ts`](../../apps/api/src/features/email/infrastructure/adapters/mailgun.ts) | `mailgun.js` against `https://api.mailgun.net` |
-| `unosend` | [`unosend.ts`](../../apps/api/src/features/email/infrastructure/adapters/unosend.ts) | `POST https://www.unosend.co/api/v1/emails` |
+| `resend` (default) | [`resend.ts`](../../src/server/email/infrastructure/adapters/resend.ts) | Resend SDK `^6.6.0` |
+| `mailgun` | [`mailgun.ts`](../../src/server/email/infrastructure/adapters/mailgun.ts) | `mailgun.js` against `https://api.mailgun.net` |
+| `unosend` | [`unosend.ts`](../../src/server/email/infrastructure/adapters/unosend.ts) | `POST https://www.unosend.co/api/v1/emails` |
 
-Shared interface: [`apps/api/src/features/email/domain/types.ts`](../../apps/api/src/features/email/domain/types.ts).  
-Abstract helper: [`adapters/base.ts`](../../apps/api/src/features/email/infrastructure/adapters/base.ts).  
-Factory: [`factory.ts`](../../apps/api/src/features/email/infrastructure/factory.ts).  
-Env selection: [`service.ts`](../../apps/api/src/features/email/service.ts).
+Shared interface: [`src/server/email/domain/types.ts`](../../src/server/email/domain/types.ts).  
+Abstract helper: [`adapters/base.ts`](../../src/server/email/infrastructure/adapters/base.ts).  
+Factory: [`factory.ts`](../../src/server/email/infrastructure/factory.ts).  
+Env selection: [`service.ts`](../../src/server/email/service.ts).
 
 Default from-address: `KH Hub <noreply@khhub.app>`.
 
@@ -19,8 +19,8 @@ Default from-address: `KH Hub <noreply@khhub.app>`.
 
 There are **no email HTTP routes**. Callers construct a service from Worker env:
 
-- Better Auth verification and password reset — [`better-auth.ts`](../../apps/api/src/features/auth/infrastructure/better-auth.ts)
-- Account deletion notice — [`delete-user.use-case.ts`](../../apps/api/src/features/users/application/use-cases/delete-user.use-case.ts)
+- Better Auth verification and password reset — [`better-auth.ts`](../../src/server/auth/better-auth.ts)
+- Account deletion notice — [`delete-user.use-case.ts`](../../src/server/users/application/use-cases/delete-user.use-case.ts)
 
 `EMAIL_PROVIDER` selects the adapter. Missing keys throw when the service is created, which also fails auth and user-delete setup.
 
@@ -28,7 +28,7 @@ Local config: [`apps/api/.dev.vars.example`](../../apps/api/.dev.vars.example). 
 
 ## Templates
 
-[`apps/api/src/features/email/application/templates.ts`](../../apps/api/src/features/email/application/templates.ts):
+[`src/server/email/application/templates.ts`](../../src/server/email/application/templates.ts):
 
 | Template | Used? |
 | --- | --- |

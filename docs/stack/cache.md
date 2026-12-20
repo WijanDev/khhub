@@ -4,7 +4,7 @@
 
 Cloudflare KV, Worker binding `CACHE`. Namespace id in [`apps/api/wrangler.json`](../../apps/api/wrangler.json) is still the placeholder `YOUR_KV_NAMESPACE_ID`.
 
-Implementation: [`apps/api/src/features/cache/infrastructure/kv-cache.ts`](../../apps/api/src/features/cache/infrastructure/kv-cache.ts).
+Implementation: [`src/server/cache/infrastructure/kv-cache.ts`](../../src/server/cache/infrastructure/kv-cache.ts).
 
 ## How it is mounted
 

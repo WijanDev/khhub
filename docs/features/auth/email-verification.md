@@ -15,9 +15,9 @@ Confirm ownership of the signup email before password sign-in is allowed.
 | Verify page | [`apps/web/src/features/auth/presentation/pages/verify-email.tsx`](../../../apps/web/src/features/auth/presentation/pages/verify-email.tsx) |
 | Resend card | [`apps/web/src/shared/infrastructure/ui/email-verification-card.tsx`](../../../apps/web/src/shared/infrastructure/ui/email-verification-card.tsx) |
 | Client helpers | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`verifyEmail`, `sendVerificationEmail`) |
-| Server | [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts) (`emailVerification`, `requireEmailVerification`) |
-| Template | [`apps/api/src/features/email/application/templates.ts`](../../../apps/api/src/features/email/application/templates.ts) (`emailVerification`) |
-| Tokens table | [`apps/api/src/shared/infrastructure/db/schema.ts`](../../../apps/api/src/shared/infrastructure/db/schema.ts) (`verification`) |
+| Server | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`emailVerification`, `requireEmailVerification`) |
+| Template | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`emailVerification`) |
+| Tokens table | [`src/server/db/schema.ts`](../../../src/server/db/schema.ts) (`verification`) |
 | Tests | [`apps/web/tests/routes/auth/verify-email.test.tsx`](../../../apps/web/tests/routes/auth/verify-email.test.tsx) |
 
 ## Behavior

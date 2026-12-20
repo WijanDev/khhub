@@ -1,9 +1,2 @@
-import type { CacheManager } from '@cache/infrastructure/kv-cache';
-
-export class PurgeAllCacheUseCase {
-    constructor(private readonly cacheManager: CacheManager) { }
-
-    async execute(): Promise<number> {
-        return this.cacheManager.purgeAll();
-    }
-}
+// Re-export the root server domain. This shim stays until workspaces are deleted.
+export * from '../../../../../../../src/server/cache/application/use-cases/purge-all-cache.use-case';

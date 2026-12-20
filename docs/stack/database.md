@@ -10,13 +10,13 @@
 | Wrangler D1 migrations | Applies `apps/api/migrations/*.sql` locally or remotely |
 | better-sqlite3 | Used by tests / local tooling |
 
-Schema: [`apps/api/src/shared/infrastructure/db/schema.ts`](../../apps/api/src/shared/infrastructure/db/schema.ts).  
-Client factory: [`apps/api/src/shared/infrastructure/db/index.ts`](../../apps/api/src/shared/infrastructure/db/index.ts).  
+Schema: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).  
+Client factory: [`src/server/db/index.ts`](../../src/server/db/index.ts).  
 Kit config: [`apps/api/drizzle.config.ts`](../../apps/api/drizzle.config.ts).
 
 ## How it is mounted
 
-The Worker receives `env.DB`. Use-case factories call `createDb(c.env.DB)` and pass the Drizzle instance into repositories.
+The Worker receives `env.DB`. Use-case factories call `createDb(env.DB)` and pass the Drizzle instance into repositories.
 
 Local development stores D1 under `apps/api/.wrangler/state/v3/d1/`. Drizzle Kit finds the first `.sqlite` file there unless `CLOUDFLARE_API_TOKEN` is set, in which case it uses the D1 HTTP driver.
 
@@ -65,4 +65,4 @@ Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB co
 
 ## Multi-database intent
 
-`tenant_connections` stores connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live API only CRUDs those rows. [`tenant-repo.ts`](../../apps/api/src/features/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open real tenant databases. Congregation data is not stored in per-tenant databases yet.
+`tenant_connections` stores connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live API only CRUDs those rows. [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open real tenant databases. Congregation data is not stored in per-tenant databases yet.

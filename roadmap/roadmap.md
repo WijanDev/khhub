@@ -81,7 +81,6 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-017](./backlog/KH-017-congregation-domain.md) | Model congregation modules | P2 |
 | [KH-018](./backlog/KH-018-i18n-and-email-hardening.md) | Finish translations and escape email HTML | P2 |
 | [KH-019](./backlog/KH-019-storage-ui-and-avatars.md) | Add file/avatar UI and sync `user.image` | P2 |
-| [KH-023](./backlog/KH-023-port-server-domain.md) | Port the server domain off Hono Context | P1 |
 | [KH-024](./backlog/KH-024-file-based-routing.md) | Switch to file-based routing and layouts | P1 |
 | [KH-025](./backlog/KH-025-same-origin-better-auth.md) | Mount Better Auth as a same-origin server route | P0 |
 | [KH-026](./backlog/KH-026-server-functions-users-tenants.md) | Replace users, tenants, and cache JSON APIs with server functions | P0 |
@@ -97,7 +96,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| — | None |
+| [KH-023](./in-progress/KH-023-port-server-domain.md) | Port the server domain off Hono Context |
 
 ## Done
 

@@ -30,6 +30,7 @@ export default defineConfig({
       '@storage': path.resolve(__dirname, './src/features/storage'),
       '@tenants': path.resolve(__dirname, './src/features/tenants'),
       '@users': path.resolve(__dirname, './src/features/users'),
+      '@server': path.resolve(__dirname, '../../src/server'),
       '@tests': path.resolve(__dirname, './tests'),
     },
   },

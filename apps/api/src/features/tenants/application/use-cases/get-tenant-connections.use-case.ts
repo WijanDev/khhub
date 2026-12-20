@@ -1,18 +1,2 @@
-import type { ITenantRepository } from '@tenants/domain/repositories/tenant.repository';
-import { CacheKeys, CacheTTL, type CacheManager } from '@cache/infrastructure/kv-cache';
-import type { TenantConnection } from '@shared/infrastructure/db/schema';
-
-export class GetTenantConnectionsUseCase {
-    constructor(
-        private readonly tenantRepository: ITenantRepository,
-        private readonly cacheManager: CacheManager
-    ) { }
-
-    async execute(tenantId: string): Promise<TenantConnection[]> {
-        return this.cacheManager.getOrSet(
-            CacheKeys.tenantConnections(tenantId),
-            async () => this.tenantRepository.findConnections(tenantId),
-            { ttl: CacheTTL.LONG }
-        );
-    }
-}
+// Re-export the root server domain. This shim stays until workspaces are deleted.
+export * from '../../../../../../../src/server/tenants/application/use-cases/get-tenant-connections.use-case';

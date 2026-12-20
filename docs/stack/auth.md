@@ -11,7 +11,7 @@
 
 ## API configuration
 
-Source: [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../apps/api/src/features/auth/infrastructure/better-auth.ts).
+Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts).
 
 - Drizzle adapter, SQLite provider, explicit table mapping
 - `basePath: '/auth'` (not Better Auth’s default `/api/auth`)

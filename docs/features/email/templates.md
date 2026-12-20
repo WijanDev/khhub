@@ -11,9 +11,9 @@ Render branded HTML for account emails.
 
 | Layer | Path |
 | --- | --- |
-| Templates | [`apps/api/src/features/email/application/templates.ts`](../../../apps/api/src/features/email/application/templates.ts) |
+| Templates | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) |
 | Tests | [`apps/api/tests/features/email/templates.test.ts`](../../../apps/api/tests/features/email/templates.test.ts) |
-| Call sites | [`better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts), [`delete-user.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/delete-user.use-case.ts) |
+| Call sites | [`better-auth.ts`](../../../src/server/auth/better-auth.ts), [`delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
 
 ## Templates
 

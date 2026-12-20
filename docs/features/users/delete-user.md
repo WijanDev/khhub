@@ -15,8 +15,8 @@ Remove a user account and notify them by email.
 | Web mutation | [`apps/web/src/shared/infrastructure/lib/queries/users.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/users.ts) (`useDeleteUser`) |
 | Web page | [`apps/web/src/features/users/presentation/pages/users.tsx`](../../../apps/web/src/features/users/presentation/pages/users.tsx) |
 | API route | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `DELETE /users/:id` |
-| Use case | [`apps/api/src/features/users/application/use-cases/delete-user.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/delete-user.use-case.ts) |
-| Email template | [`apps/api/src/features/email/application/templates.ts`](../../../apps/api/src/features/email/application/templates.ts) (`accountDeleted`) |
+| Use case | [`src/server/users/application/use-cases/delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
+| Email template | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`accountDeleted`) |
 | Tests | API users router tests; web users page tests |
 
 ## Behavior

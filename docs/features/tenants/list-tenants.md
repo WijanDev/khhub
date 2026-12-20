@@ -16,8 +16,8 @@ Show every tenant (organization) in the control plane.
 | Web routing | [`apps/web/src/features/tenants/presentation/routing.tsx`](../../../apps/web/src/features/tenants/presentation/routing.tsx) |
 | Query hooks | [`apps/web/src/shared/infrastructure/lib/queries/tenants.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) |
 | API route | [`apps/api/src/features/tenants/presentation/router.ts`](../../../apps/api/src/features/tenants/presentation/router.ts) `GET /tenants` |
-| Use case | [`apps/api/src/features/tenants/application/use-cases/get-all-tenants.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/get-all-tenants.use-case.ts) |
-| Repository | [`apps/api/src/features/tenants/infrastructure/persistence/tenant.repository.ts`](../../../apps/api/src/features/tenants/infrastructure/persistence/tenant.repository.ts) |
+| Use case | [`src/server/tenants/application/use-cases/get-all-tenants.use-case.ts`](../../../src/server/tenants/application/use-cases/get-all-tenants.use-case.ts) |
+| Repository | [`src/server/tenants/infrastructure/persistence/tenant.repository.ts`](../../../src/server/tenants/infrastructure/persistence/tenant.repository.ts) |
 | Tests | [`apps/api/tests/features/tenants/presentation/router.test.ts`](../../../apps/api/tests/features/tenants/presentation/router.test.ts), [`apps/web/tests/routes/app/tenants.test.tsx`](../../../apps/web/tests/routes/app/tenants.test.tsx) |
 
 ## Behavior

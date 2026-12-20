@@ -42,7 +42,7 @@ A registered user signs in and reaches `/app/dashboard`.
 ## Code references
 
 - [`apps/web/src/features/auth/presentation/pages/signin.tsx`](../../../apps/web/src/features/auth/presentation/pages/signin.tsx)
-- [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts)
+- [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts)
 
 ## Test references
 

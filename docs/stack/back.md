@@ -54,13 +54,14 @@ Defined in [`apps/api/tsconfig.json`](../../apps/api/tsconfig.json) and Vitest:
 | `@storage/*` | `src/features/storage/*` |
 | `@email/*` | `src/features/email/*` |
 | `@cache/*` | `src/features/cache/*` |
+| `@server/*` | root `src/server/*` |
 | `@tests/*` | `tests/*` |
 
 Tenants router still imports with `@/features/tenants/...`; other features use the feature aliases.
 
 ## Environment bindings
 
-Typed in [`src/shared/domain/types.ts`](../../apps/api/src/shared/domain/types.ts):
+Typed in [`src/server/env.ts`](../../src/server/env.ts). The API re-exports that type from [`apps/api/src/shared/domain/types.ts`](../../apps/api/src/shared/domain/types.ts):
 
 - Bindings: `DB`, `CACHE`, `STORAGE`
 - Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `EMAIL_PROVIDER`, provider keys, `WEB_APP_URL`
@@ -72,8 +73,8 @@ Local secrets live in `apps/api/.dev.vars` (gitignored). Example: [`apps/api/.de
 Most business features follow:
 
 1. Hono router (`presentation/router.ts`)
-2. `getUseCases(c)` factory that constructs Drizzle, KV, repositories, email
-3. Use case class (`application/use-cases/*.use-case.ts`)
+2. Hono `getUseCases(c)` wrapper that calls a root factory such as `getUsersUseCases(env)`
+3. Use case class under `src/server/<feature>/application/use-cases/*.use-case.ts`
 4. Repository interface + Drizzle implementation (users, tenants)
 5. Direct adapters for storage (R2) and cache (KV)
 
