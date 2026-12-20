@@ -1,0 +1,88 @@
+=== signed-in GET /auth/signin ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== signed-in GET /app ===
+HTTP/1.1 307 Temporary Redirect
+Vary: Origin
+content-length: 0
+location: /app/dashboard
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== follow /app ===
+HTTP/1.1 307 Temporary Redirect
+Vary: Origin
+content-length: 0
+location: /app/dashboard
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== signed-in GET /app/dashboard ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== signed-in GET /app/users ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== signed-in GET /app/tenants ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== signed-in GET /app/settings ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+auth/signin location/status above; body markers:
+Bienvenido de nuevo
+KH Hub
+dash markers:
+app/dashboard
+KH024 Router
+KH Hub
+users markers:
+/app/users
+KH Hub
+tenants markers:
+app/tenants
+KH Hub
+settings markers:
+app/settings
+KH024
+KH Hub

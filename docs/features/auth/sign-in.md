@@ -12,8 +12,8 @@ Authenticate an existing user with email and password, then send them to the app
 
 | Layer | Path |
 | --- | --- |
-| Page / route | [`apps/web/src/features/auth/presentation/pages/signin.tsx`](../../../apps/web/src/features/auth/presentation/pages/signin.tsx) |
-| Auth layout guard | [`apps/web/src/features/auth/presentation/layout.tsx`](../../../apps/web/src/features/auth/presentation/layout.tsx) |
+| Page / route | [`apps/web/src/features/auth/presentation/pages/signin.tsx`](../../../apps/web/src/features/auth/presentation/pages/signin.tsx) and root [`src/features/auth/presentation/pages/signin.tsx`](../../../src/features/auth/presentation/pages/signin.tsx) |
+| Auth layout guard | [`apps/web/src/features/auth/presentation/layout.tsx`](../../../apps/web/src/features/auth/presentation/layout.tsx) and root copy |
 | Form primitives | [`apps/web/src/features/auth/presentation/ui/`](../../../apps/web/src/features/auth/presentation/ui/) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignInSchema`) |

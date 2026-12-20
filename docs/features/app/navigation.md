@@ -12,8 +12,8 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 
 | Layer | Path |
 | --- | --- |
-| App layout + guard | [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx) |
-| Routing | [`apps/web/src/features/app/presentation/routing.tsx`](../../../apps/web/src/features/app/presentation/routing.tsx) |
+| App layout + guard | [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx) and root [`src/features/app/presentation/layout.tsx`](../../../src/features/app/presentation/layout.tsx) |
+| Routing | [`apps/web/src/features/app/presentation/routing.tsx`](../../../apps/web/src/features/app/presentation/routing.tsx); root [`src/routes/app.tsx`](../../../src/routes/app.tsx) |
 | Sidebar | [`apps/web/src/features/app/presentation/ui/app-sidebar.tsx`](../../../apps/web/src/features/app/presentation/ui/app-sidebar.tsx) |
 | Nav links | [`apps/web/src/features/app/presentation/ui/app-navigation.tsx`](../../../apps/web/src/features/app/presentation/ui/app-navigation.tsx) |
 | User chip | [`apps/web/src/features/app/presentation/ui/user-info.tsx`](../../../apps/web/src/features/app/presentation/ui/user-info.tsx) |
@@ -27,10 +27,11 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 - Anonymous `/app/*` redirects to `/auth/signin`
 - Sidebar shows the signed-in user and four destinations for every role
 - Mobile: overlay + toggle stored in Zustand
-- `/app` index redirect to dashboard exists in code and tests but is not mounted in [`router.tsx`](../../../apps/web/src/router.tsx)
+- On `apps/web`, the `/app` index redirect to dashboard exists in code and tests but is not mounted in [`router.tsx`](../../../apps/web/src/router.tsx)
+- On the root Start app, [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) mounts that redirect
 
 ## Gaps
 
 - Users/Tenants are not admin-only in the UI
 - No tenant switcher
-- `console.log("session")` left in the app loader
+- `console.log("session")` remains in the `apps/web` app loader; the root copy drops it

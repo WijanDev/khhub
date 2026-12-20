@@ -19,8 +19,10 @@ khhub
 ├── apps/api          @khhub/api     Hono Worker
 ├── apps/web          @khhub/web     TanStack Start app
 ├── packages/shared   @khhub/shared  re-export shim for root src/shared
-├── src/              root Start scaffold, shared schemas, and server domain
-│   ├── shared/       Zod schemas and shared types
+├── src/              root Start app, shared UI/schemas, and server domain
+│   ├── routes/       thin file-route adapters
+│   ├── features/     copied product UI
+│   ├── shared/       Zod schemas, UI kit, i18n, clients
 │   └── server/       Drizzle, use cases, email, KV, R2, Better Auth config
 ├── vite.config.ts
 └── wrangler.jsonc    root Start Worker
@@ -30,7 +32,7 @@ khhub
 
 Workspace alias `@shared` inside each app points at that app’s own `src/shared`, **not** at `@khhub/shared`.
 
-Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, and the server-domain packages `drizzle-orm`, `better-auth`, `resend`, `mailgun.js`, and `@cloudflare/workers-types`. The current web app still consumes some of those packages through hoisting. The root Start scaffold declares the Worker toolchain on the hybrid root manifest while workspaces remain.
+Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the server-domain packages, and the UI packages the copied pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Hono client, Radix). The current web app still consumes some of those packages through hoisting. The root Start app declares that toolchain on the hybrid root manifest while workspaces remain.
 
 ## Scripts
 
@@ -38,7 +40,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | --- | --- |
 | `npm run dev` | `turbo run dev` — API `wrangler dev`, web `vite`, shared `tsup --watch` |
 | `npm run dev:api` / `dev:web` | Same, filtered |
-| `npm run dev:start` | Root Start scaffold on port 3000 |
+| `npm run dev:start` | Root Start app on port 3000 |
 | `npm run build` | Shared first (`^build`), then apps |
 | `npm run build:start` | Root Start Worker build |
 | `npm run typecheck` | `tsc --noEmit` in each workspace that defines it |
@@ -51,7 +53,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 
 ## TypeScript layout
 
-- Root [`tsconfig.json`](../../tsconfig.json) covers the Start scaffold, `src/shared`, and `src/server`, and includes `@cloudflare/workers-types`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
+- Root [`tsconfig.json`](../../tsconfig.json) covers the Start app, `src/features`, `src/shared`, and `src/server`, and includes `@cloudflare/workers-types`. Apps still extend `tsconfig.base.json` (`ES2022`, `strict`, `moduleResolution: bundler`, `noEmit`).
 - `packages/shared/tsconfig.json` is standalone, does not extend the base, and typechecks the shim plus root `src/shared`.
 - Path aliases are duplicated in each app’s `tsconfig.json`, Vite config, and Vitest config.
 

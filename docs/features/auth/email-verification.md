@@ -12,7 +12,7 @@ Confirm ownership of the signup email before password sign-in is allowed.
 
 | Layer | Path |
 | --- | --- |
-| Verify page | [`apps/web/src/features/auth/presentation/pages/verify-email.tsx`](../../../apps/web/src/features/auth/presentation/pages/verify-email.tsx) |
+| Verify page | [`apps/web/src/features/auth/presentation/pages/verify-email.tsx`](../../../apps/web/src/features/auth/presentation/pages/verify-email.tsx) and root [`src/features/auth/presentation/pages/verify-email.tsx`](../../../src/features/auth/presentation/pages/verify-email.tsx) |
 | Resend card | [`apps/web/src/shared/infrastructure/ui/email-verification-card.tsx`](../../../apps/web/src/shared/infrastructure/ui/email-verification-card.tsx) |
 | Client helpers | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`verifyEmail`, `sendVerificationEmail`) |
 | Server | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`emailVerification`, `requireEmailVerification`) |

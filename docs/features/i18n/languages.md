@@ -11,7 +11,7 @@ Serve the web UI in Spanish, English, and Catalan.
 
 | Layer | Path |
 | --- | --- |
-| Init | [`apps/web/src/shared/infrastructure/i18n/index.ts`](../../../apps/web/src/shared/infrastructure/i18n/index.ts) |
+| Init | [`apps/web/src/shared/infrastructure/i18n/index.ts`](../../../apps/web/src/shared/infrastructure/i18n/index.ts) and root [`src/shared/infrastructure/i18n/index.ts`](../../../src/shared/infrastructure/i18n/index.ts) |
 | Dictionaries | [`locales/es.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/es.json), [`en.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/en.json), [`ca.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/ca.json) |
 | Switcher | [`language-switcher.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher.tsx), [`language-switcher-content.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher-content.tsx), [`flag.tsx`](../../../apps/web/src/shared/infrastructure/ui/flag.tsx) |
 | Persist | i18next `khhub-language`; Zustand [`app-store.ts`](../../../apps/web/src/shared/application/stores/app-store.ts) |

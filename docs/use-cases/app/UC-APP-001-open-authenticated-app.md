@@ -23,7 +23,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 ## Failure flows
 
 - No session → `/auth/signin`
-- `/app` should land on `/app/dashboard` (redirect exists but is not mounted today)
+- `/app` should land on `/app/dashboard`. The root Start app mounts that redirect. `apps/web` still leaves the redirect unmounted.
 
 ## Authorization
 
@@ -33,14 +33,19 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 
 ## Acceptance tests
 
-- [x] App guard — `apps/web/tests/routes/app.test.tsx`
-- [ ] `/app` index redirect is mounted
+- [x] App guard — `apps/web/tests/routes/app.test.tsx` and `tests/routes/guards.test.ts`
+- [x] `/app` index redirect is mounted on the root Start app — `tests/routes/adapters.test.ts`
+- [x] Root `/app/users`, `/app/tenants`, and `/app/settings` have no trailing slash
 
 ## Code references
 
 - [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx)
+- [`src/features/app/presentation/layout.tsx`](../../../src/features/app/presentation/layout.tsx)
+- [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx)
 
 ## Test references
 
 - [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)
 - [`apps/web/tests/routes/app/index.test.tsx`](../../../apps/web/tests/routes/app/index.test.tsx)
+- [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts)
+- [`tests/routes/adapters.test.ts`](../../../tests/routes/adapters.test.ts)

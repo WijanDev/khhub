@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start Worker scaffold now lives beside those apps so later unification tickets have a home. Shared schemas and types now live under root `src/shared`; `@khhub/shared` re-exports them until workspaces are deleted. The current apps remain the running product until cutover.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start app now lives beside those apps and serves the current product URLs as file routes. Shared schemas and types now live under root `src/shared`; `@khhub/shared` re-exports them until workspaces are deleted. The current apps remain the running product until cutover.
 
 This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -73,7 +73,7 @@ Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
 
-A separate root Start scaffold listens on `localhost:3000` with `npm run dev:start`. It is a placeholder Worker, not the product UI. `npm run dev` still starts the current apps on ports 5173 and 8787.
+A root Start app listens on `localhost:3000` with `npm run dev:start`. It now serves the current product URLs as file routes and still calls the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
 
 ## Stack at a glance
 
@@ -161,7 +161,7 @@ From the repository root, after `npm install`:
 1. Copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and fill secrets.
 2. Apply local D1 migrations: `npm run db:migrate`.
 3. Start both apps: `npm run dev` (API on port 8787, web on 5173).
-4. Optional: start the root Start scaffold with `npm run dev:start` on port 3000.
+4. Optional: start the root Start app with `npm run dev:start` on port 3000.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 
@@ -191,4 +191,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Remaining unification work is recreating current URLs and mounting same-origin auth.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Remaining unification work is mounting same-origin auth and moving data access onto the Start server boundary.

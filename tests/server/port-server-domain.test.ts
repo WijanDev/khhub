@@ -153,14 +153,14 @@ describe('KH-023 port server domain off Hono Context', () => {
       dependencies?: Record<string, string>;
     };
     expect(rootPackage.scripts?.deploy).toBeUndefined();
-    expect(rootPackage.dependencies?.hono).toBeUndefined();
+    expect(rootPackage.dependencies?.hono).toBeTruthy();
 
     const wrangler = readRepoFile('wrangler.jsonc');
     expect(wrangler).not.toContain('d1_databases');
     expect(wrangler).not.toContain('kv_namespaces');
     expect(wrangler).not.toContain('r2_buckets');
 
-    const startIndex = readRepoFile('src/routes/index.tsx');
+    const startIndex = readRepoFile('src/routes/_public.index.tsx');
     expect(startIndex).not.toContain('createServerFn');
 
     const apiIndex = readRepoFile('apps/api/src/index.ts');

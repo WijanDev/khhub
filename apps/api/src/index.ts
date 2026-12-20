@@ -19,6 +19,7 @@ app.use(
       'http://localhost:5173',
       'http://localhost:5174',
       'http://localhost:4173',
+      'http://localhost:3000',
       'https://khhub-web.pages.dev',
       'https://khhub.app',
       'https://www.khhub.app',

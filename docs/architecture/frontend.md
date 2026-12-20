@@ -10,11 +10,11 @@ The web app is TanStack Start with SSR and client hydration.
 4. HTML streams to the browser
 5. [`client.tsx`](../../apps/web/src/client.tsx) hydrates the same tree
 
-File-based routing is explicitly disabled in [`vite.config.ts`](../../apps/web/vite.config.ts).
+File-based routing is explicitly disabled in [`vite.config.ts`](../../apps/web/vite.config.ts). The root Start app uses file-based routing under [`src/routes`](../../src/routes). Route files stay thin adapters; copied UI lives in [`src/features`](../../src/features).
 
 ## Route tree
 
-Assembled in `router.tsx`:
+`apps/web` still assembles this tree in `router.tsx`:
 
 ```
 root
@@ -34,17 +34,17 @@ root
     └── /app/settings/
 ```
 
-`appIndexRoute` (redirect `/app` → `/app/dashboard`) is defined in [`app/presentation/routing.tsx`](../../apps/web/src/features/app/presentation/routing.tsx) and tested, but **not added** to the live tree.
+On `apps/web`, `appIndexRoute` (redirect `/app` → `/app/dashboard`) is defined in [`app/presentation/routing.tsx`](../../apps/web/src/features/app/presentation/routing.tsx) and tested, but **not added** to the live tree. On the root Start app, [`src/routes/app.index.tsx`](../../src/routes/app.index.tsx) mounts that redirect. Root list URLs are `/app/users`, `/app/tenants`, and `/app/settings` with no trailing slash. `apps/web` still matches the trailing-slash index routes.
 
-Root layout: [`shared/presentation/routing/root.tsx`](../../apps/web/src/shared/presentation/routing/root.tsx). It renders the document, i18n `lang`, and the app header only when the path starts with `/app`.
+`apps/web` root layout: [`shared/presentation/routing/root.tsx`](../../apps/web/src/shared/presentation/routing/root.tsx). Root Start chrome lives in [`src/shared/presentation/routing/root.tsx`](../../src/shared/presentation/routing/root.tsx) and is rendered by [`src/routes/__root.tsx`](../../src/routes/__root.tsx). Both render the document, i18n `lang`, and the app header only when the path starts with `/app`.
 
 ## Layouts and guards
 
 | Area | Layout | Guard |
 | --- | --- | --- |
-| Public | [`PublicLayout`](../../apps/web/src/features/public/presentation/ui/public-layout.tsx) | None |
-| Auth | [`AuthLayout`](../../apps/web/src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. Loader does **not** forward SSR cookies |
-| App | [`AppLayout`](../../apps/web/src/features/app/presentation/layout.tsx) | Missing session → `/auth/signin`. SSR forwards request headers |
+| Public | [`PublicLayout`](../../apps/web/src/features/public/presentation/ui/public-layout.tsx) and root copy | None |
+| Auth | [`AuthLayout`](../../apps/web/src/features/auth/presentation/layout.tsx) and root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. Loader does **not** forward SSR cookies |
+| App | [`AppLayout`](../../apps/web/src/features/app/presentation/layout.tsx) and root [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | Missing session → `/auth/signin`. SSR forwards request headers |
 
 There are no role guards and no tenant-context guards. Any signed-in user sees Users, Tenants, and Settings.
 

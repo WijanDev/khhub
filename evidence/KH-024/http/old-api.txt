@@ -1,0 +1,2 @@
+GET http://localhost:8787/health -> {"status":"ok","environment":"development"}
+CORS for Origin http://localhost:3000 returns Access-Control-Allow-Origin: http://localhost:3000

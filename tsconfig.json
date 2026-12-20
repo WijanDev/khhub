@@ -3,6 +3,17 @@
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@app/*": ["./src/features/app/*"],
+      "@auth/*": ["./src/features/auth/*"],
+      "@public/*": ["./src/features/public/*"],
+      "@settings/*": ["./src/features/settings/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@tenants/*": ["./src/features/tenants/*"],
+      "@users/*": ["./src/features/users/*"]
+    },
     "types": ["vite/client", "@cloudflare/workers-types"]
   },
   "include": ["src/**/*", "vite.config.ts"],

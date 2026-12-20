@@ -1,0 +1,55 @@
+=== GET / ===
+HTTP/1.1 200 OK
+Vary: Origin
+content-type: text/html; charset=utf-8
+transfer-encoding: chunked
+Date: Sun, 20 Dec 2026 20:53:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+--- body markers ---
+API Status
+KH Hub
+TanStack
+
+=== GET /about ===
+status:200
+Acerca de KH Hub
+KH Hub
+
+=== GET /auth/signin ===
+status:200
+Bienvenido de nuevo
+
+=== GET /app anonymous ===
+HTTP/1.1 307 Temporary Redirect
+Vary: Origin
+content-length: 0
+location: /auth/signin
+Date: Sun, 20 Dec 2026 20:53:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== GET /app/users anonymous ===
+HTTP/1.1 307 Temporary Redirect
+Vary: Origin
+content-length: 0
+location: /auth/signin
+Date: Sun, 20 Dec 2026 20:53:34 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== GET unknown ===
+status:404
+
+=== GET apps/web / ===
+status:200
+
+=== GET api health ===
+{"status":"ok","timestamp":"2026-12-20T20:53:35.132Z","environment":"development"}
+=== CORS origin 3000 ===
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Credentials: true

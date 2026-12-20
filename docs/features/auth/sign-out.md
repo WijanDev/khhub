@@ -12,8 +12,8 @@ End the Better Auth session and return the user to the public site.
 
 | Layer | Path |
 | --- | --- |
-| Control | [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx) |
-| Sidebar host | [`apps/web/src/features/app/presentation/ui/app-sidebar.tsx`](../../../apps/web/src/features/app/presentation/ui/app-sidebar.tsx) |
+| Control | [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx) and root [`src/features/app/presentation/ui/signout.tsx`](../../../src/features/app/presentation/ui/signout.tsx) |
+| Sidebar host | [`apps/web/src/features/app/presentation/ui/app-sidebar.tsx`](../../../apps/web/src/features/app/presentation/ui/app-sidebar.tsx) and root copy |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`signOut`) |
 | Tests | [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx) |
 

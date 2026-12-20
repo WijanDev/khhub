@@ -12,7 +12,7 @@ Let a user request a password-reset email.
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/auth/presentation/pages/forgot-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/forgot-password.tsx) |
+| Page | [`apps/web/src/features/auth/presentation/pages/forgot-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/forgot-password.tsx) and root [`src/features/auth/presentation/pages/forgot-password.tsx`](../../../src/features/auth/presentation/pages/forgot-password.tsx) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`requestPasswordReset`) |
 | Shared schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ForgotPasswordSchema` — page uses a local `z.email` instead) |
 | Server handler | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`sendResetPassword`) |
