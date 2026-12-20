@@ -99,7 +99,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 | ID | Title |
 | --- | --- |
-| [KH-107](./in-progress/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, independent review, PR, CI, and merge sync |
+| — | None |
 
 ## Done
 
@@ -112,6 +112,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-104](./done/KH-104-web-shell-and-i18n.md) | Web shell, auth pages, lists, and i18n |
 | [KH-105](./done/KH-105-project-documentation.md) | `docs/` analysis and this roadmap |
 | [KH-106](./done/KH-106-agent-workflow.md) | Agent operating system, use cases, and E2E development loop |
+| [KH-107](./done/KH-107-workflow-evidence-review-pr.md) | Extend the agent loop with evidence, independent review, PR, CI, and merge sync |
 | [KH-111](./done/KH-111-establish-git-flow.md) | Establish trunk-based git flow on `main` |
 
 ## Out of scope until KH-005
