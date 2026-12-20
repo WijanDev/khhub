@@ -10,9 +10,9 @@
 
 | File or command | What it proves |
 | --- | --- |
-| `commands/scaffold-tests.txt` | Root scaffold acceptance tests: 7 passed |
-| `commands/npm-test.txt` | Existing suites plus scaffold tests: 50 files, 1002 tests passed |
-| `commands/root-files.txt` | Root `package.json`, `vite.config.ts`, `wrangler.jsonc`, and `src/routes/__root.tsx` exist; Worker Wrangler target; old web still ignores file routes |
+| `commands/scaffold-tests.txt` | Root scaffold acceptance tests: 8 passed, including root Start toolchain declarations |
+| `commands/npm-test.txt` | Existing suites plus scaffold tests: 50 files, 1003 tests passed |
+| `commands/root-files.txt` | Root `package.json` declares the Start Worker packages; `vite.config.ts`, `wrangler.jsonc`, and `src/routes/__root.tsx` exist; Worker Wrangler target |
 | `commands/build-start.txt` | `npm run build:start` builds the root Worker |
 | `commands/old-apps-start.txt` | `npm run dev` remains `turbo run dev`; old web, API, and root scaffold all returned HTTP 200 |
 | `http/root-start.txt` | Root Start scaffold on `http://localhost:3000/` serves the placeholder document |

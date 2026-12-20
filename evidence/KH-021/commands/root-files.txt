@@ -1,5 +1,26 @@
+$ node -e "const p=require(\"./package.json\"); console.log(p.dependencies); console.log(p.devDependencies); console.log(p.scripts.dev)"
+dependencies {
+  '@tanstack/react-query': '^5.90.16',
+  '@tanstack/react-router': '^1.144.0',
+  '@tanstack/react-router-ssr-query': '^1.144.0',
+  '@tanstack/react-start': '^1.145.3',
+  react: '^19.2.3',
+  'react-dom': '^19.2.3',
+  vite: '^7.3.0'
+}
+devDependencies {
+  '@cloudflare/vite-plugin': '^1.17.1',
+  '@vitejs/plugin-react': '^5.1.2',
+  concurrently: '^9.2.1',
+  turbo: '^2.7.3',
+  typescript: '^5.9.3',
+  wrangler: '^4.54.0'
+}
+dev= turbo run dev
+workspaces= apps/*,packages/*
+
 $ ls package.json vite.config.ts wrangler.jsonc src/routes/__root.tsx src/router.tsx src/routes/index.tsx tsconfig.json
--rw-r--r-- 1 ubuntu ubuntu 1595 Dec 20 18:28 package.json
+-rw-r--r-- 1 ubuntu ubuntu 2030 Dec 20 18:34 package.json
 -rw-r--r-- 1 ubuntu ubuntu  347 Dec 20 18:25 src/router.tsx
 -rw-r--r-- 1 ubuntu ubuntu  186 Dec 20 18:25 src/routes/index.tsx
 -rw-r--r-- 1 ubuntu ubuntu  716 Dec 20 18:25 src/routes/__root.tsx
@@ -15,24 +36,3 @@ $ cat wrangler.jsonc
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry"
 }
-
-$ grep -n "routeFileIgnorePattern\\|cloudflare\\|tanstackStart\\|port" vite.config.ts apps/web/vite.config.ts
-vite.config.ts:1:import { defineConfig } from 'vite';
-vite.config.ts:2:import { tanstackStart } from '@tanstack/react-start/plugin/vite';
-vite.config.ts:3:import { cloudflare } from '@cloudflare/vite-plugin';
-vite.config.ts:4:import react from '@vitejs/plugin-react';
-vite.config.ts:6:export default defineConfig({
-vite.config.ts:8:    cloudflare({ viteEnvironment: { name: 'ssr' } }),
-vite.config.ts:9:    tanstackStart(),
-vite.config.ts:13:    port: 3000,
-apps/web/vite.config.ts:1:import { defineConfig } from 'vite';
-apps/web/vite.config.ts:2:import { tanstackStart } from '@tanstack/react-start/plugin/vite';
-apps/web/vite.config.ts:3:import { cloudflare } from '@cloudflare/vite-plugin';
-apps/web/vite.config.ts:4:import react from '@vitejs/plugin-react';
-apps/web/vite.config.ts:5:import tailwindcss from '@tailwindcss/vite';
-apps/web/vite.config.ts:6:import { resolve } from 'node:path';
-apps/web/vite.config.ts:8:export default defineConfig({
-apps/web/vite.config.ts:10:    tanstackStart({
-apps/web/vite.config.ts:12:        routeFileIgnorePattern: '.+', // Ignore all files to effectively disable file-based routing logic for now
-apps/web/vite.config.ts:15:    cloudflare(),
-apps/web/vite.config.ts:32:    port: 5173,

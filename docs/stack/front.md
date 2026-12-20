@@ -97,7 +97,7 @@ Vite plugin order on the root app:
 
 Dev server port is **3000**. Scripts: `npm run dev:start`, `npm run build:start`, and `npm run preview:start`. `npm run dev` still starts the current apps.
 
-The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). It has no D1, KV, or R2 bindings yet. Current product URLs, auth, and server functions stay on `apps/web` and `apps/api` until later tickets.
+The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). It has no D1, KV, or R2 bindings yet. Root `package.json` declares `@tanstack/react-start`, `@tanstack/react-router`, `@cloudflare/vite-plugin`, `@vitejs/plugin-react`, and `wrangler` at the same ranges as `apps/web`. Current product URLs, auth, and server functions stay on `apps/web` and `apps/api` until later tickets.
 
 ## Tests
 

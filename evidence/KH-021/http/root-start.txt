@@ -3,7 +3,7 @@ HTTP/1.1 200 OK
 Vary: Origin
 content-type: text/html; charset=utf-8
 transfer-encoding: chunked
-Date: Sun, 20 Dec 2026 18:29:28 GMT
+Date: Sun, 20 Dec 2026 18:36:37 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 
@@ -68,7 +68,7 @@ Keep-Alive: timeout=5
   };
   ignoreScroll = false;
 })({"storageKey":"tsr-scroll-restoration-v1_3","shouldScrollRestoration":true});document.currentScript.remove()</script><!--/$--><script class="$tsr" id="$tsr-stream-barrier">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};
-;$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={assets:$R[4]=[$R[5]={tag:"link",attrs:$R[6]={rel:"stylesheet",href:"/@tanstack-start/styles.css?routes=__root__%2C%2F","data-tanstack-router-dev-styles":"true"}},$R[7]={tag:"script",attrs:$R[8]={type:"module",async:!0},children:"import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;;;import('/@id/virtual:tanstack-start-client-entry')"}]}}},matches:$R[9]=[$R[10]={i:"__root__/",u:1797791368025,s:"success",ssr:!0},$R[11]={i:"//",u:1797791368035,s:"success",ssr:!0}],lastMatchId:"//"})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script type="module" async="">import { injectIntoGlobalHook } from "/@react-refresh";
+;$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={assets:$R[4]=[$R[5]={tag:"link",attrs:$R[6]={rel:"stylesheet",href:"/@tanstack-start/styles.css?routes=__root__%2C%2F","data-tanstack-router-dev-styles":"true"}},$R[7]={tag:"script",attrs:$R[8]={type:"module",async:!0},children:"import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;;;import('/@id/virtual:tanstack-start-client-entry')"}]}}},matches:$R[9]=[$R[10]={i:"__root__/",u:1797791797053,s:"success",ssr:!0},$R[11]={i:"//",u:1797791797053,s:"success",ssr:!0}],lastMatchId:"//"})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script type="module" async="">import { injectIntoGlobalHook } from "/@react-refresh";
 injectIntoGlobalHook(window);
 window.$RefreshReg$ = () => {};
 window.$RefreshSig$ = () => (type) => type;;;import('/@id/virtual:tanstack-start-client-entry')</script></body></html>

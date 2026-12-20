@@ -8,7 +8,7 @@
 | Turborepo | `^2.7.3` | Orchestrates `dev`, `build`, `lint`, `typecheck`, and D1 tasks |
 | TypeScript | `^5.9.3` | Shared compiler; base config in `tsconfig.base.json` |
 | Node | `engines.node`: `>=20`; `.nvmrc` is `20`; CI uses Node 24 | Runtime for tooling |
-| Zod | override `^4.3.4` | Forced to one version across workspaces |
+| Zod | override `4.3.5`; nested `3.25.76` for Miniflare and TanStack router packages | Forced to the versions already on `main` so declaring the root Start toolchain does not lift Zod and break Wrangler |
 
 Root manifest: [`package.json`](../../package.json). Pipeline: [`turbo.json`](../../turbo.json). TypeScript base: [`tsconfig.base.json`](../../tsconfig.base.json).
 
@@ -28,7 +28,7 @@ khhub
 
 Workspace alias `@shared` inside each app points at that app’s own `src/shared`, **not** at `@khhub/shared`.
 
-Root `package.json` also lists React, Vite, TanStack Query, and TanStack Router SSR Query as root dependencies. Those are consumed by the web app through hoisting; they are not declared in `apps/web/package.json`.
+Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, and Wrangler. The current web app still consumes some of those packages through hoisting. The root Start scaffold declares the Worker toolchain on the hybrid root manifest while workspaces remain.
 
 ## Scripts
 

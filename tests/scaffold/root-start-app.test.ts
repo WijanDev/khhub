@@ -106,6 +106,31 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(existsSync(join(repoRoot, 'packages/shared/package.json'))).toBe(true);
   });
 
+  it('declares the Start Worker toolchain on the root manifest', () => {
+    const pkg = readJson('package.json') as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    const webPkg = readJson('apps/web/package.json') as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+
+    expect(pkg.dependencies?.['@tanstack/react-start']).toBe(
+      webPkg.dependencies?.['@tanstack/react-start'],
+    );
+    expect(pkg.dependencies?.['@tanstack/react-router']).toBe(
+      webPkg.dependencies?.['@tanstack/react-router'],
+    );
+    expect(pkg.devDependencies?.['@cloudflare/vite-plugin']).toBe(
+      webPkg.devDependencies?.['@cloudflare/vite-plugin'],
+    );
+    expect(pkg.devDependencies?.['@vitejs/plugin-react']).toBe(
+      webPkg.devDependencies?.['@vitejs/plugin-react'],
+    );
+    expect(pkg.devDependencies?.wrangler).toBe(webPkg.devDependencies?.wrangler);
+  });
+
   it('leaves the current web app on disabled file-based routing and ports 5173/8787', () => {
     const webVite = readRepoFile('apps/web/vite.config.ts');
     const webPkg = readJson('apps/web/package.json') as { scripts?: Record<string, string> };
