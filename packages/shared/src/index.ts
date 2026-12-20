@@ -1,4 +1,2 @@
-// Main entry point - export all types, schemas, and utilities
-export * from './types';
-export * from './validation';
-
+// Re-export the root shared contracts. This package stays as a shim until workspaces are deleted.
+export * from '../../../src/shared';

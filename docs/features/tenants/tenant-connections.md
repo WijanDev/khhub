@@ -12,7 +12,7 @@ Store connection metadata for a tenant’s own database (PostgreSQL, MySQL, SQLi
 | Layer | Path |
 | --- | --- |
 | API routes | [`apps/api/src/features/tenants/presentation/router.ts`](../../../apps/api/src/features/tenants/presentation/router.ts) `/tenants/:id/connections` |
-| Schemas | [`packages/shared/src/types/tenant.ts`](../../../packages/shared/src/types/tenant.ts) |
+| Schemas | [`src/shared/types/tenant.ts`](../../../src/shared/types/tenant.ts) |
 | Use cases | [`get-tenant-connections.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/get-tenant-connections.use-case.ts), [`create-connection.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/create-connection.use-case.ts), [`update-connection.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/update-connection.use-case.ts), [`delete-connection.use-case.ts`](../../../apps/api/src/features/tenants/application/use-cases/delete-connection.use-case.ts) |
 | Table | [`schema.ts`](../../../apps/api/src/shared/infrastructure/db/schema.ts) (`tenant_connections`) |
 | Unused hook | [`queries/tenants.ts`](../../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) (`useTenantConnections`) |

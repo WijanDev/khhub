@@ -133,7 +133,7 @@ Old `apps/web` and `apps/api` remain until phase 10.
 
 ### 2. Flatten shared schemas
 
-Ticket: [KH-022](./backlog/KH-022-flatten-shared-schemas.md)
+Ticket: [KH-022](./in-progress/KH-022-flatten-shared-schemas.md)
 
 - Move [`packages/shared`](../packages/shared) into `src/shared`
 - Align user schemas with Better Auth while moving ([KH-010](./backlog/KH-010-align-shared-user-schema.md))

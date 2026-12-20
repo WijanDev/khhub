@@ -15,7 +15,7 @@ Package: [`apps/api`](../../apps/api) (`@khhub/api`).
 | Cache | Cloudflare KV | binding `CACHE` |
 | Files | Cloudflare R2 | binding `STORAGE` |
 | Email | `resend`, `mailgun.js`, Unosend HTTP | |
-| Shared contracts | `@khhub/shared` | workspace |
+| Shared contracts | `@khhub/shared` re-export of `src/shared` | workspace |
 
 Manifest: [`apps/api/package.json`](../../apps/api/package.json). Worker config: [`apps/api/wrangler.json`](../../apps/api/wrangler.json). Compatibility date `2024-12-30`, flag `nodejs_compat`.
 

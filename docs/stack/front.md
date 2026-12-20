@@ -13,7 +13,7 @@ A root TanStack Start scaffold also exists at the repository root. It is a place
 | Routing | TanStack Router (code-based) | `^1.144.0` |
 | Server state | TanStack Query + Router SSR Query | Query is a **root** dependency `^5.90.16` |
 | Forms | TanStack Form | `^1.27.7` |
-| Validation | Zod 4 + `@khhub/shared` | `^4.3.4` |
+| Validation | Zod 4 + `@khhub/shared` re-export of `src/shared` | `^4.3.4` |
 | Auth client | Better Auth React + admin plugin | `^1.4.10` |
 | HTTP | Hono RPC client (`hono/client`) | `^4.11.3` |
 | Styling | Tailwind CSS 4 via `@tailwindcss/vite` | `^4.1.18` |

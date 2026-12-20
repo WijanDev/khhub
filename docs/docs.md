@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start Worker scaffold now lives beside those apps so later unification tickets have a home. The current apps remain the running product until cutover.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start Worker scaffold now lives beside those apps so later unification tickets have a home. Shared schemas and types now live under root `src/shared`; `@khhub/shared` re-exports them until workspaces are deleted. The current apps remain the running product until cutover.
 
 This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -67,7 +67,7 @@ Hono Worker (@khhub/api)
   ├── Storage use cases → R2
   └── Email adapters → Resend / Mailgun / Unosend
 
-Shared contracts: @khhub/shared (Zod schemas and TypeScript types)
+Shared contracts: src/shared (Zod schemas and TypeScript types), re-exported as @khhub/shared
 ```
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
@@ -87,7 +87,7 @@ A separate root Start scaffold listens on `localhost:3000` with `npm run dev:sta
 | Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
 | Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
 | Email | Resend (default), Mailgun, Unosend | [stack/email.md](./stack/email.md) |
-| Validation | Zod 4 in `@khhub/shared` and API middleware | [stack/shared.md](./stack/shared.md) |
+| Validation | Zod 4 in `src/shared` and API middleware | [stack/shared.md](./stack/shared.md) |
 | Tests / CI | Vitest, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
 | Hosting | Wrangler, Workers + Pages/Start | [stack/infra.md](./stack/infra.md) |
 
@@ -190,4 +190,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Remaining unification work is flattening shared schemas, porting the server domain, and recreating current URLs.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start scaffold now exists beside `apps/`. Shared schemas live under root `src/shared`. Remaining unification work is porting the server domain and recreating current URLs.

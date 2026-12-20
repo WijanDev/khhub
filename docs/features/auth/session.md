@@ -19,7 +19,7 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 | Auth guard | [`apps/web/src/features/auth/presentation/layout.tsx`](../../../apps/web/src/features/auth/presentation/layout.tsx) |
 | Public header | [`apps/web/src/features/public/presentation/ui/public-layout.tsx`](../../../apps/web/src/features/public/presentation/ui/public-layout.tsx) |
 | API middleware (unused) | [`apps/api/src/shared/infrastructure/http/middleware/auth.ts`](../../../apps/api/src/shared/infrastructure/http/middleware/auth.ts) |
-| Session type | [`apps/api/src/shared/domain/types.ts`](../../../apps/api/src/shared/domain/types.ts), [`packages/shared/src/types/auth.ts`](../../../packages/shared/src/types/auth.ts) |
+| Session type | [`apps/api/src/shared/domain/types.ts`](../../../apps/api/src/shared/domain/types.ts), [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) |
 
 ## Behavior
 

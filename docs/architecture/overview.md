@@ -2,7 +2,7 @@
 
 ## System context
 
-KH Hub is a two-origin web system on Cloudflare, plus a shared TypeScript package.
+KH Hub is a two-origin web system on Cloudflare, plus shared TypeScript contracts under root `src/shared`.
 
 ```
                  +----------------------+
@@ -29,7 +29,7 @@ KH Hub is a two-origin web system on Cloudflare, plus a shared TypeScript packag
                     +---- tenants / connections / memberships
 
 External: Resend, Mailgun, or Unosend for transactional email.
-Contracts: @khhub/shared
+Contracts: src/shared, re-exported as @khhub/shared
 ```
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
@@ -55,12 +55,13 @@ apps/web/src/
   features/                     public, auth, app, users, tenants, settings
   shared/                       UI kit, i18n, API/auth clients, query hooks
 
-packages/shared/src/            Zod schemas and shared types
+packages/shared/src/            re-export shim for root src/shared
 
 src/                            root Start scaffold
   router.tsx
   routes/__root.tsx
   routes/index.tsx              placeholder home
+  shared/                       Zod schemas and shared types
 vite.config.ts
 wrangler.jsonc
 ```

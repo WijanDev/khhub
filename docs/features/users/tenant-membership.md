@@ -12,7 +12,7 @@ Attach a user to a tenant, change their tenant role, or remove them.
 | Layer | Path |
 | --- | --- |
 | API routes | [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts) `POST/PUT/DELETE /users/:id/tenants...` |
-| Schemas | [`packages/shared/src/types/user.ts`](../../../packages/shared/src/types/user.ts) (`AddUserToTenantSchema`, `UpdateUserRoleSchema`) |
+| Schemas | [`src/shared/types/user.ts`](../../../src/shared/types/user.ts) (`AddUserToTenantSchema`, `UpdateUserRoleSchema`) |
 | Use cases | [`add-user-to-tenant.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/add-user-to-tenant.use-case.ts), [`update-user-role.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/update-user-role.use-case.ts), [`remove-user-from-tenant.use-case.ts`](../../../apps/api/src/features/users/application/use-cases/remove-user-from-tenant.use-case.ts) |
 | Table | [`apps/api/src/shared/infrastructure/db/schema.ts`](../../../apps/api/src/shared/infrastructure/db/schema.ts) (`user_tenants`) |
 | Tests | [`apps/api/tests/features/users/presentation/router.test.ts`](../../../apps/api/tests/features/users/presentation/router.test.ts) |

@@ -43,4 +43,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as unification tickets land. A root Start scaffold and its acceptance tests exist; this use case is not implemented.
+- Tests will be added as unification tickets land. A root Start scaffold exists, and shared schemas now live under root `src/shared`. This use case is not implemented.

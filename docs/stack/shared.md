@@ -1,17 +1,19 @@
-# Shared package
+# Shared contracts
 
-Package: [`packages/shared`](../../packages/shared) (`@khhub/shared`).
+Source of truth: [`src/shared`](../../src/shared).
+
+Workspace package: [`packages/shared`](../../packages/shared) (`@khhub/shared`) is a re-export shim so the current apps can keep importing `@khhub/shared` until workspaces are deleted.
 
 ## Tools
 
 | Tool | Role |
 | --- | --- |
 | Zod 4 | Runtime schemas and inferred types |
-| tsup | ESM + `.d.ts` build to `dist/` |
-| Vitest | Helper tests |
-| TypeScript | Standalone `tsconfig.json` (does not extend the repo base) |
+| tsup | ESM + `.d.ts` build of the shim to `dist/` |
+| Vitest | Root flatten tests in `tests/shared/` and remaining package helper tests |
+| TypeScript | Root `src/shared` is covered by the root `tsconfig.json`. The shim package typechecks those same files. |
 
-Exports:
+Exports from `@khhub/shared`:
 
 - `.` → types + validation helpers
 - `./types`
@@ -23,25 +25,21 @@ Consumers import `@khhub/shared`. Subpath imports are unused today.
 
 | File | Contents |
 | --- | --- |
-| [`src/types/common.ts`](../../packages/shared/src/types/common.ts) | Tenant/user/connection status, membership roles, DB types, pagination, API envelope types |
-| [`src/types/auth.ts`](../../packages/shared/src/types/auth.ts) | Sign-in/up, forgot/reset/change password, session user schemas. Messages are i18n keys (`validation.*`) |
-| [`src/types/tenant.ts`](../../packages/shared/src/types/tenant.ts) | Tenant and connection entities; create/update payloads (snake_case request fields) |
-| [`src/types/user.ts`](../../packages/shared/src/types/user.ts) | User entity still shaped like the pre-Better-Auth model (`avatarUrl`, `status`) plus membership schemas |
-| [`src/validation/index.ts`](../../packages/shared/src/validation/index.ts) | `validate`, `parse`, `safeParse`, `formatApiErrors`, re-export of `z` |
+| [`src/shared/types/common.ts`](../../src/shared/types/common.ts) | Tenant/user/connection status, membership roles, DB types, pagination, API envelope types |
+| [`src/shared/types/auth.ts`](../../src/shared/types/auth.ts) | Sign-in/up, forgot/reset/change password, session user schemas. Messages are i18n keys (`validation.*`) |
+| [`src/shared/types/tenant.ts`](../../src/shared/types/tenant.ts) | Tenant and connection entities; create/update payloads (snake_case request fields) |
+| [`src/shared/types/user.ts`](../../src/shared/types/user.ts) | User entity aligned with Better Auth (`image`, `role`, `banned`) plus membership schemas |
+| [`src/shared/validation/index.ts`](../../src/shared/validation/index.ts) | `validate`, `parse`, `safeParse`, `formatApiErrors`, re-export of `z` |
 
 ## How apps use it
 
 - Web sign-in/sign-up import `SignInSchema` and `SignUpSchema`
 - API tenants router imports create/update tenant and connection schemas
-- API users router imports membership schemas, but user update uses a **local** `UpdateUserApiSchema` (`image`, `role`, `banned`) because `UserSchema` is stale
+- API users router imports membership schemas and the aligned `UpdateUserSchema`
 
-## Drift to be aware of
+## Remaining drift
 
 | Shared schema | Live API / Better Auth |
 | --- | --- |
-| `UserSchema.avatarUrl`, `status` | `user.image`, `role`, `banned` |
-| `UserStatusSchema` | Leftover from migration 0001 |
-| `UpdateUserSchema.avatar_url` | API accepts `image` |
+| `UserStatusSchema` | Leftover from migration 0001; no longer used by `UserSchema` |
 | Date fields as strings | Auth timestamps are integers in D1 |
-
-Until those schemas are updated, treat `@khhub/shared` user types as incomplete for admin user APIs.

@@ -14,7 +14,7 @@ Let a user request a password-reset email.
 | --- | --- |
 | Page | [`apps/web/src/features/auth/presentation/pages/forgot-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/forgot-password.tsx) |
 | Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`requestPasswordReset`) |
-| Shared schema | [`packages/shared/src/types/auth.ts`](../../../packages/shared/src/types/auth.ts) (`ForgotPasswordSchema` — page uses a local `z.email` instead) |
+| Shared schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ForgotPasswordSchema` — page uses a local `z.email` instead) |
 | Server handler | [`apps/api/src/features/auth/infrastructure/better-auth.ts`](../../../apps/api/src/features/auth/infrastructure/better-auth.ts) (`sendResetPassword`) |
 | Template | [`apps/api/src/features/email/application/templates.ts`](../../../apps/api/src/features/email/application/templates.ts) (`passwordReset`) |
 | Tests | [`apps/web/tests/routes/auth/forgot-password.test.tsx`](../../../apps/web/tests/routes/auth/forgot-password.test.tsx) |

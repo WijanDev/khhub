@@ -1,6 +1,2 @@
-// Re-export all types
-export * from './common';
-export * from './auth';
-export * from './tenant';
-export * from './user';
-
+// Re-export root shared types. This package stays as a shim until workspaces are deleted.
+export * from '../../../../src/shared/types';
