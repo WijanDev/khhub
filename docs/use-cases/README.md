@@ -1,8 +1,8 @@
 # Use cases
 
-Behavior contracts for KH Hub. Agents write and update these files through [`.agents/use-cases.md`](../../.agents/use-cases.md).
+Product documentation for required KH Hub behavior. Agents write and update these files through [`.agents/use-cases.md`](../../.agents/use-cases.md). Name each file by use-case name. Do not name these files by ticket id.
 
-Feature implementation notes stay in [`docs/features/`](../features/). This catalog tracks **required behavior** and test status.
+Feature implementation notes stay in [`docs/features/`](../features/). This catalog tracks **required behavior** and test status. The live ticket contract is the Jira work item.
 
 ## Status legend
 
@@ -42,4 +42,4 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | [UC-APP-001](app/UC-APP-001-open-authenticated-app.md) | Open the authenticated app shell | partial | [navigation](../features/app/navigation.md) |
 | [UC-PLAT-001](platform/UC-PLAT-001-unify-tanstack-start.md) | Use one same-origin Start app | draft | [unify-tanstack-start](../../roadmap/unify-tanstack-start.md) |
 
-New tickets add rows here. Do not implement a new use case that is missing from this catalog.
+New behavior adds a named row here when product documentation is needed. Do not implement new behavior without a confirmed Jira contract.

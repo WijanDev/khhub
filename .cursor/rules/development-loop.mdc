@@ -5,21 +5,21 @@ alwaysApply: true
 
 # Development loop
 
-Follow `AGENTS.md`, `.agents/roles.md`, and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. The orchestrator saves the plan to `roadmap/plans/KH-XXX.md`, waits for human confirmation, then launches a separate implementer. The implementer runs `develop-feature`, uses TDD, and launches a new reviewer for every review attempt. After a passing review, the orchestrator launches `synchronize`.
+Follow `AGENTS.md`, `.agents/roles.md`, and `.agents/workflow.md` on every implementation task. Start feature work with `plan-feature`. The orchestrator saves the plan, writes the live contract to Jira with `write-jira-ticket`, waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. The implementer runs `develop-feature`, uses TDD, and launches a new reviewer for every review attempt. After a passing review, the orchestrator launches `synchronize`.
 
 - Plan the feature before coding
 - The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer
 - Implementer, reviewer, and synchronizer may use any model that stays faithful to the confirmed plan and context
 - Check `Depends on`; block if a dependency is not `done/`; unify cyclic tickets
 - Save the plan to `roadmap/plans/KH-XXX.md`
-- Wait for the human to confirm the plan and use cases before launching the implementer
+- Wait for the human to confirm the plan and Jira contract before launching the implementer
 - Do not implement in the orchestrator
-- The implementer never calls `write-use-case`
-- Move the roadmap ticket to `in-progress` before coding
-- Write or update the use case before new behavior
-- If use-case scope is unclear, ask the human before locking it
+- The implementer never calls `write-use-case` and never invents ticket scope
+- Move the local roadmap ticket to `in-progress` before coding while those files remain
+- Write the Jira contract before new behavior. Keep `docs/use-cases/` as product documentation named by use-case name
+- If acceptance criteria or definitions are ambiguous, ask the human before locking them
 - Review `.agents/practices.md` and current library docs; report differences instead of assuming
-- Cover new or changed use cases with tests, using TDD, and run them
+- Cover new or changed acceptance criteria with tests, using TDD, and run them
 - Leave evidence under `evidence/<ticket-id>/`
 - Update implicated `docs/` files in the same change
 - Keep the ticket `in-progress` until the merge to `main`

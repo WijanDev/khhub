@@ -1,0 +1,11 @@
+PASS: skill file exists
+PASS: AGENTS.md lists write-jira-ticket
+PASS: skill stops and asks the human when acceptance criteria are ambiguous
+PASS: skill finalizes key after create
+PASS: Historia sample uses Jira key KH-50
+PASS: Tarea sample uses Jira key KH-51
+PASS: Historia sample uses As a / I want / so that
+PASS: samples include required description sections
+PASS: docs tree has no Jira keys KH-43 or KH-112
+PASS: use-case template has no Tickets field
+PASS: synchronize uses Jira key for the PR

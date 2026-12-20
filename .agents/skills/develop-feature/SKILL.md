@@ -12,18 +12,18 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
 ## Steps
 
 1. Read `roadmap/plans/KH-XXX.md` first. If that file is missing, stop and return the gap to the orchestrator.
-2. Read [`AGENTS.md`](../../../AGENTS.md), the ticket named in the plan, the confirmed use cases, and related docs.
-3. Open `feat/KH-XXX-slug` from `main` if it is not already open. Move the ticket to `roadmap/in-progress/` and update [`roadmap/roadmap.md`](../../../roadmap/roadmap.md).
-4. **Do not call `write-use-case`.** If the confirmed use case or plan cannot be implemented as written, stop and return the gap to the orchestrator.
+2. Read [`AGENTS.md`](../../../AGENTS.md), the Jira key and Jira contract named for the work, the local ticket named in the plan while those files remain, and related docs.
+3. Open `feat/KH-XXX-slug` from `main` if it is not already open. Move the local ticket to `roadmap/in-progress/` and update [`roadmap/roadmap.md`](../../../roadmap/roadmap.md) while those files remain.
+4. **Do not call `write-use-case`.** Do not invent ticket scope. If the confirmed Jira contract or plan cannot be implemented as written, stop and return the gap to the orchestrator.
 5. Follow the confirmed plan. If current code, docs, or library guidance differ from that plan, stop and return the difference. Do not choose a new approach.
 6. Use TDD:
-   - Write or update failing tests for every acceptance criterion in the confirmed use cases
+   - Write or update failing tests for every acceptance criterion in the confirmed Jira contract
    - Run them and confirm they fail for the missing behavior
    - Implement the smallest code that makes those tests pass
    - Run the relevant Vitest suite
 7. Leave evidence with [capture-evidence](../capture-evidence/SKILL.md). Prefer more proof, and prefer E2E proof when the ticket can show it.
 8. Update implicated docs with [sync-docs-roadmap](../sync-docs-roadmap/SKILL.md). Keep the ticket in `in-progress/`. Do not move it to `done/`.
-9. Launch a **new** `generalPurpose` reviewer with [review-change](../review-change/SKILL.md). Pass the plan path and the attempt number. Do not review the change yourself.
+9. Launch a **new** `generalPurpose` reviewer with [review-change](../review-change/SKILL.md). Pass the plan path, the Jira key, and the attempt number. Do not review the change yourself.
 10. Read `roadmap/reviews/KH-XXX/attempt-N.md`. If the result is `fail`, fix the findings, refresh tests and evidence, and launch a **different** reviewer for attempt N+1. Never reuse a reviewer agent.
 11. Repeat until a reviewer writes `pass`, or stop if a finding needs a product decision.
 12. Return the implementation result and the last review file path to the orchestrator. Do not open the pull request.
@@ -38,7 +38,7 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
 ## Stop conditions
 
 - Missing plan file → stop and report `roadmap/plans/KH-XXX.md`
-- Use case or plan cannot be implemented as confirmed → return to the orchestrator
+- Jira contract or plan cannot be implemented as confirmed → return to the orchestrator
 - Practices or library docs differ from the plan → report the difference; do not assume
 - Tests fail or the last review is `fail` → stay `in-progress/`
 - User asked for docs/roadmap only → do not change application code; still update docs, ticket state, and evidence of that chore

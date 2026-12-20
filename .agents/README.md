@@ -7,11 +7,11 @@ This folder is the vendor-neutral home for KH Hub agent workflow. Cursor, Codex,
 | [roles.md](roles.md) | Orchestrator, implementer, reviewer, synchronizer, and the orchestrator model floor |
 | [workflow.md](workflow.md) | E2E development loop |
 | [practices.md](practices.md) | Industry and project practices the agent must review |
-| [use-cases.md](use-cases.md) | How use cases are written and kept in sync |
+| [use-cases.md](use-cases.md) | Product use-case documentation; the live ticket contract is the Jira work item |
 | [git-flow.md](git-flow.md) | Trunk-based branches, PRs to `main`, human merge |
-| [skills/](skills/) | `plan-feature` is the orchestrator entry point |
+| [skills/](skills/) | `plan-feature` is the orchestrator entry point; `write-jira-ticket` writes the Jira contract |
 | [templates/](templates/) | Use case, ticket, test-plan, evidence, review, and feature-plan templates |
 
 Always-on contract: [`../AGENTS.md`](../AGENTS.md).
 
-Product docs stay in [`../docs/`](../docs/docs.md). Tickets stay in [`../roadmap/`](../roadmap/roadmap.md). This folder tells the agent **how** to work; it does not replace those sources of truth.
+Product docs stay in [`../docs/docs.md`](../docs/docs.md), [`../docs/features/`](../docs/features/), and [`../docs/use-cases/`](../docs/use-cases/README.md). Name those files by feature or use-case name. The live ticket contract is the Jira work item written by [`write-jira-ticket`](skills/write-jira-ticket/SKILL.md). Local tickets stay in [`../roadmap/`](../roadmap/roadmap.md) until a later ticket retires those files. This folder tells the agent **how** to work; it does not replace those sources of truth.

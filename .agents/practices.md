@@ -8,13 +8,13 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | --- | --- |
 | [AGENTS.md](https://agents.md/) | Root [`AGENTS.md`](../AGENTS.md) is the always-on agent contract |
 | [Agent Skills](https://agentskills.io/) | Procedures live in [`.agents/skills/`](skills/) |
-| Use-case driven delivery | Behavior is specified in [`docs/use-cases/`](../docs/use-cases/README.md) before code |
-| Test the use case, not only the unit | Each new UC has acceptance tests for success and key failures |
+| Use-case driven delivery | The live ticket contract is the Jira work item. [`docs/use-cases/`](../docs/use-cases/README.md) stays product documentation, named by use-case name |
+| Test the use case, not only the unit | Each new behavior contract has acceptance tests for success and key failures |
 | Ticket evidence | Proof of resolution lives in [`evidence/<ticket-id>/`](../evidence/README.md); prefer more proof and E2E proof |
 | Independent review | A new reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md`; the implementer fixes findings |
 | Pull request as the handoff | The synchronizer opens a PR, checks CI, and waits for the human merge |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
-| Work tracking as code | `roadmap/` ticket folder equals status |
+| Work tracking as code | Local `roadmap/` ticket folder equals status until those files are retired. Jira writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
 | Least privilege | Private server functions/routes check session, ban, and role |
 | Defense in depth | UI guards are UX; server checks are mandatory |
 | Secrets hygiene | No secrets in git, docs, or tickets |
@@ -32,6 +32,8 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - Languages: `es` default, plus `en` and `ca`
 - Tests: Vitest; API tests in Node, web tests in jsdom
 - Ticket evidence: `evidence/<ticket-id>/`
+- Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
+- Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
 - Target toolchain after Start unification: Vite+ ([KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md))
 - Target browser runner: Vitest browser mode with the Playwright provider ([KH-108](../roadmap/backlog/KH-108-playwright-evidence.md))
 - Until KH-109, keep the current Vitest configs and collect evidence with the available local tools

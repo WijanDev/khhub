@@ -1,6 +1,7 @@
 # Review — KH-XXX attempt N
 
 - **Ticket:** KH-XXX
+- **Jira:** KH-N
 - **Plan:** `roadmap/plans/KH-XXX.md`
 - **Reviewer:** new agent for this attempt
 - **Result:** pass | fail
@@ -8,7 +9,7 @@
 
 ## Checked
 
-- Plan and confirmed use cases
+- Plan and confirmed Jira acceptance criteria
 - Diff vs ticket scope
 - Acceptance criteria
 - Tests

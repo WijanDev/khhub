@@ -1,6 +1,6 @@
 # Use cases
 
-Use cases are the contract between product behavior, tests, docs, and roadmap tickets.
+The live ticket contract is the Jira work item. `docs/use-cases/` is product documentation named by use-case name.
 
 ## Where they live
 
@@ -8,7 +8,7 @@ Use cases are the contract between product behavior, tests, docs, and roadmap ti
 - One file per use case: `docs/use-cases/<area>/<id>-<slug>.md`
 - Template: [templates/use-case.md](templates/use-case.md)
 
-Feature docs in `docs/features/` describe the current implementation. Use cases describe **required behavior**. Both must stay aligned.
+Feature docs in `docs/features/` describe the current implementation. Use-case docs describe **required behavior** as product documentation. Both must stay aligned with the Jira contract. Name these files by feature or use-case name. Do not name them by Jira key.
 
 ## When to write one
 
@@ -22,11 +22,11 @@ Skip a new use case only for chores that do not change behavior.
 
 ## Human review
 
-The use case is the scope contract. The orchestrator writes it. The implementer does not call `write-use-case` and does not change confirmed scope.
+The Jira work item is the live scope contract. The orchestrator writes it with [write-jira-ticket](skills/write-jira-ticket/SKILL.md). The implementer does not call `write-use-case`, does not invent ticket scope, and does not change confirmed scope.
 
-If actor, goal, in/out of scope, authorization, failure results, or acceptance tests are not explicit, follow [write-use-case](skills/write-use-case/SKILL.md) and ask the human before locking the file.
+If actor, goal, in/out of scope, authorization, failure results, acceptance criteria, or definitions are not explicit, ask the human before locking the Jira contract.
 
-Do not invent the missing product decision. Do not launch an implementer, and do not start coding, until the human has confirmed the use cases and the plan. A self-scored confidence percentage is not confirmation.
+Do not invent the missing product decision. Do not launch an implementer, and do not start coding, until the human has confirmed the Jira contract and the plan. A self-scored confidence percentage is not confirmation.
 
 ## ID scheme
 
@@ -49,7 +49,7 @@ Do not invent the missing product decision. Do not launch an implementer, and do
 
 Use the template. At minimum:
 
-- ID, title, status, related ticket
+- ID, title, status
 - Actor and goal
 - Scope (in / out)
 - Preconditions
@@ -72,10 +72,9 @@ A ticket is not done while its use case is still `draft` or `implemented` withou
 
 ## Traceability
 
-Each use case lists:
+Each use-case doc lists:
 
-- Roadmap ticket IDs
 - Feature doc links
 - Test file paths once they exist
 
-Each implementation ticket lists the use case IDs it delivers.
+The live ticket contract on Jira lists the acceptance criteria later agents implement.
