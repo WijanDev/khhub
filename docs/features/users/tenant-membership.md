@@ -1,6 +1,6 @@
 # Tenant membership
 
-**Status:** API implemented; web UI missing  
+**Status:** API implemented; web UI missing; root Start membership writes use admin server functions  
 **Group:** users
 
 ## Purpose
@@ -30,7 +30,7 @@ Roles: `owner`, `admin`, `member`, `viewer`. Cache keys for the user and tenant 
 ## Gaps
 
 - No UI
-- Unauthenticated
+- Unauthenticated Hono routes; root Start functions require admin
 - Insert does not pre-check that user and tenant exist (FK errors become 500)
 - Unique `(user_id, tenant_id)` was dropped in later migrations
 - Membership is never consulted for authorization

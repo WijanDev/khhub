@@ -2,7 +2,7 @@
 
 Current product UI: [`apps/web`](../../apps/web) (`@khhub/web`).
 
-A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users and tenants still call the Hono API. It does not replace `apps/web` yet.
+A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge on that app call authenticated server functions. The home page still calls Hono `/hello`. It does not replace `apps/web` yet.
 
 ## Frameworks and libraries
 

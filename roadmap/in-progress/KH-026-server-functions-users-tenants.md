@@ -1,10 +1,11 @@
 # KH-026 — Replace users, tenants, and cache JSON APIs with server functions
 
-- **Status:** backlog
+- **Status:** in-progress
 - **Priority:** P0
 - **Area:** server, security
 - **Parent:** KH-020
 - **Depends on:** KH-023, KH-025
+- **Plan:** [plans/KH-026.md](../plans/KH-026.md)
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 6
 
 ## Problem
@@ -14,9 +15,10 @@ Users, tenants, connections, and cache purge are Hono JSON routes with no auth (
 ## Outcome
 
 - Those operations are `createServerFn` handlers calling existing use cases
-- Start auth middleware requires a session, rejects banned users, and enforces admin where needed (KH-001)
-- Connection strings are omitted or encrypted (KH-002)
+- Start auth middleware requires a session, rejects banned users, and requires admin
+- Connection strings are omitted from Start responses
 - Anonymous calls fail
+- Evidence: [`evidence/KH-026/`](../../evidence/KH-026/)
 
 ## References
 

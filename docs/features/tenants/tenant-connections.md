@@ -1,6 +1,6 @@
 # Tenant connections
 
-**Status:** API implemented; web UI missing  
+**Status:** API implemented; web UI missing; root Start connections use admin server functions  
 **Group:** tenants
 
 ## Purpose
@@ -22,11 +22,12 @@ Store connection metadata for a tenant’s own database (PostgreSQL, MySQL, SQLi
 - List is cached for 1 hour under `tenant:{id}:connections`
 - Create body uses snake_case: `name`, `db_type`, `connection_string`, `is_primary`
 - Update/delete identify the row by `connectionId`; path `tenantId` is used for cache only
-- Responses include the plaintext connection string
+- Hono responses include the plaintext connection string
+- Start function responses omit `connectionString`; D1 still stores the string
 
 ## Gaps
 
-- Secrets are not encrypted or redacted
+- Secrets are not encrypted; Hono responses are not redacted; Start responses omit the string
 - No ownership check that the connection belongs to the path tenant
 - Nothing in the API opens the remote database
 - No UI

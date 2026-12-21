@@ -25,7 +25,7 @@ An administrator deletes a user account and the user is notified by email.
 ## Failure flows
 
 - Unknown user → not found
-- Anonymous caller → unauthorized (not enforced today)
+- Anonymous caller → unauthorized on the root Start server function; Hono delete is still open
 - Email failure does not roll back deletion
 
 ## Authorization
@@ -37,7 +37,7 @@ An administrator deletes a user account and the user is notified by email.
 ## Acceptance tests
 
 - [x] Delete mutation wiring on the users page tests
-- [ ] Anonymous delete is rejected
+- [x] Anonymous delete is rejected on the root Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 

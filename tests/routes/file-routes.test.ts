@@ -117,14 +117,14 @@ describe('KH-024 file-based routing inventory', () => {
     }
   });
 
-  it('does not add server functions, extra Start server routes, Hono routes, or a public deploy script', () => {
+  it('does not add extra Start JSON server routes, Hono routes, or a public deploy script', () => {
     const srcFiles = collectFiles(join(repoRoot, 'src'));
     const source = srcFiles
       .filter((file) => /\.(ts|tsx|js|jsx)$/.test(file))
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
 
-    expect(source).not.toMatch(/createServerFn/);
+    expect(source).toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/routes/api/auth/$.ts'))).toBe(true);
     expect(existsSync(join(repoRoot, 'src/routes/api/users'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/tenants'))).toBe(false);

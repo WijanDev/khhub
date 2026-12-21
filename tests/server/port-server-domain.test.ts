@@ -147,7 +147,7 @@ describe('KH-023 port server domain off Hono Context', () => {
     expect(usersFactory).toContain('c.env');
   });
 
-  it('does not add server functions, Start server routes, Hono routes, or a public deploy script', () => {
+  it('does not add extra Start JSON routes, Hono routes, or a public deploy script', () => {
     const rootPackage = JSON.parse(readRepoFile('package.json')) as {
       scripts?: Record<string, string>;
       dependencies?: Record<string, string>;
@@ -157,7 +157,7 @@ describe('KH-023 port server domain off Hono Context', () => {
 
     const wrangler = readRepoFile('wrangler.jsonc');
     expect(wrangler).toContain('d1_databases');
-    expect(wrangler).not.toContain('kv_namespaces');
+    expect(wrangler).toContain('kv_namespaces');
     expect(wrangler).not.toContain('r2_buckets');
 
     const startIndex = readRepoFile('src/routes/_public.index.tsx');

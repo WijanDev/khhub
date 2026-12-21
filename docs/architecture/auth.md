@@ -35,7 +35,7 @@ Password reset and verification emails contain links back to the web app (`WEB_A
 | Auth pages | [`apps/web` layout](../../apps/web/src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. `apps/web` still skips SSR cookie forwarding |
 | Auth pages | root [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. The root loader forwards SSR cookies |
 
-These guards are **UI-only**. They do not protect the JSON API.
+These guards are **UI-only**. They do not protect the Hono JSON API. Root Start server functions load the session themselves.
 
 ## API guards (implemented, unused)
 
@@ -49,7 +49,7 @@ These guards are **UI-only**. They do not protect the JSON API.
 
 None of the users, tenants, storage, or cache routers call these middlewares. A grep of `apps/api/src` finds them only in `auth.ts`.
 
-Banned users are not checked. Tenant membership is not checked. `X-Tenant-ID` is unused.
+Hono business routes still skip those checks. Root Start server functions reject missing sessions, banned users, and non-admin roles. Tenant membership is not checked. `X-Tenant-ID` is unused.
 
 ## Origins and cookies
 
@@ -75,10 +75,10 @@ The Start Worker trusts the Start origin and sets `WEB_APP_URL` to `http://local
 | Action | Web | API |
 | --- | --- | --- |
 | Open `/app` | Session required | n/a |
-| List/update/delete users | Any signed-in UI user | Anyone, including anonymous |
-| Promote `role` to `admin` or ban | No UI | `PUT /users/:id` with no auth |
-| Tenant CRUD and connection strings | List UI for signed-in users | Anyone |
+| List/update/delete users | Any signed-in UI user | Hono: anyone. Root Start: admin session |
+| Promote `role` to `admin` or ban | No UI | Hono `PUT /users/:id` with no auth. Root Start requires admin |
+| Tenant CRUD and connection strings | List UI for signed-in users | Hono: anyone. Root Start: admin; responses omit `connectionString` |
 | Storage read/write | No UI | Anyone with a key or tenant id |
-| Cache purge | Users page button | Anyone |
+| Cache purge | Users page button | Hono: anyone. Root Start: admin session |
 
 Closing this matrix is the highest-priority architecture fix. See [security.md](./security.md).

@@ -15,6 +15,7 @@ export default defineConfig({
       'server/**/*.{test,spec}.{ts,tsx}',
       'routes/**/*.{test,spec}.{ts,tsx}',
       'auth/**/*.{test,spec}.{ts,tsx}',
+      'functions/**/*.{test,spec}.{ts,tsx}',
     ],
   },
   resolve: {

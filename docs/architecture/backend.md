@@ -18,7 +18,7 @@ Each factory:
 3. Instantiates repositories and use cases
 4. For user deletion, also creates the email service from env
 
-Hono routers in `apps/api` still call local `getUseCases(c)` wrappers that pass `c.env` into those root factories. Auth does not use use cases. [`getAuth`](../../src/server/auth/better-auth.ts) already takes `{ env, req.url }`.
+Hono routers in `apps/api` still call local `getUseCases(c)` wrappers that pass `c.env` into those root factories. Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Auth does not use use cases. [`getAuth`](../../src/server/auth/better-auth.ts) already takes `{ env, req.url }`.
 
 `apps/api` domain files remain thin re-exports of `src/server` until workspaces are deleted.
 

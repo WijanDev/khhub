@@ -2,10 +2,11 @@
 
 ## Style
 
-- JSON REST over Hono
-- No `/api` prefix
-- Better Auth owns `/auth/*`
-- Typed for first-party use via `hc<ApiType>` in the web app
+- JSON REST over Hono for `apps/web` and the remaining root home `/hello` call
+- Root Start app users, tenants, connections, and cache purge use `createServerFn` instead of Hono
+- No `/api` prefix on Hono
+- Better Auth owns `/auth/*` on the API and `/api/auth/*` on the root Start app
+- Typed for first-party use via `hc<ApiType>` in `apps/web`
 - Errors are small JSON objects (`error`, sometimes `details`)
 
 Base URLs:
@@ -20,7 +21,7 @@ Base URLs:
 | Logging | Hono `logger()` |
 | CORS | Allowlist + `credentials: true` + `X-Tenant-ID` |
 | Validation | Zod middleware; 400 `{ error: "Validation failed", details }` |
-| Authn/z | Better Auth on `/auth` only |
+| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Hono business routes stay unauthenticated |
 | 404 | `{ error: "Not Found" }` |
 | 500 | `{ error: "Internal Server Error" }` at app level; feature routers often return their own 500 message |
 

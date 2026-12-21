@@ -22,7 +22,7 @@ An administrator sees every user account.
 
 ## Failure flows
 
-- Anonymous or non-admin caller → unauthorized (not enforced on the current API)
+- Anonymous or non-admin caller → unauthorized on the root Start server function; Hono `/users` is still open
 - Load failure → error state
 
 ## Authorization
@@ -35,11 +35,13 @@ An administrator sees every user account.
 
 - [x] Users page renders — `apps/web/tests/routes/app/users.test.tsx`
 - [x] API list handler — `apps/api/tests/features/users/presentation/router.test.ts`
-- [ ] Anonymous list is rejected
+- [x] Anonymous list is rejected on the root Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 
 - [`apps/web/src/features/users/presentation/pages/users.tsx`](../../../apps/web/src/features/users/presentation/pages/users.tsx)
+- [`src/features/users/presentation/pages/users.tsx`](../../../src/features/users/presentation/pages/users.tsx)
+- [`src/functions/users.ts`](../../../src/functions/users.ts)
 - [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts)
 
 ## Test references
