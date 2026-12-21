@@ -32,7 +32,7 @@ khhub
 
 Workspace alias `@shared` inside each app points at that app’s own `src/shared`, **not** at `@khhub/shared`.
 
-Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the server-domain packages, and the UI packages the copied pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Hono client, Radix). The current web app still consumes some of those packages through hoisting. The root Start app declares that toolchain on the hybrid root manifest while workspaces remain.
+Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the server-domain packages, and the UI packages the copied pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Radix). Root dependencies no longer include `hono` or `@khhub/api`. The current web app still consumes Hono through its own workspace package. The root Start app declares that toolchain on the hybrid root manifest while workspaces remain.
 
 ## Scripts
 

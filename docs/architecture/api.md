@@ -2,9 +2,10 @@
 
 ## Style
 
-- JSON REST over Hono for `apps/web` and the remaining root home `/hello` call
-- Root Start app users, tenants, connections, and cache purge use `createServerFn` instead of Hono
+- JSON REST over Hono for `apps/web`
+- Root Start app home status, users, tenants, connections, and cache purge use `createServerFn` instead of Hono
 - Root Start storage uses authenticated server routes under `/api/storage`
+- The root Start app has no Hono client and does not call port 8787
 - No `/api` prefix on Hono
 - Better Auth owns `/auth/*` on the API and `/api/auth/*` on the root Start app
 - Typed for first-party use via `hc<ApiType>` in `apps/web`
@@ -32,8 +33,8 @@ Base URLs:
 
 | Method | Path | Auth |
 | --- | --- | --- |
-| GET | `/health` | Public |
-| GET | `/hello` | Public |
+| GET | `/health` | Public on Hono port 8787. The root Start app has no `/health` route |
+| GET | `/hello` | Public on Hono. The root Start home card uses a public Start server function instead |
 
 ### Auth (Better Auth)
 

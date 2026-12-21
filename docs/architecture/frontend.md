@@ -61,7 +61,7 @@ TanStack Query is provided in the router `Wrap` and integrated with SSR Query.
 | Hono RPC (`apps/web`) | [`api-client.ts`](../../apps/web/src/shared/infrastructure/lib/api-client.ts) | Users, tenants; `storageApi` unused |
 | Query hooks (`apps/web`) | [`queries/users.ts`](../../apps/web/src/shared/infrastructure/lib/queries/users.ts), [`queries/tenants.ts`](../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, mutations through the Hono client |
 | Better Auth (root Start) | [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/infrastructure/lib/auth-client.ts) | Same-origin session and auth mutations at `/api/auth` |
-| Server functions (root Start) | [`src/functions/users.ts`](../../src/functions/users.ts), [`src/functions/tenants.ts`](../../src/functions/tenants.ts), [`src/functions/cache.ts`](../../src/functions/cache.ts) | Admin users, tenants, connections, and cache purge |
+| Server functions (root Start) | [`src/functions/hello.ts`](../../src/functions/hello.ts), [`src/functions/users.ts`](../../src/functions/users.ts), [`src/functions/tenants.ts`](../../src/functions/tenants.ts), [`src/functions/cache.ts`](../../src/functions/cache.ts) | Public home status, plus admin users, tenants, connections, and cache purge |
 | Storage routes (root Start) | [`src/routes/api/storage`](../../src/routes/api/storage) | Authenticated tenant files and avatars; no page calls them yet |
 | Query hooks (root Start) | [`src/shared/infrastructure/lib/queries/users.ts`](../../src/shared/infrastructure/lib/queries/users.ts), [`src/shared/infrastructure/lib/queries/tenants.ts`](../../src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, and mutations through those server functions |
 
@@ -85,7 +85,7 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Several
 
 | Page | Real data | Stub |
 | --- | --- | --- |
-| Home / about | Home calls `/hello` | Marketing copy; about project tree is stale |
+| Home / about | Root home calls a public Start server function; `apps/web` home still calls Hono `/hello` | Marketing copy; about project tree is stale |
 | Auth | Full Better Auth flows | — |
 | Dashboard | Session name | Fake stats and inert actions |
 | Users | List, delete, cache purge | Invite |
