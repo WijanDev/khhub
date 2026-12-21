@@ -396,7 +396,7 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(existsSync(join(repoRoot, 'src/routes/api/users'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/tenants'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/cache'))).toBe(false);
-    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
   });
 
   it('points only the root users and tenants callers at server functions', () => {
@@ -420,7 +420,7 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(home).toMatch(/api\.hello/);
   });
 
-  it('binds KV CACHE on the root Worker and leaves R2 unbound', () => {
+  it('binds KV CACHE on the root Worker and keeps R2 STORAGE bound', () => {
     const wrangler = JSON.parse(stripJsonc(readRepoFile('wrangler.jsonc'))) as {
       kv_namespaces?: Array<{ binding?: string; id?: string }>;
       r2_buckets?: unknown;
@@ -431,7 +431,9 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(wrangler.kv_namespaces).toEqual(
       expect.arrayContaining([expect.objectContaining({ binding: 'CACHE' })]),
     );
-    expect(wrangler.r2_buckets).toBeUndefined();
+    expect(wrangler.r2_buckets).toEqual(
+      expect.arrayContaining([expect.objectContaining({ binding: 'STORAGE' })]),
+    );
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/apps\/api\/\.wrangler\/state/);
   });
 

@@ -1,11 +1,13 @@
 # KH-027 — Move storage to authenticated server routes
 
-- **Status:** backlog
+- **Status:** in-progress
 - **Priority:** P0
 - **Area:** storage, security
 - **Parent:** KH-020
 - **Depends on:** KH-023, KH-025
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 7
+- **Plan:** [plans/KH-027.md](../plans/KH-027.md)
+- **Jira:** KH-11
 
 ## Problem
 
@@ -18,6 +20,8 @@ R2 upload/download/avatars are Hono routes that accept anonymous callers and raw
 - Download/delete cannot escape the caller’s prefix
 - Filenames are sanitized
 - Returned avatar URLs match the Start route paths
+
+Implementation is in progress on `feat/KH-027-storage-server-routes`. Evidence lives in [`evidence/KH-027/`](../../evidence/KH-027/). Membership stays out of this ticket.
 
 ## References
 

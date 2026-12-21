@@ -1,6 +1,6 @@
 # Backend stack
 
-Package: [`apps/api`](../../apps/api) (`@khhub/api`). The root Start app also serves users, tenants, connections, and cache purge as authenticated `createServerFn` handlers in [`src/functions`](../../src/functions).
+Package: [`apps/api`](../../apps/api) (`@khhub/api`). The root Start app also serves users, tenants, connections, and cache purge as authenticated `createServerFn` handlers in [`src/functions`](../../src/functions), and storage as authenticated server routes under [`src/routes/api/storage`](../../src/routes/api/storage).
 
 ## Frameworks and libraries
 

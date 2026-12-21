@@ -11,7 +11,7 @@ The running code is built for **Cloudflare**:
 | Cache | KV | binding `CACHE`, id placeholder `YOUR_KV_NAMESPACE_ID` |
 | Files | R2 | bucket `khhub-storage` |
 | Web | Vite + TanStack Start + Cloudflare Vite plugin | [`apps/web/wrangler.json`](../../apps/web/wrangler.json) still looks like Pages |
-| Root Start app | Vite + TanStack Start Worker | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub`, D1 and KV bound, R2 unbound |
+| Root Start app | Vite + TanStack Start Worker | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub`, D1, KV, and R2 `STORAGE` bound |
 | Email | External SaaS | Resend / Mailgun / Unosend |
 
 Intended public hosts mentioned in code:
@@ -28,8 +28,8 @@ Wrangler configs do **not** declare custom domain routes.
 localhost:5173   web (Vite)
 localhost:8787   api (wrangler dev)
 localhost:3000   root Start app (`npm run dev:start`)
-apps/api/.wrangler/  API local D1 + KV state
-.wrangler/           root Start local D1 + KV state
+apps/api/.wrangler/  API local D1 + KV + R2 state
+.wrangler/           root Start local D1 + KV + R2 state
 .dev.vars            Start secrets (gitignored)
 apps/api/.dev.vars   API secrets (gitignored)
 ```

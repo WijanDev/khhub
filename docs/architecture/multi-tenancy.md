@@ -23,7 +23,7 @@ That design would let KH Hub host many congregations while keeping congregation 
 | Tenant-scoped business data | Not implemented |
 | Active tenant in the web app | No switcher, no header |
 | API membership checks | None |
-| Storage isolation on download/delete | None |
+| Storage isolation on download/delete | Hono still accepts raw keys. Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
 Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded organizations. Local signed-up users currently have **no** `user_tenants` rows.
 

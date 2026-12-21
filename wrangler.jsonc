@@ -22,5 +22,11 @@
       "binding": "CACHE",
       "id": "local-khhub-start-cache"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "khhub-start-storage"
+    }
   ]
 }

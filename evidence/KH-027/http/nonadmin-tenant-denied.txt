@@ -1,0 +1,11 @@
+Non-admin tenant list on port 3000
+HTTP/1.1 403 Forbidden
+Vary: Origin
+content-length: 37
+content-type: application/json
+Date: Mon, 21 Dec 2026 12:01:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+{"error":"Forbidden: admin required"}

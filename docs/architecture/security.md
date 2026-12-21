@@ -12,7 +12,7 @@ Untrusted browser
         → email provider
 ```
 
-Anyone who can reach the Hono API origin can still call business routes. The root Start app now protects users, tenants, connections, and cache purge with an admin server-function check. UI login is not a control.
+Anyone who can reach the Hono API origin can still call business routes. The root Start app now protects users, tenants, connections, and cache purge with an admin server-function check, and protects storage with authenticated server routes. UI login is not a control.
 
 ## Authentication
 
@@ -30,12 +30,13 @@ Weaknesses:
 - Better Auth trusted origins omit production apex hosts
 - Hono auth middleware unused on business routes
 - Root Start server functions reject missing sessions, banned users, and non-admin roles
+- Root Start storage routes reject missing sessions and banned users; tenant files require admin; avatar writes require the owner or an admin
 - Banned flag unused on Hono
 - Public signup with no invite and no remaining admin bootstrap
 
 ## Authorization
 
-There is no effective authorization on Hono `/users`, `/tenants`, `/storage`, or `/cache`. The root Start server functions for users, tenants, connections, and cache purge require an admin session. Concrete Hono impacts:
+There is no effective authorization on Hono `/users`, `/tenants`, `/storage`, or `/cache`. The root Start server functions for users, tenants, connections, and cache purge require an admin session. Root Start storage routes require a session. Concrete Hono impacts:
 
 - List all users, including emails and ban fields
 - `PUT /users/:id` can set `role: admin` or `banned: true`
@@ -60,13 +61,13 @@ Connection strings should be treated as credentials. They are not encrypted. D1 
 ## Input and content risks
 
 - Email templates interpolate user `name` into HTML without escaping
-- Tenant upload filenames are not sanitized
-- Storage download/delete accept arbitrary keys after the route prefix
+- Hono tenant upload filenames are not sanitized; Start uploads drop path segments and replace unsafe characters
+- Hono storage download/delete accept arbitrary keys after the route prefix; Start download, info, and delete stay inside `tenants/{tenantId}/files/`
 - Some routes skip param Zod validation (`GET /users/:id`, several tenant GETs/DELETEs)
 
 ## Multi-tenant isolation
 
-No membership check, no current-tenant resolver, no storage ownership check. See [multi-tenancy.md](./multi-tenancy.md).
+No membership check and no current-tenant resolver. Start tenant files require admin. Start avatar writes require the owner or an admin. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 

@@ -1,0 +1,9 @@
+Hono /storage still answers without auth
+HTTP/1.1 200 OK
+Content-Length: 28
+Content-Type: application/json
+Vary: Origin
+Access-Control-Allow-Credentials: true
+
+{"files":[],"hasMore":false}
+

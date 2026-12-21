@@ -94,7 +94,7 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(readRepoFile('apps/api/wrangler.json')).toContain('"WEB_APP_URL": "http://localhost:5173"');
   });
 
-  it('binds D1 on the root Worker and leaves R2 unbound', () => {
+  it('binds D1 on the root Worker and keeps R2 STORAGE bound', () => {
     const wrangler = JSON.parse(stripJsonc(readRepoFile('wrangler.jsonc'))) as {
       d1_databases?: Array<{ binding?: string; migrations_dir?: string; database_name?: string }>;
       kv_namespaces?: unknown;
@@ -113,7 +113,9 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(wrangler.kv_namespaces).toEqual(
       expect.arrayContaining([expect.objectContaining({ binding: 'CACHE' })]),
     );
-    expect(wrangler.r2_buckets).toBeUndefined();
+    expect(wrangler.r2_buckets).toEqual(
+      expect.arrayContaining([expect.objectContaining({ binding: 'STORAGE' })]),
+    );
     expect(wrangler.vars?.WEB_APP_URL).toBe('http://localhost:3000');
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/apps\/api\/\.wrangler\/state/);
   });
@@ -197,7 +199,7 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(source).toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/routes/api/users'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/tenants'))).toBe(false);
-    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
     expect(existsSync(join(repoRoot, 'src/routes/api/cache'))).toBe(false);
 
     const pkg = JSON.parse(readRepoFile('package.json')) as {
