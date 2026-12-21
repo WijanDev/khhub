@@ -20,5 +20,5 @@ Working lint, CI that typechecks, leftovers removed. After flatten, CI and Vites
 
 ## References
 
-- [KH-029](./KH-029-unify-tooling-deploy.md)
+- [KH-029](../done/KH-029-unify-tooling-deploy.md)
 - [KH-030](./KH-030-rewrite-docs-unified-app.md)

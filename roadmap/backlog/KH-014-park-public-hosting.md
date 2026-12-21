@@ -23,4 +23,4 @@ When the human unparks this ticket, write a new plan for hosting IDs, domains, a
 ## References
 
 - [docs/stack/infra.md](../../docs/stack/infra.md)
-- [KH-029](./KH-029-unify-tooling-deploy.md)
+- [KH-029](../done/KH-029-unify-tooling-deploy.md)

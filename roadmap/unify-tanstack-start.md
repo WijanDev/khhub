@@ -190,7 +190,7 @@ Ticket: [KH-028](./done/KH-028-remove-hono-client.md)
 
 ### 9. Unify local tooling
 
-Ticket: [KH-029](./backlog/KH-029-unify-tooling-deploy.md)
+Ticket: [KH-029](./done/KH-029-unify-tooling-deploy.md)
 
 - One Vitest config, one local Wrangler config, root scripts
 - Public hosting IDs and domains stay parked in [KH-014](./backlog/KH-014-park-public-hosting.md)

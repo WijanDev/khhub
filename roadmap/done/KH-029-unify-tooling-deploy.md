@@ -1,6 +1,6 @@
 # KH-029 — Unify local tooling and delete workspaces
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** infra, tooling
 - **Parent:** KH-020
