@@ -93,7 +93,7 @@ As a signed-in member, I want to open my profile so that I can check the details
 
 ## Definition of Done
 
-Follow the KH Hub development loop: tests, evidence, docs, independent review, pull request, CI, and human merge.
+Follow the KH Hub development loop: tests, evidence, docs, independent review, pull request, CI, and merge to main. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths still need a human merge.
 ```
 
 ## Sample Tarea
@@ -130,11 +130,11 @@ The orchestrator can write a KH Hub chore as a Jira work item with outcome, scop
 
 ## Definition of Done
 
-Follow the KH Hub development loop: tests, evidence, docs, independent review, pull request, CI, and human merge.
+Follow the KH Hub development loop: tests, evidence, docs, independent review, pull request, CI, and merge to main. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths still need a human merge.
 ```
 
 ## Ready and Done
 
 Ready gate: actor, goal, in/out of scope, authorization when private, acceptance criteria, dependencies.
 
-Done gate: tests, evidence, docs, independent review, pull request, CI, and human merge.
+Done gate: tests, evidence, docs, independent review, pull request, CI, and merge to main. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths still need a human merge.

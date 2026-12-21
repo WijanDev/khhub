@@ -189,7 +189,9 @@ describe('KH-029 unify local tooling and delete workspaces', () => {
     expect(ci).toMatch(/npm ci/);
     expect(ci).not.toMatch(/@khhub\/shared/);
     expect(ci).toMatch(/npm run test:coverage/);
-    expect(ci).not.toMatch(/eslint|typecheck/);
+    expect(ci).not.toMatch(/eslint/);
+    expect(ci).toMatch(/name: Typecheck/);
+    expect(ci).toMatch(/npm run typecheck/);
     expect(sonar).toMatch(/sonar\.sources=src/);
     expect(sonar).toMatch(/sonar\.tests=tests/);
     expect(sonar).not.toMatch(/apps\/api/);

@@ -45,10 +45,14 @@ npm run test:coverage
 On push to `main` and on pull requests:
 
 1. `npm ci --ignore-scripts`
-2. `npm run test:coverage`
-3. SonarQube Cloud secretless analysis (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`)
+2. `npm run test:coverage` (`Run Tests & Coverage`)
+3. SonarQube Cloud secretless analysis (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
+4. `node scripts/generate-route-tree.mjs`, then `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored
+5. `No failing reviews` fails the pull request when the latest review from any reviewer requests changes
 
-CI does **not** run lint, typecheck, or production builds. Node version in CI is 24; `.nvmrc` is 20.
+CI does **not** run lint or a production build. Node version in CI is 24; `.nvmrc` is 20.
+
+Those four checks are required on `main`. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 

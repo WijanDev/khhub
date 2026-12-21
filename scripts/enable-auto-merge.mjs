@@ -1,0 +1,81 @@
+import { spawnSync } from 'node:child_process';
+import { canQueueAutoMerge } from './merge-policy.mjs';
+
+const repo = process.env.REPO;
+const pr = process.env.PR_NUMBER;
+
+if (!repo || !pr) {
+  console.error('REPO and PR_NUMBER are required');
+  process.exit(1);
+}
+
+function runGh(args) {
+  const result = spawnSync('gh', args, { encoding: 'utf8' });
+  return {
+    status: result.status ?? 1,
+    stdout: result.stdout ?? '',
+    stderr: result.stderr ?? '',
+  };
+}
+
+function benignAutoMergeError(text) {
+  return /not allowed|not enabled|auto-merge is not enabled|already merged/i.test(text);
+}
+
+const filesResult = runGh([
+  'api',
+  '--paginate',
+  `repos/${repo}/pulls/${pr}/files`,
+  '--jq',
+  '.[].filename',
+]);
+
+if (filesResult.status !== 0) {
+  console.error(filesResult.stderr || filesResult.stdout);
+  process.exit(filesResult.status);
+}
+
+const reviewsResult = runGh(['api', `repos/${repo}/pulls/${pr}/reviews`]);
+
+if (reviewsResult.status !== 0) {
+  console.error(reviewsResult.stderr || reviewsResult.stdout);
+  process.exit(reviewsResult.status);
+}
+
+const files = filesResult.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
+const reviews = JSON.parse(reviewsResult.stdout || '[]');
+const decision = canQueueAutoMerge({
+  files,
+  reviews,
+  draft: process.env.PR_DRAFT === 'true',
+});
+
+console.log(JSON.stringify(decision));
+
+if (decision.autoMerge) {
+  const queued = runGh(['pr', 'merge', pr, '--repo', repo, '--auto', '--squash']);
+  if (queued.status !== 0) {
+    const message = `${queued.stderr}\n${queued.stdout}`;
+    if (benignAutoMergeError(message)) {
+      console.log(message.trim());
+      process.exit(0);
+    }
+    console.error(message.trim());
+    process.exit(queued.status);
+  }
+  console.log(queued.stdout.trim());
+  process.exit(0);
+}
+
+const disabled = runGh(['pr', 'merge', pr, '--repo', repo, '--disable-auto']);
+if (disabled.status !== 0) {
+  const message = `${disabled.stderr}\n${disabled.stdout}`;
+  if (benignAutoMergeError(message)) {
+    console.log(message.trim());
+    process.exit(0);
+  }
+  console.error(message.trim());
+  process.exit(disabled.status);
+}
+
+console.log(disabled.stdout.trim() || 'Auto-merge disabled.');

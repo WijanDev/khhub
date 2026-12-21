@@ -1,6 +1,6 @@
 ---
 name: synchronize
-description: Synchronizer loop after a clean KH Hub review. Commits if needed, opens the pull request, checks CI, and waits for the human merge to main. Never merges and never transitions Jira.
+description: Synchronizer loop after a clean KH Hub review. Commits if needed, opens the pull request, checks CI, and waits for merge to main. Never merges and never transitions Jira.
 ---
 
 # Synchronize
@@ -19,15 +19,15 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.
 8. If CI fails, report the failing checks and stop. Do not transition the Jira issue.
-9. Wait until the pull request is merged to `main`. Poll `gh pr view`. Do not merge. Today a human merges.
+9. Wait until the pull request is merged to `main`. Poll `gh pr view`. Do not run `gh pr merge`, with or without `--auto` or `--admin`. The repository workflow queues auto-merge for low and medium risk pull requests. Sensitive paths wait for a human merge. If repository auto-merge is not allowed yet, a human merges those too.
 10. After the merge is on `main`, notify the human. Do not transition the Jira issue and do not create a local done file.
 
 ## Rules
 
-- Never merge the pull request
+- Never merge the pull request. Do not run `gh pr merge`
 - Do not rewrite the Jira contract or application code
 - Do not transition a Jira issue
-- Auth, migrations, CI workflows, Wrangler/secrets, and branch rules still need a human merge
-- Later auto-merge is a GitHub rule from [KH-34](https://wijandev.atlassian.net/browse/KH-34), not an agent action
+- Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
+- GitHub auto-merge is a repository rule. It merges low and medium risk pull requests only after the required checks are green and no review requests changes. Nobody can bypass those checks
 - Branch names follow [`.agents/git-flow.md`](../../git-flow.md)
 - If Jira cannot be read, stop. Do not invent local ticket state

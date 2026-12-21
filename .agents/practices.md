@@ -12,7 +12,7 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | Test the use case, not only the unit | Each new behavior contract has acceptance tests for success and key failures |
 | Ticket evidence | Proof of resolution lives in [`evidence/<ticket-id>/`](../evidence/README.md); prefer more proof and E2E proof |
 | Independent review | A new reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md`; the implementer fixes findings |
-| Pull request as the handoff | The synchronizer opens a PR, checks CI, and waits for the human merge |
+| Pull request as the handoff | The synchronizer opens a PR and checks CI. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths wait for a human merge. Nobody can bypass the required checks |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
 | Work tracking in Jira | Jira project KH is the only ticket store. If Jira cannot be read, stop. Do not invent a local ticket file. Writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
 | Least privilege | Private server functions/routes check session, ban, and role |

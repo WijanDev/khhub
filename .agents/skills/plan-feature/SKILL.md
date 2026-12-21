@@ -71,7 +71,7 @@ When the implementer returns a clean review:
 
 1. Check that `roadmap/reviews/<jira-key>/attempt-N.md` exists and the last result is `pass`.
 2. Launch **one** `generalPurpose` synchronizer with [synchronize](../synchronize/SKILL.md). Pass the plan path and the Jira key.
-3. The synchronizer opens the PR, checks CI, and waits for the human merge to `main`. It does not transition the Jira issue.
+3. The synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge. It does not transition the Jira issue.
 4. Notify the human with the PR URL, the CI result, or the blocker.
 
 The orchestrator never merges.
@@ -88,4 +88,4 @@ The orchestrator never merges.
 - Orchestrator model: effort at least `high`, minimum Grok, not Composer
 - Implementer, reviewer, and synchronizer models are free if they stay faithful to the confirmed requirements
 - No self-scored confidence threshold
-- The synchronizer never merges. Today a human merges. Auto-merge is [KH-34](https://wijandev.atlassian.net/browse/KH-34)
+- The synchronizer never merges. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths still need a human merge. Nobody can bypass the required checks
