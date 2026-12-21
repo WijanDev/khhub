@@ -91,9 +91,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-| ID | Title | Priority |
-| --- | --- | --- |
-| [KH-029](./in-progress/KH-029-unify-tooling-deploy.md) | Unify local tooling and delete workspaces | P1 |
+No tickets are in progress.
 
 ## Done
 
@@ -117,6 +115,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-026](./done/KH-026-server-functions-users-tenants.md) | Replace users, tenants, and cache JSON APIs with server functions |
 | [KH-027](./done/KH-027-storage-server-routes.md) | Move storage to authenticated server routes |
 | [KH-028](./done/KH-028-remove-hono-client.md) | Point the UI at server functions and remove Hono |
+| [KH-029](./done/KH-029-unify-tooling-deploy.md) | Unify local tooling and delete workspaces |
 
 ## Out of scope until KH-005
 
