@@ -98,7 +98,7 @@ Vite plugin order on the root app:
 
 Dev server port is **3000**. Scripts: `npm run dev:start`, `npm run build:start`, and `npm run preview:start`. `npm run dev` still starts the current apps.
 
-The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). D1 is bound for Better Auth. KV and R2 stay unbound. Root `package.json` declares the Start toolchain plus the UI packages the copied pages need. Server functions stay later tickets. `apps/web` still uses code-based routing and the API origin.
+The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). D1 is bound for Better Auth. KV `CACHE` is bound. R2 stays unbound. Root `package.json` declares the Start toolchain plus the UI packages the copied pages need. Users, tenants, connections, and cache purge live in [`src/functions/`](../../src/functions/) as authenticated server functions. `apps/web` still uses code-based routing and the API origin.
 
 ## Tests
 

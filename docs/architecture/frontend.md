@@ -57,13 +57,16 @@ TanStack Query is provided in the router `Wrap` and integrated with SSR Query.
 
 | Client | File | Used for |
 | --- | --- | --- |
-| Better Auth | [`auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts) | Session and auth mutations |
-| Hono RPC | [`api-client.ts`](../../apps/web/src/shared/infrastructure/lib/api-client.ts) | Users, tenants; `storageApi` unused |
-| Query hooks | [`queries/users.ts`](../../apps/web/src/shared/infrastructure/lib/queries/users.ts), [`queries/tenants.ts`](../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, mutations |
+| Better Auth (`apps/web`) | [`auth-client.ts`](../../apps/web/src/shared/infrastructure/lib/auth-client.ts) | Session and auth mutations against the API `/auth` path |
+| Hono RPC (`apps/web`) | [`api-client.ts`](../../apps/web/src/shared/infrastructure/lib/api-client.ts) | Users, tenants; `storageApi` unused |
+| Query hooks (`apps/web`) | [`queries/users.ts`](../../apps/web/src/shared/infrastructure/lib/queries/users.ts), [`queries/tenants.ts`](../../apps/web/src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, mutations through the Hono client |
+| Better Auth (root Start) | [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/infrastructure/lib/auth-client.ts) | Same-origin session and auth mutations at `/api/auth` |
+| Server functions (root Start) | [`src/functions/users.ts`](../../src/functions/users.ts), [`src/functions/tenants.ts`](../../src/functions/tenants.ts), [`src/functions/cache.ts`](../../src/functions/cache.ts) | Admin users, tenants, connections, and cache purge |
+| Query hooks (root Start) | [`src/shared/infrastructure/lib/queries/users.ts`](../../src/shared/infrastructure/lib/queries/users.ts), [`src/shared/infrastructure/lib/queries/tenants.ts`](../../src/shared/infrastructure/lib/queries/tenants.ts) | Lists, detail, and mutations through those server functions |
 
 Users index prefetches in the route loader. Tenants page uses suspense queries **without** a prefetch loader, despite a comment that data is prefetched.
 
-SSR Query fetches and most loaders do not forward cookies. That currently works only because list APIs do not require a session.
+On `apps/web`, SSR Query fetches and most loaders do not forward cookies. That currently works only because the Hono list APIs do not require a session. On the root Start app, users and tenants lists call admin server functions. Those functions load the session from the request cookie and reject anonymous, banned, and non-admin callers.
 
 ## Forms
 
@@ -90,4 +93,4 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Several
 
 ## What the frontend assumes about the API
 
-The UI behaves as if `/app` is private and `/users` / `/tenants` are admin tools. The API does not enforce that assumption. Closing that gap is an architecture task, not only a UI task. See [auth.md](./auth.md) and [security.md](./security.md).
+The UI behaves as if `/app` is private and `/users` / `/tenants` are admin tools. Hono still does not enforce that assumption, and `apps/web` still calls those open routes. Root Start server functions do enforce an admin session for users, tenants, connections, and cache purge. See [auth.md](./auth.md) and [security.md](./security.md).
