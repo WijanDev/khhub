@@ -32,14 +32,16 @@ The account owner confirms the email address so password sign-in can succeed.
 
 ## Acceptance tests
 
-- [x] Verify page behavior — `apps/web/tests/routes/auth/verify-email.test.tsx`
+- [x] Verify page behavior — Start verify-email page
 
 Start verification links use the Start `WEB_APP_URL`.
 
 ## Code references
 
-- [`apps/web/src/features/auth/presentation/pages/verify-email.tsx`](../../../apps/web/src/features/auth/presentation/pages/verify-email.tsx)
+- [`src/features/auth/presentation/pages/verify-email.tsx`](../../../src/features/auth/presentation/pages/verify-email.tsx)
 
 ## Test references
 
-- [`apps/web/tests/routes/auth/verify-email.test.tsx`](../../../apps/web/tests/routes/auth/verify-email.test.tsx)
+- [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts)
+
+Status note: the current path is the Start verify-email page. The old `apps/` paths are gone.

@@ -9,15 +9,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     setupFiles: ['./routes/test-utils/setup.ts'],
-    include: [
-      'scaffold/**/*.{test,spec}.{ts,tsx}',
-      'shared/**/*.{test,spec}.{ts,tsx}',
-      'server/**/*.{test,spec}.{ts,tsx}',
-      'routes/**/*.{test,spec}.{ts,tsx}',
-      'auth/**/*.{test,spec}.{ts,tsx}',
-      'functions/**/*.{test,spec}.{ts,tsx}',
-      'storage/**/*.{test,spec}.{ts,tsx}',
-    ],
+    include: ['**/*.{test,spec}.{ts,tsx}'],
   },
   resolve: {
     alias: {

@@ -4,7 +4,7 @@ README for coding agents. Humans start at [README.md](README.md) and [docs/docs.
 
 ## Product
 
-KH Hub is an internal congregation manager. The running code is a TypeScript app that is being unified into **one TanStack Start Worker** at the repo root. Until that cutover finishes, source still lives in `apps/api`, `apps/web`, and `packages/shared`.
+KH Hub is an internal congregation manager. The running code is **one TanStack Start Worker** at the repo root. Local tooling is unified. The remaining unification docs rewrite stays on KH-030.
 
 Target process: [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md).
 
@@ -62,16 +62,14 @@ npm install
 npm run db:migrate
 npm run dev
 npm test
-npm run test:api
-npm run test:web
 npm run typecheck
 ```
 
-Local API: `http://localhost:8787`. Local web: `http://localhost:5173`.
+Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in root `.wrangler/`.
 
 ## Hard rules
 
-- Keep secrets out of git. API secrets live in `apps/api/.dev.vars` (later root `.dev.vars`).
+- Keep secrets out of git. Local secrets live in root `.dev.vars`.
 - Do not mount new work on Hono. New server behavior belongs on the Start unification path.
 - Server functions and server routes are the data boundary. A UI route guard is not authorization.
 - The implementer never calls `write-use-case`.

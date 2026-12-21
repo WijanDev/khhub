@@ -1,2 +1,0 @@
-// Re-export the root server domain. This shim stays until workspaces are deleted.
-export * from '../../../../../../../src/server/email/infrastructure/adapters/mailgun';

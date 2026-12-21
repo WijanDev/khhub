@@ -32,14 +32,16 @@ A signed-in user ends the session and returns to the public site.
 
 ## Acceptance tests
 
-- [x] Sign-out control on the app shell — `apps/web/tests/routes/app.test.tsx`
+- [x] Sign-out control on the app shell — Start app shell
 - [x] Same-origin session clear on the root Start app — `evidence/KH-025/`
 
 ## Code references
 
-- [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx)
-- [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
+- [`src/features/app/presentation/ui/signout.tsx`](../../../src/features/app/presentation/ui/signout.tsx)
+- [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)
+- [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts)
+
+Status note: the current path is the Start sign-out control. The old `apps/` paths are gone.

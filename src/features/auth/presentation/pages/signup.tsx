@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useForm } from '@tanstack/react-form';
 import { z } from 'zod';
 import { signUp } from '@shared/infrastructure/lib/auth-client';
-import { SignUpSchema } from '@khhub/shared';
+import { SignUpSchema } from '@shared/types/auth';
 import { zodFieldValidator, zodValidator } from '@shared/infrastructure/lib/form-utils';
 import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
 import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';

@@ -107,14 +107,14 @@ describe('KH-028 root Hono client removal', () => {
     expect(source).not.toMatch(/storageApi/);
   });
 
-  it('drops unused root hono and @khhub/api dependencies and keeps @khhub/shared', () => {
+  it('drops unused root hono, @khhub/api, and @khhub/shared dependencies', () => {
     const pkg = JSON.parse(readRepoFile('package.json')) as {
       dependencies?: Record<string, string>;
     };
 
     expect(pkg.dependencies?.hono).toBeUndefined();
     expect(pkg.dependencies?.['@khhub/api']).toBeUndefined();
-    expect(pkg.dependencies?.['@khhub/shared']).toBeTruthy();
+    expect(pkg.dependencies?.['@khhub/shared']).toBeUndefined();
     expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.168.0');
   });
 
@@ -142,40 +142,24 @@ describe('KH-028 root Hono client removal', () => {
   });
 });
 
-describe('KH-028 unchanged Hono apps and workspaces', () => {
-  it('keeps apps/web on the Hono client and Hono routes mounted without auth middleware', () => {
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    const webClient = readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts');
-    const webHome = readRepoFile('apps/web/src/features/public/presentation/pages/home.tsx');
-
-    expect(webClient).toMatch(/hc<ApiType>/);
-    expect(webClient).toMatch(/storageApi/);
-    expect(webHome).toMatch(/api\.hello\.\$get/);
-    expect(apiIndex).toContain(".get('/hello'");
-    expect(apiIndex).toContain(".route('/users', usersRoutes)");
-    expect(apiIndex).toContain(".route('/tenants', tenantsRoutes)");
-    expect(apiIndex).toContain(".route('/cache', cacheRoutes)");
-    expect(apiIndex).toContain(".route('/auth', authRoutes)");
-    expect(apiIndex).toContain(".route('/storage', storageRoutes)");
-    expect(apiIndex).not.toContain('requireAuth');
-    expect(readRepoFile('apps/api/package.json')).toMatch(/@hono\/zod-validator/);
-    expect(readRepoFile('apps/web/package.json')).toMatch(/"hono"/);
-    expect(readRepoFile('apps/api/package.json')).toMatch(/"hono"/);
+describe('KH-028 Start boundary after the old tree is gone', () => {
+  it('keeps the root Start data boundary and drops the old Hono apps', () => {
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'packages'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'src/routes/api/auth/$.ts'))).toBe(true);
+    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
+    expect(readRepoFile('src/functions/hello.ts')).toMatch(/createServerFn/);
   });
 
-  it('leaves apps, packages, workspaces, and the Hono server in place', () => {
+  it('runs the unified Start app without workspaces or Turbo', () => {
     const pkg = JSON.parse(readRepoFile('package.json')) as {
       workspaces?: string[];
       scripts?: Record<string, string>;
     };
 
-    expect(pkg.workspaces).toEqual(['apps/*', 'packages/*']);
-    expect(pkg.scripts?.dev).toBe('turbo run dev');
+    expect(pkg.workspaces).toBeUndefined();
+    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
     expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
-    expect(existsSync(join(repoRoot, 'apps/web/package.json'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'apps/api/package.json'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'packages/shared/package.json'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'apps/api/src/index.ts'))).toBe(true);
-    expect(readRepoFile('wrangler.jsonc')).toContain('apps/api/migrations');
+    expect(readRepoFile('wrangler.jsonc')).toContain('"migrations_dir": "migrations"');
   });
 });

@@ -1,0 +1,10 @@
+GET http://localhost:3000/api/storage/tenants/tenant-001/files (anonymous)
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+
+{"error":"Unauthorized"}
+
+GET http://localhost:3000/health
+HTTP/1.1 404 Not Found
+
+No Start /health route was added.

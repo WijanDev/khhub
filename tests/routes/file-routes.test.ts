@@ -134,29 +134,22 @@ describe('KH-024 file-based routing inventory', () => {
       scripts?: Record<string, string>;
     };
     expect(pkg.scripts?.deploy).toBeUndefined();
-
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    expect(apiIndex).toContain(".route('/users', usersRoutes)");
-    expect(apiIndex).toContain(".route('/tenants', tenantsRoutes)");
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
   });
 
-  it('leaves apps/web on code-based routing and current local ports', () => {
-    const webVite = readRepoFile('apps/web/vite.config.ts');
-    const webRouter = readRepoFile('apps/web/src/router.tsx');
+  it('serves the unified Start app with file-based routing on port 3000', () => {
+    const viteConfig = readRepoFile('vite.config.ts');
 
-    expect(webVite).toMatch(/routeFileIgnorePattern\s*:\s*['"]\.\+['"]/);
-    expect(webVite).toMatch(/port\s*:\s*5173/);
-    expect(webRouter).toMatch(/createRoute|addChildren/);
-    expect(readRepoFile('apps/api/wrangler.json')).toMatch(/localhost:5173/);
+    expect(viteConfig).toMatch(/tanstackStart\s*\(/);
+    expect(viteConfig).toMatch(/port\s*:\s*3000/);
+    expect(existsSync(join(repoRoot, 'src/router.tsx'))).toBe(true);
   });
 
-  it('adds localhost:3000 to API CORS and Better Auth trusted origins without changing WEB_APP_URL', () => {
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
+  it('trusts the Start origin and keeps WEB_APP_URL on port 3000', () => {
     const authConfig = readRepoFile('src/server/auth/better-auth.ts');
 
-    expect(apiIndex).toContain('http://localhost:3000');
     expect(authConfig).toContain('http://localhost:3000');
-    expect(readRepoFile('apps/api/wrangler.json')).toContain('"WEB_APP_URL": "http://localhost:5173"');
+    expect(readRepoFile('wrangler.jsonc')).toContain('"WEB_APP_URL": "http://localhost:3000"');
   });
 
   it('drops the leftover session console.log on the root app loader copy', () => {

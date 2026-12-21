@@ -34,17 +34,18 @@ A visitor creates an account and is asked to verify email.
 
 ## Acceptance tests
 
-- [x] Form render and validation — `apps/web/tests/routes/auth/signup.test.tsx`
+- [x] Form render and validation — Start signup page
 - [ ] New user cannot access admin operations
 
 Root Start signup talks to the Start origin at `/api/auth`.
 
 ## Code references
 
-- [`apps/web/src/features/auth/presentation/pages/signup.tsx`](../../../apps/web/src/features/auth/presentation/pages/signup.tsx)
 - [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx)
 - [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/auth/signup.test.tsx`](../../../apps/web/tests/routes/auth/signup.test.tsx)
+- [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts)
+
+Status note: the current path is the Start signup page and same-origin `/api/auth`. The old `apps/` paths are gone.

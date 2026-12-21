@@ -92,20 +92,19 @@ describe('KH-021 root TanStack Start scaffold', () => {
     );
   });
 
-  it('keeps workspaces and current apps runnable beside separate Start scripts', () => {
+  it('runs the unified Start app from the root package', () => {
     const pkg = readJson('package.json') as {
       workspaces?: string[];
       scripts?: Record<string, string>;
     };
 
-    expect(pkg.workspaces).toEqual(['apps/*', 'packages/*']);
-    expect(pkg.scripts?.dev).toBe('turbo run dev');
-    expect(pkg.scripts?.['dev:start']).toBeTruthy();
-    expect(pkg.scripts?.['build:start']).toBeTruthy();
+    expect(pkg.workspaces).toBeUndefined();
+    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.build).toBe('vite build');
     expect(pkg.scripts?.deploy).toBeUndefined();
-    expect(existsSync(join(repoRoot, 'apps/web/package.json'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'apps/api/package.json'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'packages/shared/package.json'))).toBe(true);
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'packages'))).toBe(false);
   });
 
   it('declares the Start Worker toolchain on the root manifest', () => {
@@ -113,35 +112,20 @@ describe('KH-021 root TanStack Start scaffold', () => {
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
     };
-    const webPkg = readJson('apps/web/package.json') as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
 
-    expect(pkg.dependencies?.['@tanstack/react-start']).toBe(
-      webPkg.dependencies?.['@tanstack/react-start'],
-    );
-    expect(pkg.dependencies?.['@tanstack/react-router']).toBe(
-      webPkg.dependencies?.['@tanstack/react-router'],
-    );
-    expect(pkg.devDependencies?.['@cloudflare/vite-plugin']).toBe(
-      webPkg.devDependencies?.['@cloudflare/vite-plugin'],
-    );
-    expect(pkg.devDependencies?.['@vitejs/plugin-react']).toBe(
-      webPkg.devDependencies?.['@vitejs/plugin-react'],
-    );
-    expect(pkg.devDependencies?.wrangler).toBe(webPkg.devDependencies?.wrangler);
+    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.168.0');
+    expect(pkg.dependencies?.['@tanstack/react-router']).toBeTruthy();
+    expect(pkg.devDependencies?.['@cloudflare/vite-plugin']).toBeTruthy();
+    expect(pkg.devDependencies?.['@vitejs/plugin-react']).toBeTruthy();
+    expect(pkg.devDependencies?.wrangler).toBeTruthy();
   });
 
-  it('leaves the current web app on disabled file-based routing and ports 5173/8787', () => {
-    const webVite = readRepoFile('apps/web/vite.config.ts');
-    const webPkg = readJson('apps/web/package.json') as { scripts?: Record<string, string> };
-    const apiPkg = readJson('apps/api/package.json') as { scripts?: Record<string, string> };
+  it('serves the unified Start app on port 3000', () => {
+    const viteConfig = readRepoFile('vite.config.ts');
+    const pkg = readJson('package.json') as { scripts?: Record<string, string> };
 
-    expect(webVite).toMatch(/routeFileIgnorePattern\s*:\s*['"]\.\+['"]/);
-    expect(webVite).toMatch(/port\s*:\s*5173/);
-    expect(webPkg.scripts?.dev).toBe('vite');
-    expect(apiPkg.scripts?.dev).toBe('wrangler dev');
+    expect(viteConfig).toMatch(/port\s*:\s*3000/);
+    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
   });
 
   it('does not add Hono routes or custom Start entries', () => {

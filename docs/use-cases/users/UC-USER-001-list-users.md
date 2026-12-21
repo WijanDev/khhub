@@ -22,7 +22,7 @@ An administrator sees every user account.
 
 ## Failure flows
 
-- Anonymous or non-admin caller → unauthorized on the root Start server function; Hono `/users` is still open
+- Anonymous or non-admin caller → unauthorized on the Start server function
 - Load failure → error state
 
 ## Authorization
@@ -33,18 +33,15 @@ An administrator sees every user account.
 
 ## Acceptance tests
 
-- [x] Users page renders — `apps/web/tests/routes/app/users.test.tsx`
-- [x] API list handler — `apps/api/tests/features/users/presentation/router.test.ts`
-- [x] Anonymous list is rejected on the root Start server function — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Anonymous list is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 
-- [`apps/web/src/features/users/presentation/pages/users.tsx`](../../../apps/web/src/features/users/presentation/pages/users.tsx)
 - [`src/features/users/presentation/pages/users.tsx`](../../../src/features/users/presentation/pages/users.tsx)
 - [`src/functions/users.ts`](../../../src/functions/users.ts)
-- [`apps/api/src/features/users/presentation/router.ts`](../../../apps/api/src/features/users/presentation/router.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/app/users.test.tsx`](../../../apps/web/tests/routes/app/users.test.tsx)
-- [`apps/api/tests/features/users/presentation/router.test.ts`](../../../apps/api/tests/features/users/presentation/router.test.ts)
+- [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+
+Status note: the current path is the Start users page and admin server function. The old `apps/` paths are gone.

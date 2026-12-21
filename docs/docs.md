@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is a TypeScript monorepo: a Hono API on Cloudflare Workers, a TanStack Start web app, and a shared Zod package. A root TanStack Start app now lives beside those apps and serves the current product URLs as file routes. Shared schemas and types now live under root `src/shared`; `@khhub/shared` re-exports them until workspaces are deleted. The current apps remain the running product until cutover.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The remaining unification docs rewrite stays on KH-030.
 
 This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -53,36 +53,30 @@ Treat this `docs/` tree as the current description of the TypeScript/Cloudflare 
 
 ```
 Browser
-  khhub.app / localhost:5173
+  localhost:3000
        |
-       | cookies (credentials: include)
+       | same-origin cookies
        v
-TanStack Start web app (@khhub/web)
-       |
-       | HTTPS to api.khhub.app / localhost:8787
-       v
-Hono Worker (@khhub/api)
-  ├── Better Auth  → D1 (user, session, account, verification)
-  ├── Users/Tenants use cases → D1 + KV cache
-  ├── Storage use cases → R2
+TanStack Start Worker
+  ├── Better Auth at /api/auth → D1
+  ├── Users/Tenants/cache server functions → D1 + KV
+  ├── Storage server routes under /api/storage → R2
   └── Email adapters → Resend / Mailgun / Unosend
 
-Shared contracts: src/shared (Zod schemas and TypeScript types), re-exported as @khhub/shared
-Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config)
+Shared contracts: src/shared
+Server domain: src/server
 ```
 
-The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
-
-A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge on that app run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The root home page loads its public status through a Start server function and no longer uses the Hono client. `apps/web` still calls the Hono API on port 8787 and remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787. Remaining unification work stays on KH-029 and later.
+The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Remaining unification docs rewrite stays on KH-030. Public hosting stays parked.
 
 ## Stack at a glance
 
 | Area | Choice | Doc |
 | --- | --- | --- |
-| Monorepo | npm workspaces + Turborepo | [stack/monorepo.md](./stack/monorepo.md) |
+| Package | Root npm package | [stack/monorepo.md](./stack/monorepo.md) |
 | Language | TypeScript 5.9, Node >= 20 | [stack/monorepo.md](./stack/monorepo.md) |
 | Frontend | React 19, TanStack Start/Router/Query/Form, Tailwind 4 | [stack/front.md](./stack/front.md) |
-| Backend | Hono 4 on Cloudflare Workers | [stack/back.md](./stack/back.md) |
+| Backend | TanStack Start server functions and server routes on Cloudflare Workers | [stack/back.md](./stack/back.md) |
 | Auth | Better Auth 1.4 (email/password, admin plugin) | [stack/auth.md](./stack/auth.md) |
 | Database | Cloudflare D1 + Drizzle ORM | [stack/database.md](./stack/database.md) |
 | Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
@@ -158,11 +152,10 @@ A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves
 
 From the repository root, after `npm install`:
 
-1. Copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and fill secrets.
-2. Copy `.dev.vars.example` to `.dev.vars` for the root Start app. `AUTH_SECRET` is required there.
-3. Apply local D1 migrations: `npm run db:migrate` for the API, and `npm run db:migrate:start` for the root Start Worker.
-4. Start both apps: `npm run dev` (API on port 8787, web on 5173).
-5. Optional: start the root Start app with `npm run dev:start` on port 3000.
+1. Copy `.dev.vars.example` to `.dev.vars` and fill secrets. `AUTH_SECRET` is required.
+2. Apply local D1 migrations: `npm run db:migrate` for `khhub-start-db` from root `migrations/`.
+3. Start the app: `npm run dev` on port 3000.
+4. Local D1, KV, and R2 state lives in root `.wrangler/state`.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 
@@ -171,15 +164,15 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Surface | Status |
 | --- | --- |
 | Auth pages and Better Auth flows | Implemented |
-| Users list, delete, cache purge button | Implemented against the API on `apps/web`; the root Start app uses admin server functions |
-| Tenants list | Implemented against the API on `apps/web`; the root Start app uses an admin server function |
+| Users list, delete, cache purge button | Implemented on the Start app through admin server functions |
+| Tenants list | Implemented on the Start app through an admin server function |
 | Dashboard metrics and quick actions | Placeholder UI |
 | Tenant create / detail / connections UI | Buttons and hooks exist; pages are incomplete |
 | User invite, role edit, membership UI | Not implemented |
 | Settings save / password / delete account | Display-only |
-| Storage API | Implemented; no web UI. Root Start storage routes require a session; Hono `/storage` stays unauthenticated |
+| Storage API | Implemented; no web UI. Start storage routes require a session |
 | Congregation domain | Not started |
-| API authorization on business routes | Hono middleware exists and stays unused; root Start server functions require an admin session; root Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
+| API authorization on business routes | Start server functions require an admin session; Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Related roadmap
 
@@ -192,4 +185,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth now runs as a same-origin server route on that Start app. Users, tenants, connections, and cache purge now have an authenticated Start server-function path. Storage now has an authenticated Start server-route path. The root Start app no longer uses the Hono client. `apps/web` still does. Remaining unification work stays on KH-029 and later.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes. Remaining unification docs rewrite stays on KH-030.

@@ -399,13 +399,10 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
   });
 
-  it('points only the root users and tenants callers at server functions', () => {
+  it('points the root users and tenants callers at server functions', () => {
     const rootUsers = readRepoFile('src/shared/infrastructure/lib/queries/users.ts');
     const rootTenants = readRepoFile('src/shared/infrastructure/lib/queries/tenants.ts');
     const rootUsersPage = readRepoFile('src/features/users/presentation/pages/users.tsx');
-    const webUsers = readRepoFile('apps/web/src/shared/infrastructure/lib/queries/users.ts');
-    const webTenants = readRepoFile('apps/web/src/shared/infrastructure/lib/queries/tenants.ts');
-    const webUsersPage = readRepoFile('apps/web/src/features/users/presentation/pages/users.tsx');
     const home = readRepoFile('src/features/public/presentation/pages/home.tsx');
 
     expect(rootUsers).toMatch(/from ['"]@\/functions\//);
@@ -414,9 +411,6 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(rootTenants).not.toMatch(/tenantsApi/);
     expect(rootUsersPage).not.toMatch(/api\.cache\.purge/);
     expect(rootUsersPage).toMatch(/purgeCache|from ['"]@\/functions\//);
-    expect(webUsers).toMatch(/usersApi/);
-    expect(webTenants).toMatch(/tenantsApi/);
-    expect(webUsersPage).toMatch(/api\.cache\.purge/);
     expect(home).not.toMatch(/api\.hello/);
     expect(home).toMatch(/getHello|from ['"]@\/functions\/hello['"]/);
   });
@@ -438,18 +432,11 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/apps\/api\/\.wrangler\/state/);
   });
 
-  it('keeps Hono routes mounted and unauthenticated, and keeps apps/web on the Hono client', () => {
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    expect(apiIndex).toContain(".route('/users', usersRoutes)");
-    expect(apiIndex).toContain(".route('/tenants', tenantsRoutes)");
-    expect(apiIndex).toContain(".route('/cache', cacheRoutes)");
-    expect(apiIndex).toContain(".route('/auth', authRoutes)");
-    expect(apiIndex).toContain(".route('/storage', storageRoutes)");
-    expect(apiIndex).not.toContain('requireAuth');
-    expect(readRepoFile('apps/api/src/features/users/application/use-cases/users-use-cases.ts')).toContain(
-      'c.env',
-    );
-    expect(readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts')).toMatch(/hc<ApiType>/);
+  it('keeps users, tenants, and cache on Start server functions after the Hono tree is gone', () => {
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
+    expect(readRepoFile('src/functions/users.ts')).toMatch(/createServerFn/);
+    expect(readRepoFile('src/functions/tenants.ts')).toMatch(/createServerFn/);
+    expect(readRepoFile('src/server/users/users-use-cases.ts')).toContain('getUsersUseCases');
   });
 
   it('does not encrypt connection strings, fix purge prefixes, or import cloudflare:workers from src/server', () => {

@@ -12,7 +12,7 @@ import { GetAllTenantsUseCase } from '../../src/server/tenants/application/use-c
 import { UploadAvatarUseCase } from '../../src/server/storage/application/use-cases/upload-avatar.use-case';
 import { PurgeAllCacheUseCase } from '../../src/server/cache/application/use-cases/purge-all-cache.use-case';
 import { createEmailServiceFromEnv } from '../../src/server/email/service';
-import { createAuth, getAuth } from '../../src/server/auth/better-auth';
+import { createAuth, getStartAuth } from '../../src/server/auth/better-auth';
 import { createDb } from '../../src/server/db';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -50,7 +50,7 @@ function createMockEnv(overrides: Partial<Env> = {}): Env {
     EMAIL_PROVIDER: 'resend',
     RESEND_API_KEY: 'test-resend-key',
     AUTH_SECRET: 'test-secret',
-    WEB_APP_URL: 'http://localhost:5173',
+    WEB_APP_URL: 'http://localhost:3000',
     ...overrides,
   };
 }
@@ -111,7 +111,7 @@ describe('KH-023 port server domain off Hono Context', () => {
     expect(cache.purgeAllCache).toBeInstanceOf(PurgeAllCacheUseCase);
     expect(typeof createDb).toBe('function');
     expect(typeof createAuth).toBe('function');
-    expect(typeof getAuth).toBe('function');
+    expect(typeof getStartAuth).toBe('function');
   });
 
   it('keeps src/server free of Hono imports and module-scope secret reads', () => {
@@ -138,13 +138,10 @@ describe('KH-023 port server domain off Hono Context', () => {
     ).toThrow('RESEND_API_KEY is required when EMAIL_PROVIDER is resend');
   });
 
-  it('keeps apps/api domain modules as re-exports of root src/server', () => {
-    const shim = readRepoFile('apps/api/src/features/users/application/use-cases/get-all-users.use-case.ts');
-    expect(shim).toContain('src/server/users/application/use-cases/get-all-users.use-case');
-
-    const usersFactory = readRepoFile('apps/api/src/features/users/application/use-cases/users-use-cases.ts');
-    expect(usersFactory).toContain('getUsersUseCases');
-    expect(usersFactory).toContain('c.env');
+  it('keeps the server domain on root src/server after the old tree is gone', () => {
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'src/server/users/application/use-cases/get-all-users.use-case.ts'))).toBe(true);
+    expect(readRepoFile('src/server/users/users-use-cases.ts')).toContain('getUsersUseCases');
   });
 
   it('does not add extra Start JSON routes, Hono routes, or a public deploy script', () => {
@@ -163,13 +160,6 @@ describe('KH-023 port server domain off Hono Context', () => {
 
     const startIndex = readRepoFile('src/routes/_public.index.tsx');
     expect(startIndex).not.toContain('createServerFn');
-
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    expect(apiIndex).toContain(".route('/users', usersRoutes)");
-    expect(apiIndex).not.toContain('authMiddleware');
-
-    const authMiddleware = readRepoFile('apps/api/src/shared/infrastructure/http/middleware/auth.ts');
-    expect(authMiddleware).toContain('createMiddleware');
-    expect(readRepoFile('apps/api/src/index.ts')).not.toContain('requireAuth');
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
   });
 });

@@ -33,12 +33,12 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 ## Acceptance tests
 
 - [x] Sign-in works on the unified origin as a same-origin Better Auth server route. This use case is not implemented as a whole.
-- [x] Users and tenants load through server functions on the root Start app. Hono still serves `apps/web`.
+- [x] Users and tenants load through server functions on the root Start app.
 - [x] Anonymous private calls fail on those Start server functions.
 - [x] Storage upload, download, list, info, delete, and avatars have an authenticated Start server-route path. This use case is not implemented as a whole.
 - [x] The root Start app no longer uses the Hono client. Home status loads through a public Start server function. This use case is not implemented as a whole.
 
-- [ ] No remaining Hono imports
+- [x] No remaining Hono imports. Local tooling is unified and the old tree is gone. This use case is not implemented as a whole while the KH-030 docs rewrite remains.
 
 ## Code references
 
@@ -46,4 +46,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, and cache purge have an authenticated Start server-function path, storage has an authenticated Start server-route path, and the root Hono client is gone. `apps/api` still uses Hono. This use case is not implemented.
+- Tests live under `tests/`. The repo is one local Start app, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, and cache purge have an authenticated Start server-function path, storage has an authenticated Start server-route path, and no remaining source file imports Hono. This use case is not implemented as a whole while the KH-030 docs rewrite remains.

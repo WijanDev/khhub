@@ -1,0 +1,5 @@
+GET http://localhost:3000/auth/signin
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+
+The sign-in page rendered on the root Start app.
