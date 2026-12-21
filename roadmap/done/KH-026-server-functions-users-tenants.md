@@ -1,6 +1,6 @@
 # KH-026 — Replace users, tenants, and cache JSON APIs with server functions
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P0
 - **Area:** server, security
 - **Parent:** KH-020
