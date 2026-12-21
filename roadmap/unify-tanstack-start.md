@@ -175,7 +175,7 @@ Ticket: [KH-026](./done/KH-026-server-functions-users-tenants.md)
 
 ### 7. Storage stays HTTP, with auth
 
-Ticket: [KH-027](./in-progress/KH-027-storage-server-routes.md)
+Ticket: [KH-027](./done/KH-027-storage-server-routes.md)
 
 - Server routes for upload/download/avatars
 - Session + ownership checks

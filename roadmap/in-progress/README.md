@@ -1,3 +1,3 @@
 # In progress
 
-[KH-027](./KH-027-storage-server-routes.md) is in progress: move storage to authenticated Start server routes. A ticket moves to `done/` only after its pull request is merged to `main`.
+No ticket is in progress. Move a file here from `todo/`, `backlog/`, or `blocked/` when work starts, and set its `Status` line to `in-progress`. A ticket moves to `done/` only after its pull request is merged to `main`.
