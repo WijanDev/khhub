@@ -153,7 +153,8 @@ describe('KH-023 port server domain off Hono Context', () => {
       dependencies?: Record<string, string>;
     };
     expect(rootPackage.scripts?.deploy).toBeUndefined();
-    expect(rootPackage.dependencies?.hono).toBeTruthy();
+    expect(rootPackage.dependencies?.hono).toBeUndefined();
+    expect(rootPackage.dependencies?.['@khhub/api']).toBeUndefined();
 
     const wrangler = readRepoFile('wrangler.jsonc');
     expect(wrangler).toContain('d1_databases');

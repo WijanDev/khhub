@@ -153,7 +153,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
 
     expect(srcFiles.length).toBeGreaterThan(0);
     expect(source).not.toMatch(/from ['"]hono['"]/);
-    expect(source).toMatch(/from ['"]hono\/client['"]/);
+    expect(source).not.toMatch(/from ['"]hono\/client['"]/);
     expect(source).toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/ssr.tsx'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/client.tsx'))).toBe(false);

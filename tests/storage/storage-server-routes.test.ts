@@ -560,7 +560,7 @@ describe('KH-027 Start wiring and unchanged Hono surface', () => {
     );
     expect(readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts')).toMatch(/hc<ApiType>/);
     expect(readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts')).toMatch(/storageApi/);
-    expect(readRepoFile('src/shared/infrastructure/lib/api-client.ts')).toMatch(/storageApi/);
+    expect(existsSync(join(repoRoot, 'src/shared/infrastructure/lib/api-client.ts'))).toBe(false);
   });
 
   it('does not add storage UI, membership checks, user.image sync, or cloudflare:workers in src/server', () => {

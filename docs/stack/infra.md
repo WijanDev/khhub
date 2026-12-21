@@ -25,9 +25,9 @@ Wrangler configs do **not** declare custom domain routes.
 ## Local topology
 
 ```
-localhost:5173   web (Vite)
-localhost:8787   api (wrangler dev)
-localhost:3000   root Start app (`npm run dev:start`)
+localhost:5173   web (Vite); still calls the Hono API
+localhost:8787   api (wrangler dev); Hono `/health` and `/hello` stay here
+localhost:3000   root Start app (`npm run dev:start`); home status uses a Start server function
 apps/api/.wrangler/  API local D1 + KV + R2 state
 .wrangler/           root Start local D1 + KV + R2 state
 .dev.vars            Start secrets (gitignored)

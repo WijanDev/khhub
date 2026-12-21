@@ -417,7 +417,8 @@ describe('KH-026 Start wiring and unchanged Hono surface', () => {
     expect(webUsers).toMatch(/usersApi/);
     expect(webTenants).toMatch(/tenantsApi/);
     expect(webUsersPage).toMatch(/api\.cache\.purge/);
-    expect(home).toMatch(/api\.hello/);
+    expect(home).not.toMatch(/api\.hello/);
+    expect(home).toMatch(/getHello|from ['"]@\/functions\/hello['"]/);
   });
 
   it('binds KV CACHE on the root Worker and keeps R2 STORAGE bound', () => {

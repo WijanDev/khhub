@@ -36,6 +36,7 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 - [x] Users and tenants load through server functions on the root Start app. Hono still serves `apps/web`.
 - [x] Anonymous private calls fail on those Start server functions.
 - [x] Storage upload, download, list, info, delete, and avatars have an authenticated Start server-route path. This use case is not implemented as a whole.
+- [x] The root Start app no longer uses the Hono client. Home status loads through a public Start server function. This use case is not implemented as a whole.
 
 - [ ] No remaining Hono imports
 
@@ -45,4 +46,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, and cache purge have an authenticated Start server-function path, and storage has an authenticated Start server-route path. This use case is not implemented.
+- Tests will be added as unification tickets land. A root Start app exists, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, and cache purge have an authenticated Start server-function path, storage has an authenticated Start server-route path, and the root Hono client is gone. `apps/api` still uses Hono. This use case is not implemented.

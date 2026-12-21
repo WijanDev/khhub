@@ -3,18 +3,14 @@ import { Button } from '@/shared/infrastructure/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Badge } from '@/shared/infrastructure/ui/badge';
 import { Building2, Database, Zap, HardDrive } from 'lucide-react';
-import { api } from '@/shared/infrastructure/lib/api-client';
+import { getHello } from '@/functions/hello';
 import { Link, getRouteApi } from '@tanstack/react-router';
 
 const homeRouteApi = getRouteApi('/_public/');
 
 export async function homeLoader() {
     try {
-        const response = await api.hello.$get();
-        if (!response.ok) {
-            return { message: 'Failed to connect to API' };
-        }
-        return response.json() as Promise<{ message: string }>;
+        return await getHello();
     } catch (error) {
         console.error('Failed to connect to API:', error);
         return { message: `Failed to connect to API.` };

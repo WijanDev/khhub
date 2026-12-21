@@ -34,7 +34,7 @@ Contracts: src/shared, re-exported as @khhub/shared
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
 
-A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge on that app use admin server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open. The home page still calls `@khhub/api`. `apps/web` still calls the API and remains the code-based product UI until later unification tickets.
+A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge on that app use admin server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open. The root home page uses a public Start server function. `apps/web` still calls the API and remains the code-based product UI until later unification tickets.
 
 ## Repository layout
 

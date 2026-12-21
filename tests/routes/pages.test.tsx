@@ -37,7 +37,7 @@ vi.mock('@tanstack/react-router', async () => {
     useLocation: () => ({ pathname: '/' }),
     useNavigate: () => vi.fn(),
     getRouteApi: () => ({
-      useLoaderData: () => ({ message: 'Hello from Hono API!' }),
+      useLoaderData: () => ({ message: 'Hello from KH Hub!' }),
       useSearch: () => ({ token: '', redirectTo: '/auth/signin' }),
     }),
     createFileRoute: () => (config: unknown) => config,
