@@ -87,7 +87,9 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/dist\/client/);
     expect(wrangler.d1_databases).toBeDefined();
     expect(wrangler.kv_namespaces).toBeDefined();
-    expect(wrangler.r2_buckets).toBeUndefined();
+    expect(wrangler.r2_buckets).toEqual(
+      expect.arrayContaining([expect.objectContaining({ binding: 'STORAGE' })]),
+    );
   });
 
   it('keeps workspaces and current apps runnable beside separate Start scripts', () => {

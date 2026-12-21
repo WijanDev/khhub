@@ -35,4 +35,4 @@ Authenticate an existing user with email and password, then send them to the app
 ## Gaps
 
 - No rate-limit UI
-- API business routes do not require the session created here
+- Hono business routes do not require the session created here. Root Start storage routes require that session, reject banned users, and do not consult membership. Hono `/storage` stays open

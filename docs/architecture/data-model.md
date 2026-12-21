@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Primary DB | D1 `khhub-db` | Tenants, connections, Better Auth, memberships |
 | Cache | KV `CACHE` | JSON read models |
-| Files | R2 `khhub-storage` | Tenant files and user avatars |
+| Files | R2 `khhub-storage` on the API; R2 `khhub-start-storage` on the root Start Worker | Tenant files and user avatars |
 
 Schema source: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).
 
@@ -78,7 +78,7 @@ Connection cache stores the same plaintext strings as D1.
 
 ## Object storage model
 
-R2 is not relational. Isolation is by key prefix only. Download/delete APIs accept a full key, so prefix isolation is not enforced on those routes.
+R2 is not relational. Isolation is by key prefix only. Hono download and delete accept a full key, so prefix isolation is not enforced on those routes. Start download, info, and delete stay inside `tenants/{tenantId}/files/` or `users/{userId}/avatar`. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open.
 
 ## Shared TypeScript model vs database
 

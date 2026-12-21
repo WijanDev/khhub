@@ -73,7 +73,7 @@ Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
 
-A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge on that app run as authenticated server functions. The home page `/hello` call still goes to the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
+A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge on that app run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page `/hello` call still goes to the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
 
 ## Stack at a glance
 
@@ -177,9 +177,9 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Tenant create / detail / connections UI | Buttons and hooks exist; pages are incomplete |
 | User invite, role edit, membership UI | Not implemented |
 | Settings save / password / delete account | Display-only |
-| Storage API | Implemented; no web UI |
+| Storage API | Implemented; no web UI. Root Start storage routes require a session; Hono `/storage` stays unauthenticated |
 | Congregation domain | Not started |
-| API authorization on business routes | Hono middleware exists and stays unused; root Start server functions require an admin session |
+| API authorization on business routes | Hono middleware exists and stays unused; root Start server functions require an admin session; root Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Related roadmap
 
@@ -192,4 +192,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth now runs as a same-origin server route on that Start app. Users, tenants, connections, and cache purge now have an authenticated Start server-function path. Remaining unification work is storage server routes and removing Hono.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). A root Start app now exists beside `apps/` and serves the current URLs as file routes. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth now runs as a same-origin server route on that Start app. Users, tenants, connections, and cache purge now have an authenticated Start server-function path. Storage now has an authenticated Start server-route path. Remaining unification work is removing Hono.

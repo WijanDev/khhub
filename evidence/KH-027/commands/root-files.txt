@@ -1,0 +1,34 @@
+src/routes/api/storage files:
+src/routes/api/storage/tenants/$tenantId/files/$.ts
+src/routes/api/storage/tenants/$tenantId/files/index.ts
+src/routes/api/storage/tenants/$tenantId/files/info.$.ts
+src/routes/api/storage/users/$userId/avatar.ts
+
+wrangler r2/d1/kv:
+{
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "khhub-start-db",
+      "database_id": "local-khhub-start-db",
+      "migrations_dir": "apps/api/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "local-khhub-start-cache"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "khhub-start-storage"
+    }
+  ]
+}
+
+Hono storage mount:
+  .route('/storage', storageRoutes);
+apps/web storageApi:
+export const storageApi = api.storage;

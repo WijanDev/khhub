@@ -158,7 +158,7 @@ describe('KH-023 port server domain off Hono Context', () => {
     const wrangler = readRepoFile('wrangler.jsonc');
     expect(wrangler).toContain('d1_databases');
     expect(wrangler).toContain('kv_namespaces');
-    expect(wrangler).not.toContain('r2_buckets');
+    expect(wrangler).toContain('r2_buckets');
 
     const startIndex = readRepoFile('src/routes/_public.index.tsx');
     expect(startIndex).not.toContain('createServerFn');

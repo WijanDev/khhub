@@ -4,6 +4,7 @@
 
 - JSON REST over Hono for `apps/web` and the remaining root home `/hello` call
 - Root Start app users, tenants, connections, and cache purge use `createServerFn` instead of Hono
+- Root Start storage uses authenticated server routes under `/api/storage`
 - No `/api` prefix on Hono
 - Better Auth owns `/auth/*` on the API and `/api/auth/*` on the root Start app
 - Typed for first-party use via `hc<ApiType>` in `apps/web`
@@ -21,7 +22,7 @@ Base URLs:
 | Logging | Hono `logger()` |
 | CORS | Allowlist + `credentials: true` + `X-Tenant-ID` |
 | Validation | Zod middleware; 400 `{ error: "Validation failed", details }` |
-| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Hono business routes stay unauthenticated |
+| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Root storage routes require a session. Mutating Start storage routes use `createCsrfMiddleware()`. Hono business routes stay unauthenticated |
 | 404 | `{ error: "Not Found" }` |
 | 500 | `{ error: "Internal Server Error" }` at app level; feature routers often return their own 500 message |
 
@@ -64,12 +65,24 @@ Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary
 
 ### Storage
 
+Hono, used by `apps/web`:
+
 | Method | Path |
 | --- | --- |
 | POST/GET | `/storage/tenants/:tenantId/files` |
 | GET | `/storage/files/info/*` |
 | GET/DELETE | `/storage/files/*` |
 | POST/GET/DELETE | `/storage/users/:userId/avatar` |
+
+Root Start app, session required:
+
+| Method | Path | Auth |
+| --- | --- | --- |
+| POST/GET | `/api/storage/tenants/:tenantId/files` | Admin |
+| GET | `/api/storage/tenants/:tenantId/files/info/*` | Admin |
+| GET/DELETE | `/api/storage/tenants/:tenantId/files/*` | Admin |
+| GET | `/api/storage/users/:userId/avatar` | Signed-in, not banned |
+| POST/DELETE | `/api/storage/users/:userId/avatar` | Owner or admin |
 
 ### Cache
 

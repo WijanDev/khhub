@@ -56,7 +56,7 @@ CI does **not** run lint, typecheck, or production builds. Node version in CI is
 
 ## Coverage of the product
 
-API tests cover routers, email adapters, KV, R2, schema, and middleware **in isolation**. Use cases and live Drizzle repositories have no dedicated tests. Router tests do not assert authentication, because routes are currently open.
+API tests cover routers, email adapters, KV, R2, schema, and middleware **in isolation**. Use cases and live Drizzle repositories have no dedicated tests. Hono router tests do not assert authentication, because those routes are currently open. Root Start storage-route tests assert session, ban, admin, and avatar-ownership checks.
 
 Web tests cover public/auth pages, app shell guards, and several UI primitives. Query/API clients, form utils, and i18n init are thinly tested. Auth page tests mock form utilities.
 

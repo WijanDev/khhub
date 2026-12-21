@@ -2,14 +2,14 @@
 
 Current product UI: [`apps/web`](../../apps/web) (`@khhub/web`).
 
-A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge on that app call authenticated server functions. The home page still calls Hono `/hello`. It does not replace `apps/web` yet.
+A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge on that app call authenticated server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open. The home page still calls Hono `/hello`. It does not replace `apps/web` yet.
 
 ## Frameworks and libraries
 
 | Concern | Tool | Declared version |
 | --- | --- | --- |
 | UI runtime | React / React DOM | `^19.2.3` |
-| App framework | TanStack Start | `^1.145.3` |
+| App framework | TanStack Start | `1.168.0` |
 | Routing | TanStack Router (code-based) | `^1.144.0` |
 | Server state | TanStack Query + Router SSR Query | Query is a **root** dependency `^5.90.16` |
 | Forms | TanStack Form | `^1.27.7` |
@@ -98,7 +98,7 @@ Vite plugin order on the root app:
 
 Dev server port is **3000**. Scripts: `npm run dev:start`, `npm run build:start`, and `npm run preview:start`. `npm run dev` still starts the current apps.
 
-The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). D1 is bound for Better Auth. KV `CACHE` is bound. R2 stays unbound. Root `package.json` declares the Start toolchain plus the UI packages the copied pages need. Users, tenants, connections, and cache purge live in [`src/functions/`](../../src/functions/) as authenticated server functions. `apps/web` still uses code-based routing and the API origin.
+The root Wrangler config is a Worker (`main: "@tanstack/react-start/server-entry"`). D1 is bound for Better Auth. KV `CACHE` is bound. R2 `STORAGE` is bound to a separate local bucket. Root `package.json` declares TanStack Start `1.168.0` plus the UI packages the copied pages need. Users, tenants, connections, and cache purge live in [`src/functions/`](../../src/functions/) as authenticated server functions. Storage lives under [`src/routes/api/storage`](../../src/routes/api/storage) as authenticated server routes, and mutating storage routes use `createCsrfMiddleware()`. `apps/web` still uses code-based routing and the API origin.
 
 ## Tests
 
