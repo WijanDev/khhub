@@ -68,7 +68,7 @@ The Start Worker trusts the Start origin and sets `WEB_APP_URL` to `http://local
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
 | Bootstrap admin | No remaining seed; signup creates `role: user` |
-| Ban / impersonate | Schema and admin plugin exist; no UI and no route protection |
+| Ban / impersonate | Schema and admin plugin exist; no UI. Root Start server functions reject banned users. Hono business routes stay unprotected. Impersonate has no route |
 
 ## Authorization matrix (today)
 

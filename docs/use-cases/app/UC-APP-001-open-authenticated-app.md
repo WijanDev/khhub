@@ -29,7 +29,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 
 - Anonymous: deny
 - Signed-in: allow shell
-- Admin-only destinations are not hidden or enforced yet
+- Admin-only destinations are not hidden in the UI. Root users, tenants, and cache calls reject non-admin sessions. Hono still serves those routes without a session
 
 ## Acceptance tests
 

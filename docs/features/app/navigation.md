@@ -32,6 +32,6 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 
 ## Gaps
 
-- Users/Tenants are not admin-only in the UI
+- Users/Tenants are not admin-only in the UI. Root data calls require an admin session. Hono still does not
 - No tenant switcher
 - `console.log("session")` remains in the `apps/web` app loader; the root copy drops it

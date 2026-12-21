@@ -23,7 +23,8 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Failure flows
 
 - Missing or expired session on `/app` → redirect to `/auth/signin`
-- Private server operations without a session must fail (not true on the current Hono API)
+- Root Start users, tenants, connections, and cache server functions reject a missing session
+- The same private operations on the current Hono API still succeed without a session
 
 ## Authorization
 
@@ -35,7 +36,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - [x] App layout redirects anonymous users — `apps/web/tests/routes/app.test.tsx`
 - [x] Root Start session cookies are first-party on the Start origin — `evidence/KH-025/`
-- [ ] Private server functions reject anonymous callers
+- [x] Private server functions reject anonymous callers — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 
@@ -43,7 +44,9 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 - [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
 - [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 - [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
+- [`src/functions/admin.ts`](../../../src/functions/admin.ts)
 
 ## Test references
 
 - [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)
+- [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)

@@ -1,6 +1,6 @@
 # Session
 
-**Status:** implemented on the web; unused on most API routes  
+**Status:** implemented on the web; unused on Hono business routes; required by root Start users, tenants, and cache functions  
 **Group:** auth  
 **Use case:** [UC-AUTH-005](../../use-cases/auth/UC-AUTH-005-session.md)
 
@@ -31,6 +31,6 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 
 ## Gaps
 
-- Business APIs do not load or require the session
+- Hono business routes do not load or require the session. Root Start server functions for users, tenants, connections, and cache purge do
 - `apps/web` `appLoader` still logs the session object; the root copy drops that log
 - KV key `session:{tokenHash}` is defined and unused

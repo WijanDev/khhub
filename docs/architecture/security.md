@@ -55,7 +55,7 @@ The web app’s admin screens do not compensate for this.
 | Session tokens | D1 `session.token` |
 | Seed connections | `0001` inserts localhost URLs with `user:pass` |
 
-Connection strings should be treated as credentials. They are not encrypted and not redacted in API responses.
+Connection strings should be treated as credentials. They are not encrypted. D1 still stores them. Hono responses still include them. Start function responses omit `connectionString`.
 
 ## Input and content risks
 

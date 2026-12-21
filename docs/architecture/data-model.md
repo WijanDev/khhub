@@ -39,7 +39,7 @@ verification   (standalone tokens)
 | `tenant_id` | FK cascade |
 | `name` | Connection label |
 | `db_type` | `postgresql` / `mysql` / `sqlite` / `d1` |
-| `connection_string` | Stored and returned in plaintext |
+| `connection_string` | Stored in plaintext in D1. Hono responses return it. Start function responses omit it |
 | `is_primary` | boolean |
 | `status` | `active` / `inactive` / `error` |
 
