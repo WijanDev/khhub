@@ -11,15 +11,15 @@ Let the signed-in user manage profile, language, password, and account deletion.
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/settings/presentation/pages/settings.tsx`](../../../apps/web/src/features/settings/presentation/pages/settings.tsx) and root [`src/features/settings/presentation/pages/settings.tsx`](../../../src/features/settings/presentation/pages/settings.tsx) |
-| Routing | [`apps/web/src/features/settings/presentation/routing.tsx`](../../../apps/web/src/features/settings/presentation/routing.tsx); root [`src/routes/app.settings.tsx`](../../../src/routes/app.settings.tsx) |
-| Language switcher | [`apps/web/src/shared/infrastructure/ui/language-switcher.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher.tsx) |
+| Page | [`src/features/settings/presentation/pages/settings.tsx`](../../../src/features/settings/presentation/pages/settings.tsx) |
+| Routing | [`src/routes/app.settings.tsx`](../../../src/routes/app.settings.tsx) |
+| Language switcher | [`src/shared/infrastructure/ui/language-switcher.tsx`](../../../src/shared/infrastructure/ui/language-switcher.tsx) |
 | Shared schemas (unused here) | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ChangePasswordSchema`), [`user.ts`](../../../src/shared/types/user.ts) (`UpdateProfileSchema`) |
-| Tests | [`apps/web/tests/routes/app/settings.test.tsx`](../../../apps/web/tests/routes/app/settings.test.tsx) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
 
 ## Behavior
 
-- `apps/web` route: `/app/settings/`. Root Start app route: `/app/settings`
+- Route: `/app/settings`
 - Shows session name and email (email disabled)
 - Language switcher works
 - Password fields and danger-zone buttons render
@@ -27,7 +27,7 @@ Let the signed-in user manage profile, language, password, and account deletion.
 
 ## Gaps
 
-- Profile save is not wired to `PUT /users/:id`
+- Profile save is not wired to `updateUser`
 - Password change is not wired to Better Auth
 - Account deletion is not wired
 - Label `"Language"` is hardcoded English

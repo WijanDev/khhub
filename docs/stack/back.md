@@ -1,48 +1,39 @@
 # Backend stack
 
-Package: [`apps/api`](../../apps/api) (`@khhub/api`). The root Start app also serves users, tenants, connections, and cache purge as authenticated `createServerFn` handlers in [`src/functions`](../../src/functions), and storage as authenticated server routes under [`src/routes/api/storage`](../../src/routes/api/storage).
+The running server is the root TanStack Start Worker. Users, tenants, connections, and cache purge run as authenticated `createServerFn` handlers in [`src/functions`](../../src/functions). Storage runs as authenticated server routes under [`src/routes/api/storage`](../../src/routes/api/storage). Better Auth runs as a same-origin server route at [`src/routes/api/auth/$.ts`](../../src/routes/api/auth/$.ts). The previous Hono API tree is gone.
 
 ## Frameworks and libraries
 
 | Concern | Tool | Declared version |
 | --- | --- | --- |
-| HTTP | Hono | `^4.11.3` |
-| Runtime | Cloudflare Workers (`wrangler dev` / Workers) | Wrangler `^4.54.0` |
-| Validation | `@hono/zod-validator` + Zod 4 | `^0.7.6` / `^4.3.4` |
+| App server | TanStack Start `createServerFn` and server routes | `1.168.0` |
+| Runtime | Cloudflare Workers | Wrangler `^4.54.0` |
+| Validation | Zod 4 on server-function inputs and shared schemas | `4.3.5` |
 | Auth | Better Auth + Drizzle adapter + admin plugin | `^1.4.10` |
 | ORM | Drizzle ORM | `^0.45.1` |
 | SQL | Cloudflare D1 (SQLite) | binding `DB` |
 | Cache | Cloudflare KV | binding `CACHE` |
 | Files | Cloudflare R2 | binding `STORAGE` |
 | Email | `resend`, `mailgun.js`, Unosend HTTP | |
-| Shared contracts | `@khhub/shared` re-export of `src/shared` | workspace |
+| Shared contracts | root [`src/shared`](../../src/shared) | |
 
-Manifest: [`apps/api/package.json`](../../apps/api/package.json). Worker config: [`apps/api/wrangler.json`](../../apps/api/wrangler.json). Compatibility date `2024-12-30`, flag `nodejs_compat`.
+Manifest: [`package.json`](../../package.json). Worker config: [`wrangler.jsonc`](../../wrangler.jsonc). Compatibility date `2024-12-30`, flag `nodejs_compat`. Entry: `@tanstack/react-start/server-entry`.
 
 ## How the Worker is mounted
 
-Entry: [`apps/api/src/index.ts`](../../apps/api/src/index.ts).
-
 ```
-app
-  logger
-  CORS (credentials, allowlisted origins)
-  /
-    GET  /health
-    GET  /hello
-    *    /auth/*      Better Auth
-    *    /tenants/*   tenants router
-    *    /users/*     users router
-    *    /storage/*   storage router
-    *    /cache/*     cache router
-  404 / onError JSON handlers
+TanStack Start Worker on port 3000
+  file routes under src/routes
+  GET/POST /api/auth/$     Better Auth
+  server functions         hello, users, tenants, connections, cache purge
+  /api/storage/*           authenticated storage server routes
 ```
 
-There is **no `/api` prefix**. Production is expected to use the `api.khhub.app` subdomain. `export type ApiType = typeof apiRoutes` is what the web Hono client consumes.
+There is no `/health` route. Hono is gone, so there is no CORS allowlist and no second-origin API client. The UI talks to the same origin.
 
 ## Path aliases
 
-Defined in [`apps/api/tsconfig.json`](../../apps/api/tsconfig.json) and Vitest:
+Defined in [`tsconfig.json`](../../tsconfig.json), [`vite.config.ts`](../../vite.config.ts), and [`tests/vitest.config.ts`](../../tests/vitest.config.ts):
 
 | Alias | Target |
 | --- | --- |
@@ -51,53 +42,48 @@ Defined in [`apps/api/tsconfig.json`](../../apps/api/tsconfig.json) and Vitest:
 | `@auth/*` | `src/features/auth/*` |
 | `@users/*` | `src/features/users/*` |
 | `@tenants/*` | `src/features/tenants/*` |
-| `@storage/*` | `src/features/storage/*` |
-| `@email/*` | `src/features/email/*` |
-| `@cache/*` | `src/features/cache/*` |
-| `@server/*` | root `src/server/*` |
-| `@tests/*` | `tests/*` |
-
-Tenants router still imports with `@/features/tenants/...`; other features use the feature aliases.
+| `@app/*` | `src/features/app/*` |
+| `@public/*` | `src/features/public/*` |
+| `@settings/*` | `src/features/settings/*` |
 
 ## Environment bindings
 
-Typed in [`src/server/env.ts`](../../src/server/env.ts). The API re-exports that type from [`apps/api/src/shared/domain/types.ts`](../../apps/api/src/shared/domain/types.ts):
+Typed in [`src/server/env.ts`](../../src/server/env.ts):
 
 - Bindings: `DB`, `CACHE`, `STORAGE`
 - Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `EMAIL_PROVIDER`, provider keys, `WEB_APP_URL`
 
-Local secrets live in `apps/api/.dev.vars` (gitignored). Example: [`apps/api/.dev.vars.example`](../../apps/api/.dev.vars.example). Setup notes: [`apps/api/README.md`](../../apps/api/README.md).
+Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). `getStartAuth()` requires `AUTH_SECRET`. `src/server` stays free of `cloudflare:workers`.
 
 ## Request handling pattern
 
 Most business features follow:
 
-1. Hono router (`presentation/router.ts`)
-2. Hono `getUseCases(c)` wrapper that calls a root factory such as `getUsersUseCases(env)`
+1. File route or UI query helper
+2. Server function in [`src/functions`](../../src/functions) with `adminMiddleware`, or a storage server route with session middleware
 3. Use case class under `src/server/<feature>/application/use-cases/*.use-case.ts`
 4. Repository interface + Drizzle implementation (users, tenants)
 5. Direct adapters for storage (R2) and cache (KV)
 
-Auth is a thin passthrough: [`src/features/auth/presentation/router.ts`](../../apps/api/src/features/auth/presentation/router.ts) forwards `c.req.raw` to Better Auth.
+Auth is a thin passthrough: [`src/routes/api/auth/$.ts`](../../src/routes/api/auth/$.ts) forwards the request to Better Auth.
 
-Validation middleware: [`src/shared/infrastructure/http/middleware/validation.ts`](../../apps/api/src/shared/infrastructure/http/middleware/validation.ts). Failures return `400` with `{ error: "Validation failed", details }`.
+Server-function input validators use Zod. Failures throw before the handler runs.
 
-Auth middleware exists in [`src/shared/infrastructure/http/middleware/auth.ts`](../../apps/api/src/shared/infrastructure/http/middleware/auth.ts) (`authMiddleware`, `requireAuth`, `requireAdmin`) but **is not attached to any production route**. See [../architecture/auth.md](../architecture/auth.md).
+Private server functions load the session themselves. UI `beforeLoad` is not the data boundary. See [../architecture/auth.md](../architecture/auth.md).
 
 ## Scripts
 
 | Script | Command |
 | --- | --- |
-| `dev` | `wrangler dev` (default port 8787) |
-| `build` | no-op echo |
-| `start` | `node dist/index.js` — `dist/` is not produced |
+| `dev` | `vite dev --port 3000` |
+| `build` | `vite build` |
+| `preview` | `vite preview --port 3000` |
 | `db:generate` | `drizzle-kit generate` |
-| `db:migrate` | `wrangler d1 migrations apply khhub-db --local` |
-| `db:migrate:prod` | same, `--remote` |
-| `db:studio` / `db:push` | Drizzle Kit |
-| `test` | Vitest (Node environment) |
-| `lint` | `eslint src/` — ESLint is not set up |
+| `db:migrate` | `wrangler d1 migrations apply khhub-start-db --local` |
+| `db:studio` | Drizzle Kit |
+| `test` | Root Vitest against `tests/` |
+| `typecheck` | `tsc --noEmit` |
 
 ## Tests
 
-[`apps/api/vitest.config.ts`](../../apps/api/vitest.config.ts) runs `tests/**/*.test.ts` in Node with setup mocks for D1/KV. Coverage include is `src/**`. Existing `coverage/` output is stale relative to the current folder layout.
+Root Vitest runs `tests/`. Server-domain tests live under [`tests/server`](../../tests/server). Function and storage-route tests live under [`tests/functions`](../../tests/functions) and [`tests/storage`](../../tests/storage).

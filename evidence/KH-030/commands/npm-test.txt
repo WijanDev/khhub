@@ -1,0 +1,44 @@
+$ npm test
+
+> test
+> vitest run
+
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 343ms
+     ✓ redirects anonymous /app visitors to /auth/signin  326ms
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 267ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 185ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 563ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 159ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 89ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 31ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 26ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 17ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 18ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 20ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 17ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 20ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 16ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 20ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 14ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 12ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 10ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 12ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 10ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 14ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 5ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 6ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+
+ Test Files  24 passed (24)
+      Tests  359 passed (359)
+   Start at  21:16:47
+   Duration  3.17s (transform 1.12s, setup 223ms, import 3.70s, tests 1.88s, environment 397ms)
+
+
+exit:0

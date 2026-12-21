@@ -77,13 +77,13 @@ Before writing code, follow [skills/review-practices/SKILL.md](skills/review-pra
 
 Use TDD. Write the failing acceptance tests first, then the code that makes them pass.
 
-| Layer | Where tests live today | After Start unification |
-| --- | --- | --- |
-| Shared / server unit | `apps/api/tests`, `packages/shared` | `tests/` |
-| UI / route | `apps/web/tests` | `tests/` |
-| Browser E2E | Browser captures until KH-109 | Vitest browser mode on Vite+ |
-| Use case acceptance | Map each UC acceptance item to at least one test | Same |
-| Ticket evidence | [`evidence/<ticket-id>/`](../evidence/README.md) | Same |
+| Layer | Where tests live |
+| --- | --- |
+| Shared / server unit | `tests/` |
+| UI / route | `tests/` |
+| Browser E2E | Browser captures until KH-109; Vitest browser mode on Vite+ after that |
+| Use case acceptance | Map each UC acceptance item to at least one test |
+| Ticket evidence | [`evidence/<ticket-id>/`](../evidence/README.md) |
 
 Minimum for a new use case:
 
@@ -91,7 +91,7 @@ Minimum for a new use case:
 - Authn/authz failure when the use case is private
 - One important validation or not-found path
 
-Run the relevant suite (`npm test`, `npm run test:api`, or `npm run test:web`) and fix failures before continuing.
+Run `npm test` and fix failures before continuing.
 
 ## 6. Evidence
 

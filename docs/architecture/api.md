@@ -1,81 +1,64 @@
-# HTTP API architecture
+# Server boundary architecture
 
 ## Style
 
-- JSON REST over Hono for `apps/web`
-- Root Start app home status, users, tenants, connections, and cache purge use `createServerFn` instead of Hono
-- Root Start storage uses authenticated server routes under `/api/storage`
-- The root Start app has no Hono client and does not call port 8787
-- No `/api` prefix on Hono
-- Better Auth owns `/auth/*` on the API and `/api/auth/*` on the root Start app
-- Typed for first-party use via `hc<ApiType>` in `apps/web`
-- Errors are small JSON objects (`error`, sometimes `details`)
+- The Start app is same-origin on port 3000
+- Home status, users, tenants, connections, and cache purge use `createServerFn`
+- Storage uses authenticated server routes under `/api/storage`
+- Better Auth owns `/api/auth/*`
+- The previous Hono client and second origin are gone
+- Errors from server functions throw. Storage routes return small JSON objects (`error`)
+- Cross-origin browser calls are not part of the current product
 
-Base URLs:
+Base URL:
 
-- Local: `http://localhost:8787`
-- Production default: `https://api.khhub.app`
+- Local: `http://localhost:3000`
 
-## Cross-cutting HTTP
+There is no `/health` route, no cross-origin allowlist, and no second-origin API client.
+
+## Cross-cutting server work
 
 | Concern | Implementation |
 | --- | --- |
-| Logging | Hono `logger()` |
-| CORS | Allowlist + `credentials: true` + `X-Tenant-ID` |
-| Validation | Zod middleware; 400 `{ error: "Validation failed", details }` |
-| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Root storage routes require a session. Mutating Start storage routes use `createCsrfMiddleware()`. Hono business routes stay unauthenticated |
-| 404 | `{ error: "Not Found" }` |
-| 500 | `{ error: "Internal Server Error" }` at app level; feature routers often return their own 500 message |
+| Validation | Zod on server-function inputs and shared schemas |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, and cache purge require an admin session. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
+| CSRF | Mutating storage routes reject a cross-origin mutation |
+| UI guards | UX only. `beforeLoad` is not the data boundary |
 
 ## Surface
 
-### Health
+### Home status
 
-| Method | Path | Auth |
-| --- | --- | --- |
-| GET | `/health` | Public on Hono port 8787. The root Start app has no `/health` route |
-| GET | `/hello` | Public on Hono. The root Start home card uses a public Start server function instead |
+| Call | Auth |
+| --- | --- |
+| `getHello` in [`src/functions/hello.ts`](../../src/functions/hello.ts) | Public Start server function |
 
 ### Auth (Better Auth)
 
-`ALL /auth/*` — sign-up, sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints.
+`GET`/`POST /api/auth/$` — sign-up, sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints.
 
 ### Users
 
-| Method | Path | Notes |
-| --- | --- | --- |
-| GET | `/users` | Cached full user rows |
-| GET | `/users/:id` | User plus tenants |
-| PUT | `/users/:id` | name, image, role, banned |
-| DELETE | `/users/:id` | Deletes user, sends email |
-| POST | `/users/:id/tenants` | Add membership |
-| PUT | `/users/:id/tenants/:tenantId` | Change membership role |
-| DELETE | `/users/:id/tenants/:tenantId` | Remove membership |
-| POST | `/users/cache/purge` | Registered **after** `GET /:id` |
+Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
+
+| Function | Notes |
+| --- | --- |
+| `listUsers` | Cached full user rows; admin session |
+| `getUser` | User plus tenants |
+| `updateUser` | name, image, role, banned |
+| `deleteUser` | Deletes user, sends email |
+| `addUserToTenant` | Add membership |
+| `updateUserRole` | Change membership role |
+| `removeUserFromTenant` | Remove membership |
+| `purgeUsersCache` | Users cache purge |
 
 ### Tenants
 
-| Method | Path |
-| --- | --- |
-| GET/POST | `/tenants` |
-| GET/PUT/DELETE | `/tenants/:id` |
-| GET/POST | `/tenants/:id/connections` |
-| PUT/DELETE | `/tenants/:id/connections/:connectionId` |
-
-Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses use Drizzle camelCase.
+Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, delete, and connection CRUD. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`.
 
 ### Storage
 
-Hono, used by `apps/web`:
-
-| Method | Path |
-| --- | --- |
-| POST/GET | `/storage/tenants/:tenantId/files` |
-| GET | `/storage/files/info/*` |
-| GET/DELETE | `/storage/files/*` |
-| POST/GET/DELETE | `/storage/users/:userId/avatar` |
-
-Root Start app, session required:
+Session required:
 
 | Method | Path | Auth |
 | --- | --- | --- |
@@ -87,15 +70,8 @@ Root Start app, session required:
 
 ### Cache
 
-| Method | Path |
-| --- | --- |
-| POST | `/cache/purge` |
-| POST | `/cache/purge/:type` (`users` \| `tenants` \| `sessions`) |
-
-## RPC typing
-
-The web app imports `ApiType` from `@khhub/api`. That works because the API package exports TypeScript source. Chained Hono route definitions are required for inference; routers that break the chain weaken the client types.
+Admin server functions in [`src/functions/cache.ts`](../../src/functions/cache.ts): `purgeCache` and `purgeCacheByType` (`users` \| `tenants` \| `sessions`).
 
 ## Versioning
 
-There is no `/v1` prefix and no API version header. Compatibility is “same monorepo, deploy together”.
+There is no `/v1` prefix and no API version header. Compatibility is the same Start app.

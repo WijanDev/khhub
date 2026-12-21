@@ -28,7 +28,7 @@ Contracts: src/shared
 
 The Start app is the only first-party client. There is no mobile app and no public third-party API program.
 
-It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge use admin server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. The home page uses a public Start server function. Remaining architecture pages that still describe the deleted two-origin tree stay on the KH-030 docs rewrite.
+It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge use admin server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. The home page uses a public Start server function. There is no `/health` route.
 
 ## Repository layout
 

@@ -11,9 +11,9 @@ Landing page after sign-in. Intended to summarize congregation or tenant activit
 
 | Layer | Path |
 | --- | --- |
-| Page | [`apps/web/src/features/app/presentation/pages/dashboard.tsx`](../../../apps/web/src/features/app/presentation/pages/dashboard.tsx) and root [`src/features/app/presentation/pages/dashboard.tsx`](../../../src/features/app/presentation/pages/dashboard.tsx) |
-| Routing | [`apps/web/src/features/app/presentation/routing.tsx`](../../../apps/web/src/features/app/presentation/routing.tsx); root [`src/routes/app.dashboard.tsx`](../../../src/routes/app.dashboard.tsx) |
-| Tests | [`apps/web/tests/routes/app/dashboard.test.tsx`](../../../apps/web/tests/routes/app/dashboard.test.tsx) |
+| Page | [`src/features/app/presentation/pages/dashboard.tsx`](../../../src/features/app/presentation/pages/dashboard.tsx) |
+| Routing | [`src/routes/app.dashboard.tsx`](../../../src/routes/app.dashboard.tsx) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
 
 ## Behavior
 
@@ -24,6 +24,6 @@ Landing page after sign-in. Intended to summarize congregation or tenant activit
 
 ## Gaps
 
-- No API for metrics
+- No server function for metrics
 - Numbers are not derived from users/tenants lists
 - Not useful as an operational home screen yet

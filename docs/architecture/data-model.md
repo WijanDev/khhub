@@ -4,9 +4,9 @@
 
 | Store | Technology | Contents |
 | --- | --- | --- |
-| Primary DB | D1 `khhub-db` | Tenants, connections, Better Auth, memberships |
+| Primary DB | D1 `khhub-start-db` | Tenants, connections, Better Auth, memberships |
 | Cache | KV `CACHE` | JSON read models |
-| Files | R2 `khhub-storage` on the API; R2 `khhub-start-storage` on the root Start Worker | Tenant files and user avatars |
+| Files | R2 `khhub-start-storage` | Tenant files and user avatars |
 
 Schema source: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).
 
@@ -39,7 +39,7 @@ verification   (standalone tokens)
 | `tenant_id` | FK cascade |
 | `name` | Connection label |
 | `db_type` | `postgresql` / `mysql` / `sqlite` / `d1` |
-| `connection_string` | Stored in plaintext in D1. Hono responses return it. Start function responses omit it |
+| `connection_string` | Stored in plaintext in D1. Start function responses omit it |
 | `is_primary` | boolean |
 | `status` | `active` / `inactive` / `error` |
 
@@ -78,7 +78,7 @@ Connection cache stores the same plaintext strings as D1.
 
 ## Object storage model
 
-R2 is not relational. Isolation is by key prefix only. Hono download and delete accept a full key, so prefix isolation is not enforced on those routes. Start download, info, and delete stay inside `tenants/{tenantId}/files/` or `users/{userId}/avatar`. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open.
+R2 is not relational. Isolation is by key prefix only. Start download, info, and delete stay inside `tenants/{tenantId}/files/` or `users/{userId}/avatar`. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted.
 
 ## Shared TypeScript model vs database
 

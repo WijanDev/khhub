@@ -30,7 +30,7 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - Validation: Zod schemas; user-facing messages are i18n keys where the UI already does that
 - UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
 - Languages: `es` default, plus `en` and `ca`
-- Tests: Vitest; API tests in Node, web tests in jsdom
+- Tests: Vitest; the suite lives in `tests/` and runs with `npm test`. Server tests use Node. Route and page tests use jsdom through file-level comments
 - Ticket evidence: `evidence/<ticket-id>/`
 - Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name

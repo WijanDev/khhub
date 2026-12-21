@@ -83,7 +83,6 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-017](./backlog/KH-017-congregation-domain.md) | Model congregation modules | P2 |
 | [KH-018](./backlog/KH-018-i18n-and-email-hardening.md) | Finish translations and escape email HTML | P2 |
 | [KH-019](./backlog/KH-019-storage-ui-and-avatars.md) | Add file/avatar UI and sync `user.image` | P2 |
-| [KH-030](./backlog/KH-030-rewrite-docs-unified-app.md) | Rewrite docs for the unified Start app | P2 |
 | [KH-108](./backlog/KH-108-playwright-evidence.md) | Wire Vitest browser evidence after Vite+ | P1 |
 | [KH-109](./backlog/KH-109-migrate-vite-plus.md) | Migrate the unified app toolchain to Vite+ | P1 |
 | [KH-110](./backlog/KH-110-enable-github-automerge.md) | Enable GitHub auto-merge behind required gates | P1 |
@@ -91,7 +90,9 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-No tickets are in progress.
+| ID | Title |
+| --- | --- |
+| [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md) | Rewrite docs for the unified Start app |
 
 ## Done
 

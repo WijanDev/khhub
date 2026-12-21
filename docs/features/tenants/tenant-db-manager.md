@@ -1,6 +1,6 @@
 # Tenant database manager
 
-**Status:** stub / unused by the live API  
+**Status:** stub / unused by the live server functions  
 **Group:** tenants
 
 ## Purpose
@@ -12,7 +12,7 @@ Intended helper for loading a tenant’s active connections and opening a client
 | Layer | Path |
 | --- | --- |
 | Manager | [`src/server/tenants/infrastructure/persistence/tenant-repo.ts`](../../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) |
-| Tests | [`apps/api/tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts`](../../../apps/api/tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts) |
+| Tests | [`tests/server/tenants/tenant-repo.test.ts`](../../../tests/server/tenants/tenant-repo.test.ts) |
 | Live CRUD instead | [`tenant.repository.ts`](../../../src/server/tenants/infrastructure/persistence/tenant.repository.ts) |
 
 ## Behavior
@@ -23,6 +23,6 @@ Intended helper for loading a tenant’s active connections and opening a client
 
 ## Gaps
 
-- Not wired into routers or use cases
+- Not wired into server functions or use cases
 - In-memory map is useless across Worker isolates
 - Dual persistence story (Drizzle repository vs raw manager) should be collapsed when multi-database tenancy is actually built

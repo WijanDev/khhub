@@ -12,12 +12,12 @@ Create a new account with name, email, and password. Public registration is enab
 
 | Layer | Path |
 | --- | --- |
-| Page / route | [`apps/web/src/features/auth/presentation/pages/signup.tsx`](../../../apps/web/src/features/auth/presentation/pages/signup.tsx) and root [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx) |
-| Confirm password field | [`apps/web/src/features/auth/presentation/ui/confirm-password-field.tsx`](../../../apps/web/src/features/auth/presentation/ui/confirm-password-field.tsx) |
-| Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`signUp.email`) |
+| Page / route | [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx) |
+| Confirm password field | [`src/features/auth/presentation/ui/confirm-password-field.tsx`](../../../src/features/auth/presentation/ui/confirm-password-field.tsx) |
+| Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`signUp.email`) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignUpSchema`; `SignUpWithConfirmSchema` exists and is unused) |
 | Verification email | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
-| Tests | [`apps/web/tests/routes/auth/signup.test.tsx`](../../../apps/web/tests/routes/auth/signup.test.tsx) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
 
 ## Behavior
 
@@ -26,7 +26,7 @@ Create a new account with name, email, and password. Public registration is enab
 - On success the page shows a verification notice instead of logging the user in
 - Better Auth sends a verification email (`sendOnSignUp: true`)
 - New users get global role `user` and are **not** attached to a tenant
-- Root Start signup posts to `/api/auth` on port 3000
+- Signup posts to `/api/auth` on port 3000
 
 ## Gaps
 
