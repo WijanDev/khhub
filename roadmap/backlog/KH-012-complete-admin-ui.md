@@ -19,4 +19,4 @@ Admin screens call the Start server functions (not Hono), with real empty/error 
 - [docs/features/tenants/list-tenants.md](../../docs/features/tenants/list-tenants.md)
 - [docs/features/app/settings.md](../../docs/features/app/settings.md)
 - [docs/features/app/dashboard.md](../../docs/features/app/dashboard.md)
-- [KH-028](./KH-028-remove-hono-client.md)
+- [KH-028](../done/KH-028-remove-hono-client.md)
