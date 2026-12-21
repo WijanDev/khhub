@@ -24,7 +24,7 @@ There are **no email HTTP routes**. Callers construct a service from Worker env:
 
 `EMAIL_PROVIDER` selects the adapter. Missing keys throw when the service is created, which also fails auth and user-delete setup.
 
-Local config: [`apps/api/.dev.vars.example`](../../apps/api/.dev.vars.example). Production: Wrangler secrets.
+Local config: [`.dev.vars.example`](../../.dev.vars.example). Production secrets stay unused while public hosting is parked.
 
 ## Templates
 

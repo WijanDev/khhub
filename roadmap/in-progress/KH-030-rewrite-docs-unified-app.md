@@ -1,10 +1,11 @@
 # KH-030 — Rewrite docs for the unified Start app
 
-- **Status:** backlog
+- **Status:** in-progress
 - **Priority:** P2
 - **Area:** docs
 - **Parent:** KH-020
 - **Depends on:** KH-029
+- **Plan:** [roadmap/plans/KH-030.md](../plans/KH-030.md)
 - **Process:** [unify-tanstack-start.md](../unify-tanstack-start.md) phase 11
 
 ## Problem
@@ -22,3 +23,4 @@
 - [docs/docs.md](../../docs/docs.md)
 - [docs/stack/back.md](../../docs/stack/back.md)
 - [docs/architecture/overview.md](../../docs/architecture/overview.md)
+- Evidence: `evidence/KH-030/`

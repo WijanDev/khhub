@@ -11,12 +11,12 @@ Serve the web UI in Spanish, English, and Catalan.
 
 | Layer | Path |
 | --- | --- |
-| Init | [`apps/web/src/shared/infrastructure/i18n/index.ts`](../../../apps/web/src/shared/infrastructure/i18n/index.ts) and root [`src/shared/infrastructure/i18n/index.ts`](../../../src/shared/infrastructure/i18n/index.ts) |
-| Dictionaries | [`locales/es.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/es.json), [`en.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/en.json), [`ca.json`](../../../apps/web/src/shared/infrastructure/i18n/locales/ca.json) |
-| Switcher | [`language-switcher.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher.tsx), [`language-switcher-content.tsx`](../../../apps/web/src/shared/infrastructure/ui/language-switcher-content.tsx), [`flag.tsx`](../../../apps/web/src/shared/infrastructure/ui/flag.tsx) |
-| Persist | i18next `khhub-language`; Zustand [`app-store.ts`](../../../apps/web/src/shared/application/stores/app-store.ts) |
+| Init | [`src/shared/infrastructure/i18n/index.ts`](../../../src/shared/infrastructure/i18n/index.ts) |
+| Dictionaries | [`locales/es.json`](../../../src/shared/infrastructure/i18n/locales/es.json), [`en.json`](../../../src/shared/infrastructure/i18n/locales/en.json), [`ca.json`](../../../src/shared/infrastructure/i18n/locales/ca.json) |
+| Switcher | [`language-switcher.tsx`](../../../src/shared/infrastructure/ui/language-switcher.tsx), [`language-switcher-content.tsx`](../../../src/shared/infrastructure/ui/language-switcher-content.tsx), [`flag.tsx`](../../../src/shared/infrastructure/ui/flag.tsx) |
+| Persist | i18next `khhub-language`; Zustand [`app-store.ts`](../../../src/shared/application/stores/app-store.ts) |
 | Validation keys | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) |
-| Tests | [`apps/web/tests/shared/infrastructure/ui/language-switcher.test.tsx`](../../../apps/web/tests/shared/infrastructure/ui/language-switcher.test.tsx) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
 
 ## Behavior
 
@@ -31,5 +31,6 @@ Serve the web UI in Spanish, English, and Catalan.
 - Two persistence keys can drift
 - SSR cannot read `localStorage`, so first paint may not match the saved language
 - Hardcoded English remains on users delete confirm, settings “Language”, and parts of about/home
+- Footer copyright still says the product is built with Hono + TanStack Start. That leftover UI stays out of this docs rewrite
 - Email templates are English-only
-- API error strings are English
+- Server error strings are English

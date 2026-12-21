@@ -47,7 +47,7 @@ Route guards:
 
 Better Auth stores sessions in D1 (`session.token`) and identifies the browser with a cookie. The Start app never stores JWTs and uses first-party cookies on the same origin.
 
-CORS allows `https://khhub.app` and `https://www.khhub.app`. Better Auth `trustedOrigins` currently does **not** include those two hosts. See [../architecture/auth.md](../architecture/auth.md).
+The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Better Auth `trustedOrigins` currently lists the Start origin. Parked production hosts `khhub.app` and `www.khhub.app` are not configured as a live deploy path. See [../architecture/auth.md](../architecture/auth.md).
 
 ## What auth does not do yet
 

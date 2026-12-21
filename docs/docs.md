@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The remaining unification docs rewrite stays on KH-030.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The server domain lives under root `src/server`.
 
 This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -10,7 +10,7 @@ This folder is the source of truth for how the product is built **today**. Roadm
 | --- | --- |
 | [docs.md](./docs.md) | High-level product, architecture, stack, and current status |
 | [stack/](./stack/) | One file per stack area: tools, versions, and how they are wired |
-| [architecture/](./architecture/) | Design of the monorepo, API layers, frontend, data, auth, and tenancy |
+| [architecture/](./architecture/) | Design of the Start app, server boundary, frontend, data, auth, and tenancy |
 | [features/](./features/) | One markdown file per detected feature, named by feature, with source paths |
 | [use-cases/](./use-cases/README.md) | Product documentation for required behavior, authorization, and acceptance-test status, named by use case |
 | [`../evidence/`](../evidence/README.md) | Proof that a ticket is resolved |
@@ -41,7 +41,8 @@ The repository still describes the product as a congregation manager, but the im
 - Public landing and about pages
 - Email/password authentication with verification and password reset
 - Authenticated app shell (dashboard, users, tenants, settings)
-- REST APIs for users, tenants, tenant database connections, file storage, and cache purge
+- Server functions for users, tenants, tenant database connections, and cache purge
+- Authenticated storage server routes for tenant files and avatars
 - Email delivery through Resend, Mailgun, or Unosend
 - English, Spanish, and Catalan UI strings
 
@@ -67,7 +68,7 @@ Shared contracts: src/shared
 Server domain: src/server
 ```
 
-The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Remaining unification docs rewrite stays on KH-030. Public hosting stays parked.
+The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.
 
 ## Stack at a glance
 
@@ -82,7 +83,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
 | Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
 | Email | Resend (default), Mailgun, Unosend | [stack/email.md](./stack/email.md) |
-| Validation | Zod 4 in `src/shared` and API middleware | [stack/shared.md](./stack/shared.md) |
+| Validation | Zod 4 in `src/shared` and server-function inputs | [stack/shared.md](./stack/shared.md) |
 | Tests / CI | Vitest, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
 | Hosting | Wrangler, Workers + Pages/Start | [stack/infra.md](./stack/infra.md) |
 
@@ -96,7 +97,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | [architecture/data-model.md](./architecture/data-model.md) | D1 tables, migrations, cache keys, R2 prefixes |
 | [architecture/auth.md](./architecture/auth.md) | Sessions, cookies, guards, current gaps |
 | [architecture/multi-tenancy.md](./architecture/multi-tenancy.md) | Intended tenant model vs current behavior |
-| [architecture/api.md](./architecture/api.md) | HTTP surface, CORS, RPC typing |
+| [architecture/api.md](./architecture/api.md) | Server functions, server routes, and HTTP leftovers |
 | [architecture/security.md](./architecture/security.md) | Current security posture and risks |
 
 ## Features
@@ -185,4 +186,4 @@ Local tickets remain under `roadmap/` until a later ticket retires those files. 
 - `done/` — completed tickets
 - `plans/` — feature plans written by `plan-feature`
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes. Remaining unification docs rewrite stays on KH-030.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes.

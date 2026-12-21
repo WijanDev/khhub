@@ -2,7 +2,7 @@
 
 ## Tool
 
-Cloudflare KV, Worker binding `CACHE`. Namespace id in [`apps/api/wrangler.json`](../../apps/api/wrangler.json) is still the placeholder `YOUR_KV_NAMESPACE_ID`.
+Cloudflare KV, Worker binding `CACHE`. Local namespace id in [`wrangler.jsonc`](../../wrangler.jsonc) is `local-khhub-start-cache`.
 
 Implementation: [`src/server/cache/infrastructure/kv-cache.ts`](../../src/server/cache/infrastructure/kv-cache.ts).
 
@@ -12,7 +12,7 @@ Implementation: [`src/server/cache/infrastructure/kv-cache.ts`](../../src/server
 
 Users and tenants use cases inject `CacheManager` and use cache-aside (`getOrSet`) for list and detail reads. Writes delete the affected keys.
 
-HTTP purge endpoints: [`apps/api/src/features/cache/presentation/router.ts`](../../apps/api/src/features/cache/presentation/router.ts). The root Start app purges through admin server functions and binds a separate local KV `CACHE` namespace.
+The Start app purges through admin server functions in [`src/functions/cache.ts`](../../src/functions/cache.ts).
 
 ## Operations
 

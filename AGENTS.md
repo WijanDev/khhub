@@ -4,7 +4,7 @@ README for coding agents. Humans start at [README.md](README.md) and [docs/docs.
 
 ## Product
 
-KH Hub is an internal congregation manager. The running code is **one TanStack Start Worker** at the repo root. Local tooling is unified. The remaining unification docs rewrite stays on KH-030.
+KH Hub is an internal congregation manager. The running code is **one TanStack Start Worker** at the repo root. Local tooling is unified. Current-state docs describe that Start app.
 
 Target process: [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md).
 

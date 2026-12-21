@@ -1,0 +1,27 @@
+docs/docs.md current-state excerpt
+
+# KH Hub documentation
+
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The server domain lives under root `src/server`.
+
+
+
+## High-level architecture
+
+```
+Browser
+  localhost:3000
+       |
+       | same-origin cookies
+       v
+TanStack Start Worker
+  ├── Better Auth at /api/auth → D1
+  ├── Users/Tenants/cache server functions → D1 + KV
+  ├── Storage server routes under /api/storage → R2
+  └── Email adapters → Resend / Mailgun / Unosend
+
+Shared contracts: src/shared
+Server domain: src/server
+```
+
+The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.

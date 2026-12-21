@@ -12,17 +12,17 @@ End the Better Auth session and return the user to the public site.
 
 | Layer | Path |
 | --- | --- |
-| Control | [`apps/web/src/features/app/presentation/ui/signout.tsx`](../../../apps/web/src/features/app/presentation/ui/signout.tsx) and root [`src/features/app/presentation/ui/signout.tsx`](../../../src/features/app/presentation/ui/signout.tsx) |
-| Sidebar host | [`apps/web/src/features/app/presentation/ui/app-sidebar.tsx`](../../../apps/web/src/features/app/presentation/ui/app-sidebar.tsx) and root copy |
-| Client | [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts) (`signOut`) |
-| Tests | [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx) |
+| Control | [`src/features/app/presentation/ui/signout.tsx`](../../../src/features/app/presentation/ui/signout.tsx) |
+| Sidebar host | [`src/features/app/presentation/ui/app-sidebar.tsx`](../../../src/features/app/presentation/ui/app-sidebar.tsx) |
+| Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`signOut`) |
+| Tests | [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts) |
 
 ## Behavior
 
 - Available from the authenticated sidebar
 - Calls `signOut`, then navigates to `/`
 - Session cookie is cleared by Better Auth
-- On the root Start app, sign-out posts to `/api/auth` on the same origin
+- Sign-out posts to `/api/auth` on the same origin
 
 ## Gaps
 

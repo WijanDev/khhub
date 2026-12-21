@@ -1,8 +1,8 @@
 # Unify KH Hub on TanStack Start
 
-Process for collapsing the current monorepo into **one TanStack Start app** at the repository root.
+Process for collapsing the former monorepo into **one TanStack Start app** at the repository root.
 
-This document is the source of truth for tickets [KH-020](./todo/KH-020-unify-tanstack-start.md) through [KH-030](./backlog/KH-030-rewrite-docs-unified-app.md). Do not execute the migration until those tickets are picked up. The current tree (`apps/api`, `apps/web`, `packages/shared`) stays until cutover.
+This document is the source of truth for tickets [KH-020](./todo/KH-020-unify-tanstack-start.md) through [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md). The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. The remaining phase is the current-state docs rewrite.
 
 Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md), cover new behavior with tests, and keep `docs/` and this roadmap in sync.
 
@@ -11,7 +11,7 @@ Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001
 | Decision | Choice |
 | --- | --- |
 | App shape | One package at the repo root, one `package.json`, one `src/` |
-| UI framework | TanStack Start (already used by `apps/web`) |
+| UI framework | TanStack Start |
 | Routing | File-based routing under `src/routes` |
 | App data | `createServerFn` server functions |
 | HTTP leftovers | Server routes only where a real HTTP contract is required |
@@ -19,7 +19,7 @@ Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001
 | Hosting | Local Worker + D1 + KV + R2. Public hosting stays parked in KH-014 until the app is stable and secure |
 | Remove | Hono, `@hono/zod-validator`, `hono/client`, `ApiType`, workspaces, Turborepo app split |
 
-Hono is not the web framework today. It is the separate API on `api.khhub.app` / `localhost:8787`. Unification removes that second origin.
+Hono is gone. Unification removed that second origin. The phase history below still records the old two-origin tree.
 
 ## Target runtime
 
@@ -206,7 +206,7 @@ Also KH-029:
 
 ### 11. Rewrite docs
 
-Ticket: [KH-030](./backlog/KH-030-rewrite-docs-unified-app.md)
+Ticket: [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md)
 
 - [`docs/docs.md`](../docs/docs.md), stack, architecture, and feature files
 - README points at the unified Start app

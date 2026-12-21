@@ -15,7 +15,7 @@ Avoid repeat D1 reads for user and tenant lists/details.
 | Example use case | [`get-all-users.use-case.ts`](../../../src/server/users/application/use-cases/get-all-users.use-case.ts) |
 | Users factory | [`users-use-cases.ts`](../../../src/server/users/users-use-cases.ts) |
 | Tenants factory | [`tenants-use-cases.ts`](../../../src/server/tenants/tenants-use-cases.ts) |
-| Tests | [`apps/api/tests/features/cache/infrastructure/kv-cache.test.ts`](../../../apps/api/tests/features/cache/infrastructure/kv-cache.test.ts) |
+| Tests | [`tests/server/cache/kv-cache.test.ts`](../../../tests/server/cache/kv-cache.test.ts) |
 
 ## Behavior
 
@@ -28,6 +28,6 @@ Avoid repeat D1 reads for user and tenant lists/details.
 
 - Caches global lists, not per-user authorized views
 - Connection cache stores secrets
-- Root Start reads use the same cache through server functions and a separate local KV binding
+- Start reads use the same cache through server functions and the local KV binding
 - Some declared keys are never written (`tenantBySlug`, `userTenants`, `tenantUsers`, `userSession`)
 - `deleteByPrefix` does not paginate KV list results

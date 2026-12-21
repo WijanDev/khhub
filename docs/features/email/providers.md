@@ -18,8 +18,8 @@ Send transactional email through a configurable provider.
 | Resend | [`adapters/resend.ts`](../../../src/server/email/infrastructure/adapters/resend.ts) |
 | Mailgun | [`adapters/mailgun.ts`](../../../src/server/email/infrastructure/adapters/mailgun.ts) |
 | Unosend | [`adapters/unosend.ts`](../../../src/server/email/infrastructure/adapters/unosend.ts) |
-| Local env example | [`apps/api/.dev.vars.example`](../../../apps/api/.dev.vars.example) |
-| Tests | [`apps/api/tests/features/email/`](../../../apps/api/tests/features/email/) |
+| Local env example | [`.dev.vars.example`](../../../.dev.vars.example) |
+| Tests | [`tests/server/email/`](../../../tests/server/email/) |
 
 ## Behavior
 
