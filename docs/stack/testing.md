@@ -42,13 +42,13 @@ npm run test:coverage
 
 ## CI
 
-On push to `main` and on pull requests:
+On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs two jobs:
 
-1. `npm ci --ignore-scripts`
-2. `npm run test:coverage` (`Run Tests & Coverage`)
-3. SonarQube Cloud secretless analysis (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
-4. `node scripts/generate-route-tree.mjs`, then `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored
-5. `No failing reviews` fails the pull request when the latest review from any reviewer requests changes
+1. `npm ci --ignore-scripts`, then `npm run test:coverage` (`Run Tests & Coverage`)
+2. SonarQube Cloud secretless analysis in that same job (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
+3. A second job generates the route tree with `node scripts/generate-route-tree.mjs`, then runs `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored
+
+[`.github/workflows/review-gate.yml`](../../.github/workflows/review-gate.yml) runs on pull requests and pull request reviews. Its check `No failing reviews` fails while a reviewer's newest approval-bearing review is `CHANGES_REQUESTED`. A later comment does not clear that request. A later `APPROVED` or `DISMISSED` review does.
 
 CI does **not** run lint or a production build. Node version in CI is 24; `.nvmrc` is 20.
 

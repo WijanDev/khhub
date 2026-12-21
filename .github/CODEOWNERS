@@ -12,12 +12,15 @@
 /src/functions/admin.ts @WijanDev
 /src/functions/storage-auth.ts @WijanDev
 /src/functions/storage-middleware.ts @WijanDev
+/src/shared/infrastructure/lib/auth-client.ts @WijanDev
+/src/shared/types/auth.ts @WijanDev
 /migrations/ @WijanDev
 /.github/workflows/ @WijanDev
 /wrangler.jsonc @WijanDev
 /wrangler.toml @WijanDev
 /.dev.vars @WijanDev
 /.dev.vars.example @WijanDev
+/.dev.vars.* @WijanDev
 /.agents/ @WijanDev
 /AGENTS.md @WijanDev
 /.cursor/rules/ @WijanDev

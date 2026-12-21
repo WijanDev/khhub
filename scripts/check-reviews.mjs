@@ -9,16 +9,18 @@ if (!repo || !pr) {
   process.exit(1);
 }
 
-const result = spawnSync('gh', ['api', `repos/${repo}/pulls/${pr}/reviews`], {
-  encoding: 'utf8',
-});
+const result = spawnSync(
+  'gh',
+  ['api', '--paginate', '--slurp', `repos/${repo}/pulls/${pr}/reviews`],
+  { encoding: 'utf8' },
+);
 
 if (result.status !== 0) {
   console.error(result.stderr || result.stdout);
   process.exit(result.status ?? 1);
 }
 
-const reviews = JSON.parse(result.stdout || '[]');
+const reviews = JSON.parse(result.stdout || '[]').flat();
 
 if (hasFailingReview(reviews)) {
   console.error('A review requests changes. Auto-merge stays off until that review is replaced.');

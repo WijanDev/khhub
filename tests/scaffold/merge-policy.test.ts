@@ -10,6 +10,7 @@ import {
   developmentShieldRuleset,
   hasFailingReview,
   matchesSensitivePattern,
+  pathsFromPullRequestFiles,
   renderCodeowners,
 } from '../../scripts/merge-policy.mjs';
 
@@ -103,6 +104,64 @@ describe('KH-34 merge policy', () => {
     ).toBe(false);
   });
 
+  it('keeps blocking when a comment follows a request for changes', () => {
+    const reviews = [
+      {
+        user: { login: 'reviewer' },
+        state: 'CHANGES_REQUESTED',
+        submitted_at: '2026-12-21T00:00:00Z',
+      },
+      {
+        user: { login: 'reviewer' },
+        state: 'COMMENTED',
+        submitted_at: '2026-12-21T02:00:00Z',
+      },
+    ];
+
+    expect(hasFailingReview(reviews)).toBe(true);
+    expect(
+      canCompleteAutoMerge({
+        files: ['README.md'],
+        reviews,
+        checks: greenChecks,
+      }).autoMerge,
+    ).toBe(false);
+    expect(
+      canQueueAutoMerge({ files: ['README.md'], reviews }).autoMerge,
+    ).toBe(false);
+  });
+
+  it('does not queue a draft, even when the required checks are green', () => {
+    expect(canQueueAutoMerge({ files: ['README.md'], reviews: [], draft: true }).autoMerge).toBe(
+      false,
+    );
+    expect(
+      canCompleteAutoMerge({
+        files: ['README.md'],
+        reviews: [],
+        checks: greenChecks,
+        draft: true,
+      }).autoMerge,
+    ).toBe(false);
+  });
+
+  it('treats a rename away from a sensitive path as sensitive', () => {
+    const paths = pathsFromPullRequestFiles([
+      [
+        {
+          filename: 'src/features/app/presentation/pages/dashboard.tsx',
+          previous_filename: 'src/server/auth/better-auth.ts',
+        },
+      ],
+    ]);
+
+    expect(paths).toEqual([
+      'src/features/app/presentation/pages/dashboard.tsx',
+      'src/server/auth/better-auth.ts',
+    ]);
+    expect(canQueueAutoMerge({ files: paths, reviews: [] }).autoMerge).toBe(false);
+  });
+
   it('ignores a dismissed review and a comment', () => {
     expect(
       hasFailingReview([
@@ -125,10 +184,13 @@ describe('KH-34 merge policy', () => {
     ['src/functions/admin.ts', 'auth and session'],
     ['src/functions/storage-auth.ts', 'auth and session'],
     ['src/functions/storage-middleware.ts', 'auth and session'],
+    ['src/shared/infrastructure/lib/auth-client.ts', 'auth and session'],
+    ['src/shared/types/auth.ts', 'auth and session'],
     ['migrations/0002_better_auth.sql', 'D1 migrations'],
     ['.github/workflows/ci.yml', 'CI workflows'],
     ['wrangler.jsonc', 'Wrangler and secrets config'],
     ['.dev.vars.example', 'Wrangler and secrets config'],
+    ['.dev.vars.production', 'Wrangler and secrets config'],
     ['.agents/skills/synchronize/SKILL.md', 'agent permissions and branch rules'],
     ['AGENTS.md', 'agent permissions and branch rules'],
     ['.cursor/rules/development-loop.mdc', 'agent permissions and branch rules'],
@@ -184,6 +246,7 @@ describe('KH-34 merge policy', () => {
     const reviewGate = readRepoFile('.github/workflows/review-gate.yml');
     const autoMerge = readRepoFile('.github/workflows/auto-merge.yml');
     const enabler = readRepoFile('scripts/enable-auto-merge.mjs');
+    const checkReviews = readRepoFile('scripts/check-reviews.mjs');
 
     expect(ci).toMatch(/name: Typecheck/);
     expect(ci).toMatch(/generate-route-tree\.mjs/);
@@ -192,6 +255,11 @@ describe('KH-34 merge policy', () => {
     expect(autoMerge).toMatch(/enable-auto-merge\.mjs/);
     expect(enabler).not.toMatch(/--admin/);
     expect(autoMerge).not.toMatch(/--admin/);
+    expect(enabler).toMatch(/pathsFromPullRequestFiles/);
+    expect(enabler).toMatch(/--paginate/);
+    expect(enabler).toMatch(/--slurp/);
+    expect(checkReviews).toMatch(/--paginate/);
+    expect(checkReviews).toMatch(/--slurp/);
   });
 
   it('tells agents that GitHub auto-merges only the low and medium risk path', () => {

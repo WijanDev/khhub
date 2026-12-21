@@ -16,12 +16,15 @@ export const SENSITIVE_PATTERNS = [
   { pattern: '/src/functions/admin.ts', category: 'auth and session' },
   { pattern: '/src/functions/storage-auth.ts', category: 'auth and session' },
   { pattern: '/src/functions/storage-middleware.ts', category: 'auth and session' },
+  { pattern: '/src/shared/infrastructure/lib/auth-client.ts', category: 'auth and session' },
+  { pattern: '/src/shared/types/auth.ts', category: 'auth and session' },
   { pattern: '/migrations/', category: 'D1 migrations' },
   { pattern: '/.github/workflows/', category: 'CI workflows' },
   { pattern: '/wrangler.jsonc', category: 'Wrangler and secrets config' },
   { pattern: '/wrangler.toml', category: 'Wrangler and secrets config' },
   { pattern: '/.dev.vars', category: 'Wrangler and secrets config' },
   { pattern: '/.dev.vars.example', category: 'Wrangler and secrets config' },
+  { pattern: '/.dev.vars.*', category: 'Wrangler and secrets config' },
   { pattern: '/.agents/', category: 'agent permissions and branch rules' },
   { pattern: '/AGENTS.md', category: 'agent permissions and branch rules' },
   { pattern: '/.cursor/rules/', category: 'agent permissions and branch rules' },
@@ -52,11 +55,25 @@ export function matchesSensitivePattern(filePath) {
   return null;
 }
 
+const DECISIVE_REVIEW_STATES = new Set(['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED']);
+
+export function pathsFromPullRequestFiles(pages) {
+  const files = Array.isArray(pages[0]) ? pages.flat() : pages;
+
+  return files.flatMap((file) => {
+    if (typeof file === 'string') {
+      return [file];
+    }
+
+    return [file.filename, file.previous_filename].filter(Boolean);
+  });
+}
+
 export function hasFailingReview(reviews) {
   const latest = new Map();
 
   reviews.forEach((review, index) => {
-    if (review.state === 'PENDING') {
+    if (!DECISIVE_REVIEW_STATES.has(review.state)) {
       return;
     }
 

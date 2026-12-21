@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { canQueueAutoMerge } from './merge-policy.mjs';
+import { canQueueAutoMerge, pathsFromPullRequestFiles } from './merge-policy.mjs';
 
 const repo = process.env.REPO;
 const pr = process.env.PR_NUMBER;
@@ -25,9 +25,8 @@ function benignAutoMergeError(text) {
 const filesResult = runGh([
   'api',
   '--paginate',
+  '--slurp',
   `repos/${repo}/pulls/${pr}/files`,
-  '--jq',
-  '.[].filename',
 ]);
 
 if (filesResult.status !== 0) {
@@ -35,15 +34,20 @@ if (filesResult.status !== 0) {
   process.exit(filesResult.status);
 }
 
-const reviewsResult = runGh(['api', `repos/${repo}/pulls/${pr}/reviews`]);
+const reviewsResult = runGh([
+  'api',
+  '--paginate',
+  '--slurp',
+  `repos/${repo}/pulls/${pr}/reviews`,
+]);
 
 if (reviewsResult.status !== 0) {
   console.error(reviewsResult.stderr || reviewsResult.stdout);
   process.exit(reviewsResult.status);
 }
 
-const files = filesResult.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
-const reviews = JSON.parse(reviewsResult.stdout || '[]');
+const files = pathsFromPullRequestFiles(JSON.parse(filesResult.stdout || '[]'));
+const reviews = JSON.parse(reviewsResult.stdout || '[]').flat();
 const decision = canQueueAutoMerge({
   files,
   reviews,
