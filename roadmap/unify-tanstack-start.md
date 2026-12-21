@@ -2,7 +2,7 @@
 
 Process for collapsing the former monorepo into **one TanStack Start app** at the repository root.
 
-Tickets for this work are [KH-4](https://wijandev.atlassian.net/browse/KH-4) through [KH-14](https://wijandev.atlassian.net/browse/KH-14). Jira is the ticket store. This file keeps the decisions and phase history. The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. Current-state docs describe that app. [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md) is implemented.
+Tickets for this work are [KH-4](https://wijandev.atlassian.net/browse/KH-4) through [KH-14](https://wijandev.atlassian.net/browse/KH-14). Jira is the ticket store. This file keeps the decisions and phase history. The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. Current-state docs describe that app. The child slices are done. The parent tracker remains [KH-4](https://wijandev.atlassian.net/browse/KH-4). [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md) is implemented.
 
 Each unification change followed [`AGENTS.md`](../AGENTS.md): update UC-PLAT-001, cover new behavior with tests, and keep `docs/` and this process record in sync.
 
