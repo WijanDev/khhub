@@ -1,6 +1,6 @@
 # KH-028 — Point the UI at server functions and remove Hono
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P1
 - **Area:** frontend
 - **Parent:** KH-020

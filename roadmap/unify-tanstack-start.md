@@ -183,7 +183,7 @@ Ticket: [KH-027](./done/KH-027-storage-server-routes.md)
 
 ### 8. Remove the Hono client
 
-Ticket: [KH-028](./backlog/KH-028-remove-hono-client.md)
+Ticket: [KH-028](./done/KH-028-remove-hono-client.md)
 
 - Loaders and Query hooks call server functions
 - Delete `api-client.ts`, `hono`, `@hono/zod-validator`, `@khhub/api` types
