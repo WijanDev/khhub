@@ -42,11 +42,13 @@ Recommended order:
 4. Scaffold and flatten (KH-021–KH-024)
 5. Same-origin auth, server functions, and storage routes, with P0 security on that boundary (KH-025–KH-027, KH-001–KH-003)
 6. Remove Hono and workspaces (KH-028–KH-030)
-7. Migrate the unified toolchain to Vite+ and Vitest browser evidence (KH-109, KH-108)
-8. Enable GitHub auto-merge behind required gates ([KH-110](./backlog/KH-110-enable-github-automerge.md))
-9. Admin bootstrap (KH-004) can proceed in parallel against Better Auth + D1
-10. Then admin UI, tenancy, congregation modules
-11. Public hosting and deploy ([KH-014](./backlog/KH-014-park-public-hosting.md)) wait until the local app is stable and secure
+7. PR automation: mark Jira tickets done when a PR merges to `main` (Jira KH-44). That work stays after unification. KH-44 has no local ticket file yet
+8. Upgrade TanStack Start to the latest stable version ([KH-115](./backlog/KH-115-upgrade-tanstack-start.md), Jira KH-46)
+9. Migrate the unified toolchain to Vite+ and Vitest browser evidence (KH-109, KH-108)
+10. Enable GitHub auto-merge behind required gates ([KH-110](./backlog/KH-110-enable-github-automerge.md))
+11. Admin bootstrap (KH-004) can proceed in parallel against Better Auth + D1
+12. Then admin UI, tenancy, congregation modules
+13. Public hosting and deploy ([KH-014](./backlog/KH-014-park-public-hosting.md)) wait until the local app is stable and secure
 
 Do not invest in mounting auth on the Hono API. That surface is being removed.
 
@@ -87,6 +89,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-108](./backlog/KH-108-playwright-evidence.md) | Wire Vitest browser evidence after Vite+ | P1 |
 | [KH-109](./backlog/KH-109-migrate-vite-plus.md) | Migrate the unified app toolchain to Vite+ | P1 |
 | [KH-110](./backlog/KH-110-enable-github-automerge.md) | Enable GitHub auto-merge behind required gates | P1 |
+| [KH-115](./backlog/KH-115-upgrade-tanstack-start.md) | Upgrade TanStack Start to the latest stable version | P1 |
 
 ## In progress
 
