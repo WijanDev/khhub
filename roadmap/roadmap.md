@@ -90,9 +90,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-| ID | Title |
-| --- | --- |
-| [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md) | Rewrite docs for the unified Start app |
+No tickets are in progress.
 
 ## Done
 
@@ -117,6 +115,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-027](./done/KH-027-storage-server-routes.md) | Move storage to authenticated server routes |
 | [KH-028](./done/KH-028-remove-hono-client.md) | Point the UI at server functions and remove Hono |
 | [KH-029](./done/KH-029-unify-tooling-deploy.md) | Unify local tooling and delete workspaces |
+| [KH-030](./done/KH-030-rewrite-docs-unified-app.md) | Rewrite docs for the unified Start app |
 
 ## Out of scope until KH-005
 

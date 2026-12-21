@@ -47,7 +47,7 @@ This ticket sits after PR automation Jira KH-44. KH-44 stays after TanStack Star
 ## References
 
 - [KH-020](../todo/KH-020-unify-tanstack-start.md)
-- [KH-030](./KH-030-rewrite-docs-unified-app.md)
+- [KH-030](../done/KH-030-rewrite-docs-unified-app.md)
 - [KH-027](../done/KH-027-storage-server-routes.md)
 - [KH-109](./KH-109-migrate-vite-plus.md)
 - Jira KH-4, KH-11, KH-14, KH-44, KH-46
