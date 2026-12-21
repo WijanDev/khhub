@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery, useMutation, type UseQueryResult, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { usersApi } from '@/shared/infrastructure/lib/api-client';
+import { deleteUser as deleteUserFn, getUser, listUsers } from '@/functions/users';
 
 export interface User {
   id: string;
@@ -34,20 +34,12 @@ export const userKeys = {
 
 // Fetch users
 async function fetchUsers(): Promise<UsersResponse> {
-  const response = await usersApi.$get();
-  if (!response.ok) {
-    throw new Error('Failed to fetch users');
-  }
-  return response.json();
+  return listUsers() as Promise<UsersResponse>;
 }
 
 // Fetch user by ID
 async function fetchUser(id: string): Promise<UserResponse> {
-  const response = await usersApi[':id'].$get({ param: { id } });
-  if (!response.ok) {
-    throw new Error('Failed to fetch user');
-  }
-  return response.json();
+  return getUser({ data: { id } }) as Promise<UserResponse>;
 }
 
 // Hook to get all users
@@ -101,15 +93,7 @@ export function useUserSuspense(id: string) {
 
 // Delete user function
 async function deleteUser(id: string): Promise<{ message: string; user: { id: string; email: string; name: string } }> {
-  const response = await usersApi[':id'].$delete({ param: { id } });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error((error as { message: string }).message || 'Failed to delete user');
-  }
-
-  const result = await response.json();
-  return result;
+  return deleteUserFn({ data: { id } });
 }
 
 // Hook to delete user

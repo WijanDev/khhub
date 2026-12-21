@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery, type UseQueryResult, type QueryClient } from '@tanstack/react-query';
-import { tenantsApi } from '@/shared/infrastructure/lib/api-client';
+import { getTenant, listTenantConnections, listTenants } from '@/functions/tenants';
 
 export interface Tenant {
   id: string;
@@ -16,7 +16,7 @@ export interface TenantConnection {
   tenantId: string;
   name: string;
   dbType: 'postgresql' | 'mysql' | 'sqlite' | 'd1';
-  connectionString: string;
+  connectionString?: string;
   isPrimary: boolean | null;
   status: 'active' | 'inactive' | 'error' | null;
   createdAt: string | null;
@@ -47,29 +47,17 @@ export const tenantKeys = {
 
 // Fetch tenants
 async function fetchTenants(): Promise<TenantsResponse> {
-  const response = await tenantsApi.$get();
-  if (!response.ok) {
-    throw new Error('Failed to fetch tenants');
-  }
-  return response.json();
+  return listTenants() as Promise<TenantsResponse>;
 }
 
 // Fetch tenant by ID
 async function fetchTenant(id: string): Promise<TenantResponse> {
-  const response = await tenantsApi[':id'].$get({ param: { id } });
-  if (!response.ok) {
-    throw new Error('Failed to fetch tenant');
-  }
-  return response.json() as Promise<TenantResponse>;
+  return getTenant({ data: { id } }) as Promise<TenantResponse>;
 }
 
 // Fetch tenant connections
 async function fetchTenantConnections(id: string): Promise<TenantConnectionsResponse> {
-  const response = await tenantsApi[':id'].connections.$get({ param: { id } });
-  if (!response.ok) {
-    throw new Error('Failed to fetch tenant connections');
-  }
-  return response.json() as Promise<TenantConnectionsResponse>;
+  return listTenantConnections({ data: { id } }) as Promise<TenantConnectionsResponse>;
 }
 
 // Hook to get all tenants

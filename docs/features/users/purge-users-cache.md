@@ -1,6 +1,6 @@
 # Purge users cache
 
-**Status:** implemented; incomplete key coverage  
+**Status:** implemented; incomplete key coverage; root Start purge uses an admin server function  
 **Group:** users
 
 ## Purpose
@@ -24,6 +24,6 @@ Drop cached user list data from KV.
 ## Gaps
 
 - Route is registered after `GET /:id`
-- Unauthenticated
+- Unauthenticated Hono route; root Start function requires admin
 - Prefix mismatch leaves user detail cache in place
 - Web users page does not call this specific endpoint

@@ -21,7 +21,7 @@ An administrator sees every tenant in the control plane.
 
 ## Failure flows
 
-- Anonymous caller → unauthorized (not enforced today)
+- Anonymous caller → unauthorized on the root Start server function; Hono `/tenants` is still open
 - Load failure → error state
 
 ## Authorization
@@ -33,7 +33,7 @@ An administrator sees every tenant in the control plane.
 ## Acceptance tests
 
 - [x] Tenants page renders — `apps/web/tests/routes/app/tenants.test.tsx`
-- [ ] Anonymous list is rejected
+- [x] Anonymous list is rejected on the root Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 

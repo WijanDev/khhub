@@ -16,5 +16,11 @@
       "database_id": "local-khhub-start-db",
       "migrations_dir": "apps/api/migrations"
     }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "local-khhub-start-cache"
+    }
   ]
 }

@@ -86,7 +86,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(wrangler.pages_build_output_dir).toBeUndefined();
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/dist\/client/);
     expect(wrangler.d1_databases).toBeDefined();
-    expect(wrangler.kv_namespaces).toBeUndefined();
+    expect(wrangler.kv_namespaces).toBeDefined();
     expect(wrangler.r2_buckets).toBeUndefined();
   });
 
@@ -142,7 +142,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(apiPkg.scripts?.dev).toBe('wrangler dev');
   });
 
-  it('does not add Hono routes, server functions, or custom Start entries', () => {
+  it('does not add Hono routes or custom Start entries', () => {
     const srcFiles = collectFiles(join(repoRoot, 'src'));
     const source = srcFiles
       .filter((file) => /\.(ts|tsx|js|jsx)$/.test(file))
@@ -152,7 +152,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     expect(srcFiles.length).toBeGreaterThan(0);
     expect(source).not.toMatch(/from ['"]hono['"]/);
     expect(source).toMatch(/from ['"]hono\/client['"]/);
-    expect(source).not.toMatch(/createServerFn/);
+    expect(source).toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/ssr.tsx'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/client.tsx'))).toBe(false);
     expect(relative(repoRoot, join(repoRoot, 'src/routes/__root.tsx'))).toBe(

@@ -12,7 +12,7 @@ Implementation: [`src/server/cache/infrastructure/kv-cache.ts`](../../src/server
 
 Users and tenants use cases inject `CacheManager` and use cache-aside (`getOrSet`) for list and detail reads. Writes delete the affected keys.
 
-HTTP purge endpoints: [`apps/api/src/features/cache/presentation/router.ts`](../../apps/api/src/features/cache/presentation/router.ts).
+HTTP purge endpoints: [`apps/api/src/features/cache/presentation/router.ts`](../../apps/api/src/features/cache/presentation/router.ts). The root Start app purges through admin server functions and binds a separate local KV `CACHE` namespace.
 
 ## Operations
 

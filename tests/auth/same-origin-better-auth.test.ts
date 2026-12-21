@@ -94,7 +94,7 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(readRepoFile('apps/api/wrangler.json')).toContain('"WEB_APP_URL": "http://localhost:5173"');
   });
 
-  it('binds D1 on the root Worker and leaves KV and R2 unbound', () => {
+  it('binds D1 on the root Worker and leaves R2 unbound', () => {
     const wrangler = JSON.parse(stripJsonc(readRepoFile('wrangler.jsonc'))) as {
       d1_databases?: Array<{ binding?: string; migrations_dir?: string; database_name?: string }>;
       kv_namespaces?: unknown;
@@ -110,7 +110,9 @@ describe('KH-025 same-origin Better Auth', () => {
         }),
       ]),
     );
-    expect(wrangler.kv_namespaces).toBeUndefined();
+    expect(wrangler.kv_namespaces).toEqual(
+      expect.arrayContaining([expect.objectContaining({ binding: 'CACHE' })]),
+    );
     expect(wrangler.r2_buckets).toBeUndefined();
     expect(wrangler.vars?.WEB_APP_URL).toBe('http://localhost:3000');
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/apps\/api\/\.wrangler\/state/);
@@ -185,14 +187,14 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(webAuthLayout).not.toMatch(/getRequestHeaders/);
   });
 
-  it('does not add private data handlers, Hono routes, or a public deploy script', () => {
+  it('does not add storage routes, extra JSON server routes, Hono routes, or a public deploy script', () => {
     const srcFiles = collectFiles(join(repoRoot, 'src'));
     const source = srcFiles
       .filter((file) => /\.(ts|tsx|js|jsx)$/.test(file))
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
 
-    expect(source).not.toMatch(/createServerFn/);
+    expect(source).toMatch(/createServerFn/);
     expect(existsSync(join(repoRoot, 'src/routes/api/users'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/tenants'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(false);

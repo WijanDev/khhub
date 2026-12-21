@@ -59,7 +59,8 @@ CORS allows `https://khhub.app` and `https://www.khhub.app`. Better Auth `truste
 
 ## What auth does not do yet
 
-- Business routes (`/users`, `/tenants`, `/storage`, `/cache`) do not call `requireAuth` or `requireAdmin`
-- Banned users are not rejected by middleware
+- Hono business routes (`/users`, `/tenants`, `/storage`, `/cache`) do not call `requireAuth` or `requireAdmin`
+- Root Start users, tenants, connections, and cache purge reject missing sessions, banned users, and non-admin roles
+- Banned users are not rejected by Hono middleware
 - Public signup is enabled; there is no invite-only bootstrap
 - No first-admin seed remains after migration `0003`

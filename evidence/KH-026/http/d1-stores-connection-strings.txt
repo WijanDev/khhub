@@ -1,0 +1,2 @@
+Start local D1 tenant_connections rows with a stored connection_string: 3
+Values are omitted from this evidence file.

@@ -12,7 +12,7 @@ Untrusted browser
         → email provider
 ```
 
-Anyone who can reach the API origin can call business routes today. UI login is not a control.
+Anyone who can reach the Hono API origin can still call business routes. The root Start app now protects users, tenants, connections, and cache purge with an admin server-function check. UI login is not a control.
 
 ## Authentication
 
@@ -28,13 +28,14 @@ Weaknesses:
 - Hono `AUTH_SECRET` still falls back to a hardcoded development string. The Start Worker requires `AUTH_SECRET`
 - Local `.dev.vars` still uses the example `AUTH_SECRET` placeholder
 - Better Auth trusted origins omit production apex hosts
-- Auth middleware unused on business routes
-- Banned flag unused
+- Hono auth middleware unused on business routes
+- Root Start server functions reject missing sessions, banned users, and non-admin roles
+- Banned flag unused on Hono
 - Public signup with no invite and no remaining admin bootstrap
 
 ## Authorization
 
-There is no effective authorization on `/users`, `/tenants`, `/storage`, or `/cache`. Concrete impacts:
+There is no effective authorization on Hono `/users`, `/tenants`, `/storage`, or `/cache`. The root Start server functions for users, tenants, connections, and cache purge require an admin session. Concrete Hono impacts:
 
 - List all users, including emails and ban fields
 - `PUT /users/:id` can set `role: admin` or `banned: true`
@@ -50,11 +51,11 @@ The web app’s admin screens do not compensate for this.
 | Secret / field | Handling |
 | --- | --- |
 | Email API keys, `AUTH_SECRET` | `.dev.vars` locally; Wrangler secrets in prod |
-| Tenant `connection_string` | Plaintext in D1, JSON responses, and KV |
+| Tenant `connection_string` | Plaintext in D1, Hono JSON responses, and KV. Start function responses omit `connectionString` |
 | Session tokens | D1 `session.token` |
 | Seed connections | `0001` inserts localhost URLs with `user:pass` |
 
-Connection strings should be treated as credentials. They are not encrypted and not redacted in API responses.
+Connection strings should be treated as credentials. They are not encrypted. D1 still stores them. Hono responses still include them. Start function responses omit `connectionString`.
 
 ## Input and content risks
 

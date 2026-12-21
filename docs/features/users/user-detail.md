@@ -1,6 +1,6 @@
 # User detail
 
-**Status:** API implemented; web UI missing  
+**Status:** API implemented; web UI missing; root Start detail uses an admin server function  
 **Group:** users
 
 ## Purpose
@@ -27,5 +27,5 @@ Load one user and the tenants they belong to.
 ## Gaps
 
 - No `/app/users/:id` page
-- Unauthenticated
+- Unauthenticated Hono route; root Start function requires admin
 - `POST /users/cache/purge` is registered after this route; `GET /users/cache` would be treated as an id

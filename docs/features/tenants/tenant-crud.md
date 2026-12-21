@@ -1,6 +1,6 @@
 # Tenant CRUD
 
-**Status:** API implemented; web create/edit/delete missing  
+**Status:** API implemented; web create/edit/delete missing; root Start CRUD uses admin server functions  
 **Group:** tenants
 
 ## Purpose
@@ -31,7 +31,7 @@ Reads use KV (`tenant:{id}`). Writes invalidate tenant list, detail, slug, and c
 
 ## Gaps
 
-- Unauthenticated
+- Unauthenticated Hono routes; root Start functions require admin
 - No web forms
 - `findBySlug` is unused
 - Delete does not clean R2 tenant prefixes

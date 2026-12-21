@@ -167,7 +167,7 @@ Ticket: [KH-025](./done/KH-025-same-origin-better-auth.md)
 
 ### 6. JSON APIs become authenticated server functions
 
-Ticket: [KH-026](./backlog/KH-026-server-functions-users-tenants.md)
+Ticket: [KH-026](./in-progress/KH-026-server-functions-users-tenants.md)
 
 - Users, tenants, connections, cache purge
 - Auth middleware on every private function ([KH-001](./backlog/KH-001-enforce-api-auth.md))

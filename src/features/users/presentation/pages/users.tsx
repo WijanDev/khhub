@@ -6,7 +6,7 @@ import { Button } from '@/shared/infrastructure/ui/button';
 import { Plus, RefreshCw, Users, Trash2, Trash } from 'lucide-react';
 import { useUsersSuspense, userKeys, useDeleteUser, prefetchUsers } from '@/shared/infrastructure/lib/queries/users';
 import { Checkbox } from '@/shared/infrastructure/ui/checkbox';
-import { api } from '@/shared/infrastructure/lib/api-client';
+import { purgeCache } from '@/functions/cache';
 import { getQueryClientFromContext } from '@/shared/infrastructure/lib/router-utils';
 import type { MyRouterContext } from '@/shared/presentation/routing/root';
 
@@ -51,10 +51,7 @@ export function UsersListPage() {
 
         setPurgingCache(true);
         try {
-            const response = await api.cache.purge.$post();
-            if (!response.ok) {
-                throw new Error('Failed to purge cache');
-            }
+            await purgeCache();
             // Invalidate and refetch users
             await queryClient.invalidateQueries({ queryKey: userKeys.list() });
             alert(t('app.users.purgeCacheSuccess'));
