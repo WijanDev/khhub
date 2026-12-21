@@ -2,7 +2,7 @@
 
 Process for collapsing the former monorepo into **one TanStack Start app** at the repository root.
 
-This document is the source of truth for tickets [KH-020](./todo/KH-020-unify-tanstack-start.md) through [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md). The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. The remaining phase is the current-state docs rewrite.
+This document is the source of truth for tickets [KH-020](./todo/KH-020-unify-tanstack-start.md) through [KH-030](./done/KH-030-rewrite-docs-unified-app.md). The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. Child slices KH-021 through KH-030 are done. Parent KH-020 stays open.
 
 Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md), cover new behavior with tests, and keep `docs/` and this roadmap in sync.
 
@@ -206,7 +206,7 @@ Also KH-029:
 
 ### 11. Rewrite docs
 
-Ticket: [KH-030](./in-progress/KH-030-rewrite-docs-unified-app.md)
+Ticket: [KH-030](./done/KH-030-rewrite-docs-unified-app.md)
 
 - [`docs/docs.md`](../docs/docs.md), stack, architecture, and feature files
 - README points at the unified Start app

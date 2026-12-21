@@ -1,6 +1,6 @@
 # KH-030 — Rewrite docs for the unified Start app
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P2
 - **Area:** docs
 - **Parent:** KH-020

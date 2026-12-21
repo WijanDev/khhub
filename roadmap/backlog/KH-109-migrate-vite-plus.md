@@ -45,7 +45,7 @@ Do not start this migration before the TanStack Start unification. Migrating the
 ## References
 
 - [KH-029](../done/KH-029-unify-tooling-deploy.md)
-- [KH-030](./KH-030-rewrite-docs-unified-app.md)
+- [KH-030](../done/KH-030-rewrite-docs-unified-app.md)
 - [KH-108](./KH-108-playwright-evidence.md)
 - [Vite+](https://viteplus.dev/)
 - [Vitest browser mode](https://vitest.dev/guide/browser/)
