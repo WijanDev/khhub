@@ -34,7 +34,7 @@ Contracts: src/shared, re-exported as @khhub/shared
 
 The web app is the only first-party client. There is no mobile app and no public third-party API program.
 
-A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge on that app use admin server functions. The home page still calls `@khhub/api`. `apps/web` still calls the API and remains the code-based product UI until later unification tickets.
+A root TanStack Start app now sits beside this two-origin system. It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge on that app use admin server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open. The home page still calls `@khhub/api`. `apps/web` still calls the API and remains the code-based product UI until later unification tickets.
 
 ## Repository layout
 
@@ -59,7 +59,7 @@ packages/shared/src/            re-export shim for root src/shared
 
 src/                            root Start app
   router.tsx                    generated file-route tree, Query wrap
-  routes/                       thin file-route adapters, including `/api/auth/$`
+  routes/                       thin file-route adapters, including `/api/auth/$` and `/api/storage`
   features/                     copied public, auth, app, users, tenants, settings UI
   functions/                    admin server functions for users, tenants, connections, and cache purge
   shared/                       Zod schemas, UI kit, i18n, API/auth clients
@@ -89,7 +89,7 @@ Auth, storage, and cache skip some of those layers. The web app is feature-slice
 | Browser auth | Cookie session via Better Auth, not JWT |
 | Validation | Zod on API JSON bodies and web forms |
 | Caching | KV cache-aside for user/tenant reads |
-| Files | R2 keys namespaced by tenant or user |
+| Files | R2 keys namespaced by tenant or user. Start storage routes require a session; Hono `/storage` stays open |
 | i18n | Client i18next, default Spanish |
 | Multi-tenancy | Central D1 + membership table; tenant DBs are metadata only |
 

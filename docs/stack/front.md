@@ -2,7 +2,7 @@
 
 Current product UI: [`apps/web`](../../apps/web) (`@khhub/web`).
 
-A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge on that app call authenticated server functions. The home page still calls Hono `/hello`. It does not replace `apps/web` yet.
+A root TanStack Start app also exists at the repository root. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge on that app call authenticated server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open. The home page still calls Hono `/hello`. It does not replace `apps/web` yet.
 
 ## Frameworks and libraries
 

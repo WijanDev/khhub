@@ -24,7 +24,8 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - Missing or expired session on `/app` → redirect to `/auth/signin`
 - Root Start users, tenants, connections, and cache server functions reject a missing session
-- The same private operations on the current Hono API still succeed without a session
+- Root Start storage routes reject a missing session and a banned user. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
+- The same private operations on the current Hono API still succeed without a session. Hono `/storage` stays open
 
 ## Authorization
 
@@ -37,6 +38,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 - [x] App layout redirects anonymous users — `apps/web/tests/routes/app.test.tsx`
 - [x] Root Start session cookies are first-party on the Start origin — `evidence/KH-025/`
 - [x] Private server functions reject anonymous callers — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Private Start storage routes reject anonymous and banned callers — `tests/storage/storage-server-routes.test.ts`
 
 ## Code references
 

@@ -61,6 +61,7 @@ CORS allows `https://khhub.app` and `https://www.khhub.app`. Better Auth `truste
 
 - Hono business routes (`/users`, `/tenants`, `/storage`, `/cache`) do not call `requireAuth` or `requireAdmin`
 - Root Start users, tenants, connections, and cache purge reject missing sessions, banned users, and non-admin roles
+- Root Start storage routes under `/api/storage` require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open
 - Banned users are not rejected by Hono middleware
 - Public signup is enabled; there is no invite-only bootstrap
 - No first-admin seed remains after migration `0003`

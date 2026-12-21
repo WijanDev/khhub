@@ -1,6 +1,6 @@
 # Session
 
-**Status:** implemented on the web; unused on Hono business routes; required by root Start users, tenants, and cache functions  
+**Status:** implemented on the web; unused on Hono business routes; required by root Start users, tenants, cache functions, and storage routes  
 **Group:** auth  
 **Use case:** [UC-AUTH-005](../../use-cases/auth/UC-AUTH-005-session.md)
 
@@ -28,9 +28,10 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 - Root auth loader forwards SSR cookies. `apps/web` auth loader still calls `getSession()` without those headers
 - Public layout uses `useSession` to swap Sign in / Sign up for “Go to Dashboard”
 - Root Start session cookies stay first-party on port 3000 and are not sent to port 8787
+- Root Start storage routes under `/api/storage` require that session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted. Hono `/storage` stays open
 
 ## Gaps
 
-- Hono business routes do not load or require the session. Root Start server functions for users, tenants, connections, and cache purge do
+- Hono business routes do not load or require the session. Root Start server functions for users, tenants, connections, and cache purge do. Root Start storage routes do as well
 - `apps/web` `appLoader` still logs the session object; the root copy drops that log
 - KV key `session:{tokenHash}` is defined and unused

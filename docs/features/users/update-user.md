@@ -28,7 +28,7 @@ Change a user’s name, image URL, global role, or ban flag.
 ## Gaps
 
 - Anyone can promote themselves or others to admin on Hono
-- Ban is stored and enforced on root Start server functions
+- Ban is stored and enforced on root Start server functions and Start storage routes
 - Root Start update requires admin
 - No web editor for these fields
 - Settings profile form does not call this API

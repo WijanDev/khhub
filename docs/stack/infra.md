@@ -9,7 +9,7 @@ The running code is built for **Cloudflare**:
 | API | Workers | [`apps/api/wrangler.json`](../../apps/api/wrangler.json) — Worker `khhub-api` |
 | Database | D1 | `khhub-db`, id placeholder `YOUR_DATABASE_ID` |
 | Cache | KV | binding `CACHE`, id placeholder `YOUR_KV_NAMESPACE_ID` |
-| Files | R2 | bucket `khhub-storage` |
+| Files | R2 | API bucket `khhub-storage`; root Start bucket `khhub-start-storage` |
 | Web | Vite + TanStack Start + Cloudflare Vite plugin | [`apps/web/wrangler.json`](../../apps/web/wrangler.json) still looks like Pages |
 | Root Start app | Vite + TanStack Start Worker | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub`, D1, KV, and R2 `STORAGE` bound |
 | Email | External SaaS | Resend / Mailgun / Unosend |
