@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { createCsrfMiddleware } from '@tanstack/react-start';
 import {
   storageAdminMiddleware,
-  storageCsrfMiddleware,
   storageSessionMiddleware,
 } from '@/functions/storage-middleware';
 import { listTenantFilesHandler, uploadTenantFileHandler } from '@/functions/storage.server';
@@ -21,7 +21,7 @@ export const Route = createFileRoute('/api/storage/tenants/$tenantId/files/')({
             (context as { session?: StorageSession }).session,
           ),
         POST: {
-          middleware: [storageCsrfMiddleware],
+          middleware: [createCsrfMiddleware()],
           handler: async ({ request, params, context }) =>
             uploadTenantFileHandler(
               getWorkerEnv(),

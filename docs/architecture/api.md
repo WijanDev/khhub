@@ -22,7 +22,7 @@ Base URLs:
 | Logging | Hono `logger()` |
 | CORS | Allowlist + `credentials: true` + `X-Tenant-ID` |
 | Validation | Zod middleware; 400 `{ error: "Validation failed", details }` |
-| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Root storage routes require a session. Hono business routes stay unauthenticated |
+| Authn/z | Better Auth on Hono `/auth` and Start `/api/auth`. Root server functions require an admin session. Root storage routes require a session. Mutating Start storage routes use `createCsrfMiddleware()`. Hono business routes stay unauthenticated |
 | 404 | `{ error: "Not Found" }` |
 | 500 | `{ error: "Internal Server Error" }` at app level; feature routers often return their own 500 message |
 

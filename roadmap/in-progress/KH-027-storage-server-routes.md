@@ -20,6 +20,7 @@ R2 upload/download/avatars are Hono routes that accept anonymous callers and raw
 - Download/delete cannot escape the caller’s prefix
 - Filenames are sanitized
 - Returned avatar URLs match the Start route paths
+- Mutating Start storage routes use `createCsrfMiddleware()`
 
 Implementation is in progress on `feat/KH-027-storage-server-routes`. Evidence lives in [`evidence/KH-027/`](../../evidence/KH-027/). Membership stays out of this ticket.
 

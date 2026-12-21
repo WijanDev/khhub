@@ -5,13 +5,13 @@
 
  RUN  v4.0.16 /agent/repos/khhub
 
- ✓ |@khhub/api| tests/shared/infrastructure/http/middleware/validation.test.ts (17 tests) 66ms
- ✓ |@khhub/api| tests/features/storage/presentation/router.test.ts (38 tests) 181ms
+ ✓ |@khhub/api| tests/shared/infrastructure/http/middleware/validation.test.ts (17 tests) 77ms
+ ✓ |@khhub/api| tests/features/storage/presentation/router.test.ts (38 tests) 177ms
 stdout | tests/index.test.ts > API Index > Health Check Endpoint > should return health status with environment
 <-- GET /health
 
 stdout | tests/index.test.ts > API Index > Health Check Endpoint > should return health status with environment
---> GET /health 200 4ms
+--> GET /health 200 3ms
 
 stdout | tests/index.test.ts > API Index > Health Check Endpoint > should default to development when ENVIRONMENT is not set
 <-- GET /health
@@ -23,7 +23,7 @@ stdout | tests/index.test.ts > API Index > Hello Endpoint > should return hello 
 <-- GET /hello
 
 stdout | tests/index.test.ts > API Index > Hello Endpoint > should return hello message
---> GET /hello 200 1ms
+--> GET /hello 200 0ms
 
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should purge all cache successfully
 <-- POST /cache/purge
@@ -35,7 +35,7 @@ stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should purge 
 <-- POST /cache/purge/users
 
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should purge cache by type
---> POST /cache/purge/users 200 1ms
+--> POST /cache/purge/users 200 0ms
 
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should return 400 for invalid cache type
 <-- POST /cache/purge/invalid
@@ -52,27 +52,14 @@ stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should reject
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should handle errors when purging cache
 <-- POST /cache/purge
 
-stderr | tests/index.test.ts > API Index > Cache Purge Endpoints > should handle errors when purging cache
-Error purging cache: Error: KV error
-    at /agent/repos/khhub/apps/api/tests/index.test.ts:137:41
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:145:11
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:915:26
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1243:20
-    at new Promise (<anonymous>)
-    at runWithTimeout (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1209:10)
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:37
-    at Traces.$ (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/traces.U4xDYhzZ.js:115:27)
-    at trace (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/test.B8ej_ZHS.js:239:21)
-    at runTest (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:12)
-
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should handle errors when purging cache
---> POST /cache/purge 500 7ms
+--> POST /cache/purge 500 5ms
 
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should handle errors when purging cache by type
 <-- POST /cache/purge/users
 
 stdout | tests/index.test.ts > API Index > Cache Purge Endpoints > should handle errors when purging cache by type
---> POST /cache/purge/users 500 1ms
+--> POST /cache/purge/users 500 0ms
 
 stdout | tests/index.test.ts > API Index > CORS Middleware > should include CORS headers for allowed origins
 <-- GET /health
@@ -99,7 +86,7 @@ stdout | tests/index.test.ts > API Index > Route Mounting > should mount all rou
 <-- GET /auth/test
 
 stdout | tests/index.test.ts > API Index > Route Mounting > should mount all route modules
---> GET /auth/test 200 0ms
+--> GET /auth/test 200 1ms
 
 stdout | tests/index.test.ts > API Index > Route Mounting > should mount all route modules
 <-- GET /tenants/test
@@ -111,83 +98,54 @@ stdout | tests/index.test.ts > API Index > Route Mounting > should mount all rou
 <-- GET /users/test
 
 stdout | tests/index.test.ts > API Index > Route Mounting > should mount all route modules
---> GET /users/test 200 0ms
+--> GET /users/test 200 1ms
 
 stdout | tests/index.test.ts > API Index > Route Mounting > should mount all route modules
 <-- GET /storage/test
 
 stdout | tests/index.test.ts > API Index > Route Mounting > should mount all route modules
---> GET /storage/test 200 1ms
+--> GET /storage/test 200 0ms
 
- ✓ |@khhub/api| tests/index.test.ts (15 tests) 71ms
- ✓ |@khhub/api| tests/features/auth/presentation/router.test.ts (9 tests) 44ms
- ✓ |@khhub/api| tests/features/tenants/presentation/router.test.ts (28 tests) 81ms
- ✓ |@khhub/api| tests/shared/infrastructure/http/middleware/auth.test.ts (7 tests) 42ms
- ✓ |@khhub/api| tests/features/email/mailgun.test.ts (20 tests) 42ms
- ✓ |@khhub/api| tests/features/email/unosend.test.ts (21 tests) 20ms
- ✓ |@khhub/api| tests/features/storage/infrastructure/r2-storage.test.ts (21 tests) 20ms
- ✓ |@khhub/api| tests/features/email/resend.test.ts (21 tests) 25ms
- ✓ |@khhub/api| tests/features/users/presentation/router.test.ts (25 tests) 47ms
+ ✓ |@khhub/api| tests/index.test.ts (15 tests) 65ms
+ ✓ |@khhub/api| tests/features/tenants/presentation/router.test.ts (28 tests) 62ms
+ ✓ |@khhub/api| tests/features/auth/presentation/router.test.ts (9 tests) 38ms
+ ✓ |@khhub/api| tests/features/email/mailgun.test.ts (20 tests) 34ms
+ ✓ |@khhub/api| tests/shared/infrastructure/http/middleware/auth.test.ts (7 tests) 30ms
+ ✓ |@khhub/api| tests/features/email/resend.test.ts (21 tests) 21ms
+ ✓ |@khhub/api| tests/features/storage/infrastructure/r2-storage.test.ts (21 tests) 16ms
+ ✓ |@khhub/api| tests/features/users/presentation/router.test.ts (25 tests) 38ms
+ ✓ |@khhub/api| tests/features/email/unosend.test.ts (21 tests) 21ms
+ ✓ |@khhub/api| tests/features/cache/infrastructure/kv-cache.test.ts (29 tests) 13ms
+ ✓ |@khhub/api| tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts (17 tests) 13ms
+ ✓ |@khhub/api| tests/features/email/index.test.ts (20 tests) 8ms
  ✓ |@khhub/api| tests/features/auth/infrastructure/better-auth.test.ts (24 tests) 24ms
- ✓ |@khhub/api| tests/features/cache/infrastructure/kv-cache.test.ts (29 tests) 21ms
- ✓ |@khhub/api| tests/features/tenants/infrastructure/persistence/tenant-repo.test.ts (17 tests) 17ms
- ✓ |@khhub/api| tests/features/email/index.test.ts (20 tests) 13ms
- ✓ |@khhub/api| tests/shared/infrastructure/db/schema.test.ts (55 tests) 12ms
- ✓ |@khhub/api| tests/features/email/service.test.ts (10 tests) 11ms
+ ✓ |@khhub/api| tests/features/email/service.test.ts (10 tests) 9ms
  ✓ |@khhub/api| tests/features/email/templates.test.ts (14 tests) 6ms
- ✓ |@khhub/shared| src/validation/__tests__/index.test.ts (6 tests) 10ms
- ✓ |@khhub/shared| src/__tests__/index.test.ts (2 tests) 4ms
+ ✓ |@khhub/api| tests/shared/infrastructure/db/schema.test.ts (55 tests) 13ms
+ ✓ |@khhub/shared| src/validation/__tests__/index.test.ts (6 tests) 6ms
+ ✓ |@khhub/shared| src/__tests__/index.test.ts (2 tests) 2ms
  ✓ |@khhub/api| tests/shared/infrastructure/db/index.test.ts (6 tests) 11ms
-stdout | tests/routes/auth/signup.test.tsx
+stdout | tests/shared/infrastructure/ui/language-switcher.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
 stdout | tests/routes/app/users.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
-stdout | tests/shared/infrastructure/ui/language-switcher.test.tsx
-🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
-
-stderr | tests/routes/app/users.test.tsx > UsersPage > should show alert on delete error
-Failed to delete user: Error: Delete failed
-    at /agent/repos/khhub/apps/web/tests/routes/app/users.test.tsx:541:82
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:145:11
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:915:26
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1243:20
-    at new Promise (<anonymous>)
-    at runWithTimeout (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1209:10)
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:37
-    at Traces.$ (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/traces.U4xDYhzZ.js:115:27)
-    at trace (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/test.B8ej_ZHS.js:239:21)
-    at runTest (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:12)
-
-stderr | tests/routes/app/users.test.tsx > UsersPage > should show alert on purge cache error
-Failed to purge cache: Error: Failed to purge cache
-    at handlePurgeCache (/agent/repos/khhub/apps/web/src/features/users/presentation/pages/users.tsx:62:23)
-
- ✓ |@khhub/web| tests/routes/auth/signup.test.tsx (35 tests) 700ms
- ✓ |@khhub/web| tests/shared/infrastructure/ui/language-switcher.test.tsx (28 tests) 921ms
- ✓ |@khhub/web| tests/routes/app/users.test.tsx (39 tests) 918ms
-stdout | tests/routes/auth/forgot-password.test.tsx
-🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
-
-stdout | tests/routes/app/tenants.test.tsx
-🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
-
 stdout | tests/routes/auth/reset-password.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |@khhub/web| tests/routes/app/tenants.test.tsx (31 tests) 453ms
- ✓ |@khhub/web| tests/routes/auth/reset-password.test.tsx (38 tests) 542ms
- ✓ |@khhub/web| tests/routes/auth/forgot-password.test.tsx (32 tests) 623ms
-stderr | tests/shared/infrastructure/ui/input.test.tsx > Input > should forward additional props
-You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.
-
- ✓ |@khhub/web| tests/shared/infrastructure/ui/button.test.tsx (9 tests) 403ms
- ✓ |@khhub/web| tests/shared/infrastructure/ui/checkbox.test.tsx (17 tests) 426ms
- ✓ |@khhub/web| tests/shared/infrastructure/ui/input.test.tsx (25 tests) 608ms
-stdout | tests/routes/auth/verify-email.test.tsx
+ ✓ |@khhub/web| tests/routes/auth/reset-password.test.tsx (38 tests) 611ms
+ ✓ |@khhub/web| tests/routes/app/users.test.tsx (39 tests) 842ms
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/language-switcher.test.tsx (28 tests) 887ms
+stdout | tests/routes/auth/signup.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
+stdout | tests/routes/auth/forgot-password.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/input.test.tsx (25 tests) 485ms
+ ✓ |@khhub/web| tests/routes/auth/forgot-password.test.tsx (32 tests) 527ms
+ ✓ |@khhub/web| tests/routes/auth/signup.test.tsx (35 tests) 613ms
 stdout | tests/routes/app.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
@@ -200,73 +158,69 @@ session null
 stdout | tests/routes/app/dashboard.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |@khhub/web| tests/routes/auth/verify-email.test.tsx (28 tests) 450ms
- ✓ |@khhub/web| tests/routes/app.test.tsx (26 tests) 530ms
- ✓ |@khhub/web| tests/routes/app/dashboard.test.tsx (29 tests) 430ms
+ ✓ |@khhub/web| tests/routes/app/dashboard.test.tsx (29 tests) 365ms
+ ✓ |@khhub/web| tests/routes/app.test.tsx (26 tests) 446ms
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/checkbox.test.tsx (17 tests) 464ms
+stdout | tests/routes/auth/verify-email.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+stdout | tests/routes/app/tenants.test.tsx
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/button.test.tsx (9 tests) 320ms
+ ✓ |@khhub/web| tests/routes/app/tenants.test.tsx (31 tests) 396ms
+ ✓ |@khhub/web| tests/routes/auth/verify-email.test.tsx (28 tests) 383ms
 stdout | tests/routes/app/settings.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/form.test.tsx (35 tests) 349ms
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/card.test.tsx (25 tests) 288ms
+ ✓ |@khhub/web| tests/routes/app/settings.test.tsx (32 tests) 263ms
 stdout | tests/routes/about.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |@khhub/web| tests/shared/infrastructure/ui/form.test.tsx (35 tests) 385ms
- ✓ |@khhub/web| tests/routes/app/settings.test.tsx (32 tests) 348ms
- ✓ |@khhub/web| tests/routes/about.test.tsx (23 tests) 333ms
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/badge.test.tsx (11 tests) 235ms
 stdout | tests/routes/index.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
-stderr | tests/routes/index.test.tsx > Route > should return error message when API call throws
-Failed to connect to API: Error: Error
-    at /agent/repos/khhub/apps/web/tests/routes/index.test.tsx:250:63
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:145:11
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:915:26
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1243:20
-    at new Promise (<anonymous>)
-    at runWithTimeout (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1209:10)
-    at file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:37
-    at Traces.$ (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/traces.U4xDYhzZ.js:115:27)
-    at trace (file:///agent/repos/khhub/node_modules/vitest/dist/chunks/test.B8ej_ZHS.js:239:21)
-    at runTest (file:///agent/repos/khhub/node_modules/@vitest/runner/dist/index.js:1653:12)
-
- ✓ |@khhub/web| tests/shared/infrastructure/ui/card.test.tsx (25 tests) 350ms
- ✓ |@khhub/web| tests/routes/index.test.tsx (28 tests) 240ms
- ✓ |@khhub/web| tests/shared/infrastructure/ui/badge.test.tsx (11 tests) 256ms
+ ✓ |@khhub/web| tests/routes/about.test.tsx (23 tests) 254ms
+ ✓ |@khhub/web| tests/routes/index.test.tsx (28 tests) 208ms
 stdout | tests/routes/auth/signin.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |@khhub/web| tests/routes/__root.test.tsx (17 tests) 98ms
- ✓ |@khhub/web| tests/shared/infrastructure/ui/separator.test.tsx (11 tests) 59ms
- ✓ |@khhub/web| tests/routes/auth/signin.test.tsx (12 tests) 147ms
- ✓ |@khhub/web| tests/features/public/presentation/ui/public-layout.test.tsx (8 tests) 93ms
+ ✓ |@khhub/web| tests/routes/__root.test.tsx (17 tests) 85ms
+ ✓ |@khhub/web| tests/routes/auth/signin.test.tsx (12 tests) 125ms
+ ✓ |@khhub/web| tests/features/public/presentation/ui/public-layout.test.tsx (8 tests) 57ms
+ ✓ |@khhub/web| tests/application/router.test.tsx (13 tests) 52ms
 stdout | tests/routes/auth.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |@khhub/web| tests/application/router.test.tsx (13 tests) 56ms
- ✓ |@khhub/web| tests/routes/auth.test.tsx (12 tests) 61ms
- ✓ |@khhub/web| tests/shared/application/providers/tanstack-query.test.tsx (9 tests) 46ms
- ✓ |@khhub/web| tests/application/client.test.tsx (4 tests) 21ms
- ✓ |@khhub/web| tests/application/ssr.test.tsx (8 tests) 21ms
+ ✓ |@khhub/web| tests/shared/application/providers/tanstack-query.test.tsx (9 tests) 39ms
+ ✓ |@khhub/web| tests/routes/auth.test.tsx (12 tests) 44ms
+ ✓ |@khhub/web| tests/shared/infrastructure/ui/separator.test.tsx (11 tests) 50ms
+ ✓ |@khhub/web| tests/application/client.test.tsx (4 tests) 15ms
+ ✓ |@khhub/web| tests/application/ssr.test.tsx (8 tests) 14ms
 stdout | tests/routes/app/index.test.tsx
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
 stdout | routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
 
- ✓ |khhub-root| routes/guards.test.ts (5 tests) 419ms
-     ✓ redirects anonymous /app visitors to /auth/signin  407ms
  ✓ |@khhub/web| tests/routes/app/index.test.tsx (5 tests) 7ms
- ✓ |khhub-root| functions/server-functions-users-tenants.test.ts (19 tests) 194ms
- ✓ |khhub-root| storage/storage-server-routes.test.ts (15 tests) 153ms
- ✓ |khhub-root| routes/file-routes.test.ts (10 tests) 25ms
- ✓ |khhub-root| routes/pages.test.tsx (5 tests) 685ms
- ✓ |khhub-root| scaffold/root-start-app.test.ts (8 tests) 17ms
- ✓ |khhub-root| shared/flatten-shared-schemas.test.ts (9 tests) 13ms
+ ✓ |khhub-root| routes/guards.test.ts (5 tests) 329ms
+     ✓ redirects anonymous /app visitors to /auth/signin  309ms
+ ✓ |khhub-root| functions/server-functions-users-tenants.test.ts (19 tests) 112ms
+ ✓ |khhub-root| storage/storage-server-routes.test.ts (16 tests) 183ms
+ ✓ |khhub-root| routes/file-routes.test.ts (10 tests) 17ms
+ ✓ |khhub-root| routes/pages.test.tsx (5 tests) 465ms
+ ✓ |khhub-root| scaffold/root-start-app.test.ts (8 tests) 14ms
+ ✓ |khhub-root| shared/flatten-shared-schemas.test.ts (9 tests) 11ms
+ ✓ |khhub-root| auth/same-origin-better-auth.test.ts (11 tests) 21ms
  ✓ |khhub-root| routes/adapters.test.ts (6 tests) 5ms
- ✓ |khhub-root| auth/same-origin-better-auth.test.ts (11 tests) 23ms
- ✓ |khhub-root| server/port-server-domain.test.ts (7 tests) 14ms
+ ✓ |khhub-root| server/port-server-domain.test.ts (7 tests) 18ms
 
  Test Files  59 passed (59)
-      Tests  1090 passed (1090)
-   Start at  12:01:11
-   Duration  16.93s (transform 3.84s, setup 3.49s, import 10.94s, tests 11.84s, environment 15.05s)
+      Tests  1091 passed (1091)
+   Start at  12:53:15
+   Duration  14.26s (transform 3.20s, setup 2.94s, import 9.33s, tests 10.28s, environment 12.26s)
 

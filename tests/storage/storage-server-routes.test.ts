@@ -457,6 +457,49 @@ describe('KH-027 storage route handlers', () => {
   });
 });
 
+async function invokeCsrfMiddleware(request: Request): Promise<Response> {
+  const { createCsrfMiddleware } = await import('@tanstack/react-start');
+  const csrf = createCsrfMiddleware() as {
+    options: {
+      server: (ctx: {
+        request: Request;
+        pathname: string;
+        context: Record<string, unknown>;
+        next: () => Promise<Response> | Response;
+      }) => Promise<Response> | Response;
+    };
+  };
+
+  return csrf.options.server({
+    request,
+    pathname: new URL(request.url).pathname,
+    context: {},
+    next: async () => new Response('allowed', { status: 200 }),
+  });
+}
+
+describe('KH-027 CSRF on mutating storage routes', () => {
+  it('rejects a cross-origin mutation and allows a same-origin mutation', async () => {
+    const crossOrigin = await invokeCsrfMiddleware(
+      jsonRequest('http://localhost:3000/api/storage/tenants/tenant-1/files', {
+        method: 'POST',
+        headers: { Origin: 'https://evil.example' },
+      }),
+    );
+    expect(crossOrigin.status).toBe(403);
+    expect(await crossOrigin.text()).toMatch(/Forbidden/i);
+
+    const sameOrigin = await invokeCsrfMiddleware(
+      jsonRequest('http://localhost:3000/api/storage/tenants/tenant-1/files', {
+        method: 'POST',
+        headers: { Origin: 'http://localhost:3000' },
+      }),
+    );
+    expect(sameOrigin.status).toBe(200);
+    expect(await sameOrigin.text()).toBe('allowed');
+  });
+});
+
 describe('KH-027 Start wiring and unchanged Hono surface', () => {
   it('adds authenticated Start storage server routes under /api/storage', () => {
     const routeFiles = collectFiles(join(repoRoot, 'src/routes/api/storage')).filter((file) =>
@@ -477,7 +520,8 @@ describe('KH-027 Start wiring and unchanged Hono surface', () => {
     expect(source + helperSource).toMatch(/getStartAuth/);
     expect(source + helperSource).toMatch(/getSession\(\s*\{\s*headers:/);
     expect(source + helperSource).toMatch(/banned\s*===\s*true/);
-    expect(source).toMatch(/createCsrfMiddleware|storageCsrfMiddleware/);
+    expect(source).toMatch(/createCsrfMiddleware/);
+    expect(source).not.toMatch(/storageCsrfMiddleware|assertSameOriginMutation/);
     expect(source).not.toMatch(/createServerFn/);
     expect(source).not.toMatch(/localhost:8787/);
     expect(existsSync(join(repoRoot, 'src/start.ts'))).toBe(false);

@@ -39,7 +39,7 @@ Root Start routes:
 | Download | `GET /api/storage/tenants/:tenantId/files/*` |
 | Delete | `DELETE /api/storage/tenants/:tenantId/files/*` |
 
-Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Hono download/delete use the raw key. Start download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Start uploads sanitize the filename. Start downloads use `Cache-Control: private`.
+Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Hono download/delete use the raw key. Start download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Start uploads sanitize the filename. Start downloads use `Cache-Control: private`. Mutating Start tenant-file routes use `createCsrfMiddleware()` and reject a cross-origin upload or delete.
 
 ## Gaps
 

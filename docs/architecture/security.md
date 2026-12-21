@@ -31,6 +31,7 @@ Weaknesses:
 - Hono auth middleware unused on business routes
 - Root Start server functions reject missing sessions, banned users, and non-admin roles
 - Root Start storage routes reject missing sessions and banned users; tenant files require admin; avatar writes require the owner or an admin
+- Mutating Start storage routes use `createCsrfMiddleware()` and reject a cross-origin mutation
 - Banned flag unused on Hono
 - Public signup with no invite and no remaining admin bootstrap
 

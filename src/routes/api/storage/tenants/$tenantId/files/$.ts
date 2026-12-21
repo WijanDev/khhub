@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { createCsrfMiddleware } from '@tanstack/react-start';
 import {
   storageAdminMiddleware,
-  storageCsrfMiddleware,
   storageSessionMiddleware,
 } from '@/functions/storage-middleware';
 import {
@@ -54,7 +54,7 @@ export const Route = createFileRoute('/api/storage/tenants/$tenantId/files/$')({
           );
         },
         POST: {
-          middleware: [storageCsrfMiddleware],
+          middleware: [createCsrfMiddleware()],
           handler: async ({ request, params, context }) =>
             uploadTenantFileHandler(
               getWorkerEnv(),
@@ -64,7 +64,7 @@ export const Route = createFileRoute('/api/storage/tenants/$tenantId/files/$')({
             ),
         },
         DELETE: {
-          middleware: [storageCsrfMiddleware],
+          middleware: [createCsrfMiddleware()],
           handler: async ({ request, params, context }) =>
             deleteTenantFileHandler(
               getWorkerEnv(),

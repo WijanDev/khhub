@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { storageCsrfMiddleware, storageSessionMiddleware } from '@/functions/storage-middleware';
+import { createCsrfMiddleware } from '@tanstack/react-start';
+import { storageSessionMiddleware } from '@/functions/storage-middleware';
 import {
   deleteAvatarHandler,
   downloadAvatarHandler,
@@ -21,7 +22,7 @@ export const Route = createFileRoute('/api/storage/users/$userId/avatar')({
             (context as { session?: StorageSession }).session,
           ),
         POST: {
-          middleware: [storageCsrfMiddleware],
+          middleware: [createCsrfMiddleware()],
           handler: async ({ request, params, context }) =>
             uploadAvatarHandler(
               getWorkerEnv(),
@@ -31,7 +32,7 @@ export const Route = createFileRoute('/api/storage/users/$userId/avatar')({
             ),
         },
         DELETE: {
-          middleware: [storageCsrfMiddleware],
+          middleware: [createCsrfMiddleware()],
           handler: async ({ request, params, context }) =>
             deleteAvatarHandler(
               getWorkerEnv(),

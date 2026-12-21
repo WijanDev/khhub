@@ -24,6 +24,7 @@ Store a user’s profile image in R2 and serve it back.
 - Hono GET returns the image with `Cache-Control: public, max-age=86400`
 - Start GET requires a signed-in non-banned user and returns `Cache-Control: private`
 - Start POST and DELETE require the session user id to match `:userId`, or admin
+- Start POST and DELETE use `createCsrfMiddleware()` and reject a cross-origin mutation
 - Hono upload response URL is `/api/storage/files/{key}`, which does not match the Worker mount (`/storage/files/{key}`)
 - Start upload response URL is `/api/storage/users/{userId}/avatar`
 

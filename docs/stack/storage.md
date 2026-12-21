@@ -43,6 +43,7 @@ Tenant upload checks size only. It does not apply `AllowedFileTypes`. Hono filen
 - Start download, info, and delete take a tenant-scoped key under `/api/storage/tenants/{tenantId}/files/` and reject `..`, a leading slash, or another prefix
 - Hono downloads set long-lived public cache headers (`max-age=31536000` for files, `86400` for avatars)
 - Start file and avatar responses use `Cache-Control: private`
+- Mutating Start storage routes use `createCsrfMiddleware()`
 - Hono avatar upload response URL is `/api/storage/files/{key}`, but the Worker mounts storage at `/storage/...` with no `/api` prefix
 - Start avatar upload response URL is `/api/storage/users/{userId}/avatar`
 

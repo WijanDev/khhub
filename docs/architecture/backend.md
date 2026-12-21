@@ -69,7 +69,7 @@ A second persistence class, [`tenant-repo.ts`](../../src/server/tenants/infrastr
 
 Hono router: [`storage/presentation/router.ts`](../../apps/api/src/features/storage/presentation/router.ts).  
 Root Start routes live under [`src/routes/api/storage`](../../src/routes/api/storage) and call [`getStorageUseCases(env)`](../../src/server/storage/storage-use-cases.ts).  
-Use cases talk to [`r2-storage.ts`](../../src/server/storage/infrastructure/r2-storage.ts). Hono download/info/delete still resolve a raw object key from the URL path, including leftover `/api/storage` prefixes in `pathHandler`. Start download, info, and delete reject keys outside `tenants/{tenantId}/files/` for the tenant in the path.
+Use cases talk to [`r2-storage.ts`](../../src/server/storage/infrastructure/r2-storage.ts). Hono download/info/delete still resolve a raw object key from the URL path, including leftover `/api/storage` prefixes in `pathHandler`. Start download, info, and delete reject keys outside `tenants/{tenantId}/files/` for the tenant in the path. Mutating Start storage routes use `createCsrfMiddleware()`.
 
 ## Email
 

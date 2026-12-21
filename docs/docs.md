@@ -73,7 +73,7 @@ Server domain: src/server (Drizzle, use cases, email, KV, R2, Better Auth config
 
 The web app and API run on **separate origins**. Session cookies are issued by the API under `/auth`. The web client always sends `credentials: 'include'`. CORS on the API allows local Vite ports and the production web origins.
 
-A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge on that app run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. The home page `/hello` call still goes to the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
+A root Start app listens on `localhost:3000` with `npm run dev:start`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge on that app run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page `/hello` call still goes to the Hono API on port 8787. `apps/web` remains the code-based product UI on port 5173 until cutover. `npm run dev` still starts the current apps on ports 5173 and 8787.
 
 ## Stack at a glance
 
