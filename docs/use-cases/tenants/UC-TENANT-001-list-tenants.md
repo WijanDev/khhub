@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** tenants
-- **Tickets:** KH-102, KH-001, KH-026
+- **Tickets:** KH-37, KH-15, KH-10
 - **Feature docs:** [docs/features/tenants/list-tenants.md](../../features/tenants/list-tenants.md)
 
 ## Actor and goal
@@ -11,7 +11,7 @@ An administrator sees every tenant in the control plane.
 
 ## Preconditions
 
-- Actor is signed in as admin (required after KH-001)
+- Actor is signed in as admin (required after KH-15)
 
 ## Main flow
 

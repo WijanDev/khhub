@@ -8,8 +8,8 @@
 | `@vitest/coverage-v8` | Coverage |
 | `@vitest/ui` | Optional UI |
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
-| Vite+ | Target toolchain after Start unification ([KH-109](../../roadmap/backlog/KH-109-migrate-vite-plus.md)) |
-| Vitest browser mode | Target browser runner after KH-109; Playwright is the provider |
+| Vite+ | Later toolchain ([KH-33](https://wijandev.atlassian.net/browse/KH-33)) |
+| Vitest browser mode | Later browser runner after KH-33; Playwright is the provider |
 | Ticket evidence | [`evidence/`](../../evidence/README.md) |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
@@ -25,8 +25,8 @@ Root Vitest runs `tests/`. Shared and server unit tests live in `tests/`.
 | Root scaffold | Node | `tests/scaffold/**` |
 | Root file routes | Node inventory + jsdom pages | `tests/routes/**` |
 | Auth, functions, storage | Node | `tests/auth/**`, `tests/functions/**`, `tests/storage/**` |
-| Browser E2E | Vitest browser mode after KH-109 | Same Vitest suite; Playwright provider |
-| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<ticket-id>/` |
+| Browser E2E | Vitest browser mode after KH-33 | Same Vitest suite; Playwright provider |
+| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<jira-key>/` |
 
 Test definitions and evidence stay separate: specs live in the test tree; proving artifacts live in `evidence/`. Prefer more proof, and prefer E2E proof.
 

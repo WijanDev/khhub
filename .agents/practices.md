@@ -14,7 +14,7 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | Independent review | A new reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md`; the implementer fixes findings |
 | Pull request as the handoff | The synchronizer opens a PR, checks CI, and waits for the human merge |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
-| Work tracking as code | Local `roadmap/` ticket folder equals status until those files are retired. Jira writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
+| Work tracking in Jira | Jira project KH is the only ticket store. If Jira cannot be read, stop. Do not invent a local ticket file. Writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
 | Least privilege | Private server functions/routes check session, ban, and role |
 | Defense in depth | UI guards are UX; server checks are mandatory |
 | Secrets hygiene | No secrets in git, docs, or tickets |
@@ -34,9 +34,9 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - Ticket evidence: `evidence/<ticket-id>/`
 - Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
-- Target toolchain after Start unification: Vite+ ([KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md))
-- Target browser runner: Vitest browser mode with the Playwright provider ([KH-108](../roadmap/backlog/KH-108-playwright-evidence.md))
-- Until KH-109, keep the current Vitest configs and collect evidence with the available local tools
+- Target toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33))
+- Target browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://wijandev.atlassian.net/browse/KH-32))
+- Until KH-33, keep the current Vitest configs and collect evidence with the available local tools
 
 ## Library lookup
 
@@ -47,7 +47,7 @@ Before using or changing a library API, read current docs (Context7 or official 
 - Better Auth handlers and session APIs
 - Drizzle / D1
 - Runtime bindings and Wrangler
-- Vite+ and Vitest browser mode, once KH-109 starts
+- Vite+ and Vitest browser mode, once KH-33 starts
 
 Do not rely on memory for framework APIs.
 

@@ -1,6 +1,6 @@
 # Feature plan — KH-XXX
 
-- **Path:** `roadmap/plans/KH-XXX.md`
+- **Path:** `roadmap/plans/<jira-key>.md`
 - **Request:**
 - **Ticket:** KH-XXX
 - **Parent:**
@@ -51,7 +51,7 @@
 
 ## Evidence
 
-- `evidence/KH-XXX/`
+- `evidence/<jira-key>/`
 - Strongest proof expected:
 
 ## Docs and roadmap
@@ -71,4 +71,4 @@
 
 ## Handoff
 
-The orchestrator writes this file, writes the Jira contract, waits for human confirmation, then launches one implementer with this path and the Jira key. The implementer follows `develop-feature`. Reviewers write `roadmap/reviews/KH-XXX/attempt-N.md` until ids are remapped. The synchronizer opens the PR after a pass and uses the Jira key in the PR title.
+The orchestrator writes this file, writes the Jira contract, waits for human confirmation, then launches one implementer with this path and the Jira key. The implementer follows `develop-feature`. Reviewers write `roadmap/reviews/<jira-key>/attempt-N.md`. The synchronizer opens the PR after a pass and uses the Jira key in the PR title. Do not create a local ticket file. If Jira cannot be read, stop.

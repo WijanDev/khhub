@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** auth
-- **Tickets:** KH-101, KH-013
+- **Tickets:** KH-36, KH-24
 - **Feature docs:** [docs/features/auth/sign-up.md](../../features/auth/sign-up.md)
 
 ## Actor and goal
@@ -30,7 +30,7 @@ A visitor creates an account and is asked to verify email.
 ## Authorization
 
 - Anonymous: public signup is currently allowed
-- Target product direction may switch to invite-only (KH-013)
+- Target product direction may switch to invite-only (KH-24)
 
 ## Acceptance tests
 

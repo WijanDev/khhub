@@ -40,6 +40,6 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | ID | Use case | Status | Feature doc |
 | --- | --- | --- | --- |
 | [UC-APP-001](app/UC-APP-001-open-authenticated-app.md) | Open the authenticated app shell | partial | [navigation](../features/app/navigation.md) |
-| [UC-PLAT-001](platform/UC-PLAT-001-unify-tanstack-start.md) | Use one same-origin Start app | draft | [unify-tanstack-start](../../roadmap/unify-tanstack-start.md) |
+| [UC-PLAT-001](platform/UC-PLAT-001-unify-tanstack-start.md) | Use one same-origin Start app | implemented | [unify-tanstack-start](../../roadmap/unify-tanstack-start.md) |
 
 New behavior adds a named row here when product documentation is needed. Do not implement new behavior without a confirmed Jira contract.

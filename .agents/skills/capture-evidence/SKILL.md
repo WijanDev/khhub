@@ -1,6 +1,6 @@
 ---
 name: capture-evidence
-description: Stores proof that a KH Hub ticket is resolved under evidence/<ticket-id>/. Evidence can be tests, command output, API collections, screenshots, or other artifacts. Prefer more proof, and prefer E2E proof.
+description: Stores proof that a KH Hub ticket is resolved under evidence/<jira-key>/. Evidence can be tests, command output, API collections, screenshots, or other artifacts. Prefer more proof, and prefer E2E proof.
 ---
 
 # Capture evidence
@@ -20,13 +20,13 @@ Evidence is anything that shows the ticket outcome is true. Use as many kinds as
 
 ## Steps
 
-1. Create `evidence/<ticket-id>/`.
+1. Create `evidence/<jira-key>/`.
 2. Collect the strongest available proof for the happy path and one important failure or empty state when the use case requires it.
 3. For user-visible work, exercise the flow, do not only capture a still image.
-4. After [KH-109](../../../roadmap/backlog/KH-109-migrate-vite-plus.md), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
-5. Write `evidence/<ticket-id>/README.md` with ticket, use cases, commands or URLs, result, and a note per artifact.
+4. After [KH-33](https://wijandev.atlassian.net/browse/KH-33), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
+5. Write `evidence/<jira-key>/README.md` with the Jira key, use cases, commands or URLs, result, and a note per artifact.
 6. Do not commit secrets, session cookies, raw browser dumps, or `.dev.vars`.
 
 ## Skip
 
-Skip only when the ticket notes say there is nothing observable to prove. That skip itself is recorded in the ticket and in `evidence/<ticket-id>/README.md`.
+Skip only when the Jira work item says there is nothing observable to prove. That skip itself is recorded on the Jira work item and in `evidence/<jira-key>/README.md`.

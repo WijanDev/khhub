@@ -38,7 +38,7 @@ Prefer more proof, and prefer end-to-end proof. A single screenshot is weaker th
 
 ## How evidence is produced
 
-1. Until KH-109: local tests, HTTP calls, and browser tools against the local app
-2. After KH-109: Vitest browser mode on Vite+, using Playwright as the provider
-3. Copy the proving artifacts into `evidence/<ticket-id>/`
+1. Until [KH-33](https://wijandev.atlassian.net/browse/KH-33): local tests, HTTP calls, and browser tools against the local app
+2. After KH-33: Vitest browser mode on Vite+, using Playwright as the provider
+3. Copy the proving artifacts into `evidence/<jira-key>/`
 4. Link the evidence folder from the ticket and the pull request

@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** users
-- **Tickets:** KH-102, KH-001, KH-026
+- **Tickets:** KH-37, KH-15, KH-10
 - **Feature docs:** [docs/features/users/delete-user.md](../../features/users/delete-user.md)
 
 ## Actor and goal

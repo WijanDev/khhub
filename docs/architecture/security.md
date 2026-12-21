@@ -82,4 +82,4 @@ No membership check and no current-tenant resolver. Start tenant files require a
 6. Escape email HTML
 7. Fix the cache purge prefix bug
 
-Track these as roadmap tickets under `roadmap/todo` and `roadmap/backlog`.
+Track these in [Jira project KH](https://wijandev.atlassian.net/projects/KH).

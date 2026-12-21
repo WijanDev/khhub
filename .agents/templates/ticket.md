@@ -1,32 +1,5 @@
-# KH-XXX — Title
+# Do not create a local ticket file
 
-- **Status:** backlog
-- **Priority:** P0 | P1 | P2 | P3
-- **Area:** 
-- **Parent:** 
-- **Depends on:** 
-- **Use cases:** UC-AREA-NNN
+The only ticket store is [Jira project KH](https://wijandev.atlassian.net/projects/KH). The only ticket id is the Jira key.
 
-## Problem
-
-## Outcome
-
-## Test plan
-
-- 
-
-## Evidence
-
-- `evidence/KH-XXX/`
-
-## Plan
-
-- `roadmap/plans/KH-XXX.md`
-
-## Docs to update
-
-- 
-
-## References
-
-- 
+Write the contract with `write-jira-ticket`. If Jira cannot be read or written, stop. Do not copy this note into `roadmap/` and do not invent a markdown ticket.

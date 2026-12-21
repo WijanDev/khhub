@@ -1,11 +1,11 @@
 ---
 name: sync-docs-roadmap
-description: Updates KH Hub documentation and in-progress roadmap state during implementation. Moving a ticket to done is the synchronizer's job after merge to main.
+description: Updates KH Hub documentation during implementation. Does not write a local ticket file. Moving Jira status is not this skill.
 ---
 
-# Sync docs and roadmap
+# Sync docs
 
-The implementer updates docs and keeps the ticket aligned while work is in progress. The synchronizer moves the ticket to `done/` after merge.
+The implementer updates docs while work is in progress. Ticket state lives in Jira. This skill does not create a local ticket file and does not transition the Jira issue.
 
 ## Docs
 
@@ -18,16 +18,14 @@ Update the files the change actually affects:
 
 Write docs in English. Describe the code after the change.
 
-## Roadmap during implementation
+## Plans
 
-1. Edit the ticket: status line, outcome, references, use case IDs, and `roadmap/plans/KH-XXX.md`.
-2. Keep the ticket in `in-progress/` until the synchronizer sees the merge to `main`.
-3. Update the tables in [`roadmap/roadmap.md`](../../../roadmap/roadmap.md).
-4. Keep the feature plan at `roadmap/plans/KH-XXX.md`.
-5. Create follow-up tickets for deferred work. Do not silently expand scope.
+1. Keep the feature plan at `roadmap/plans/<jira-key>.md`.
+2. Do not create, move, or edit a local ticket file.
+3. Create follow-up Jira issues for deferred work. Do not silently expand scope.
 
 ## Done check
 
-- Ticket path, status line, and `roadmap.md` agree
 - Use case status matches tests (`tested` only if acceptance tests exist)
-- `done/` happens only after merge, in [synchronize](../synchronize/SKILL.md)
+- No local ticket file was added
+- Jira status is unchanged by this skill

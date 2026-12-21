@@ -1,8 +1,7 @@
-# Review — KH-XXX attempt N
+# Review — <jira-key> attempt N
 
-- **Ticket:** KH-XXX
-- **Jira:** KH-N
-- **Plan:** `roadmap/plans/KH-XXX.md`
+- **Jira:** <jira-key>
+- **Plan:** `roadmap/plans/<jira-key>.md`
 - **Reviewer:** new agent for this attempt
 - **Result:** pass | fail
 - **Date:**
@@ -13,8 +12,9 @@
 - Diff vs ticket scope
 - Acceptance criteria
 - Tests
-- Evidence under `evidence/KH-XXX/`
-- Docs and in-progress roadmap state
+- Evidence under `evidence/<jira-key>/`
+- Docs match the code
+- No local ticket file was added
 
 ## Findings
 

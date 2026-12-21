@@ -2,7 +2,7 @@
 
 KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The server domain lives under root `src/server`.
 
-This folder is the source of truth for how the product is built **today**. Roadmap work lives in [`../roadmap/roadmap.md`](../roadmap/roadmap.md). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
+This folder is the source of truth for how the product is built **today**. Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
 ## Start here
 
@@ -26,13 +26,13 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 3. Review industry and project practices, and report differences
 4. Implement with TDD
 5. Cover new or changed use cases with tests and run them
-6. Leave evidence under `evidence/<ticket-id>/`
+6. Leave evidence under `evidence/<jira-key>/`
 7. Update implicated `docs/` files
-8. Keep the ticket `in-progress` and update [`../roadmap/roadmap.md`](../roadmap/roadmap.md)
-9. A new independent reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md` on every attempt
-10. The synchronizer opens a pull request, checks CI, waits for the human merge to `main`, then moves the ticket to `done/`
+8. Do not create a local ticket file. Jira holds the ticket. This loop does not transition the Jira issue
+9. A new independent reviewer writes `roadmap/reviews/<jira-key>/attempt-N.md` on every attempt
+10. The synchronizer opens a pull request, checks CI, and waits for the human merge to `main`
 
-A change is incomplete if tests, evidence, docs, roadmap, independent review, PR, CI, or merge were skipped. No agent merges. Today a human merges. GitHub auto-merge waits for [KH-110](../roadmap/backlog/KH-110-enable-github-automerge.md). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. Unification of the app onto TanStack Start is planned in [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). After that cutover, [KH-109](../roadmap/backlog/KH-109-migrate-vite-plus.md) migrates the toolchain to Vite+ and Vitest browser mode.
+A change is incomplete if tests, evidence, docs, independent review, PR, CI, or merge were skipped. No agent merges. Today a human merges. GitHub auto-merge is [KH-34](https://wijandev.atlassian.net/browse/KH-34). Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. The app is one TanStack Start app. UC-PLAT-001 is implemented. The process record is [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). A later toolchain move to Vite+ and Vitest browser mode is [KH-33](https://wijandev.atlassian.net/browse/KH-33).
 
 ## Product status
 
@@ -175,15 +175,8 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Congregation domain | Not started |
 | API authorization on business routes | Start server functions require an admin session; Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
-## Related roadmap
+## Tickets
 
-Local tickets remain under `roadmap/` until a later ticket retires those files. The live ticket contract is the Jira work item. Open local work is tracked under `roadmap/`:
-
-- `backlog/` — identified, not scheduled
-- `todo/` — next to pick up
-- `in-progress/` — currently being worked
-- `blocked/` — waiting on a decision or dependency
-- `done/` — completed tickets
-- `plans/` — feature plans written by `plan-feature`
+Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). The repo does not keep a local ticket file. [`../roadmap/`](../roadmap/roadmap.md) keeps feature plans, independent reviews, and the Start unification process record.
 
 Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes.

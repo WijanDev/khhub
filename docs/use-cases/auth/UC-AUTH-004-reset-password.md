@@ -2,7 +2,7 @@
 
 - **Status:** implemented
 - **Area:** auth
-- **Tickets:** KH-101
+- **Tickets:** KH-36
 - **Feature docs:** [docs/features/auth/forgot-password.md](../../features/auth/forgot-password.md), [reset-password](../../features/auth/reset-password.md)
 
 ## Actor and goal

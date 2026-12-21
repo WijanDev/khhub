@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** users
-- **Tickets:** KH-102, KH-001, KH-026
+- **Tickets:** KH-37, KH-15, KH-10
 - **Feature docs:** [docs/features/users/list-users.md](../../features/users/list-users.md)
 
 ## Actor and goal
@@ -12,7 +12,7 @@ An administrator sees every user account.
 ## Preconditions
 
 - Actor is signed in
-- Actor has admin role (required after KH-001)
+- Actor has admin role (required after KH-15)
 
 ## Main flow
 
