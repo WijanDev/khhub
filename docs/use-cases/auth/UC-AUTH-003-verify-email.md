@@ -2,7 +2,7 @@
 
 - **Status:** implemented
 - **Area:** auth
-- **Tickets:** KH-101
+- **Tickets:** KH-36
 - **Feature docs:** [docs/features/auth/email-verification.md](../../features/auth/email-verification.md)
 
 ## Actor and goal

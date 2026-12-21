@@ -20,7 +20,7 @@
 
 | Case | Proof |
 | --- | --- |
-| T1 | `evidence/KH-XXX/` — tests, HTTP transcript, screenshot, or other artifact |
+| T1 | `evidence/<jira-key>/` — tests, HTTP transcript, screenshot, or other artifact |
 
 ## Out of scope
 

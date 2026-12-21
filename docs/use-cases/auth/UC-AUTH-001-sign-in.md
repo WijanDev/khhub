@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** auth
-- **Tickets:** KH-101, KH-025
+- **Tickets:** KH-36, KH-9
 - **Feature docs:** [docs/features/auth/sign-in.md](../../features/auth/sign-in.md)
 
 ## Actor and goal

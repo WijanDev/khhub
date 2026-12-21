@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** app
-- **Tickets:** KH-104, KH-024
+- **Tickets:** KH-39, KH-8
 - **Feature docs:** [docs/features/app/navigation.md](../../features/app/navigation.md)
 
 ## Actor and goal

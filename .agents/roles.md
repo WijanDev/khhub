@@ -5,9 +5,9 @@ KH Hub uses four agents. One agent never wears two of these hats on the same tic
 | Role | Who | Model | Owns | Must not |
 | --- | --- | --- | --- | --- |
 | Orchestrator | The agent the human talks to | Effort at least `high`. An optimal proposing model. Minimum Grok. Not Composer | `plan-feature`, `write-jira-ticket`, `write-use-case`, dependency checks, human confirmation, launching implementer and synchronizer | Implement, review its own plan's code, open the PR, merge |
-| Implementer | One `generalPurpose` agent per ticket | Any model that stays faithful to the confirmed plan, Jira contract, and context | `develop-feature`: TDD, code, docs, evidence, in-progress ticket sync, launching reviewers | Call `write-use-case`, invent ticket scope, review its own change, reuse a reviewer, open the PR, merge, move the ticket to `done/` |
-| Reviewer | A new `generalPurpose` agent per review attempt | Any model that stays faithful to the confirmed plan, Jira contract, and context | `review-change`: plan, diff, acceptance, evidence. Write `roadmap/reviews/KH-XXX/attempt-N.md` | Fix the code, implement, reuse a previous reviewer identity |
-| Synchronizer | A `generalPurpose` agent after a clean review | Any model that stays faithful to the confirmed plan, Jira contract, and context | `synchronize`: commit if needed, push, PR, CI, wait for merge to `main`, then move tickets to `done/` | Merge, implement, rewrite the Jira contract |
+| Implementer | One `generalPurpose` agent per ticket | Any model that stays faithful to the confirmed plan, Jira contract, and context | `develop-feature`: TDD, code, docs, evidence, launching reviewers | Call `write-use-case`, invent ticket scope, create a local ticket file, review its own change, reuse a reviewer, open the PR, merge, transition the Jira issue |
+| Reviewer | A new `generalPurpose` agent per review attempt | Any model that stays faithful to the confirmed plan, Jira contract, and context | `review-change`: plan, diff, acceptance, evidence. Write `roadmap/reviews/<jira-key>/attempt-N.md` | Fix the code, implement, reuse a previous reviewer identity |
+| Synchronizer | A `generalPurpose` agent after a clean review | Any model that stays faithful to the confirmed plan, Jira contract, and context | `synchronize`: commit if needed, push, PR, CI, wait for merge to `main`. Do not transition Jira | Merge, implement, rewrite the Jira contract, transition the Jira issue |
 
 ## Orchestrator model
 
@@ -32,9 +32,9 @@ human
       -> reviewer attempt 2
       -> ...
     <- implementer returns implementation + last review
-  -> synchronizer (PR, CI, merge, done/)
+  -> synchronizer (PR, CI, merge)
 ```
 
-The human confirms the plan and Jira contract before the implementer starts. Later agents receive the Jira key. A numeric confidence score is not a gate. If a required fact is not explicit, ask.
+The human confirms the plan and Jira contract before the implementer starts. Later agents receive the Jira key and load the work item from Jira. If Jira cannot be read, stop. Do not invent a local ticket file. A numeric confidence score is not a gate. If a required fact is not explicit, ask.
 
-Parent tickets such as KH-020 are trackers. They are not implementable slices and they are not blocking `Depends on` entries for their children.
+Parent tickets such as [KH-4](https://wijandev.atlassian.net/browse/KH-4) are trackers. They are not implementable slices and they are not blocking `Depends on` entries for their children.

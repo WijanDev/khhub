@@ -2,7 +2,7 @@
 
 - **Status:** implemented
 - **Area:** auth
-- **Tickets:** KH-101, KH-025
+- **Tickets:** KH-36, KH-9
 - **Feature docs:** [docs/features/auth/sign-out.md](../../features/auth/sign-out.md)
 
 ## Actor and goal

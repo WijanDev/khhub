@@ -2,9 +2,9 @@
 
 Process for collapsing the former monorepo into **one TanStack Start app** at the repository root.
 
-This document is the source of truth for tickets [KH-020](./todo/KH-020-unify-tanstack-start.md) through [KH-030](./done/KH-030-rewrite-docs-unified-app.md). The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. Child slices KH-021 through KH-030 are done. Parent KH-020 stays open.
+Tickets for this work are [KH-4](https://wijandev.atlassian.net/browse/KH-4) through [KH-14](https://wijandev.atlassian.net/browse/KH-14). Jira is the ticket store. This file keeps the decisions and phase history. The running tree is one Start app at the repo root. The old `apps/` and `packages/` trees are gone. Current-state docs describe that app. The child slices are done. The parent tracker remains [KH-4](https://wijandev.atlassian.net/browse/KH-4). [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md) is implemented.
 
-Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001](../docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md), cover new behavior with tests, and keep `docs/` and this roadmap in sync.
+Each unification change followed [`AGENTS.md`](../AGENTS.md): update UC-PLAT-001, cover new behavior with tests, and keep `docs/` and this process record in sync.
 
 ## Decisions
 
@@ -16,7 +16,7 @@ Each unification ticket follows [`AGENTS.md`](../AGENTS.md): update [UC-PLAT-001
 | App data | `createServerFn` server functions |
 | HTTP leftovers | Server routes only where a real HTTP contract is required |
 | Auth | Better Auth, same origin |
-| Hosting | Local Worker + D1 + KV + R2. Public hosting stays parked in KH-014 until the app is stable and secure |
+| Hosting | Local Worker + D1 + KV + R2. Public hosting stays parked in KH-25 until the app is stable and secure |
 | Remove | Hono, `@hono/zod-validator`, `hono/client`, `ApiType`, workspaces, Turborepo app split |
 
 Hono is gone. Unification removed that second origin. The phase history below still records the old two-origin tree.
@@ -110,7 +110,7 @@ Every private server function and server route must:
 
 Attach Start server middleware to those functions. Do **not** spend a cycle mounting the unused Hono middleware in [`apps/api/src/shared/infrastructure/http/middleware/auth.ts`](../apps/api/src/shared/infrastructure/http/middleware/auth.ts).
 
-[KH-001](./backlog/KH-001-enforce-api-auth.md), [KH-002](./backlog/KH-002-protect-secrets-and-storage.md), and [KH-003](./backlog/KH-003-production-auth-config.md) keep their outcomes and land **during** KH-025–KH-027 on the new server boundary.
+[KH-15](https://wijandev.atlassian.net/browse/KH-15), [KH-16](https://wijandev.atlassian.net/browse/KH-16), and [KH-17](https://wijandev.atlassian.net/browse/KH-17) keep their outcomes and land **during** KH-9–KH-11 on the new server boundary.
 
 Use-case factories take `Env` ([`users-use-cases.ts`](../src/server/users/users-use-cases.ts)). Hono routers in `apps/api` still wrap those factories with `c.env` until cutover.
 
@@ -122,7 +122,7 @@ Keep the old apps runnable until the new root app can sign in and load users/ten
 
 ### 1. Scaffold the root Start app
 
-Ticket: [KH-021](./done/KH-021-scaffold-root-start-app.md)
+Ticket: [KH-5](https://wijandev.atlassian.net/browse/KH-5)
 
 - Root Vite + TanStack Start + local Worker plugin
 - Enable file-based routing (today [`apps/web/vite.config.ts`](../apps/web/vite.config.ts) sets `routeFileIgnorePattern: '.+'`)
@@ -133,15 +133,15 @@ Old `apps/web` and `apps/api` remain until phase 10.
 
 ### 2. Flatten shared schemas
 
-Ticket: [KH-022](./done/KH-022-flatten-shared-schemas.md)
+Ticket: [KH-6](https://wijandev.atlassian.net/browse/KH-6)
 
 - Move [`packages/shared`](../packages/shared) into `src/shared`
-- Align user schemas with Better Auth while moving ([KH-010](./backlog/KH-010-align-shared-user-schema.md))
+- Align user schemas with Better Auth while moving ([KH-21](https://wijandev.atlassian.net/browse/KH-21))
 - Stop publishing `@khhub/shared` as a workspace package
 
 ### 3. Port the server domain off Hono
 
-Ticket: [KH-023](./done/KH-023-port-server-domain.md)
+Ticket: [KH-7](https://wijandev.atlassian.net/browse/KH-7)
 
 - Move Drizzle schema, migrations usage, use cases, repositories, email, KV, R2 into `src/server`
 - Replace `getUseCases(c: Context)` with env/bindings
@@ -149,7 +149,7 @@ Ticket: [KH-023](./done/KH-023-port-server-domain.md)
 
 ### 4. File-based routing and layouts
 
-Ticket: [KH-024](./done/KH-024-file-based-routing.md)
+Ticket: [KH-8](https://wijandev.atlassian.net/browse/KH-8)
 
 - Recreate current URLs as files under `src/routes`
 - Public, auth, and app layouts
@@ -158,24 +158,24 @@ Ticket: [KH-024](./done/KH-024-file-based-routing.md)
 
 ### 5. Same-origin Better Auth
 
-Ticket: [KH-025](./done/KH-025-same-origin-better-auth.md)
+Ticket: [KH-9](https://wijandev.atlassian.net/browse/KH-9)
 
 - Server route for `auth.handler`
 - Same-origin auth client
-- Strong `AUTH_SECRET`, no production fallback ([KH-003](./backlog/KH-003-production-auth-config.md))
-- Admin bootstrap still required ([KH-004](./todo/KH-004-admin-bootstrap.md))
+- Strong `AUTH_SECRET`, no production fallback ([KH-17](https://wijandev.atlassian.net/browse/KH-17))
+- Admin bootstrap still required ([KH-18](https://wijandev.atlassian.net/browse/KH-18))
 
 ### 6. JSON APIs become authenticated server functions
 
-Ticket: [KH-026](./done/KH-026-server-functions-users-tenants.md)
+Ticket: [KH-10](https://wijandev.atlassian.net/browse/KH-10)
 
 - Users, tenants, connections, cache purge
-- Auth middleware on every private function ([KH-001](./backlog/KH-001-enforce-api-auth.md))
-- Connection strings omitted or encrypted ([KH-002](./backlog/KH-002-protect-secrets-and-storage.md))
+- Auth middleware on every private function ([KH-15](https://wijandev.atlassian.net/browse/KH-15))
+- Connection strings omitted or encrypted ([KH-16](https://wijandev.atlassian.net/browse/KH-16))
 
 ### 7. Storage stays HTTP, with auth
 
-Ticket: [KH-027](./done/KH-027-storage-server-routes.md)
+Ticket: [KH-11](https://wijandev.atlassian.net/browse/KH-11)
 
 - Server routes for upload/download/avatars
 - Session + ownership checks
@@ -183,30 +183,30 @@ Ticket: [KH-027](./done/KH-027-storage-server-routes.md)
 
 ### 8. Remove the Hono client
 
-Ticket: [KH-028](./done/KH-028-remove-hono-client.md)
+Ticket: [KH-12](https://wijandev.atlassian.net/browse/KH-12)
 
 - Loaders and Query hooks call server functions
 - Delete `api-client.ts`, `hono`, `@hono/zod-validator`, `@khhub/api` types
 
 ### 9. Unify local tooling
 
-Ticket: [KH-029](./done/KH-029-unify-tooling-deploy.md)
+Ticket: [KH-13](https://wijandev.atlassian.net/browse/KH-13)
 
 - One Vitest config, one local Wrangler config, root scripts
-- Public hosting IDs and domains stay parked in [KH-014](./backlog/KH-014-park-public-hosting.md)
+- Public hosting IDs and domains stay parked in [KH-25](https://wijandev.atlassian.net/browse/KH-25)
 - CI no longer builds workspace packages first unless still needed
-- Cache purge prefix bug can be fixed here or in KH-026 ([KH-015](./backlog/KH-015-fix-cache-purge-and-ssr-cookies.md))
+- Cache purge prefix bug can be fixed here or in KH-10 ([KH-26](https://wijandev.atlassian.net/browse/KH-26))
 
 ### 10. Delete the old tree
 
-Also KH-029:
+Also KH-13:
 
 - Remove `apps/`, `packages/`, Turbo workspace scripts, Hono leftovers
 - Local D1 state must be re-bound to the root Wrangler project
 
 ### 11. Rewrite docs
 
-Ticket: [KH-030](./done/KH-030-rewrite-docs-unified-app.md)
+Ticket: [KH-14](https://wijandev.atlassian.net/browse/KH-14)
 
 - [`docs/docs.md`](../docs/docs.md), stack, architecture, and feature files
 - README points at the unified Start app
@@ -223,8 +223,8 @@ Ticket: [KH-030](./done/KH-030-rewrite-docs-unified-app.md)
 
 ## What this process does not decide
 
-- Congregation product scope beyond “this is the TypeScript app” ([KH-005](./blocked/KH-005-product-and-stack-direction.md))
-- Central D1 vs per-tenant databases ([KH-006](./blocked/KH-006-tenancy-model.md))
-- Invite-only onboarding ([KH-013](./backlog/KH-013-invite-only-onboarding.md))
+- Congregation product scope beyond “this is the TypeScript app” ([KH-19](https://wijandev.atlassian.net/browse/KH-19))
+- Central D1 vs per-tenant databases ([KH-20](https://wijandev.atlassian.net/browse/KH-20))
+- Invite-only onboarding ([KH-24](https://wijandev.atlassian.net/browse/KH-24))
 
 Those stay independent of the Start unification.

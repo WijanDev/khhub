@@ -4,9 +4,9 @@ README for coding agents. Humans start at [README.md](README.md) and [docs/docs.
 
 ## Product
 
-KH Hub is an internal congregation manager. The running code is **one TanStack Start Worker** at the repo root. Local tooling is unified. Current-state docs describe that Start app.
+KH Hub is an internal congregation manager. The running code is **one TanStack Start Worker** at the repo root. Local tooling is unified. Current-state docs describe that Start app. [UC-PLAT-001](docs/use-cases/platform/UC-PLAT-001-unify-tanstack-start.md) is implemented.
 
-Target process: [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md).
+The unification process record is [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md).
 
 Public hosting and deploy work stay parked until the local app is stable and secure.
 
@@ -18,23 +18,24 @@ Public hosting and deploy work stay parked until the local app is stable and sec
 | Product and architecture docs | [`docs/docs.md`](docs/docs.md) |
 | Feature docs | [`docs/features/`](docs/features/) |
 | Use-case docs | [`docs/use-cases/`](docs/use-cases/README.md) |
-| Work tracking | [`roadmap/`](roadmap/roadmap.md) until local tickets are retired |
+| Work tracking | [Jira project KH](https://wijandev.atlassian.net/projects/KH) |
 | Jira writing | [`.agents/skills/write-jira-ticket/SKILL.md`](.agents/skills/write-jira-ticket/SKILL.md) |
 | Feature plans | [`roadmap/plans/`](roadmap/plans/README.md) |
 | Independent reviews | [`roadmap/reviews/`](roadmap/reviews/README.md) |
+| Unification process | [`roadmap/unify-tanstack-start.md`](roadmap/unify-tanstack-start.md) |
 | Ticket evidence | [`evidence/`](evidence/README.md) |
 
-Do not invent a second docs system. Documentation lives under `docs/`: start at [`docs/docs.md`](docs/docs.md), then [`docs/features/`](docs/features/) and [`docs/use-cases/`](docs/use-cases/README.md). Name those files by feature or use-case name. Do not name documentation by Jira key, and do not put Jira keys into `docs/`.
+Do not invent a second docs system. Documentation lives under `docs/`: start at [`docs/docs.md`](docs/docs.md), then [`docs/features/`](docs/features/) and [`docs/use-cases/`](docs/use-cases/README.md). Name those files by feature or use-case name. Do not name documentation by a Jira key.
 
-The live ticket contract is the Jira work item. The orchestrator defines that contract with the human and writes it with `write-jira-ticket`. Later agents receive the Jira key. `docs/use-cases/` stays product documentation. Local `roadmap/` tickets stay until a later ticket remaps ids and retires those files.
+The only ticket store is Jira. The only ticket id is the Jira key. The orchestrator defines that contract with the human and writes it with `write-jira-ticket`. Later agents receive the Jira key and load the work item from Jira. `docs/use-cases/` stays product documentation. Do not create a local ticket file. If Jira cannot be read, stop. Do not invent a local ticket, plan-only substitute, or other local ticket state.
 
 Cursor also applies [`.cursor/rules/development-loop.mdc`](.cursor/rules/development-loop.mdc).
 
-Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). `main` is the live integration line and the GitHub default branch. Ticket branches are `feat/KH-XXX-slug`. PRs target `main`.
+Git flow: [`.agents/git-flow.md`](.agents/git-flow.md). `main` is the live integration line and the GitHub default branch. Ticket branches are `feat/KH-<jira-key>-slug`. PRs target `main`.
 
 ## Human entry point
 
-Feature work starts with the [`plan-feature`](.agents/skills/plan-feature/SKILL.md) skill. That orchestrator writes the plan, defines the contract with the human, writes the contract to Jira with [`write-jira-ticket`](.agents/skills/write-jira-ticket/SKILL.md), waits for the human to confirm the plan, then launches a separate implementer. After a passing independent review, the orchestrator launches a synchronizer. Later agents receive the Jira key.
+Feature work starts with the [`plan-feature`](.agents/skills/plan-feature/SKILL.md) skill. That orchestrator loads the Jira work item, writes the plan, defines the contract with the human, writes the contract to Jira with [`write-jira-ticket`](.agents/skills/write-jira-ticket/SKILL.md), waits for the human to confirm the plan, then launches a separate implementer. After a passing independent review, the orchestrator launches a synchronizer. Later agents receive the Jira key.
 
 Roles: [`.agents/roles.md`](.agents/roles.md). The orchestrator must be a proposing model with effort at least `high`, minimum Grok, not Composer. Implementer, reviewer, and synchronizer may use any model that stays faithful to the confirmed plan and context.
 
@@ -42,18 +43,18 @@ Roles: [`.agents/roles.md`](.agents/roles.md). The orchestrator must be a propos
 
 Every implementation task follows [`.agents/workflow.md`](.agents/workflow.md):
 
-1. Plan the feature with `plan-feature`, check dependencies, save the plan, write the Jira contract with `write-jira-ticket`, and wait for human confirmation
+1. Plan the feature with `plan-feature`, load the Jira work item, check dependencies in Jira, save the plan, write the Jira contract with `write-jira-ticket`, and wait for human confirmation
 2. Keep `docs/use-cases/` as product documentation. If the Jira contract or acceptance criteria are unclear, ask the human before locking them
 3. Check industry and project practices. Report differences; do not assume a side
 4. Implement with TDD: failing tests first, then the code
 5. Cover new or changed use cases with tests and run them
-6. Leave evidence under `evidence/<ticket-id>/`
+6. Leave evidence under `evidence/<jira-key>/`
 7. Update the implicated `docs/` files
-8. Keep the ticket `in-progress` and update `roadmap/roadmap.md`
+8. Do not create a local ticket file. Jira holds the ticket. This loop does not transition the Jira issue
 9. Launch a new reviewer for every review attempt until a review file passes
-10. The synchronizer opens the PR, checks CI, waits for the merge to `main`, then moves the ticket to `done/`
+10. The synchronizer opens the PR, checks CI, and waits for the merge to `main`
 
-A task is not done if tests, evidence, docs, roadmap, independent review, PR, CI, or merge were skipped.
+A task is not done if tests, evidence, docs, independent review, PR, CI, or merge were skipped.
 
 ## Commands
 
@@ -70,27 +71,28 @@ Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in ro
 ## Hard rules
 
 - Keep secrets out of git. Local secrets live in root `.dev.vars`.
-- Do not mount new work on Hono. New server behavior belongs on the Start unification path.
+- Do not mount new work on Hono. New server behavior belongs on the Start server boundary.
 - Server functions and server routes are the data boundary. A UI route guard is not authorization.
 - The implementer never calls `write-use-case`.
 - The reviewer is never the implementer and never a previous reviewer on the same ticket.
 - Developing a ticket through this loop includes the pull request after a clean independent review. Do not commit unrelated work.
 - Prefer Context7 or official docs before using a library API.
 - After UI changes, leave evidence and verify the affected flow when tools are available.
-- No agent merges. Today a human merges. Auto-merge waits for [KH-110](roadmap/backlog/KH-110-enable-github-automerge.md).
-- Do not migrate to Vite+ until Start unification (KH-021–KH-030) is done. The future toolchain ticket is KH-109: Vite+ plus Vitest browser mode, with Playwright as the browser provider.
+- No agent merges. Today a human merges. GitHub auto-merge is [KH-34](https://wijandev.atlassian.net/browse/KH-34).
+- Vite+ and Vitest browser mode are [KH-33](https://wijandev.atlassian.net/browse/KH-33) and [KH-32](https://wijandev.atlassian.net/browse/KH-32). Do not start that migration from another ticket.
 - Do not start public hosting or deploy work until the local app is stable and secure.
+- If Jira cannot be read, stop. Do not invent a local ticket file.
 
 ## Skills
 
 Project skills live in [`.agents/skills/`](.agents/skills/). Load the matching skill before doing that kind of work:
 
-- `plan-feature` — orchestrator: dependencies, plan, human confirmation, launch implementer and synchronizer
+- `plan-feature` — orchestrator: Jira ticket, dependencies, plan, human confirmation, launch implementer and synchronizer
 - `write-jira-ticket` — orchestrator only: write or update a KH Jira work item as the live ticket contract
 - `write-use-case` — orchestrator only: define or update product use-case documentation
-- `develop-feature` — implementer: TDD, code, docs, evidence, in-progress state, launch reviewers
+- `develop-feature` — implementer: TDD, code, docs, evidence, launch reviewers
 - `review-practices` — check practices and report differences
-- `sync-docs-roadmap` — update docs and in-progress roadmap state
-- `capture-evidence` — store ticket proof under `evidence/<ticket-id>/`
-- `review-change` — independent reviewer; write `roadmap/reviews/KH-XXX/attempt-N.md`
-- `synchronize` — PR, CI, wait for merge, move ticket to `done/`
+- `sync-docs-roadmap` — update docs. Do not write a local ticket file
+- `capture-evidence` — store ticket proof under `evidence/<jira-key>/`
+- `review-change` — independent reviewer; write `roadmap/reviews/<jira-key>/attempt-N.md`
+- `synchronize` — PR, CI, wait for merge. Do not transition the Jira issue

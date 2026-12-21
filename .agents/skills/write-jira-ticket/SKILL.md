@@ -105,8 +105,8 @@ Do not ask about facts already decided in a confirmed work item or in docs the h
 
 - The orchestrator owns this skill. The implementer does not invent ticket scope.
 - Ticket text stays English. Jira UI field labels on this site may be Spanish; write the work-item text in English.
-- Use only the Jira key. Do not remap or rewrite existing `KH` work items in this skill's first landing; that remapping is a later ticket.
-- Local `roadmap/` tickets stay until that later ticket. This skill writes Jira; it does not delete local tickets.
+- Use only the Jira key. Local ticket files are retired. Do not create one.
+- If Jira cannot be read or written, stop. Do not invent a local ticket.
 - Documentation stays in `docs/docs.md`, `docs/features/`, and `docs/use-cases/`, named by feature or use-case name.
 - `docs/use-cases/` stays product documentation. The live ticket contract is the Jira work item.
 - Do not set timeline dates, board configuration, or Plans from this skill.

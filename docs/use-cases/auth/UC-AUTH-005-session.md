@@ -2,7 +2,7 @@
 
 - **Status:** partial
 - **Area:** auth
-- **Tickets:** KH-101, KH-001, KH-025
+- **Tickets:** KH-36, KH-15, KH-9
 - **Feature docs:** [docs/features/auth/session.md](../../features/auth/session.md)
 
 ## Actor and goal
@@ -31,7 +31,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - Anonymous: public and auth pages only
 - Signed-in: app shell
-- Server data boundary must enforce the same rule (KH-001)
+- Server data boundary must enforce the same rule (KH-15)
 
 ## Acceptance tests
 
