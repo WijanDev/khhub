@@ -548,18 +548,13 @@ describe('KH-027 Start wiring and unchanged Hono surface', () => {
       ]),
     );
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/apps\/api\/\.wrangler\/state/);
-    expect(readRepoFile('apps/api/wrangler.json')).toContain('khhub-storage');
+    expect(readRepoFile('wrangler.jsonc')).toContain('khhub-start-storage');
   });
 
-  it('keeps Hono storage mounted and unauthenticated, and keeps apps/web on the Hono client', () => {
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    expect(apiIndex).toContain(".route('/storage', storageRoutes)");
-    expect(apiIndex).not.toContain('requireAuth');
-    expect(readRepoFile('apps/api/src/features/storage/application/use-cases/storage-use-cases.ts')).toContain(
-      'c.env',
-    );
-    expect(readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts')).toMatch(/hc<ApiType>/);
-    expect(readRepoFile('apps/web/src/shared/infrastructure/lib/api-client.ts')).toMatch(/storageApi/);
+  it('keeps storage on authenticated Start server routes after the Hono tree is gone', () => {
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
+    expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
+    expect(readRepoFile('src/server/storage/storage-use-cases.ts')).toContain('getStorageUseCases');
     expect(existsSync(join(repoRoot, 'src/shared/infrastructure/lib/api-client.ts'))).toBe(false);
   });
 

@@ -21,7 +21,7 @@ An administrator sees every tenant in the control plane.
 
 ## Failure flows
 
-- Anonymous caller → unauthorized on the root Start server function; Hono `/tenants` is still open
+- Anonymous caller → unauthorized on the Start server function
 - Load failure → error state
 
 ## Authorization
@@ -32,14 +32,15 @@ An administrator sees every tenant in the control plane.
 
 ## Acceptance tests
 
-- [x] Tenants page renders — `apps/web/tests/routes/app/tenants.test.tsx`
-- [x] Anonymous list is rejected on the root Start server function — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Anonymous list is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 
 ## Code references
 
-- [`apps/web/src/features/tenants/presentation/pages/tenants.tsx`](../../../apps/web/src/features/tenants/presentation/pages/tenants.tsx)
-- [`apps/api/src/features/tenants/presentation/router.ts`](../../../apps/api/src/features/tenants/presentation/router.ts)
+- [`src/features/tenants/presentation/pages/tenants.tsx`](../../../src/features/tenants/presentation/pages/tenants.tsx)
+- [`src/functions/tenants.ts`](../../../src/functions/tenants.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/app/tenants.test.tsx`](../../../apps/web/tests/routes/app/tenants.test.tsx)
+- [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+
+Status note: the current path is the Start tenants page and admin server function. The old `apps/` paths are gone.

@@ -25,7 +25,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 - Missing or expired session on `/app` → redirect to `/auth/signin`
 - Root Start users, tenants, connections, and cache server functions reject a missing session
 - Root Start storage routes reject a missing session and a banned user. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
-- The same private operations on the current Hono API still succeed without a session. Hono `/storage` stays open
+- Private Start server functions and storage routes reject a missing session
 
 ## Authorization
 
@@ -35,20 +35,21 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 ## Acceptance tests
 
-- [x] App layout redirects anonymous users — `apps/web/tests/routes/app.test.tsx`
+- [x] App layout redirects anonymous users — `tests/routes/guards.test.ts`
 - [x] Root Start session cookies are first-party on the Start origin — `evidence/KH-025/`
 - [x] Private server functions reject anonymous callers — `tests/functions/server-functions-users-tenants.test.ts`
 - [x] Private Start storage routes reject anonymous and banned callers — `tests/storage/storage-server-routes.test.ts`
 
 ## Code references
 
-- [`apps/web/src/features/app/presentation/layout.tsx`](../../../apps/web/src/features/app/presentation/layout.tsx)
-- [`apps/web/src/shared/infrastructure/lib/auth-client.ts`](../../../apps/web/src/shared/infrastructure/lib/auth-client.ts)
+- [`src/features/app/presentation/layout.tsx`](../../../src/features/app/presentation/layout.tsx)
 - [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 - [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 - [`src/functions/admin.ts`](../../../src/functions/admin.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/app.test.tsx`](../../../apps/web/tests/routes/app.test.tsx)
+- [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts)
 - [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+
+Status note: the current path is the Start session and same-origin `/api/auth`. The old `apps/` paths are gone.

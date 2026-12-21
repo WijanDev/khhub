@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm } from '@tanstack/react-form';
 import { signIn } from '@shared/infrastructure/lib/auth-client';
-import { SignInSchema } from '@khhub/shared';
+import { SignInSchema } from '@shared/types/auth';
 import { zodValidator, zodFieldValidator } from '@shared/infrastructure/lib/form-utils';
 import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
 import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';

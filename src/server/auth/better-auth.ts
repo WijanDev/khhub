@@ -90,22 +90,6 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
 export type Auth = ReturnType<typeof createAuth>;
 
 /**
- * Get Better Auth instance from Hono context
- * Centralizes auth creation logic for reuse across routes and middleware
- */
-export function getAuth(c: { env: Env; req: { url: string } }): Auth {
-    const emailService = createEmailServiceFromEnv(c.env);
-    return createAuth(c.env.DB, {
-        baseURL: getBaseURL(c.req.url),
-        secret: c.env.AUTH_SECRET || 'development-secret-change-in-production',
-        emailService,
-        webAppUrl: c.env.WEB_APP_URL,
-        environment: c.env.ENVIRONMENT,
-        basePath: '/auth',
-    });
-}
-
-/**
  * Get Better Auth for the Start Worker.
  * Requires AUTH_SECRET in every environment and mounts /api/auth.
  */

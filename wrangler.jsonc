@@ -14,7 +14,7 @@
       "binding": "DB",
       "database_name": "khhub-start-db",
       "database_id": "local-khhub-start-db",
-      "migrations_dir": "apps/api/migrations"
+      "migrations_dir": "migrations"
     }
   ],
   "kv_namespaces": [

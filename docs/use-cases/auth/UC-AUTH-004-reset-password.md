@@ -34,17 +34,18 @@ A user who forgot the password sets a new one from an email link.
 
 ## Acceptance tests
 
-- [x] Forgot password page — `apps/web/tests/routes/auth/forgot-password.test.tsx`
-- [x] Reset password page — `apps/web/tests/routes/auth/reset-password.test.tsx`
+- [x] Forgot password page — Start forgot-password page
+- [x] Reset password page — Start reset-password page
 
 Start reset links use the Start `WEB_APP_URL`.
 
 ## Code references
 
-- [`apps/web/src/features/auth/presentation/pages/forgot-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/forgot-password.tsx)
-- [`apps/web/src/features/auth/presentation/pages/reset-password.tsx`](../../../apps/web/src/features/auth/presentation/pages/reset-password.tsx)
+- [`src/features/auth/presentation/pages/forgot-password.tsx`](../../../src/features/auth/presentation/pages/forgot-password.tsx)
+- [`src/features/auth/presentation/pages/reset-password.tsx`](../../../src/features/auth/presentation/pages/reset-password.tsx)
 
 ## Test references
 
-- [`apps/web/tests/routes/auth/forgot-password.test.tsx`](../../../apps/web/tests/routes/auth/forgot-password.test.tsx)
-- [`apps/web/tests/routes/auth/reset-password.test.tsx`](../../../apps/web/tests/routes/auth/reset-password.test.tsx)
+- [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts)
+
+Status note: the current path is the Start forgot-password and reset-password pages. The old `apps/` paths are gone.

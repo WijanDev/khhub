@@ -116,23 +116,22 @@ describe('KH-022 flatten shared schemas', () => {
     expect('banned' in UpdateUserSchema.shape).toBe(true);
   });
 
-  it('makes the users router validate updates with the shared UpdateUserSchema', () => {
-    const router = readRepoFile('apps/api/src/features/users/presentation/router.ts');
-
-    expect(router).toMatch(/UpdateUserSchema/);
-    expect(router).toMatch(/from ['"]@khhub\/shared['"]/);
-    expect(router).not.toMatch(/UpdateUserApiSchema/);
+  it('lets root auth pages import schemas from src/shared', () => {
+    expect(readRepoFile('src/features/auth/presentation/pages/signin.tsx')).toMatch(
+      /from ['"]@shared(?:\/[^'"]*)?['"]/,
+    );
+    expect(readRepoFile('src/features/auth/presentation/pages/signup.tsx')).toMatch(
+      /from ['"]@shared(?:\/[^'"]*)?['"]/,
+    );
+    expect(readRepoFile('src/features/users/presentation/pages/users.tsx')).not.toMatch(
+      /@khhub\/shared/,
+    );
   });
 
-  it('keeps @khhub/shared as a re-export of the root src/shared modules', () => {
-    const index = readRepoFile('packages/shared/src/index.ts');
-    const types = readRepoFile('packages/shared/src/types/index.ts');
-    const validation = readRepoFile('packages/shared/src/validation/index.ts');
-
-    expect(index).toMatch(/src\/shared/);
-    expect(types).toMatch(/src\/shared/);
-    expect(validation).toMatch(/src\/shared/);
-    expect(existsSync(join(repoRoot, 'packages/shared/package.json'))).toBe(true);
+  it('keeps shared schemas on root src/shared after the shim is gone', () => {
+    expect(existsSync(join(repoRoot, 'src/shared/index.ts'))).toBe(true);
+    expect(existsSync(join(repoRoot, 'packages'))).toBe(false);
+    expect(readRepoFile('src/shared/index.ts')).toMatch(/types|validation/);
   });
 
   it('does not add a private server function, Hono route, or deploy script', () => {
@@ -149,7 +148,7 @@ describe('KH-022 flatten shared schemas', () => {
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(sharedSource).not.toMatch(/from ['"]hono['"]/);
     expect(sharedSource).not.toMatch(/createServerFn/);
-    expect(pkg.scripts?.dev).toBe('turbo run dev');
-    expect(pkg.scripts?.['dev:start']).toBeTruthy();
+    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
   });
 });

@@ -4,23 +4,20 @@
 
 | Tool | Role |
 | --- | --- |
-| Cloudflare D1 | Primary SQLite database, Worker binding `DB`, database name `khhub-db` |
+| Cloudflare D1 | Primary SQLite database, Worker binding `DB`, database name `khhub-start-db` |
 | Drizzle ORM `^0.45.1` | Typed queries and schema |
-| Drizzle Kit `^0.31.8` | Studio / push / generate (migrations in repo are handwritten SQL) |
-| Wrangler D1 migrations | Applies `apps/api/migrations/*.sql` locally or remotely |
-| better-sqlite3 | Used by tests / local tooling |
+| Drizzle Kit `^0.31.8` | Studio / generate (migrations in repo are handwritten SQL) |
+| Wrangler D1 migrations | Applies root `migrations/*.sql` locally |
 
 Schema: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).  
 Client factory: [`src/server/db/index.ts`](../../src/server/db/index.ts).  
-Kit config: [`apps/api/drizzle.config.ts`](../../apps/api/drizzle.config.ts).
+Kit config: [`drizzle.config.ts`](../../drizzle.config.ts).
 
 ## How it is mounted
 
 The Worker receives `env.DB`. Use-case factories call `createDb(env.DB)` and pass the Drizzle instance into repositories.
 
-Local development stores D1 under `apps/api/.wrangler/state/v3/d1/`. Drizzle Kit finds the first `.sqlite` file there unless `CLOUDFLARE_API_TOKEN` is set, in which case it uses the D1 HTTP driver.
-
-`wrangler.json` still has `database_id: "YOUR_DATABASE_ID"`. Remote migrate/deploy cannot succeed until a real D1 id is filled in.
+Local development stores D1 under root `.wrangler/state/v3/d1/` for `khhub-start-db`. Drizzle Kit finds the first `.sqlite` file there.
 
 ## Migrations
 
@@ -28,9 +25,9 @@ Handwritten files, applied in order:
 
 | File | Purpose |
 | --- | --- |
-| [`0001_initial_schema.sql`](../../apps/api/migrations/0001_initial_schema.sql) | Original tenants, connections, users, memberships, sessions + demo seed |
-| [`0002_better_auth.sql`](../../apps/api/migrations/0002_better_auth.sql) | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account |
-| [`0003_auth_timestamps.sql`](../../apps/api/migrations/0003_auth_timestamps.sql) | Recreates auth tables with integer timestamps; **does not re-seed** the admin user |
+| [`0001_initial_schema.sql`](../../migrations/0001_initial_schema.sql) | Original tenants, connections, users, memberships, sessions + demo seed |
+| [`0002_better_auth.sql`](../../migrations/0002_better_auth.sql) | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account |
+| [`0003_auth_timestamps.sql`](../../migrations/0003_auth_timestamps.sql) | Recreates auth tables with integer timestamps; **does not re-seed** the admin user |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -65,4 +62,4 @@ Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB co
 
 ## Multi-database intent
 
-`tenant_connections` stores connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live API only CRUDs those rows. [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open real tenant databases. Congregation data is not stored in per-tenant databases yet.
+`tenant_connections` stores connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live app only CRUDs those rows. [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open real tenant databases. Congregation data is not stored in per-tenant databases yet.

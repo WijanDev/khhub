@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import type { Env } from '../../src/server/env';
-import { createAuth, getAuth, getStartAuth } from '../../src/server/auth/better-auth';
+import { createAuth, getStartAuth } from '../../src/server/auth/better-auth';
 
 vi.mock('../../src/server/email/service', () => ({
   createEmailServiceFromEnv: vi.fn(() => ({
@@ -70,28 +70,21 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(existsSync(join(repoRoot, 'src/routes/auth.$.ts'))).toBe(false);
   });
 
-  it('points only the root auth client at the same origin with basePath /api/auth', () => {
+  it('points the root auth client at the same origin with basePath /api/auth', () => {
     const rootClient = readRepoFile('src/shared/infrastructure/lib/auth-client.ts');
-    const webClient = readRepoFile('apps/web/src/shared/infrastructure/lib/auth-client.ts');
 
     expect(rootClient).toMatch(/basePath:\s*['"]\/api\/auth['"]/);
     expect(rootClient).toMatch(/window\.location\.origin|localhost:3000/);
     expect(rootClient).not.toMatch(/getApiBaseUrl/);
     expect(rootClient).not.toMatch(/localhost:8787/);
     expect(rootClient).not.toMatch(/basePath:\s*['"]\/auth['"]/);
-
-    expect(webClient).toMatch(/getApiBaseUrl/);
-    expect(webClient).toMatch(/basePath:\s*['"]\/auth['"]/);
-    expect(webClient).not.toMatch(/basePath:\s*['"]\/api\/auth['"]/);
   });
 
-  it('keeps Hono mounted at /auth and apps/web on the API origin', () => {
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
+  it('keeps Start auth on /api/auth and the Start origin', () => {
     const apiAuth = readRepoFile('src/server/auth/better-auth.ts');
 
-    expect(apiIndex).toContain(".route('/auth', authRoutes)");
-    expect(apiAuth).toMatch(/basePath:\s*options\.basePath\s*\?\?\s*['"]\/auth['"]/);
-    expect(readRepoFile('apps/api/wrangler.json')).toContain('"WEB_APP_URL": "http://localhost:5173"');
+    expect(apiAuth).toMatch(/basePath:\s*'\/api\/auth'/);
+    expect(readRepoFile('wrangler.jsonc')).toContain('"WEB_APP_URL": "http://localhost:3000"');
   });
 
   it('binds D1 on the root Worker and keeps R2 STORAGE bound', () => {
@@ -106,7 +99,7 @@ describe('KH-025 same-origin Better Auth', () => {
       expect.arrayContaining([
         expect.objectContaining({
           binding: 'DB',
-          migrations_dir: 'apps/api/migrations',
+          migrations_dir: 'migrations',
         }),
       ]),
     );
@@ -125,9 +118,8 @@ describe('KH-025 same-origin Better Auth', () => {
       scripts?: Record<string, string>;
     };
 
-    expect(pkg.scripts?.['db:migrate']).toBe('turbo run db:migrate --filter=@khhub/api');
-    expect(pkg.scripts?.['db:migrate:start']).toMatch(/wrangler d1 migrations apply/);
-    expect(pkg.scripts?.['db:migrate:start']).toMatch(/--local/);
+    expect(pkg.scripts?.['db:migrate']).toBe('wrangler d1 migrations apply khhub-start-db --local');
+    expect(pkg.scripts?.['db:migrate:start']).toBe('wrangler d1 migrations apply khhub-start-db --local');
     expect(existsSync(join(repoRoot, '.dev.vars.example'))).toBe(true);
     expect(readRepoFile('.gitignore')).toMatch(/\.dev\.vars/);
     expect(readRepoFile('.dev.vars.example')).toMatch(/AUTH_SECRET=/);
@@ -135,7 +127,7 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(readRepoFile('.dev.vars.example')).not.toMatch(/AUTH_SECRET=\s*$/m);
   });
 
-  it('requires AUTH_SECRET on the Start Worker and keeps the API development fallback', () => {
+  it('requires AUTH_SECRET on the Start Worker', () => {
     expect(() =>
       getStartAuth(
         createStartEnv({ AUTH_SECRET: undefined }),
@@ -153,18 +145,8 @@ describe('KH-025 same-origin Better Auth', () => {
     const startSource = readRepoFile('src/server/auth/better-auth.ts');
     expect(startSource).toMatch(/export function getStartAuth/);
     expect(startSource).toContain("'/api/auth'");
-    expect(startSource).not.toMatch(/getStartAuth[\s\S]*development-secret-change-in-production/);
-
-    const apiAuth = getAuth({
-      env: createStartEnv({
-        AUTH_SECRET: undefined,
-        WEB_APP_URL: 'http://localhost:5173',
-        CACHE: {} as Env['CACHE'],
-        STORAGE: {} as Env['STORAGE'],
-      }),
-      req: { url: 'http://localhost:8787/auth/get-session' },
-    });
-    expect(apiAuth).toBeDefined();
+    expect(startSource).not.toMatch(/development-secret-change-in-production/);
+    expect(startSource).not.toMatch(/export function getAuth/);
   });
 
   it('uses the Start origin and /api/auth when creating Start auth', () => {
@@ -179,14 +161,12 @@ describe('KH-025 same-origin Better Auth', () => {
   it('forwards SSR cookies in the root auth loader and keeps authClient session reads', () => {
     const authLayout = readRepoFile('src/features/auth/presentation/layout.tsx');
     const appLayout = readRepoFile('src/features/app/presentation/layout.tsx');
-    const webAuthLayout = readRepoFile('apps/web/src/features/auth/presentation/layout.tsx');
 
     expect(authLayout).toMatch(/getRequestHeaders/);
     expect(authLayout).toMatch(/authClient\.getSession/);
     expect(authLayout).not.toMatch(/createServerFn/);
     expect(appLayout).toMatch(/authClient\.getSession/);
     expect(appLayout).not.toMatch(/createServerFn/);
-    expect(webAuthLayout).not.toMatch(/getRequestHeaders/);
   });
 
   it('does not add storage routes, extra JSON server routes, Hono routes, or a public deploy script', () => {
@@ -206,10 +186,7 @@ describe('KH-025 same-origin Better Auth', () => {
       scripts?: Record<string, string>;
     };
     expect(pkg.scripts?.deploy).toBeUndefined();
-
-    const apiIndex = readRepoFile('apps/api/src/index.ts');
-    expect(apiIndex).toContain(".route('/users', usersRoutes)");
-    expect(apiIndex).not.toContain('requireAuth');
+    expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
   });
 
   it('keeps src/server free of cloudflare:workers imports', () => {

@@ -2,34 +2,20 @@
   "name": "khhub",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "turbo run dev",
-    "dev:api": "turbo run dev --filter=@khhub/api",
-    "dev:web": "turbo run dev --filter=@khhub/web",
+    "dev": "vite dev --port 3000",
     "dev:start": "vite dev --port 3000",
-    "build": "turbo run build",
-    "build:api": "turbo run build --filter=@khhub/api",
-    "build:web": "turbo run build --filter=@khhub/web",
-    "build:start": "vite build",
-    "preview:start": "vite preview --port 3000",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
+    "build": "vite build",
+    "preview": "vite preview --port 3000",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:ui": "vitest run --ui",
-    "test:api": "vitest run --filter=@khhub/api",
-    "test:web": "vitest run --filter=@khhub/web",
     "test:coverage": "vitest run --coverage",
-    "clean": "turbo run clean && rm -rf node_modules",
-    "db:generate": "turbo run db:generate --filter=@khhub/api",
-    "db:migrate": "turbo run db:migrate --filter=@khhub/api",
+    "clean": "rm -rf node_modules",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply khhub-start-db --local",
     "db:migrate:start": "wrangler d1 migrations apply khhub-start-db --local",
-    "db:migrate:prod": "turbo run db:migrate:prod --filter=@khhub/api",
-    "db:push": "turbo run db:push --filter=@khhub/api",
-    "db:studio": "turbo run db:studio --filter=@khhub/api"
+    "db:studio": "drizzle-kit studio"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.17.1",
@@ -37,11 +23,13 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@vitejs/plugin-react": "^5.1.2",
-    "concurrently": "^9.2.1",
+    "@vitest/coverage-v8": "^4.0.16",
+    "@vitest/ui": "^4.0.16",
+    "drizzle-kit": "^0.31.8",
     "jsdom": "^27.4.0",
-    "turbo": "^2.7.3",
     "tw-animate-css": "^1.5.0",
     "typescript": "^5.9.3",
+    "vitest": "^4.0.16",
     "wrangler": "^4.54.0"
   },
   "overrides": {
@@ -64,7 +52,6 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "@khhub/shared": "^0.1.0",
     "@radix-ui/react-checkbox": "^1.4.6",
     "@radix-ui/react-label": "^2.1.21",
     "@radix-ui/react-separator": "^1.2.4",

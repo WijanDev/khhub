@@ -14,7 +14,9 @@
       "@tenants/*": ["./src/features/tenants/*"],
       "@users/*": ["./src/features/users/*"]
     },
-    "types": ["vite/client", "@cloudflare/workers-types"]
+    "types": ["vite/client", "@cloudflare/workers-types"],
+    "declaration": false,
+    "declarationMap": false
   },
   "include": ["src/**/*", "vite.config.ts"],
   "exclude": ["node_modules", "dist", ".output", ".tanstack"]

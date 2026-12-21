@@ -35,17 +35,19 @@ A registered user signs in and reaches `/app/dashboard`.
 
 ## Acceptance tests
 
-- [x] Form render and validation — `apps/web/tests/routes/auth/signin.test.tsx`
+- [x] Form render and validation — `tests/routes/pages.test.tsx`
 - [ ] Unverified email path covered as a dedicated acceptance test
 - [x] Same-origin session on the root Start app — `tests/auth/same-origin-better-auth.test.ts` and `evidence/KH-025/`
 
 ## Code references
 
-- [`apps/web/src/features/auth/presentation/pages/signin.tsx`](../../../apps/web/src/features/auth/presentation/pages/signin.tsx)
+- [`src/features/auth/presentation/pages/signin.tsx`](../../../src/features/auth/presentation/pages/signin.tsx)
 - [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts)
 - [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 - [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 
 ## Test references
 
-- [`apps/web/tests/routes/auth/signin.test.tsx`](../../../apps/web/tests/routes/auth/signin.test.tsx)
+- [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx)
+
+Status note: the current path is the Start sign-in page and same-origin `/api/auth`. The old `apps/` paths are gone.
