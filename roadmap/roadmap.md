@@ -93,9 +93,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 
 ## In progress
 
-| ID | Title | Priority |
-| --- | --- | --- |
-| [KH-027](./in-progress/KH-027-storage-server-routes.md) | Move storage to authenticated server routes | P0 |
+No tickets are in progress.
 
 ## Done
 
@@ -117,6 +115,7 @@ Do not invest in mounting auth on the Hono API. That surface is being removed.
 | [KH-024](./done/KH-024-file-based-routing.md) | Switch to file-based routing and layouts |
 | [KH-025](./done/KH-025-same-origin-better-auth.md) | Mount Better Auth as a same-origin server route |
 | [KH-026](./done/KH-026-server-functions-users-tenants.md) | Replace users, tenants, and cache JSON APIs with server functions |
+| [KH-027](./done/KH-027-storage-server-routes.md) | Move storage to authenticated server routes |
 
 ## Out of scope until KH-005
 

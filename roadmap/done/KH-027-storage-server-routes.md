@@ -1,6 +1,6 @@
 # KH-027 — Move storage to authenticated server routes
 
-- **Status:** in-progress
+- **Status:** done
 - **Priority:** P0
 - **Area:** storage, security
 - **Parent:** KH-020
