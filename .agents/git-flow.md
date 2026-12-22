@@ -12,10 +12,14 @@ KH Hub uses a trunk-based flow. `main` is the live integration line. Public host
 | `feat/KH-<jira-key>-slug` | One Jira work item, one branch, opened from `main` |
 
 ```
-feat/KH-45-slug
+feat/KH-<jira-key>-slug
         |
         v
-   pull request  →  CI  →  human merge
+   pull request  →  required checks
+        |
+        +-- sensitive path → human merge
+        |
+        +-- low or medium risk, checks green, no failing review → GitHub auto-merge
         |
         v
       main
@@ -25,10 +29,11 @@ feat/KH-45-slug
 
 - Open ticket work on `feat/KH-<jira-key>-slug` from `main`
 - The synchronizer commits if needed, pushes, and opens a PR against `main`
-- No agent merges its own pull request
-- Today a human merges
-- Later, [KH-34](https://wijandev.atlassian.net/browse/KH-34) turns on GitHub auto-merge after required checks and evidence pass
-- Auth, migrations, CI workflows, Wrangler/secrets, and branch rules still need a human merge
+- No agent merges its own pull request, and no agent runs `gh pr merge`
+- GitHub auto-merge queues a low or medium risk pull request and merges it after the required checks are green and no review requests changes
+- Nobody can bypass the required checks
+- Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
+- Evidence presence is not a required check until [KH-32](https://wijandev.atlassian.net/browse/KH-32) adds that job
 - This loop does not transition the Jira issue. The merge to `main` is still required before the work is treated as done
 
 ## Current repository state
@@ -38,10 +43,11 @@ feat/KH-45-slug
 - Ticket branches open as `feat/KH-<jira-key>-slug` from `main`
 - Pull requests target `main`
 - CI runs on pushes to `main` and on pull requests
-- The default-branch ruleset requires a pull request and the current CI and Sonar checks
+- [`.github/rulesets/development-shield.json`](../.github/rulesets/development-shield.json) requires a pull request, dismisses stale approvals, and requires `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`
+- That ruleset has no bypass actors. Code owner review is required only where `CODEOWNERS` names a path
+- [`scripts/apply-development-shield.mjs`](../scripts/apply-development-shield.mjs) writes that ruleset onto the default branch and allows repository auto-merge. It needs repository administration
 - Only `main` remains as a long-lived remote branch
-
-GitHub auto-merge waits for [KH-34](https://wijandev.atlassian.net/browse/KH-34).
+- [`.github/workflows/auto-merge.yml`](../.github/workflows/auto-merge.yml) queues auto-merge for low and medium risk pull requests
 
 ## Why this model
 

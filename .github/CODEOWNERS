@@ -1,0 +1,33 @@
+# Sensitive paths require a human merge.
+# GitHub auto-merge is only for low and medium risk pull requests.
+# Required checks still apply. Nobody in this file can bypass them.
+
+/src/server/auth/ @WijanDev
+/src/server/env.ts @WijanDev
+/src/server/db/schema.ts @WijanDev
+/src/features/auth/ @WijanDev
+/src/routes/api/auth/ @WijanDev
+/src/routes/auth*.tsx @WijanDev
+/src/functions/middleware.ts @WijanDev
+/src/functions/admin.ts @WijanDev
+/src/functions/storage-auth.ts @WijanDev
+/src/functions/storage-middleware.ts @WijanDev
+/src/shared/infrastructure/lib/auth-client.ts @WijanDev
+/src/shared/types/auth.ts @WijanDev
+/migrations/ @WijanDev
+/.github/workflows/ @WijanDev
+/wrangler.jsonc @WijanDev
+/wrangler.toml @WijanDev
+/.dev.vars @WijanDev
+/.dev.vars.example @WijanDev
+/.dev.vars.* @WijanDev
+/.agents/ @WijanDev
+/AGENTS.md @WijanDev
+/.cursor/rules/ @WijanDev
+/.github/CODEOWNERS @WijanDev
+/.github/rulesets/ @WijanDev
+/scripts/merge-policy.mjs @WijanDev
+/scripts/enable-auto-merge.mjs @WijanDev
+/scripts/check-reviews.mjs @WijanDev
+/scripts/generate-route-tree.mjs @WijanDev
+/scripts/apply-development-shield.mjs @WijanDev

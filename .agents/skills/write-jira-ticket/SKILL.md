@@ -67,7 +67,7 @@ Ready is a KH Hub gate. Scrum Guide 2020 defines Definition of Done and does not
 
 ## Done gate
 
-Done is the KH Hub loop already in force: tests, evidence, docs, independent review, pull request, CI, and human merge. Point the work item at that loop. Do not invent a second Done list.
+Done is the KH Hub loop already in force: tests, evidence, docs, independent review, pull request, CI, and merge to `main`. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths still need a human merge. Point the work item at that loop. Do not invent a second Done list.
 
 ## Steps
 

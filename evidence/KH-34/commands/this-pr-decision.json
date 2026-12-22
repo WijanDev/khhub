@@ -1,0 +1,28 @@
+{
+  "fileCount": 22,
+  "queued": {
+    "autoMerge": false,
+    "reason": "sensitive path",
+    "files": [
+      ".agents/README.md",
+      ".agents/git-flow.md",
+      ".agents/practices.md",
+      ".agents/skills/plan-feature/SKILL.md",
+      ".agents/skills/synchronize/SKILL.md",
+      ".agents/skills/write-jira-ticket/SKILL.md",
+      ".agents/skills/write-jira-ticket/reference.md",
+      ".agents/workflow.md",
+      ".cursor/rules/development-loop.mdc",
+      ".github/workflows/ci.yml",
+      "AGENTS.md",
+      ".github/CODEOWNERS",
+      ".github/rulesets/",
+      ".github/workflows/auto-merge.yml",
+      ".github/workflows/review-gate.yml"
+    ]
+  },
+  "completed": {
+    "autoMerge": false,
+    "reason": "sensitive path"
+  }
+}

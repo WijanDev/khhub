@@ -8,7 +8,7 @@ This folder is the vendor-neutral home for KH Hub agent workflow. Cursor, Codex,
 | [workflow.md](workflow.md) | E2E development loop |
 | [practices.md](practices.md) | Industry and project practices the agent must review |
 | [use-cases.md](use-cases.md) | Product use-case documentation; the live ticket contract is the Jira work item |
-| [git-flow.md](git-flow.md) | Trunk-based branches, PRs to `main`, human merge |
+| [git-flow.md](git-flow.md) | Trunk-based branches, PRs to `main`, auto-merge for low and medium risk, human merge for sensitive paths |
 | [skills/](skills/) | `plan-feature` is the orchestrator entry point; `write-jira-ticket` writes the Jira contract |
 | [templates/](templates/) | Use case, ticket, test-plan, evidence, review, and feature-plan templates |
 

@@ -42,13 +42,17 @@ npm run test:coverage
 
 ## CI
 
-On push to `main` and on pull requests:
+On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs two jobs:
 
-1. `npm ci --ignore-scripts`
-2. `npm run test:coverage`
-3. SonarQube Cloud secretless analysis (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`)
+1. `npm ci --ignore-scripts`, then `npm run test:coverage` (`Run Tests & Coverage`)
+2. SonarQube Cloud secretless analysis in that same job (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
+3. A second job generates the route tree with `node scripts/generate-route-tree.mjs`, then runs `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored. `@types/react`, `@types/react-dom`, and `@types/node` are direct dev dependencies so that job can see JSX and Node types. npm 11 does not install those packages when they are only optional peers
 
-CI does **not** run lint, typecheck, or production builds. Node version in CI is 24; `.nvmrc` is 20.
+[`.github/workflows/review-gate.yml`](../../.github/workflows/review-gate.yml) runs on pull requests and pull request reviews. Its check `No failing reviews` fails while a reviewer's newest approval-bearing review is `CHANGES_REQUESTED`. A later comment does not clear that request. A later `APPROVED` or `DISMISSED` review does.
+
+CI does **not** run lint or a production build. Node version in CI is 24; `.nvmrc` is 20.
+
+Those four checks are required on `main`. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 

@@ -24,7 +24,7 @@ Follow `AGENTS.md`, `.agents/roles.md`, and `.agents/workflow.md` on every imple
 - Update implicated `docs/` files in the same change
 - Do not transition the Jira issue from this loop
 - A reviewer must be a different agent from the implementer, and a new agent on every attempt
-- After a passing review, the synchronizer opens the PR, checks CI, and waits for the human merge
+- After a passing review, the synchronizer opens the PR, checks CI, and waits for the merge to main. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge
 - Do not mark work done if tests, evidence, docs, review, PR, CI, or merge were skipped
-- No agent merges; today a human merges. GitHub auto-merge is Jira KH-34
+- No agent merges. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge
 - Do not start public hosting or deploy work until the local app is stable and secure

@@ -78,7 +78,7 @@ Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in ro
 - Developing a ticket through this loop includes the pull request after a clean independent review. Do not commit unrelated work.
 - Prefer Context7 or official docs before using a library API.
 - After UI changes, leave evidence and verify the affected flow when tools are available.
-- No agent merges. Today a human merges. GitHub auto-merge is [KH-34](https://wijandev.atlassian.net/browse/KH-34).
+- No agent merges a pull request. GitHub auto-merge queues low and medium risk changes and merges them after the required checks are green and no review requests changes. Nobody can bypass those checks. A human merge stays mandatory for sensitive paths: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules. See [`.agents/git-flow.md`](.agents/git-flow.md).
 - Vite+ and Vitest browser mode are [KH-33](https://wijandev.atlassian.net/browse/KH-33) and [KH-32](https://wijandev.atlassian.net/browse/KH-32). Do not start that migration from another ticket.
 - Do not start public hosting or deploy work until the local app is stable and secure.
 - If Jira cannot be read, stop. Do not invent a local ticket file.
