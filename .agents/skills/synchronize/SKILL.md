@@ -1,6 +1,6 @@
 ---
 name: synchronize
-description: Synchronizer loop after a clean KH Hub review. Commits if needed, opens the pull request, checks CI, and waits for merge to main. Never merges and never transitions Jira.
+description: Synchronizer loop after a clean KH Hub review. Commits if needed, opens the pull request, checks CI, and waits for merge to main. Never merges and never marks the Jira issue Finalizado.
 ---
 
 # Synchronize
@@ -14,7 +14,7 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 1. Load the Jira work item by key. If Jira cannot be read, stop. Read `roadmap/plans/<jira-key>.md` and the last review file. If the last review is not `pass`, stop and return that gap.
 2. Confirm tests, evidence, and docs are in the change set. Confirm the change did not add a local ticket file.
 3. Commit if the implementer left uncommitted files for this ticket. Do not commit unrelated dirty files.
-4. Push the branch. The branch name, every commit message, and the pull request title include the unpadded Jira key `KH-N`.
+4. Push the branch. The branch name includes the unpadded Jira key. Every commit message and the pull request title use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`.
 5. Open a pull request against `main`. The title includes the Jira key. The body includes the Jira key, tests run, evidence path, and the passing review file. Opening that pull request is what moves the work item to En revisión.
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.

@@ -28,7 +28,7 @@ feat/KH-<jira-key>-slug
 ## Rules
 
 - Open ticket work on `feat/KH-<jira-key>-slug` from `main`
-- Put the unpadded Jira key `KH-N` on the branch name, the commit message, and the pull request title so GitHub for Atlassian links the work item. `KH-021` does not link
+- Put the unpadded Jira key on the branch name, the commit message, and the pull request title so GitHub for Atlassian links the work item. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` does not link
 - The synchronizer commits if needed, pushes, and opens a PR against `main`
 - No agent merges its own pull request, and no agent runs `gh pr merge`
 - GitHub auto-merge queues a low or medium risk pull request and merges it after the required checks are green and no review requests changes

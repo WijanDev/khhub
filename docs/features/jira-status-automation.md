@@ -2,7 +2,7 @@
 
 KH work items use the statuses that already exist: Por hacer, En curso, En revisión, Bloqueado, and Finalizado. There is no separate planning status. Planning uses En curso.
 
-GitHub for Atlassian stays connected to `WijanDev/khhub`. A branch, commit message, or pull request title that contains the unpadded Jira key `KH-N` links that work item. `KH-021` is a padded id and does not link.
+GitHub for Atlassian stays connected to `WijanDev/khhub`. A branch, commit message, or pull request title that contains the unpadded Jira key links that work item. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` is a padded id and does not link.
 
 KHHub is team-managed, so GitHub events move status through Jira Automation DevOps triggers. Company-managed workflow triggers are unused. This loop does not set Bloqueado.
 

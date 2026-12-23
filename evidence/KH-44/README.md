@@ -2,7 +2,7 @@
 
 - **Ticket:** KH-44
 - **Use cases:** none (Jira status automation chore)
-- **Result:** pass for the repo contract; live Automation rule write is blocked in this session
+- **Result:** repo contract is in place; live Automation is not moving work items, and this session cannot enable the rules
 - **Date:** 2026-12-23
 
 ## Artifacts
@@ -16,6 +16,7 @@
 | `commands/jira-github-linking.txt` | GitHub for Atlassian already links KH-34: merged pull request, GitHub instance, and `development[pullrequests].all > 0` |
 | `commands/jira-key-link-rule.txt` | Unpadded `KH-44` matches a work-item key. Padded `KH-021` does not |
 | `commands/automation-access.txt` | Automation REST API returns HTTP 403 without an API token. This session cannot list or create Jira Automation rules |
+| `commands/jira-live-status-gap.txt` | KH-46 stayed Por hacer after its linked PR opened and merged to `main`. KH-34 moved to Finalizado by a human, not by Automation. No KH item is En revisión |
 
 ## Notes
 

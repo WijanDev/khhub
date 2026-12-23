@@ -95,4 +95,4 @@ Project skills live in [`.agents/skills/`](.agents/skills/). Load the matching s
 - `sync-docs-roadmap` — update docs. Do not write a local ticket file
 - `capture-evidence` — store ticket proof under `evidence/<jira-key>/`
 - `review-change` — independent reviewer; write `roadmap/reviews/<jira-key>/attempt-N.md`
-- `synchronize` — PR, CI, wait for merge. Do not transition the Jira issue
+- `synchronize` — PR, CI, wait for merge. Do not mark the Jira issue Finalizado

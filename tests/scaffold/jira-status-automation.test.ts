@@ -112,5 +112,8 @@ describe('KH-44 Jira status automation', () => {
     expect(loop).toMatch(/does not mark[\s\S]{0,40}Finalizado|do not mark[\s\S]{0,40}Finalizado/i);
     expect(loop).toMatch(/commit message/);
     expect(readRepoFile('docs/docs.md')).toMatch(/jira-status-automation/);
+    expect(readRepoFile('AGENTS.md')).not.toMatch(/Do not transition the Jira issue/);
+    expect(readRepoFile('.agents/skills/synchronize/SKILL.md')).not.toMatch(/never transitions Jira/);
+    expect(readRepoFile('.agents/git-flow.md')).toMatch(/lowercase `kh-n`/);
   });
 });
