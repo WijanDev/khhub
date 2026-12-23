@@ -69,6 +69,7 @@ No membership check and no current-tenant resolver. Start tenant files require a
 
 - `.dev.vars` is gitignored
 - CI does not scan for secrets as a dedicated job
+- CI job `Dependency audit` runs `npm audit` and reports known dependency vulnerabilities. It does not upgrade packages. Dependabot alerts are a repository admin setting and are not enabled by this check
 - Wrangler production IDs are placeholders, so a real production deploy is unfinished
 - There is no Start `/health` route
 
