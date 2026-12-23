@@ -1,0 +1,12 @@
+$ PR_MERGED=true PR_BASE=main PR_NUMBER=58 PR_TITLE="KH-53 — Generate release notes from pull requests merged to main" PR_AUTHOR=WijanDev PR_URL=https://github.com/WijanDev/khhub/pull/58 node scripts/generate-release-notes.mjs
+## What's Changed
+
+* KH-53 — Generate release notes from pull requests merged to main by @WijanDev in #58 https://github.com/WijanDev/khhub/pull/58
+
+$ PR_MERGED=false PR_BASE=main PR_NUMBER=58 PR_TITLE=closed PR_AUTHOR=WijanDev node scripts/generate-release-notes.mjs
+Release notes are generated only from a pull request that merges to main.
+EXIT:0
+
+$ PR_MERGED=true PR_BASE=develop PR_NUMBER=58 PR_TITLE=other-base PR_AUTHOR=WijanDev node scripts/generate-release-notes.mjs
+Release notes are generated only from a pull request that merges to main.
+EXIT:0

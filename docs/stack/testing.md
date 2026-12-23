@@ -54,7 +54,9 @@ On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.gith
 
 [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. Its check `Jira key` runs `node scripts/check-jira-key.mjs` and fails when the pull request title or a non-merge commit message has no unpadded Jira key. GitHub Free does not autolink Jira keys. This is a check, not an autolink.
 
-CI does **not** run lint. Node version in CI is 24; `.nvmrc` is 20.
+[`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) runs when a pull request closes against `main`. If that pull request merged, the job publishes a GitHub Release whose notes GitHub generates from merged pull requests. See [release notes](../features/release-notes.md).
+
+CI does **not** run lint. Node version in CI is 24; `.nvmrc` is 20. Coverage is collected for SonarCloud. CI does not add a coverage gate.
 
 Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Dependency audit` also runs on every pull request and reports `npm audit` findings. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key. It is not a required status check until a later admin change adds it. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 

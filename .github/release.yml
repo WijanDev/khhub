@@ -1,0 +1,7 @@
+# GitHub automatically generated release notes list merged pull requests.
+# '*' is the catch-all so a pull request without a matching label still appears.
+changelog:
+  categories:
+    - title: What's Changed
+      labels:
+        - "*"
