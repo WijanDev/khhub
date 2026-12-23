@@ -7,26 +7,26 @@ description: Synchronizer loop after a clean KH Hub review. Commits if needed, o
 
 This skill is the **synchronizer**. The orchestrator launches it only after the implementer returns a passing review file. The orchestrator passes the plan path and the Jira key.
 
-The live ticket contract is the Jira work item. There is no local ticket file. This skill does not transition the Jira issue. [KH-44](https://wijandev.atlassian.net/browse/KH-44) owns marking Jira done after a merge to `main`.
+The live ticket contract is the Jira work item. There is no local ticket file. This skill does not mark the work item Finalizado. Jira Automation moves it to En revisión when the linked pull request opens against `main`, and to Finalizado only when that pull request merges to `main`. Put the unpadded Jira key on the branch, the commit message, and the pull request title.
 
 ## Steps
 
 1. Load the Jira work item by key. If Jira cannot be read, stop. Read `roadmap/plans/<jira-key>.md` and the last review file. If the last review is not `pass`, stop and return that gap.
 2. Confirm tests, evidence, and docs are in the change set. Confirm the change did not add a local ticket file.
 3. Commit if the implementer left uncommitted files for this ticket. Do not commit unrelated dirty files.
-4. Push the branch `feat/KH-<jira-key>-slug`. Include the Jira key in the pull request title.
-5. Open a pull request against `main`. The title includes the Jira key. The body includes the Jira key, tests run, evidence path, and the passing review file.
+4. Push the branch. The branch name, every commit message, and the pull request title include the unpadded Jira key `KH-N`.
+5. Open a pull request against `main`. The title includes the Jira key. The body includes the Jira key, tests run, evidence path, and the passing review file. Opening that pull request is what moves the work item to En revisión.
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.
-8. If CI fails, report the failing checks and stop. Do not transition the Jira issue.
+8. If CI fails, report the failing checks and stop. Do not mark the work item Finalizado.
 9. Wait until the pull request is merged to `main`. Poll `gh pr view`. Do not run `gh pr merge`, with or without `--auto` or `--admin`. The repository workflow queues auto-merge for low and medium risk pull requests. Sensitive paths wait for a human merge. If repository auto-merge is not allowed yet, a human merges those too.
-10. After the merge is on `main`, notify the human. Do not transition the Jira issue and do not create a local done file.
+10. After the merge is on `main`, notify the human. Do not mark the work item Finalizado and do not create a local done file. Automation does that after the merge to `main`.
 
 ## Rules
 
 - Never merge the pull request. Do not run `gh pr merge`
 - Do not rewrite the Jira contract or application code
-- Do not transition a Jira issue
+- Do not mark a Jira issue Finalizado. Do not set En revisión by hand
 - Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
 - GitHub auto-merge is a repository rule. It merges low and medium risk pull requests only after the required checks are green and no review requests changes. Nobody can bypass those checks
 - Branch names follow [`.agents/git-flow.md`](../../git-flow.md)

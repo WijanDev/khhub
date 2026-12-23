@@ -19,7 +19,7 @@ When launching the implementer, reviewers, or synchronizer, the model is free as
 
 Copy [`.agents/templates/feature-plan.md`](../../templates/feature-plan.md).
 
-1. Restate the user request as one Jira work item. The live ticket id is the Jira key. Load that issue from Jira. If Jira cannot be read, stop. Do not create a local ticket file.
+1. Restate the user request as one Jira work item. The live ticket id is the Jira key. Load that issue from Jira. If Jira cannot be read, stop. Do not create a local ticket file. When planning starts, transition the work item to En curso. Do not mark it Finalizado.
 2. Detect dependencies before any handoff:
    - Read `Depends on` and `Parent` from the Jira work item.
    - `Parent` is a tracker. It does not block the child. Do not implement a parent ticket as one slice.
@@ -71,7 +71,7 @@ When the implementer returns a clean review:
 
 1. Check that `roadmap/reviews/<jira-key>/attempt-N.md` exists and the last result is `pass`.
 2. Launch **one** `generalPurpose` synchronizer with [synchronize](../synchronize/SKILL.md). Pass the plan path and the Jira key.
-3. The synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge. It does not transition the Jira issue.
+3. The synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge. Opening the pull request moves the work item to En revisión. The synchronizer does not mark Finalizado.
 4. Notify the human with the PR URL, the CI result, or the blocker.
 
 The orchestrator never merges.

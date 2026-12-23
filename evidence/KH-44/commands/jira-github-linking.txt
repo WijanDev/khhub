@@ -1,0 +1,4 @@
+KH-34 development panel (GitHub for Atlassian)
+pullrequest state=MERGED stateCount=1 open=false
+byInstanceType: oAuth-com.github.integration.production name=GitHub
+JQL key = KH-34 AND development[pullrequests].all > 0 returned KH-34

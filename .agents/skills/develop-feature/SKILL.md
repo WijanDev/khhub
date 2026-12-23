@@ -14,7 +14,7 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
 1. Read `roadmap/plans/<jira-key>.md` first. If that file is missing, stop and return the gap to the orchestrator.
 2. Load the Jira work item by key. If Jira cannot be read, stop and return that gap. Do not reconstruct the contract from memory and do not create a local ticket file.
 3. Read [`AGENTS.md`](../../../AGENTS.md) and the related docs.
-4. Open `feat/KH-<jira-key>-slug` from `main` if it is not already open.
+4. Open `feat/KH-<jira-key>-slug` from `main` if it is not already open. Put the unpadded Jira key on the branch and on every commit message. When implementation starts, transition the work item to En curso if it is still Por hacer. Do not mark it Finalizado.
 5. **Do not call `write-use-case`.** Do not invent ticket scope. If the confirmed Jira contract or plan cannot be implemented as written, stop and return the gap to the orchestrator.
 6. Follow the confirmed plan. If current code, docs, or library guidance differ from that plan, stop and return the difference. Do not choose a new approach.
 7. Use TDD:
@@ -23,7 +23,7 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
    - Implement the smallest code that makes those tests pass
    - Run the relevant Vitest suite
 8. Leave evidence with [capture-evidence](../capture-evidence/SKILL.md). Prefer more proof, and prefer E2E proof when the ticket can show it.
-9. Update implicated docs with [sync-docs-roadmap](../sync-docs-roadmap/SKILL.md). Do not move a local ticket and do not transition the Jira issue.
+9. Update implicated docs with [sync-docs-roadmap](../sync-docs-roadmap/SKILL.md). Do not move a local ticket and do not mark the Jira issue Finalizado.
 10. Launch a **new** `generalPurpose` reviewer with [review-change](../review-change/SKILL.md). Pass the plan path, the Jira key, and the attempt number. Do not review the change yourself.
 11. Read `roadmap/reviews/<jira-key>/attempt-N.md`. If the result is `fail`, fix the findings, refresh tests and evidence, and launch a **different** reviewer for attempt N+1. Never reuse a reviewer agent.
 12. Repeat until a reviewer writes `pass`, or stop if a finding needs a product decision.

@@ -1,0 +1,6 @@
+KH-44: unpadded_match=True
+KH-4: unpadded_match=True
+KH-021: unpadded_match=False
+feat/KH-44-status: unpadded_match=True
+cursor/kh-44-jira-status-loop-7fa8: unpadded_match=False
+KH-021 is padded and is not a work-item key
