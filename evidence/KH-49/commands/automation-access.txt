@@ -1,0 +1,6 @@
+Automation REST API probe without an API token
+GET https://api.atlassian.com/automation/public/jira/97671d09-1e07-467f-ab58-8aea230d45dd/rest/v1/rule/summary -> HTTP 403
+body:
+
+Jira Automation UI requires an Atlassian browser login; this session has none.
+Atlassian MCP can read and transition issues and cannot list or create automation rules.

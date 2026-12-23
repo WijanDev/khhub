@@ -89,7 +89,7 @@ describe('KH-44 Jira status automation', () => {
     expect(unpaddedKey.test('KH-021')).toBe(false);
   });
 
-  it('keeps GitHub for Atlassian and does not add a failing Jira-key check or a CI-failure comment rule', () => {
+  it('keeps GitHub for Atlassian and does not add a failing Jira-key check', () => {
     const docs = readRepoFile('docs/features/jira-status-automation.md');
 
     expect(docs).toMatch(/GitHub for Atlassian/);

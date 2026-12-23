@@ -147,7 +147,7 @@ After a pass, the orchestrator launches the synchronizer and passes the Jira key
 3. Wait for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests after those checks are green and no review requests changes. Sensitive paths wait for a human merge. The synchronizer does not run `gh pr merge`
 4. Do not mark the Jira issue Finalizado
 
-The ticket is not done when the PR opens. Opening the linked pull request moves the work item to En revisión. It is done when `main` contains the merge, and Jira Automation then moves it to Finalizado. Plan start, branch creation, and CI failure do not move it to Finalizado. Nobody can bypass the required checks.
+The ticket is not done when the PR opens. Opening the linked pull request moves the work item to En revisión. It is done when `main` contains the merge, and Jira Automation then moves it to Finalizado. Plan start, branch creation, and CI failure do not move it to Finalizado. When CI fails, Jira Automation comments on the work item and leaves the status unchanged. Nobody can bypass the required checks.
 
 ## Done criteria
 

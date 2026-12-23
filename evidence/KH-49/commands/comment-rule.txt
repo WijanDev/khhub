@@ -1,0 +1,19 @@
+KH-49 comment path
+
+When CI fails on a linked pull request:
+1. GitHub for Atlassian reports the failed GitHub Actions workflow run as a Jira build on the linked KH work item.
+2. Jira Automation trigger Build failed runs.
+3. Action: Comment on work item.
+4. The rule does not transition the work item and does not move it to Finalizado.
+
+Comment text recorded in docs/features/jira-status-automation.md:
+
+CI failed on a linked pull request.
+Build: {{build.name}}
+State: {{build.state}}
+URL: {{build.url}}
+Refs: {{build.refs}}
+The work item status is unchanged.
+
+This session cannot enable the live Automation rule. See commands/automation-access.txt.
+No GitHub Actions workflow posts the comment. No Jira API token is stored in GitHub secrets.
