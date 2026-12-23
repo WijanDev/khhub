@@ -58,6 +58,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | [`.stylelintrc.json`](../../.stylelintrc.json) | Present; Stylelint is not a dependency or script |
 | [`sonar-project.properties`](../../sonar-project.properties) | SonarCloud project `WijanDev_khhub`; sources `src`, tests `tests` |
 | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, the Cloudflare Worker bundle build (`vite build` then `wrangler deploy --dry-run`), and `npm audit` dependency reporting on `main` and PRs |
+| [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |
 | [`.agents/`](../../.agents/README.md) | Workflow, practices, skills, and templates |
