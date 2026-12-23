@@ -120,7 +120,9 @@ In the same change set:
 - Keep the feature plan at `roadmap/plans/<jira-key>.md`
 - Do not create, move, or edit a local ticket file
 - Add follow-up work as new Jira issues instead of silently expanding scope
-- Do not transition the Jira issue. [KH-44](https://wijandev.atlassian.net/browse/KH-44) owns marking Jira done after a merge to `main`
+- Planning starts: move the work item to En curso. Implementation starts: move it to En curso if it is still Por hacer
+- Put the unpadded Jira key on the branch, the commit message, and the pull request title
+- Do not mark the work item Finalizado. Jira Automation does that only after the linked pull request merges to `main`
 
 ## 9. Independent review
 
@@ -143,9 +145,9 @@ After a pass, the orchestrator launches the synchronizer and passes the Jira key
 1. Commit if needed, push, open a pull request against `main`
 2. Wait for the required checks
 3. Wait for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests after those checks are green and no review requests changes. Sensitive paths wait for a human merge. The synchronizer does not run `gh pr merge`
-4. Do not transition the Jira issue
+4. Do not mark the Jira issue Finalizado
 
-The ticket is not done when the PR opens. It is done when `main` contains the merge. Jira status stays unchanged by this loop. Nobody can bypass the required checks.
+The ticket is not done when the PR opens. Opening the linked pull request moves the work item to En revisión. It is done when `main` contains the merge, and Jira Automation then moves it to Finalizado. Plan start, branch creation, and CI failure do not move it to Finalizado. Nobody can bypass the required checks.
 
 ## Done criteria
 

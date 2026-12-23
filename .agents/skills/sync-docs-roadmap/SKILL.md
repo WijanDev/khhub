@@ -5,7 +5,7 @@ description: Updates KH Hub documentation during implementation. Does not write 
 
 # Sync docs
 
-The implementer updates docs while work is in progress. Ticket state lives in Jira. This skill does not create a local ticket file and does not transition the Jira issue.
+The implementer updates docs while work is in progress. Ticket state lives in Jira. This skill does not create a local ticket file and does not mark the Jira issue Finalizado.
 
 ## Docs
 

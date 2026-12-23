@@ -50,7 +50,7 @@ Every implementation task follows [`.agents/workflow.md`](.agents/workflow.md):
 5. Cover new or changed use cases with tests and run them
 6. Leave evidence under `evidence/<jira-key>/`
 7. Update the implicated `docs/` files
-8. Do not create a local ticket file. Jira holds the ticket. This loop does not transition the Jira issue
+8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Put the unpadded Jira key on the branch, the commit message, and the pull request title. Jira Automation moves it to En revisión when the pull request opens, and to Finalizado only after the merge to `main`. Agents do not mark Finalizado
 9. Launch a new reviewer for every review attempt until a review file passes
 10. The synchronizer opens the PR, checks CI, and waits for the merge to `main`
 
@@ -95,4 +95,4 @@ Project skills live in [`.agents/skills/`](.agents/skills/). Load the matching s
 - `sync-docs-roadmap` — update docs. Do not write a local ticket file
 - `capture-evidence` — store ticket proof under `evidence/<jira-key>/`
 - `review-change` — independent reviewer; write `roadmap/reviews/<jira-key>/attempt-N.md`
-- `synchronize` — PR, CI, wait for merge. Do not transition the Jira issue
+- `synchronize` — PR, CI, wait for merge. Do not mark the Jira issue Finalizado

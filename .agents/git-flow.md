@@ -28,13 +28,18 @@ feat/KH-<jira-key>-slug
 ## Rules
 
 - Open ticket work on `feat/KH-<jira-key>-slug` from `main`
+- Put the unpadded Jira key on the branch name, the commit message, and the pull request title so GitHub for Atlassian links the work item. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` does not link
 - The synchronizer commits if needed, pushes, and opens a PR against `main`
 - No agent merges its own pull request, and no agent runs `gh pr merge`
 - GitHub auto-merge queues a low or medium risk pull request and merges it after the required checks are green and no review requests changes
 - Nobody can bypass the required checks
 - Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
 - Evidence presence is not a required check until [KH-32](https://wijandev.atlassian.net/browse/KH-32) adds that job
-- This loop does not transition the Jira issue. The merge to `main` is still required before the work is treated as done
+- Planning starts: move the work item to En curso. Implementation starts: Branch created moves it to En curso
+- A linked pull request that opens against `main` moves the work item to En revisión
+- Jira Automation moves the work item to Finalizado only when that pull request merges to `main` and no linked pull request stays open
+- Plan start, branch creation, and CI failure do not move the work item to Finalizado. Agents do not mark Finalizado
+- The merge to `main` is still required before the work is treated as done. See [`docs/features/jira-status-automation.md`](../docs/features/jira-status-automation.md)
 
 ## Current repository state
 

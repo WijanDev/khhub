@@ -28,7 +28,7 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 5. Cover new or changed use cases with tests and run them
 6. Leave evidence under `evidence/<jira-key>/`
 7. Update implicated `docs/` files
-8. Do not create a local ticket file. Jira holds the ticket. This loop does not transition the Jira issue
+8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Jira Automation moves it to En revisión when the linked pull request opens, and to Finalizado only when that pull request merges to `main`. Agents do not mark Finalizado
 9. A new independent reviewer writes `roadmap/reviews/<jira-key>/attempt-N.md` on every attempt
 10. The synchronizer opens a pull request, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge
 
@@ -138,6 +138,10 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 
 - [Home](./features/public/home.md)
 - [About](./features/public/about.md)
+
+### Jira status
+
+- [Jira status automation](./features/jira-status-automation.md)
 
 ### Storage, email, cache, i18n
 
