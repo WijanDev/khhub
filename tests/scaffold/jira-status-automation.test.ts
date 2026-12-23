@@ -89,13 +89,12 @@ describe('KH-44 Jira status automation', () => {
     expect(unpaddedKey.test('KH-021')).toBe(false);
   });
 
-  it('keeps GitHub for Atlassian and does not add a failing Jira-key check', () => {
+  it('keeps GitHub for Atlassian and does not add a CI-failure comment workflow', () => {
     const docs = readRepoFile('docs/features/jira-status-automation.md');
 
     expect(docs).toMatch(/GitHub for Atlassian/);
     expect(docs).toMatch(/KH-50/);
     expect(docs).toMatch(/KH-49/);
-    expect(existsSync(join(repoRoot, '.github/workflows/jira-key.yml'))).toBe(false);
     expect(existsSync(join(repoRoot, '.github/workflows/jira-ci-comment.yml'))).toBe(false);
   });
 

@@ -30,7 +30,7 @@ Put the unpadded Jira key on:
 - the commit message
 - the pull request title
 
-GitHub Free does not autolink Jira keys. KH-50 is the later failing check when the pull request title or commit message has no Jira key. This feature does not add that check.
+GitHub Free does not autolink Jira keys. A GitHub check named `Jira key` fails when the pull request title or a commit message has no Jira key. That check is not an autolink. It accepts an unpadded `KH-N` key and rejects a padded id such as `KH-021`. Merge commits are skipped. The check re-runs when the pull request title is edited.
 
 GitHub for Atlassian links a GitHub Actions build to a work item when that key is on a related commit. The **Build failed** trigger then has `{{build.name}}`, `{{build.state}}`, `{{build.url}}`, and `{{build.refs}}`.
 
@@ -57,9 +57,12 @@ Do not transition. Do not move the work item to Finalizado. Do not add a GitHub 
 
 Do not add a rule that moves a work item to Finalizado on branch creation, plan start, or CI failure.
 
+## Jira key check
+
+KH-50 adds this check. [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. [`scripts/check-jira-key.mjs`](../../scripts/check-jira-key.mjs) fails the `Jira key` check when the pull request title or a non-merge commit message has no unpadded Jira key. This is a check, not an autolink. It is not a required status check until a later admin change adds it. KH-34 can require that check before auto-merge.
+
 ## Out of scope
 
-- Requiring the Jira key with a GitHub check (KH-50)
 - GitHub auto-merge (KH-34)
 - Lint and leftover-file work (KH-27)
 - Smart commits as the primary status path

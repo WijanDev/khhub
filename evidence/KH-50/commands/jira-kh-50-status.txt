@@ -1,0 +1,9 @@
+KH-50 status after implementation start
+
+Key: KH-50
+Summary: KH-50 — Require the Jira key in the PR title and commit message
+Status: En curso
+Updated: 2026-12-23T16:54+0100 (Europe/Madrid)
+
+The work item moved from Por hacer to En curso when implementation started.
+It was not marked Finalizado.
