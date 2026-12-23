@@ -142,6 +142,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 ### Jira status
 
 - [Jira status automation](./features/jira-status-automation.md)
+- [Pull request template](./features/pull-request-template.md)
 
 ### Storage, email, cache, i18n
 

@@ -1,0 +1,49 @@
+
+> test
+> vitest run
+
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 26ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 159ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 206ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 18ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 23ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 34ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 12ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 12ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 15ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 16ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 30ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 11ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 201ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 21ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 18ms
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 276ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 15ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 16ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 9ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 11ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 7ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/jira-key-check.test.ts (8 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 5ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 13ms
+ ✓ |khhub-root| tests/scaffold/jira-ci-fail-comment.test.ts (4 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/dependency-audit-ci.test.ts (5 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 4ms
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 306ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 438ms
+
+ Test Files  32 passed (32)
+      Tests  438 passed (438)
+   Start at  16:26:31
+   Duration  3.63s (transform 1.47s, setup 317ms, import 3.92s, tests 1.93s, environment 434ms)
+
+EXIT:0

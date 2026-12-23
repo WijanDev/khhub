@@ -15,7 +15,7 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 2. Confirm tests, evidence, and docs are in the change set. Confirm the change did not add a local ticket file.
 3. Commit if the implementer left uncommitted files for this ticket. Do not commit unrelated dirty files.
 4. Push the branch. The branch name includes the unpadded Jira key. Every commit message and the pull request title use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`.
-5. Open a pull request against `main`. The title includes the Jira key. The body includes the Jira key, tests run, evidence path, and the passing review file. Opening that pull request is what moves the work item to En revisión.
+5. Open a pull request against `main`. The title includes the Jira key. Fill the body from the repository template [`.github/pull_request_template.md`](../../../.github/pull_request_template.md). The filled body includes the Jira ticket and how to test. It also includes tests run, the evidence path, and the passing review file. Opening that pull request is what moves the work item to En revisión.
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.
 8. If CI fails, report the failing checks and stop. Jira Automation comments on the work item and leaves the status unchanged. Do not mark the work item Finalizado.
