@@ -13,6 +13,7 @@
 | `commands/kh-50-tests.txt` | The eight KH-50 acceptance tests pass |
 | `commands/npm-typecheck.txt` | `npm run typecheck` exits 0 after `scripts/generate-route-tree.mjs` |
 | `commands/checker-samples.txt` | The checker passes a title and commit with `KH-50`, and fails a missing title key, a missing commit key, and padded `KH-021` |
+| `commands/git-check.txt` | The git-based checker passes this branch with a `KH-50` title and fails the same commits when the title has no Jira key |
 | `commands/workflow.txt` | The `Jira key` workflow runs on pull requests, including title edits, and is a check rather than an autolink |
 | `commands/jira-kh-50-status.txt` | KH-50 moved from Por hacer to En curso when implementation started, and was not marked Finalizado |
 
