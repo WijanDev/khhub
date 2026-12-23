@@ -61,6 +61,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |
+| [`.github/pull_request_template.md`](../../.github/pull_request_template.md) | Pull request body template. Asks for the Jira ticket and how to test |
 | [`.agents/`](../../.agents/README.md) | Workflow, practices, skills, and templates |
 
 Lint, CI typecheck, and leftover-file cleanup stay on later tooling work.

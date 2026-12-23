@@ -1,0 +1,34 @@
+=== template ===
+## Jira ticket
+
+<!-- Unpadded Jira key, for example KH-51 -->
+
+## Summary
+
+<!-- What this pull request changes -->
+
+## How to test
+
+<!-- Commands and steps a reviewer can run -->
+
+=== filled body ===
+## Jira ticket
+
+KH-51
+
+## Summary
+
+Fill the pull request body from the repository template
+
+## How to test
+
+npm test && npm run typecheck
+
+=== filled body check ===
+The pull request body includes the Jira ticket and how to test.
+EXIT:0
+
+=== unfilled template check ===
+The pull request body has no filled Jira ticket.
+The pull request body has no how to test notes.
+EXIT:1

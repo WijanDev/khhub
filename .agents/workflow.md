@@ -142,7 +142,7 @@ Repeat until a reviewer writes `pass`. Do not commit a failing review. Do not re
 
 After a pass, the orchestrator launches the synchronizer and passes the Jira key with the plan path.
 
-1. Commit if needed, push, open a pull request against `main`
+1. Commit if needed, push, open a pull request against `main`. Fill the body from `.github/pull_request_template.md`, including the Jira ticket and how to test
 2. Wait for the required checks
 3. Wait for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests after those checks are green and no review requests changes. Sensitive paths wait for a human merge. The synchronizer does not run `gh pr merge`
 4. Do not mark the Jira issue Finalizado

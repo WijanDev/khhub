@@ -1,0 +1,11 @@
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:26:30
+   Duration  174ms (transform 43ms, setup 35ms, import 23ms, tests 6ms, environment 0ms)
+
+EXIT:0
