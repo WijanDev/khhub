@@ -1,0 +1,101 @@
+
+> test
+> vitest run
+
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+Preparing worktree (detached HEAD beefe36)
+HEAD is now at beefe36 KH-51 — Fill the pull request body from the repository template (#57)
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 338ms
+     ✓ redirects anonymous /app visitors to /auth/signin  327ms
+
+ RUN  v4.0.16 /tmp/khhub-coverage-base-6iBo9A
+      Coverage enabled with v8
+
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 338ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 743ms
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 479ms
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 275ms
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 645ms
+     ✓ redirects anonymous /app visitors to /auth/signin  624ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 190ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 251ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 276ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 73ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 31ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 881ms
+     ✓ renders the public home page  417ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 155ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 62ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 265ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 51ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 29ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 15ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 32ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 34ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 21ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 24ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 20ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 25ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 24ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 16ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 16ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 27ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 24ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 33ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 17ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 22ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 25ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 17ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 14ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 12ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 20ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 12ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 27ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 16ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 11ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 14ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 9ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 8ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 6ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 8ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 14ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 10ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 14ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 13ms
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/jira-ci-fail-comment.test.ts (4 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/jira-ci-fail-comment.test.ts (4 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/dependency-audit-ci.test.ts (5 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/dependency-audit-ci.test.ts (5 tests) 10ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/jira-key-check.test.ts (8 tests) 9ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/jira-key-check.test.ts (8 tests) 5ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 4ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 6ms
+
+ Test Files  32 passed (32)
+      Tests  438 passed (438)
+   Start at  18:58:12
+   Duration  5.42s (transform 1.92s, setup 372ms, import 5.21s, tests 3.18s, environment 575ms)
+
+fatal: invalid reference: not-a-valid-base-sha
+ ✓ |khhub-root| tests/scaffold/coverage-gate.test.ts (8 tests) 6253ms
+     ✓ measures the base commit and fails when that measurement cannot run  6244ms
+
+ Test Files  33 passed (33)
+      Tests  446 passed (446)
+   Start at  18:58:11
+   Duration  6.47s (transform 1.76s, setup 297ms, import 4.86s, tests 8.84s, environment 423ms)
+

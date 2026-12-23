@@ -1,0 +1,8 @@
+statements: 80% -> 79%
+branches: 70% -> 70%
+functions: 75% -> 75%
+lines: 80% -> 80%
+Coverage for statements dropped from 80% to 79%.
+A drop in test coverage fails the pull request and blocks the merge.
+
+exit 1

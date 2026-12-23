@@ -1,0 +1,60 @@
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+Preparing worktree (detached HEAD beefe36)
+HEAD is now at beefe36 KH-51 — Fill the pull request body from the repository template (#57)
+
+ RUN  v4.0.16 /tmp/khhub-coverage-base-eptvRq
+      Coverage enabled with v8
+
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 308ms
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 327ms
+     ✓ redirects anonymous /app visitors to /auth/signin  314ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 195ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 112ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 541ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 34ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 22ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 33ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 214ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 14ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 14ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 12ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 17ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 21ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 23ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 9ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 15ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 7ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 12ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 13ms
+ ✓ |khhub-root| tests/scaffold/dependency-audit-ci.test.ts (5 tests) 5ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 6ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 21ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 10ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 13ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 35ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 4ms
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/jira-ci-fail-comment.test.ts (4 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/jira-key-check.test.ts (8 tests) 5ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 5ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+
+ Test Files  32 passed (32)
+      Tests  438 passed (438)
+   Start at  18:58:19
+   Duration  3.90s (transform 1.27s, setup 266ms, import 3.76s, tests 2.07s, environment 420ms)
+
+fatal: invalid reference: not-a-valid-base-sha
+ ✓ |khhub-root| tests/scaffold/coverage-gate.test.ts (8 tests) 4603ms
+     ✓ measures the base commit and fails when that measurement cannot run  4596ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:58:18
+   Duration  4.77s (transform 47ms, setup 30ms, import 31ms, tests 4.60s, environment 0ms)
+

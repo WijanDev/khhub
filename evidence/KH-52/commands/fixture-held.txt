@@ -1,0 +1,7 @@
+statements: 80% -> 80%
+branches: 70% -> 70%
+functions: 75% -> 75%
+lines: 80% -> 80%
+Coverage held or rose versus the base branch. Coverage stays a report.
+
+exit 0

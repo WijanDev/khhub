@@ -1,0 +1,54 @@
+Preparing worktree (detached HEAD beefe36)
+HEAD is now at beefe36 KH-51 — Fill the pull request body from the repository template (#57)
+
+ RUN  v4.0.16 /tmp/khhub-coverage-base-Doplox
+      Coverage enabled with v8
+
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 401ms
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 440ms
+     ✓ redirects anonymous /app visitors to /auth/signin  419ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 229ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 131ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 716ms
+     ✓ renders the public home page  381ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 35ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 15ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 35ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 235ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 14ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 16ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 19ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 13ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 25ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 22ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 14ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 21ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 10ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 11ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 64ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 10ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 12ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 10ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 7ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+ ✓ |khhub-root| tests/scaffold/pull-request-template.test.ts (7 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/jira-ci-fail-comment.test.ts (4 tests) 5ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 6ms
+ ✓ |khhub-root| tests/scaffold/dependency-audit-ci.test.ts (5 tests) 5ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 4ms
+ ✓ |khhub-root| tests/scaffold/jira-key-check.test.ts (8 tests) 5ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 5ms
+
+ Test Files  32 passed (32)
+      Tests  438 passed (438)
+   Start at  18:58:38
+   Duration  4.55s (transform 1.61s, setup 300ms, import 4.53s, tests 2.55s, environment 490ms)
+
+statements: 65.28% -> 65.79%
+branches: 58.79% -> 59.87%
+functions: 65.53% -> 66.27%
+lines: 65.72% -> 66.24%
+Coverage held or rose versus the base branch. Coverage stays a report.

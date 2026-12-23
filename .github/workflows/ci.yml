@@ -32,6 +32,12 @@ jobs:
       - name: Run tests with coverage
         run: npm run test:coverage
 
+      - name: Fail when pull request coverage drops
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-coverage-drop.mjs
+
       - name: Authenticate to SonarQube Cloud
         uses: SonarSource/sonarqube-auth-action@v1
 

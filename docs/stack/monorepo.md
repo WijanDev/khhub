@@ -39,7 +39,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | `npm run build` | Root `vite build` |
 | `npm run typecheck` | Root `tsc --noEmit` |
 | `npm test` | Root Vitest config against `tests/` |
-| `npm run test:coverage` | Root Vitest coverage |
+| `npm run test:coverage` | Root Vitest coverage. Local runs stay a report. Pull requests fail when coverage drops versus the base branch |
 | `npm run db:migrate` | Local D1 migrations for `khhub-start-db` from root `migrations/` |
 | `npm run db:generate` | Drizzle Kit generate into `migrations/` |
 | `npm run db:studio` | Drizzle Kit studio against local sqlite |
@@ -57,7 +57,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | [`.prettierrc`](../../.prettierrc) | Present; Prettier is not a dependency or script |
 | [`.stylelintrc.json`](../../.stylelintrc.json) | Present; Stylelint is not a dependency or script |
 | [`sonar-project.properties`](../../sonar-project.properties) | SonarCloud project `WijanDev_khhub`; sources `src`, tests `tests` |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, the Cloudflare Worker bundle build (`vite build` then `wrangler deploy --dry-run`), and `npm audit` dependency reporting on `main` and PRs |
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, the Cloudflare Worker bundle build (`vite build` then `wrangler deploy --dry-run`), and `npm audit` dependency reporting on `main` and PRs. On a pull request, a coverage drop fails `Run Tests & Coverage` |
 | [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |

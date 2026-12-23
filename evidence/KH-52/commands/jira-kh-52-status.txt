@@ -1,0 +1,5 @@
+KH-52
+summary: KH-52 — Block the merge when coverage drops
+status: En curso
+updated: 2026-12-23T19:54+0100
+Finalizado: no
