@@ -1,0 +1,48 @@
+
+> test
+> vitest run
+
+
+ RUN  v4.0.16 /agent/repos/khhub
+
+ ✓ |khhub-root| tests/functions/remove-hono-client.test.ts (9 tests) 482ms
+stdout | tests/routes/guards.test.ts > KH-024 session UX guards > redirects anonymous /app visitors to /auth/signin
+🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙
+
+ ✓ |khhub-root| tests/routes/guards.test.ts (5 tests) 557ms
+     ✓ redirects anonymous /app visitors to /auth/signin  540ms
+ ✓ |khhub-root| tests/storage/storage-server-routes.test.ts (16 tests) 260ms
+ ✓ |khhub-root| tests/functions/server-functions-users-tenants.test.ts (19 tests) 278ms
+ ✓ |khhub-root| tests/routes/pages.test.tsx (5 tests) 1090ms
+     ✓ renders the public home page  440ms
+     ✓ renders the sign-in page  430ms
+ ✓ |khhub-root| tests/server/email/mailgun.test.ts (20 tests) 79ms
+ ✓ |khhub-root| tests/scaffold/rewrite-docs.test.ts (10 tests) 45ms
+ ✓ |khhub-root| tests/scaffold/unify-tooling.test.ts (10 tests) 353ms
+     ✓ keeps one Wrangler config with D1, KV, R2, and root migrations  332ms
+ ✓ |khhub-root| tests/server/storage/r2-storage.test.ts (21 tests) 29ms
+ ✓ |khhub-root| tests/server/email/unosend.test.ts (21 tests) 26ms
+ ✓ |khhub-root| tests/server/cache/kv-cache.test.ts (29 tests) 31ms
+ ✓ |khhub-root| tests/scaffold/merge-policy.test.ts (38 tests) 21ms
+ ✓ |khhub-root| tests/server/email/index.test.ts (20 tests) 20ms
+ ✓ |khhub-root| tests/server/port-server-domain.test.ts (7 tests) 17ms
+ ✓ |khhub-root| tests/server/email/resend.test.ts (21 tests) 27ms
+ ✓ |khhub-root| tests/auth/same-origin-better-auth.test.ts (11 tests) 31ms
+ ✓ |khhub-root| tests/server/tenants/tenant-repo.test.ts (17 tests) 12ms
+ ✓ |khhub-root| tests/routes/file-routes.test.ts (10 tests) 21ms
+ ✓ |khhub-root| tests/scaffold/jira-ticket-store.test.ts (5 tests) 18ms
+ ✓ |khhub-root| tests/scaffold/root-start-app.test.ts (8 tests) 15ms
+ ✓ |khhub-root| tests/server/db/schema.test.ts (55 tests) 20ms
+ ✓ |khhub-root| tests/scaffold/jira-status-automation.test.ts (8 tests) 9ms
+ ✓ |khhub-root| tests/server/email/service.test.ts (10 tests) 10ms
+ ✓ |khhub-root| tests/scaffold/worker-bundle-ci.test.ts (4 tests) 5ms
+ ✓ |khhub-root| tests/shared/flatten-shared-schemas.test.ts (9 tests) 10ms
+ ✓ |khhub-root| tests/server/email/templates.test.ts (14 tests) 6ms
+ ✓ |khhub-root| tests/routes/adapters.test.ts (6 tests) 7ms
+ ✓ |khhub-root| tests/server/db/index.test.ts (6 tests) 7ms
+
+ Test Files  28 passed (28)
+      Tests  414 passed (414)
+   Start at  12:55:47
+   Duration  4.74s (transform 2.27s, setup 305ms, import 5.58s, tests 3.48s, environment 540ms)
+

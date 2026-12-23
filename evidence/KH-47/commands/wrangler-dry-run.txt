@@ -1,0 +1,96 @@
+
+ ⛅️ wrangler 4.58.0 (update available 4.177.0)
+──────────────────────────────────────────────
+Using redirected Wrangler configuration.
+ - Configuration being used: "dist/server/wrangler.json"
+ - Original user's configuration: "wrangler.jsonc"
+ - Deploy configuration file: ".wrangler/deploy/config.json"
+Attaching additional modules:
+┌───────────────────────────────────────────────────────┬──────┬─────────────┐
+│ Name                                                  │ Type │ Size        │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/__23tanstack-start-plugin-adapters-Cwee5PKy.js │ esm  │ 0.13 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_public-6wFiDg7T.js                            │ esm  │ 3.82 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_public.about-B3-mtWwN.js                      │ esm  │ 5.04 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_public.index-DFbb2qRN.js                      │ esm  │ 0.35 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/_tanstack-start-manifest_v-DDZeYyYL.js         │ esm  │ 3.13 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/app-DNwgcWG-.js                                │ esm  │ 0.35 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/app.dashboard-DK1BSq_1.js                      │ esm  │ 7.41 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/app.settings-uBVcKhnG.js                       │ esm  │ 5.71 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/app.tenants-BaH6B78c.js                        │ esm  │ 7.15 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/app.users-D0tiIKY0.js                          │ esm  │ 0.36 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth-yukTe91P.js                               │ esm  │ 0.35 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth.forgot-password-Dm2UpbAq.js               │ esm  │ 4.87 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth.reset-password-CD29ykKG.js                │ esm  │ 0.37 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth.signin-B_YyTCPF.js                        │ esm  │ 4.71 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth.signup-C6y_6O1H.js                        │ esm  │ 4.35 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/auth.verify-email-CYHHyaok.js                  │ esm  │ 0.36 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/bun-sqlite-dialect-sMDBtBaZ.js                 │ esm  │ 4.38 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/cache-Cv2rG7w-.js                              │ esm  │ 2.64 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/createServerRpc-XM4ef5Qc.js                    │ esm  │ 0.31 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/email-verification-card-DtAgm529.js            │ esm  │ 3.79 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/hello-DtO1vLux.js                              │ esm  │ 0.70 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/index-BXuDNLHv.js                              │ esm  │ 14.14 KiB   │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/index-C5KDXOY8.js                              │ esm  │ 9.21 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/kv-cache-oTDeMtsn.js                           │ esm  │ 2.80 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/mail-DCJaFTbb.js                               │ esm  │ 0.31 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/middleware-BiUBzkTX.js                         │ esm  │ 2211.02 KiB │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/node-sqlite-dialect-B46FG8iA.js                │ esm  │ 4.39 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/render_resend_false-MiC__Smr.js                │ esm  │ 0.16 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/router-CHk4GmXi.js                             │ esm  │ 738.34 KiB  │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/separator-C-Q-7c4E.js                          │ esm  │ 1.83 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/serialize-D_TxbOLs.js                          │ esm  │ 0.25 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/start-HYkvq4Ni.js                              │ esm  │ 0.06 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/tenants-C8uzRHCx.js                            │ esm  │ 16.00 KiB   │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/user-Bg7Kx12X.js                               │ esm  │ 6.77 KiB    │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/users-Dm0NS0L0.js                              │ esm  │ 13.06 KiB   │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ assets/worker-entry-BF3OmSfR.js                       │ esm  │ 826.43 KiB  │
+├───────────────────────────────────────────────────────┼──────┼─────────────┤
+│ Total (36 modules)                                    │      │ 3905.05 KiB │
+└───────────────────────────────────────────────────────┴──────┴─────────────┘
+Total Upload: 3905.26 KiB / gzip: 713.83 KiB
+Your Worker has access to the following bindings:
+Binding                                           Resource                  
+env.CACHE (local-khhub-start-cache)               KV Namespace              
+env.DB (khhub-start-db)                           D1 Database               
+env.STORAGE (khhub-start-storage)                 R2 Bucket                 
+env.ENVIRONMENT ("development")                   Environment Variable      
+env.EMAIL_PROVIDER ("resend")                     Environment Variable      
+env.WEB_APP_URL ("http://localhost:3000")         Environment Variable      
+
+--dry-run: exiting now.
