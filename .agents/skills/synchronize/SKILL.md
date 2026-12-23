@@ -18,7 +18,7 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 5. Open a pull request against `main`. The title includes the Jira key. The body includes the Jira key, tests run, evidence path, and the passing review file. Opening that pull request is what moves the work item to En revisión.
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.
-8. If CI fails, report the failing checks and stop. Do not mark the work item Finalizado.
+8. If CI fails, report the failing checks and stop. Jira Automation comments on the work item and leaves the status unchanged. Do not mark the work item Finalizado.
 9. Wait until the pull request is merged to `main`. Poll `gh pr view`. Do not run `gh pr merge`, with or without `--auto` or `--admin`. The repository workflow queues auto-merge for low and medium risk pull requests. Sensitive paths wait for a human merge. If repository auto-merge is not allowed yet, a human merges those too.
 10. After the merge is on `main`, notify the human. Do not mark the work item Finalizado and do not create a local done file. Automation does that after the merge to `main`.
 

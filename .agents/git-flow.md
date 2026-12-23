@@ -39,6 +39,7 @@ feat/KH-<jira-key>-slug
 - A linked pull request that opens against `main` moves the work item to En revisión
 - Jira Automation moves the work item to Finalizado only when that pull request merges to `main` and no linked pull request stays open
 - Plan start, branch creation, and CI failure do not move the work item to Finalizado. Agents do not mark Finalizado
+- When CI fails on a linked pull request, Jira Automation comments on the work item and does not change its status
 - The merge to `main` is still required before the work is treated as done. See [`docs/features/jira-status-automation.md`](../docs/features/jira-status-automation.md)
 
 ## Current repository state
