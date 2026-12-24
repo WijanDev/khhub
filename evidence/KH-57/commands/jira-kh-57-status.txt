@@ -1,0 +1,7 @@
+KH-57 status after implementation start
+Key: KH-57
+Summary: KH-57 — Queue auto-merge with a repository secret token so post-merge workflows run
+Status: En curso
+Labels: kh-57, tooling
+Work type: Tarea
+Not marked Finalizado

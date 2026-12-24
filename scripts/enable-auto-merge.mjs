@@ -4,6 +4,13 @@ import { canQueueAutoMerge, pathsFromPullRequestFiles } from './merge-policy.mjs
 const repo = process.env.REPO;
 const pr = process.env.PR_NUMBER;
 
+if (!process.env.GH_TOKEN) {
+  console.error(
+    'AUTO_MERGE_TOKEN is required. Refusing to fall back to GITHUB_TOKEN.',
+  );
+  process.exit(1);
+}
+
 if (!repo || !pr) {
   console.error('REPO and PR_NUMBER are required');
   process.exit(1);

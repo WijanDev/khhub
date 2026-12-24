@@ -1,0 +1,18 @@
+$ npm test
+
+> test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:20:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /agent/repos/khhub
+
+
+ Test Files  35 passed (35)
+      Tests  454 passed (454)
+   Start at  18:57:57
+   Duration  3.53s (transform 1.27s, setup 318ms, import 3.61s, tests 2.11s, environment 430ms)
+
+EXIT:0
