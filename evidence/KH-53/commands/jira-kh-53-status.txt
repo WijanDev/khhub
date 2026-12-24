@@ -1,0 +1,8 @@
+KH-53 Jira read after implementation start
+cloudId: 97671d09-1e07-467f-ab58-8aea230d45dd
+key: KH-53
+summary: KH-53 — Generate release notes from pull requests merged to main
+status: En curso
+updated: 2026-12-23T22:27+0100
+Finalizado: no
+Outcome: Release notes are generated from pull requests that merge to main.
