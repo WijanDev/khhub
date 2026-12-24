@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | npm | `packageManager`: `npm@11.6.2` | Installs the root package from one lockfile |
 | TypeScript | `^5.9.3` | Compiler; base config in `tsconfig.base.json` |
-| Node | `engines.node`: `>=20`; `.nvmrc` is `20`; CI uses Node 24 | Runtime for tooling |
-| Zod | override `4.3.5`; nested `3.25.76` for Miniflare and TanStack router packages | Forced to the versions already on `main` so the Start toolchain does not lift Zod and break Wrangler |
-| Vitest | `^4.0.16` | Root test runner |
+| Node | `engines.node`: `>=22.12.0`; `.nvmrc` is `24`; CI uses Node 24 | Runtime for tooling |
+| Zod | override `4.3.5`; nested `3.25.76` for Miniflare | Root and Start/Router packages use Zod 4. Miniflare stays on the nested Zod 3 pin already used with Wrangler |
+| Vitest | `^4.1.12` | Root test runner |
 | Drizzle Kit | `^0.31.8` | Local generate and studio |
 
 Root manifest: [`package.json`](../../package.json). TypeScript base: [`tsconfig.base.json`](../../tsconfig.base.json).

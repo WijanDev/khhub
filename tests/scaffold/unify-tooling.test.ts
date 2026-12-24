@@ -71,7 +71,7 @@ describe('KH-029 unify local tooling and delete workspaces', () => {
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(JSON.stringify(pkg.scripts)).not.toMatch(/turbo/);
     expect(pkg.dependencies?.['@khhub/shared']).toBeUndefined();
-    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.168.0');
+    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.170.3');
     expect(pkg.devDependencies?.vitest).toBeTruthy();
     expect(pkg.devDependencies?.['@vitest/coverage-v8']).toBeTruthy();
     expect(pkg.devDependencies?.['drizzle-kit']).toBeTruthy();

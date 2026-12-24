@@ -113,7 +113,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
       devDependencies?: Record<string, string>;
     };
 
-    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.168.0');
+    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.170.3');
     expect(pkg.dependencies?.['@tanstack/react-router']).toBeTruthy();
     expect(pkg.devDependencies?.['@cloudflare/vite-plugin']).toBeTruthy();
     expect(pkg.devDependencies?.['@vitejs/plugin-react']).toBeTruthy();

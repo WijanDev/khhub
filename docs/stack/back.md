@@ -6,8 +6,8 @@ The running server is the root TanStack Start Worker. Users, tenants, connection
 
 | Concern | Tool | Declared version |
 | --- | --- | --- |
-| App server | TanStack Start `createServerFn` and server routes | `1.168.0` |
-| Runtime | Cloudflare Workers | Wrangler `^4.54.0` |
+| App server | TanStack Start `createServerFn` and server routes | `1.170.3` |
+| Runtime | Cloudflare Workers | Wrangler `^4.177.0` |
 | Validation | Zod 4 on server-function inputs and shared schemas | `4.3.5` |
 | Auth | Better Auth + Drizzle adapter + admin plugin | `^1.4.10` |
 | ORM | Drizzle ORM | `^0.45.1` |

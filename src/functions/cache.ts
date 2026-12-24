@@ -13,6 +13,6 @@ export const purgeCache = createServerFn({ method: 'POST' })
   .handler(async () => purgeCacheHandler(getWorkerEnv()));
 
 export const purgeCacheByType = createServerFn({ method: 'POST' })
-  .inputValidator(CacheTypeSchema)
+  .validator(CacheTypeSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => purgeCacheByTypeHandler(getWorkerEnv(), data));

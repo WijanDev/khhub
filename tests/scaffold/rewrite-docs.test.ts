@@ -179,7 +179,7 @@ describe('KH-030 rewrite docs for the unified Start app', () => {
     expect(existsSync(join(repoRoot, 'src/routes/health.ts'))).toBe(false);
     expect(existsSync(join(repoRoot, 'src/routes/api/health.ts'))).toBe(false);
     expect(readRepoFile('src/functions/admin.ts')).not.toMatch(/userTenants|tenant membership/i);
-    expect(readRepoFile('package.json')).toMatch(/"@tanstack\/react-start": "1\.168\.0"/);
+    expect(readRepoFile('package.json')).toMatch(/"@tanstack\/react-start": "1\.170\.3"/);
   });
 
   it('does not add hosting, membership, storage UI, or a product authorization change', () => {
