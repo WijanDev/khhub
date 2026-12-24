@@ -7,9 +7,9 @@ Current product UI: the root TanStack Start app. It serves the current product U
 | Concern | Tool | Declared version |
 | --- | --- | --- |
 | UI runtime | React / React DOM | `^19.2.3` |
-| App framework | TanStack Start | `1.168.0` |
-| Routing | TanStack Router file-based routing | `^1.144.0` |
-| Server state | TanStack Query + Router SSR Query | `^5.90.16` |
+| App framework | TanStack Start | `1.170.3` |
+| Routing | TanStack Router file-based routing | `1.172.1` |
+| Server state | TanStack Query + Router SSR Query | `^5.90.16` / `^1.167.4` |
 | Forms | TanStack Form | `^1.33.6` |
 | Validation | Zod 4 in root `src/shared` | `4.3.5` |
 | Auth client | Better Auth React + admin plugin | `^1.4.10` |
@@ -19,8 +19,8 @@ Current product UI: the root TanStack Start app. It serves the current product U
 | Icons | lucide-react, flag-icons | |
 | i18n | i18next, react-i18next, browser language detector | |
 | Client UI state | Zustand (persisted) | `^5.1.0` |
-| Bundler | Vite 7 | `^7.3.0` |
-| Cloudflare | `@cloudflare/vite-plugin`, Wrangler | |
+| Bundler | Vite 8 | `^8.4.6` |
+| Cloudflare | `@cloudflare/vite-plugin` 1.x, Wrangler | |
 
 shadcn/ui is used as a **style convention**, not as a generated component tree. Actual UI files live under [`src/shared/infrastructure/ui/`](../../src/shared/infrastructure/ui/).
 

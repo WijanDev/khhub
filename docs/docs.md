@@ -75,7 +75,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | Area | Choice | Doc |
 | --- | --- | --- |
 | Package | Root npm package | [stack/monorepo.md](./stack/monorepo.md) |
-| Language | TypeScript 5.9, Node >= 20 | [stack/monorepo.md](./stack/monorepo.md) |
+| Language | TypeScript 5.9, Node >= 22.12 | [stack/monorepo.md](./stack/monorepo.md) |
 | Frontend | React 19, TanStack Start/Router/Query/Form, Tailwind 4 | [stack/front.md](./stack/front.md) |
 | Backend | TanStack Start server functions and server routes on Cloudflare Workers | [stack/back.md](./stack/back.md) |
 | Auth | Better Auth 1.4 (email/password, admin plugin) | [stack/auth.md](./stack/auth.md) |

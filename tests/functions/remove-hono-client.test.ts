@@ -115,7 +115,7 @@ describe('KH-028 root Hono client removal', () => {
     expect(pkg.dependencies?.hono).toBeUndefined();
     expect(pkg.dependencies?.['@khhub/api']).toBeUndefined();
     expect(pkg.dependencies?.['@khhub/shared']).toBeUndefined();
-    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.168.0');
+    expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.170.3');
   });
 
   it('keeps private users, tenants, and storage checks and adds no membership or storage UI', () => {

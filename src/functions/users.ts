@@ -32,32 +32,32 @@ export const listUsers = createServerFn({ method: 'GET' })
   .handler(async () => listUsersHandler(getWorkerEnv()));
 
 export const getUser = createServerFn({ method: 'GET' })
-  .inputValidator(IdSchema)
+  .validator(IdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => getUserHandler(getWorkerEnv(), data));
 
 export const updateUser = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema.merge(UpdateUserSchema))
+  .validator(IdSchema.merge(UpdateUserSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateUserHandler(getWorkerEnv(), data));
 
 export const deleteUser = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema)
+  .validator(IdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => deleteUserHandler(getWorkerEnv(), data));
 
 export const addUserToTenant = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema.merge(AddUserToTenantSchema))
+  .validator(IdSchema.merge(AddUserToTenantSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => addUserToTenantHandler(getWorkerEnv(), data));
 
 export const updateUserRole = createServerFn({ method: 'POST' })
-  .inputValidator(UserTenantSchema.merge(UpdateUserRoleSchema))
+  .validator(UserTenantSchema.merge(UpdateUserRoleSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateUserRoleHandler(getWorkerEnv(), data));
 
 export const removeUserFromTenant = createServerFn({ method: 'POST' })
-  .inputValidator(UserTenantSchema)
+  .validator(UserTenantSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => removeUserFromTenantHandler(getWorkerEnv(), data));
 

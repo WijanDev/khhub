@@ -34,41 +34,41 @@ export const listTenants = createServerFn({ method: 'GET' })
   .handler(async () => listTenantsHandler(getWorkerEnv()));
 
 export const getTenant = createServerFn({ method: 'GET' })
-  .inputValidator(IdSchema)
+  .validator(IdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => getTenantHandler(getWorkerEnv(), data));
 
 export const createTenant = createServerFn({ method: 'POST' })
-  .inputValidator(CreateTenantSchema)
+  .validator(CreateTenantSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => createTenantHandler(getWorkerEnv(), data));
 
 export const updateTenant = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema.merge(UpdateTenantSchema))
+  .validator(IdSchema.merge(UpdateTenantSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateTenantHandler(getWorkerEnv(), data));
 
 export const deleteTenant = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema)
+  .validator(IdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => deleteTenantHandler(getWorkerEnv(), data));
 
 export const listTenantConnections = createServerFn({ method: 'GET' })
-  .inputValidator(IdSchema)
+  .validator(IdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => listTenantConnectionsHandler(getWorkerEnv(), data));
 
 export const createTenantConnection = createServerFn({ method: 'POST' })
-  .inputValidator(IdSchema.merge(CreateConnectionSchema))
+  .validator(IdSchema.merge(CreateConnectionSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => createTenantConnectionHandler(getWorkerEnv(), data));
 
 export const updateTenantConnection = createServerFn({ method: 'POST' })
-  .inputValidator(ConnectionIdSchema.merge(UpdateConnectionSchema))
+  .validator(ConnectionIdSchema.merge(UpdateConnectionSchema))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateTenantConnectionHandler(getWorkerEnv(), data));
 
 export const deleteTenantConnection = createServerFn({ method: 'POST' })
-  .inputValidator(ConnectionIdSchema)
+  .validator(ConnectionIdSchema)
   .middleware([adminMiddleware])
   .handler(async ({ data }) => deleteTenantConnectionHandler(getWorkerEnv(), data));
