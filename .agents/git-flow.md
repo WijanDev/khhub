@@ -56,6 +56,7 @@ feat/KH-<jira-key>-slug
 - [`scripts/apply-development-shield.mjs`](../scripts/apply-development-shield.mjs) writes that ruleset onto the default branch and allows repository auto-merge. It needs repository administration
 - Only `main` remains as a long-lived remote branch
 - [`.github/workflows/auto-merge.yml`](../.github/workflows/auto-merge.yml) queues auto-merge for low and medium risk pull requests
+- That workflow authenticates with the repository secret `AUTO_MERGE_TOKEN`. It fails when the secret is missing and does not fall back to `GITHUB_TOKEN`. GitHub skips `pull_request` `closed` and `push` workflow runs for `GITHUB_TOKEN` merges, which would skip release notes, CI on `main`, and Sonar on `main`
 
 ## Why this model
 

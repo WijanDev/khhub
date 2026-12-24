@@ -16,6 +16,8 @@ GitHub's generate-notes API builds markdown from merged pull requests since the 
 
 A pull request that closes without merging does not generate notes. A merge to a branch other than `main` does not generate notes.
 
+Auto-merge queues the merge with the repository secret `AUTO_MERGE_TOKEN`. GitHub does not start this workflow, CI on `main`, or Sonar on `main` when the merge used `GITHUB_TOKEN`. The Auto-merge workflow fails when `AUTO_MERGE_TOKEN` is missing and does not fall back to `GITHUB_TOKEN`.
+
 ## Out of scope
 
 - Lint and typecheck (KH-27)

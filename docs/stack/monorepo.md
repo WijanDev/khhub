@@ -60,6 +60,7 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, the Cloudflare Worker bundle build (`vite build` then `wrangler deploy --dry-run`), and `npm audit` dependency reporting on `main` and PRs |
 | [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key |
 | [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) | Generates GitHub Release notes from a pull request that merges to `main` |
+| [`.github/workflows/auto-merge.yml`](../../.github/workflows/auto-merge.yml) | Queues auto-merge for low and medium risk pull requests with `AUTO_MERGE_TOKEN` |
 | [`.github/release.yml`](../../.github/release.yml) | Configures GitHub generated release notes from merged pull requests |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |
