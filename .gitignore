@@ -50,5 +50,6 @@ routeTree.gen.ts
 
 # Cloudflare
 .wrangler/
+.cloudflare/
 .dev.vars
 

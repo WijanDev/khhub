@@ -4,7 +4,7 @@
 
 | Tool | Where |
 | --- | --- |
-| Vitest 4 | Root [`vitest.config.ts`](../../vitest.config.ts) |
+| Vitest 5 | Root [`vitest.config.ts`](../../vitest.config.ts) |
 | `@vitest/coverage-v8` | Coverage |
 | `@vitest/ui` | Optional UI |
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
@@ -47,7 +47,7 @@ On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.gith
 1. `npm ci --ignore-scripts`, then `npm run test:coverage` (`Run Tests & Coverage`)
 2. SonarQube Cloud secretless analysis in that same job (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
 3. A second job generates the route tree with `node scripts/generate-route-tree.mjs`, then runs `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored. `@types/react`, `@types/react-dom`, and `@types/node` are direct dev dependencies so that job can see JSX and Node types. npm 11 does not install those packages when they are only optional peers
-4. A third job builds the Cloudflare Worker bundle (`Worker bundle`). It runs `npm run build` (`vite build` through the Cloudflare Vite plugin), then `npx wrangler deploy --dry-run` against the redirected Worker output. That dry-run validates the Worker bundle and does not deploy. A failed Vite build or Wrangler dry-run fails the pull request. This job is not a standalone Node server build
+4. A third job builds the Cloudflare Worker bundle (`Worker bundle`). It runs `npm run build` (`vite build` through the Cloudflare Vite plugin), then `npx cf deploy --dry-run` against `.cloudflare/output`. That dry-run validates the Worker bundle and does not deploy. A failed Vite build or `cf` dry-run fails the pull request. This job is not a standalone Node server build
 5. A fourth job reports dependency vulnerabilities (`Dependency audit`). It runs `npm ci --ignore-scripts`, then `node scripts/npm-audit-report.mjs`, which runs `npm audit` and writes the vulnerability counts and package findings to the job log and the GitHub step summary. Findings stay in the report. The job does not run `npm audit fix` and does not fail only because the lockfile already has advisories. Dependabot alerts stay off until a repository administrator enables them.
 
 [`.github/workflows/review-gate.yml`](../../.github/workflows/review-gate.yml) runs on pull requests and pull request reviews. Its check `No failing reviews` fails while a reviewer's newest approval-bearing review is `CHANGES_REQUESTED`. A later comment does not clear that request. A later `APPROVED` or `DISMISSED` review does.
@@ -56,7 +56,7 @@ On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.gith
 
 [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) runs when a pull request closes against `main`. If that pull request merged, the job publishes a GitHub Release whose notes GitHub generates from merged pull requests. See [release notes](../features/release-notes.md).
 
-CI does **not** run lint. Node version in CI is 24; `.nvmrc` is 24. Coverage is collected for SonarCloud. CI does not add a coverage gate.
+CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. CI does not add a coverage gate.
 
 Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Dependency audit` also runs on every pull request and reports `npm audit` findings. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key. It is not a required status check until a later admin change adds it. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 

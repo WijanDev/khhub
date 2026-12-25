@@ -66,7 +66,7 @@ npm test
 npm run typecheck
 ```
 
-Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in root `.wrangler/`.
+Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in root `.wrangler/`. Plugin 2 `persistState` keeps that path.
 
 ## Hard rules
 

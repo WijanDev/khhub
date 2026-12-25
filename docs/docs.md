@@ -75,10 +75,10 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | Area | Choice | Doc |
 | --- | --- | --- |
 | Package | Root npm package | [stack/monorepo.md](./stack/monorepo.md) |
-| Language | TypeScript 5.9, Node >= 22.12 | [stack/monorepo.md](./stack/monorepo.md) |
+| Language | TypeScript 7, Node >= 26 | [stack/monorepo.md](./stack/monorepo.md) |
 | Frontend | React 19, TanStack Start/Router/Query/Form, Tailwind 4 | [stack/front.md](./stack/front.md) |
 | Backend | TanStack Start server functions and server routes on Cloudflare Workers | [stack/back.md](./stack/back.md) |
-| Auth | Better Auth 1.4 (email/password, admin plugin) | [stack/auth.md](./stack/auth.md) |
+| Auth | Better Auth 1.7 (email/password, admin plugin) | [stack/auth.md](./stack/auth.md) |
 | Database | Cloudflare D1 + Drizzle ORM | [stack/database.md](./stack/database.md) |
 | Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
 | Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
@@ -162,7 +162,7 @@ From the repository root, after `npm install`:
 1. Copy `.dev.vars.example` to `.dev.vars` and fill secrets. `AUTH_SECRET` is required.
 2. Apply local D1 migrations: `npm run db:migrate` for `khhub-start-db` from root `migrations/`.
 3. Start the app: `npm run dev` on port 3000.
-4. Local D1, KV, and R2 state lives in root `.wrangler/state`.
+4. Local D1, KV, and R2 state lives in root `.wrangler/state`. Plugin 2 defaults to `.cloudflare/state`; this repo sets `persistState` back to `.wrangler/state` so `npm run db:migrate` and the Start app share one database.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 

@@ -5,8 +5,8 @@
 | Tool | Role |
 | --- | --- |
 | Cloudflare D1 | Primary SQLite database, Worker binding `DB`, database name `khhub-start-db` |
-| Drizzle ORM `^0.45.1` | Typed queries and schema |
-| Drizzle Kit `^0.31.8` | Studio / generate (migrations in repo are handwritten SQL) |
+| Drizzle ORM `^0.45.4` | Typed queries and schema |
+| Drizzle Kit `^0.31.11` | Studio / generate (migrations in repo are handwritten SQL) |
 | Wrangler D1 migrations | Applies root `migrations/*.sql` locally |
 
 Schema: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).  
@@ -17,7 +17,7 @@ Kit config: [`drizzle.config.ts`](../../drizzle.config.ts).
 
 The Worker receives `env.DB`. Use-case factories call `createDb(env.DB)` and pass the Drizzle instance into repositories.
 
-Local development stores D1 under root `.wrangler/state/v3/d1/` for `khhub-start-db`. Drizzle Kit finds the first `.sqlite` file there.
+Local development stores D1 under root `.wrangler/state/v3/d1/` for `khhub-start-db`. Drizzle Kit finds the first `.sqlite` file there. Plugin 2 would otherwise persist under `.cloudflare/state`; `vite.config.ts` sets `persistState` to `.wrangler/state` so migrate, studio, and the running Worker share that database.
 
 ## Migrations
 
@@ -28,6 +28,7 @@ Handwritten files, applied in order:
 | [`0001_initial_schema.sql`](../../migrations/0001_initial_schema.sql) | Original tenants, connections, users, memberships, sessions + demo seed |
 | [`0002_better_auth.sql`](../../migrations/0002_better_auth.sql) | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account |
 | [`0003_auth_timestamps.sql`](../../migrations/0003_auth_timestamps.sql) | Recreates auth tables with integer timestamps; **does not re-seed** the admin user |
+| [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql) | Adds optional `account.id_token` required by Better Auth 1.7 schema validation |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -45,7 +46,7 @@ npm run db:migrate
 | `tenant_connections` | App | Per-tenant external DB descriptors, including plaintext `connection_string` |
 | `user` | Better Auth | email, verification, `image`, `role` (`user`/`admin`), ban fields, integer timestamps |
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
-| `account` | Better Auth | provider accounts and password hash |
+| `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
 | `verification` | Better Auth | email verify / reset tokens |
 | `user_tenants` | App | membership role `owner`/`admin`/`member`/`viewer` |
 
