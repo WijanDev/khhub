@@ -1,2 +1,0 @@
-node scripts/generate-route-tree.mjs
-exit 0

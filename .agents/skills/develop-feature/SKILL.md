@@ -22,7 +22,7 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
    - Run them and confirm they fail for the missing behavior
    - Implement the smallest code that makes those tests pass
    - Run the relevant Vitest suite
-8. Attach evidence with [capture-evidence](../capture-evidence/SKILL.md). Prefer more proof, and prefer E2E proof when the ticket can show it. Do not commit evidence to git.
+8. Put evidence on the pull request linked to the Jira ticket with [capture-evidence](../capture-evidence/SKILL.md). Prefer more proof, and prefer E2E proof when the ticket can show it. If that pull request does not exist yet, keep the proof in the handoff. Do not commit evidence to git.
 9. Update implicated docs with [sync-docs-roadmap](../sync-docs-roadmap/SKILL.md). Do not move a local ticket and do not mark the Jira issue Finalizado.
 10. Launch a **new** `generalPurpose` reviewer with [review-change](../review-change/SKILL.md). Pass the confirmed plan, the Jira key, and the attempt number. Do not review the change yourself.
 11. Read the review result returned by the reviewer. If the pull request already exists, also read the review recorded there. If the result is `fail`, fix the findings, refresh tests and evidence, and launch a **different** reviewer for attempt N+1. Never reuse a reviewer agent.

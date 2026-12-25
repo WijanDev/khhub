@@ -13,7 +13,7 @@ This folder is the source of truth for how the product is built **today**. Ticke
 | [architecture/](./architecture/) | Design of the Start app, server boundary, frontend, data, auth, and tenancy |
 | [features/](./features/) | One markdown file per detected feature, named by feature, with source paths |
 | [use-cases/](./use-cases/README.md) | Product documentation for required behavior, authorization, and acceptance-test status, named by use case |
-| Jira ticket or pull request | Proof that a ticket is resolved. Do not commit evidence to git |
+| Pull request linked to the Jira ticket | Proof that a ticket is resolved. Do not commit evidence to git |
 
 Documentation lives in this `docs/` tree. Agents start at `docs/docs.md`, then `docs/features/` and `docs/use-cases/`. Name those files by feature or use-case name.
 
@@ -26,7 +26,7 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 3. Review industry and project practices, and report differences
 4. Implement with TDD
 5. Cover new or changed use cases with tests and run them
-6. Attach evidence to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence, plans, or reviews to git
+6. Put evidence on the pull request linked to the Jira ticket. Do not commit evidence, plans, or reviews to git
 7. Update implicated `docs/` files
 8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Jira Automation moves it to En revisión when the linked pull request opens, and to Finalizado only when that pull request merges to `main`. Agents do not mark Finalizado
 9. A new independent reviewer returns the result on every attempt, then records it on the pull request once that pull request exists

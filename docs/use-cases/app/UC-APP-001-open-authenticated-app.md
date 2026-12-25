@@ -36,7 +36,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 - [x] App guard — `tests/routes/guards.test.ts`
 - [x] `/app` index redirect is mounted on the Start app — `tests/routes/adapters.test.ts`
 - [x] `/app/users`, `/app/tenants`, and `/app/settings` have no trailing slash
-- [x] `/app` guard reads the same-origin session — `tests/routes/guards.test.ts` and `evidence/KH-025/`
+- [x] `/app` guard reads the same-origin session — `tests/routes/guards.test.ts` and the evidence on [PR 37](https://github.com/WijanDev/khhub/pull/37)
 
 ## Code references
 

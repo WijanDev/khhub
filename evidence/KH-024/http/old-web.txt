@@ -1,2 +1,0 @@
-GET http://localhost:5173/ -> 200
-apps/web still uses code-based routing (routeFileIgnorePattern: '.+')

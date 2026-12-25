@@ -51,7 +51,7 @@
 
 ## Evidence
 
-- Attach proof to the Jira ticket, or to the pull request when that is the review record
+- Put proof on the pull request linked to the Jira ticket
 - Strongest proof expected:
 
 ## Docs and roadmap

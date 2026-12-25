@@ -1,9 +1,0 @@
-npm run dev remains turbo run dev
-    "dev": "turbo run dev",
-
-API ready:
-{"status":"ok","timestamp":"2026-12-20T20:58:19.785Z","environment":"development"}
-apps/web:
-200 http://localhost:5173/
-root start:
-200 http://localhost:3000/

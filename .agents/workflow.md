@@ -84,7 +84,7 @@ Use TDD. Write the failing acceptance tests first, then the code that makes them
 | UI / route | `tests/` |
 | Browser E2E | Browser captures until [KH-33](https://wijandev.atlassian.net/browse/KH-33); Vitest browser mode on Vite+ after that |
 | Use case acceptance | Map each UC acceptance item to at least one test |
-| Ticket evidence | Attach to the Jira ticket, or to the pull request when that is the review record |
+| Ticket evidence | Put on the pull request linked to the Jira ticket |
 
 Minimum for a new use case:
 
@@ -98,7 +98,7 @@ Run `npm test` and fix failures before continuing.
 
 Evidence is any proof that the ticket is resolved: green tests, `curl`, a Postman run, screenshots, CLI output, or a combination. Prefer more proof, and prefer E2E proof.
 
-Follow [skills/capture-evidence/SKILL.md](skills/capture-evidence/SKILL.md). Attach the proof to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence to git.
+Follow [skills/capture-evidence/SKILL.md](skills/capture-evidence/SKILL.md). Put the proof on the pull request linked to the Jira ticket. If that pull request does not exist yet, keep the proof in the handoff and post it on the pull request as soon as it is linked. Do not commit evidence to git.
 
 ## 7. Documentation
 
@@ -156,7 +156,7 @@ The synchronizer reports the merge only when:
 - The work item was loaded from Jira by key
 - Jira acceptance criteria are met or explicitly deferred in a new Jira issue
 - Tests for new or changed acceptance criteria pass
-- Evidence is attached to the Jira ticket or the pull request, or a recorded skip
+- Evidence is on the pull request linked to the Jira ticket, or a recorded skip
 - Docs match the code
 - An independent reviewer returned a passing review, and that review is recorded on the pull request
 - The pull request exists and CI passed

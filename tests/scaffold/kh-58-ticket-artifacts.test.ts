@@ -37,6 +37,13 @@ const gitArtifactInstructions = [
   /Keep the feature plan at `roadmap\/plans\//,
 ];
 
+const jiraOrPullRequestEvidence = [
+  /Jira ticket, or to the pull request/i,
+  /Jira ticket or the pull request/i,
+  /attach future evidence to the Jira ticket or the pull request/i,
+  /attached to the Jira ticket or the pull request/i,
+];
+
 describe('KH-58 ticket artifacts stay out of git', () => {
   it('stops agent instructions from writing evidence, plans, or reviews into git', () => {
     const files = [
@@ -54,7 +61,7 @@ describe('KH-58 ticket artifacts stay out of git', () => {
     }
   });
 
-  it('tells agents to attach future evidence to Jira or the pull request', () => {
+  it('tells agents to put future evidence on the pull request linked to the Jira ticket', () => {
     const loop = [
       readRepoFile('AGENTS.md'),
       readRepoFile('.agents/workflow.md'),
@@ -62,9 +69,25 @@ describe('KH-58 ticket artifacts stay out of git', () => {
       readRepoFile('.cursor/rules/development-loop.mdc'),
     ].join('\n');
 
-    expect(loop).toMatch(/Jira ticket|Jira work item/i);
-    expect(loop).toMatch(/pull request/i);
+    expect(loop).toMatch(/pull request linked to the Jira ticket/i);
     expect(loop).toMatch(/do not commit|Do not commit|not committed|out of git/i);
+    for (const pattern of jiraOrPullRequestEvidence) {
+      expect(loop, `loop still matches ${pattern}`).not.toMatch(pattern);
+    }
+  });
+
+  it('removes committed evidence folders and leftover plan and review files', () => {
+    expect(existsSync(join(repoRoot, 'evidence'))).toBe(false);
+
+    const leftoverPlans = existsSync(join(repoRoot, 'roadmap/plans'))
+      ? readdirSync(join(repoRoot, 'roadmap/plans')).filter((name) => name !== 'README.md')
+      : [];
+    const leftoverReviews = existsSync(join(repoRoot, 'roadmap/reviews'))
+      ? readdirSync(join(repoRoot, 'roadmap/reviews')).filter((name) => name !== 'README.md')
+      : [];
+
+    expect(leftoverPlans).toEqual([]);
+    expect(leftoverReviews).toEqual([]);
   });
 
   it('keeps use cases, docs, and features in the repository', () => {
@@ -76,5 +99,15 @@ describe('KH-58 ticket artifacts stay out of git', () => {
       true,
     );
     expect(existsSync(join(repoRoot, 'roadmap/unify-tanstack-start.md'))).toBe(true);
+  });
+
+  it('does not cite deleted evidence folders from kept docs', () => {
+    const files = collectFiles(join(repoRoot, 'docs')).filter((file) => file.endsWith('.md'));
+
+    for (const file of files) {
+      const text = readFileSync(file, 'utf8');
+      const relativePath = relative(repoRoot, file);
+      expect(text, relativePath).not.toMatch(/evidence\/KH-/);
+    }
   });
 });

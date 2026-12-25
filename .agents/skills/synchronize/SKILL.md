@@ -12,10 +12,10 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 ## Steps
 
 1. Load the Jira work item by key. If Jira cannot be read, stop. Read the confirmed plan and the last review returned by the reviewer. If the last review is not `pass`, stop and return that gap. After the pull request opens, record that passing review on the pull request.
-2. Confirm tests, attached evidence, and docs are ready. Confirm the change did not add a local ticket file, evidence, plan, or review file to git.
+2. Confirm tests, evidence, and docs are ready. Confirm the change did not add a local ticket file, evidence, plan, or review file to git.
 3. Commit if the implementer left uncommitted files for this ticket. Do not commit unrelated dirty files. Do not commit evidence, plans, or reviews.
 4. Push the branch. The branch name includes the unpadded Jira key. Every commit message and the pull request title use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`.
-5. Open a pull request against `main`. The title includes the Jira key. Fill the body from the repository template [`.github/pull_request_template.md`](../../../.github/pull_request_template.md). The filled body includes the Jira ticket and how to test. It also includes tests run, where evidence is attached, and the passing review. Opening that pull request is what moves the work item to En revisión.
+5. Open a pull request against `main`. The title includes the Jira key. Fill the body from the repository template [`.github/pull_request_template.md`](../../../.github/pull_request_template.md). The filled body includes the Jira ticket and how to test. It also includes tests run, where evidence is posted, and the passing review. Post any handoff evidence on that pull request. Opening that pull request is what moves the work item to En revisión.
 6. Notify the human with the PR URL.
 7. Wait for CI on that PR. Use `gh pr checks` until checks finish.
 8. If CI fails, report the failing checks and stop. Jira Automation comments on the work item and leaves the status unchanged. Do not mark the work item Finalizado.

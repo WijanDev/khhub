@@ -1,2 +1,0 @@
-Signed-in user avatar upload on port 3000
-{"message":"Avatar uploaded","avatar":{"key":"users/ULPs2QuBIKYvXXMnANfT6ffAKdjm9RQg/avatar","url":"/api/storage/users/ULPs2QuBIKYvXXMnANfT6ffAKdjm9RQg/avatar"}}

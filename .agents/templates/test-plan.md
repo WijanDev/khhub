@@ -20,7 +20,7 @@
 
 | Case | Proof |
 | --- | --- |
-| T1 | Attach tests, HTTP transcript, screenshot, or other artifact to the Jira ticket or the pull request |
+| T1 | Put tests, HTTP transcript, screenshot, or other artifact on the pull request linked to the Jira ticket |
 
 ## Out of scope
 

@@ -37,7 +37,7 @@ feat/KH-<jira-key>-slug
 - Nobody can bypass the required checks
 - Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
 - Evidence presence is not a required check until [KH-32](https://wijandev.atlassian.net/browse/KH-32) adds that job
-- Do not commit ticket evidence, feature plans, or review files. Attach future evidence to the Jira ticket or the pull request
+- Do not commit ticket evidence, feature plans, or review files. Put future evidence on the pull request linked to the Jira ticket
 - Planning starts: move the work item to En curso. Implementation starts: Branch created moves it to En curso
 - A linked pull request that opens against `main` moves the work item to En revisión
 - Jira Automation moves the work item to Finalizado only when that pull request merges to `main` and no linked pull request stays open

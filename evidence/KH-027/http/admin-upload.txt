@@ -1,3 +1,0 @@
-Admin tenant upload on port 3000 (cookie jar used locally; cookie values omitted)
-Original filename: ../unsafe name.txt
-{"message":"File uploaded","file":{"key":"tenants/tenant-001/files/1797854438649-unsafe_name.txt","size":11,"contentType":"text/plain","originalName":"unsafe_name.txt"}}

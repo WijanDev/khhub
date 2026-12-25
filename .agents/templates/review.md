@@ -12,7 +12,7 @@
 - Diff vs ticket scope
 - Acceptance criteria
 - Tests
-- Evidence attached to the Jira ticket or the pull request
+- Evidence on the pull request linked to the Jira ticket
 - Docs match the code
 - No local ticket file was added
 

@@ -23,7 +23,7 @@ Public hosting and deploy work stay parked until the local app is stable and sec
 | Feature plans | Jira work item and the orchestrator handoff. Do not commit plans to git |
 | Independent reviews | The pull request. Do not commit review files to git |
 | Unification process | [`roadmap/unify-tanstack-start.md`](roadmap/unify-tanstack-start.md) |
-| Ticket evidence | Attach to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence to git |
+| Ticket evidence | Put on the pull request linked to the Jira ticket. Do not commit evidence to git |
 
 Do not invent a second docs system. Documentation lives under `docs/`: start at [`docs/docs.md`](docs/docs.md), then [`docs/features/`](docs/features/) and [`docs/use-cases/`](docs/use-cases/README.md). Name those files by feature or use-case name. Do not name documentation by a Jira key.
 
@@ -48,7 +48,7 @@ Every implementation task follows [`.agents/workflow.md`](.agents/workflow.md):
 3. Check industry and project practices. Report differences; do not assume a side
 4. Implement with TDD: failing tests first, then the code
 5. Cover new or changed use cases with tests and run them
-6. Attach evidence to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence, plans, or reviews to git
+6. Put evidence on the pull request linked to the Jira ticket. Do not commit evidence, plans, or reviews to git
 7. Update the implicated `docs/` files
 8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Put the unpadded Jira key on the branch, the commit message, and the pull request title. Jira Automation moves it to En revisión when the pull request opens, and to Finalizado only after the merge to `main`. Agents do not mark Finalizado
 9. Launch a new reviewer for every review attempt until a review passes. Record the review on the pull request once that pull request exists
@@ -82,7 +82,7 @@ Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in ro
 - Vite+ and Vitest browser mode are [KH-33](https://wijandev.atlassian.net/browse/KH-33) and [KH-32](https://wijandev.atlassian.net/browse/KH-32). Do not start that migration from another ticket.
 - Do not start public hosting or deploy work until the local app is stable and secure.
 - If Jira cannot be read, stop. Do not invent a local ticket file.
-- Do not commit ticket evidence, feature plans, or review files. Attach future evidence to the Jira ticket or the pull request.
+- Do not commit ticket evidence, feature plans, or review files. Put future evidence on the pull request linked to the Jira ticket.
 
 ## Skills
 
@@ -94,6 +94,6 @@ Project skills live in [`.agents/skills/`](.agents/skills/). Load the matching s
 - `develop-feature` — implementer: TDD, code, docs, evidence, launch reviewers
 - `review-practices` — check practices and report differences
 - `sync-docs-roadmap` — update docs. Do not write a local ticket file
-- `capture-evidence` — attach ticket proof to the Jira ticket or the pull request
+- `capture-evidence` — put ticket proof on the pull request linked to the Jira ticket
 - `review-change` — independent reviewer; record the result on the pull request
 - `synchronize` — PR, CI, wait for merge. Do not mark the Jira issue Finalizado

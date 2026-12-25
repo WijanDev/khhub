@@ -7,7 +7,7 @@ description: Independent KH Hub review of one ticket attempt. A reviewer agent t
 
 This skill is the **reviewer**. The reviewer is never the implementer and never a reviewer from an earlier attempt on this ticket.
 
-Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a local ticket. Read the confirmed plan, the diff, the tests, and the evidence attached to the Jira ticket or the pull request. Do not edit application code. Do not fix findings. Do not commit a review file to git.
+Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a local ticket. Read the confirmed plan, the diff, the tests, and the evidence on the pull request linked to the Jira ticket. If that pull request does not exist yet, read the evidence in the handoff. Do not edit application code. Do not fix findings. Do not commit a review file to git.
 
 ## Checklist
 
@@ -15,7 +15,7 @@ Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a lo
 - Ticket scope only; no unrelated files
 - Acceptance criteria covered or deferred in a named follow-up Jira issue
 - Tests for new or changed acceptance criteria exist and pass
-- Evidence attached to the Jira ticket or the pull request actually proves the ticket, with stronger E2E proof preferred
+- Evidence on the pull request linked to the Jira ticket, or in the handoff until that pull request exists, actually proves the ticket, with stronger E2E proof preferred
 - Docs match the code
 - No local ticket file was added
 - No evidence, plan, or review file was committed to git
