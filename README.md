@@ -9,7 +9,7 @@ Gestor interno de congregación.
 - Agent workflow: [AGENTS.md](AGENTS.md)
 - Feature entry skill: [.agents/skills/plan-feature/SKILL.md](.agents/skills/plan-feature/SKILL.md)
 - Tickets: [Jira project KH](https://wijandev.atlassian.net/projects/KH). Jira is the only ticket store.
-- Feature plans: [roadmap/plans/](roadmap/plans/README.md)
+- Feature plans: Jira work item and orchestrator handoff. Do not commit plans to git
 - Unification process: [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md)
 - Git flow: [.agents/git-flow.md](.agents/git-flow.md). `main` is the live integration line. Ticket branches are `feat/KH-<jira-key>-slug`. Pull requests target `main`.
 

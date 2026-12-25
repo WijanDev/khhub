@@ -33,7 +33,7 @@ A signed-in user ends the session and returns to the public site.
 ## Acceptance tests
 
 - [x] Sign-out control on the app shell — Start app shell
-- [x] Same-origin session clear on the root Start app — `evidence/KH-025/`
+- [x] Same-origin session clear on the root Start app — the evidence on [PR 37](https://github.com/WijanDev/khhub/pull/37)
 
 ## Code references
 

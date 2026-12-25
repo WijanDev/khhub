@@ -1,4 +1,0 @@
-old apps and root Start still start
-api health 200
-web 200
-start 200

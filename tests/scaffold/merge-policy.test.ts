@@ -258,6 +258,7 @@ describe('KH-34 merge policy', () => {
     expect(enabler).toMatch(/pathsFromPullRequestFiles/);
     expect(enabler).toMatch(/--paginate/);
     expect(enabler).toMatch(/--slurp/);
+    expect(enabler).toMatch(/maxBuffer:\s*20 \* 1024 \* 1024/);
     expect(checkReviews).toMatch(/--paginate/);
     expect(checkReviews).toMatch(/--slurp/);
   });

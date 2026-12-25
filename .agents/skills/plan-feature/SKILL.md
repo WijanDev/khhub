@@ -1,11 +1,11 @@
 ---
 name: plan-feature
-description: Orchestrator entry point for KH Hub feature work. Loads the Jira work item, checks dependencies, writes the Jira contract and roadmap/plans/<jira-key>.md, waits for human confirmation, then launches a separate implementer and later a synchronizer. Use when the user asks to plan, develop, implement, or deliver a feature, ticket, or use case.
+description: Orchestrator entry point for KH Hub feature work. Loads the Jira work item, checks dependencies, writes the Jira contract, keeps the plan out of git, waits for human confirmation, then launches a separate implementer and later a synchronizer. Use when the user asks to plan, develop, implement, or deliver a feature, ticket, or use case.
 ---
 
 # Plan feature
 
-This skill is the **orchestrator**. Plan first, save the plan, wait for the human, then hand the path to a different implementer agent.
+This skill is the **orchestrator**. Plan first, keep the plan out of git, wait for the human, then hand the Jira key and confirmed plan to a different implementer agent.
 
 Read [`AGENTS.md`](../../../AGENTS.md), [`.agents/roles.md`](../../roles.md), [`.agents/workflow.md`](../../workflow.md), and [`roadmap/roadmap.md`](../../../roadmap/roadmap.md).
 
@@ -23,17 +23,17 @@ Copy [`.agents/templates/feature-plan.md`](../../templates/feature-plan.md).
 2. Detect dependencies before any handoff:
    - Read `Depends on` and `Parent` from the Jira work item.
    - `Parent` is a tracker. It does not block the child. Do not implement a parent ticket as one slice.
-   - Load every dependency from Jira. If one is not done, keep the plan file, record the missing Jira keys, and stop. Do not write a local blocked ticket.
+   - Load every dependency from Jira. If one is not done, keep the plan in the handoff, record the missing Jira keys, and stop. Do not write a local blocked ticket.
    - If A depends on B and B depends on A, or a longer cycle exists, stop. Tell the human those tickets must be unified because they depend on each other. Do not invent an order.
    - If Jira cannot be read while checking dependencies, stop.
 3. If the codebase is large or unclear, launch one `explore` agent to locate the current flow, tests, and docs. Do not launch the implementer yet.
 4. Define the contract with the human. Write or update the Jira work item with [write-jira-ticket](../write-jira-ticket/SKILL.md). Keep [`docs/use-cases/`](../../../docs/use-cases/README.md) as product documentation named by use-case name.
 5. If actor, goal, in/out of scope, authorization, acceptance criteria, or definitions are ambiguous, ask the human and stop.
 6. Run [review-practices](../review-practices/SKILL.md) far enough to name libraries, auth checks, tests, evidence, and docs. If that review finds a difference between current code, project docs, and library guidance, record it in the plan and tell the human. Do not silently pick a side.
-7. Write the plan to **`roadmap/plans/<jira-key>.md`**. Do not leave the plan only in chat or in the Jira description.
-8. If a product decision is missing, keep the plan file and stop. Do not invent a local ticket.
+7. Keep the plan on the Jira work item and in the orchestrator handoff. Do not commit the plan to git.
+8. If a product decision is missing, keep the plan in the handoff and stop. Do not invent a local ticket.
 
-Show the human the plan path, Jira key, dependencies, Jira contract, practices differences, evidence expected, and scope.
+Show the human the Jira key, dependencies, Jira contract, practices differences, evidence expected, and scope.
 
 **Stop and wait for the human to confirm the plan and Jira contract.** Do not launch the implementer in the same turn as writing or changing them. Do not treat silence, a self-assessed confidence score, or “no doubts” as confirmation.
 
@@ -42,17 +42,18 @@ Show the human the plan path, Jira key, dependencies, Jira contract, practices d
 Only after the human has confirmed the plan and Jira contract, and dependencies are done in Jira:
 
 1. Launch **one** `generalPurpose` implementer agent. Do not continue implementation in the orchestrator.
-2. Pass the plan path and the Jira key as the handoff contract. The implementer prompt must include:
+2. Pass the confirmed plan and the Jira key as the handoff contract. The implementer prompt must include:
    - repository root
-   - `roadmap/plans/<jira-key>.md`
+   - the confirmed plan
    - the Jira key
    - instruction to load that Jira issue first and stop if Jira cannot be read
    - instruction to follow [develop-feature](../develop-feature/SKILL.md)
    - instruction that it must **not** call `write-use-case`
    - instruction that it must not invent ticket scope
    - instruction that it must not create a local ticket file
+   - instruction that it must not commit evidence, plans, or reviews to git
    - instruction that every review attempt must be a **new** reviewer agent
-3. Do not paste a second, rewritten plan into the implementer prompt. The file on disk is the source of truth for the plan. The Jira issue is the source of truth for the ticket.
+3. Do not invent a second ticket contract. The Jira issue is the source of truth for the ticket. The confirmed plan is the source of truth for the implementation approach.
 4. Do not launch a second implementer for the same ticket.
 5. If a separate implementer cannot be launched, stop and tell the human. Do not fall back to same-agent implementation.
 6. The implementer may launch:
@@ -69,8 +70,8 @@ Only after the human has confirmed the plan and Jira contract, and dependencies 
 
 When the implementer returns a clean review:
 
-1. Check that `roadmap/reviews/<jira-key>/attempt-N.md` exists and the last result is `pass`.
-2. Launch **one** `generalPurpose` synchronizer with [synchronize](../synchronize/SKILL.md). Pass the plan path and the Jira key.
+1. Check that the last review returned by the reviewer is `pass`. After the pull request exists, that passing review is recorded on the pull request.
+2. Launch **one** `generalPurpose` synchronizer with [synchronize](../synchronize/SKILL.md). Pass the confirmed plan and the Jira key.
 3. The synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge. Opening the pull request moves the work item to En revisión. The synchronizer does not mark Finalizado.
 4. Notify the human with the PR URL, the CI result, or the blocker.
 
@@ -79,8 +80,8 @@ The orchestrator never merges.
 ## Rules
 
 - Humans start feature delivery here, not in a specialist skill
-- One ticket, one plan file, one implementer, N reviewers, one synchronizer
-- The plan path is `roadmap/plans/<jira-key>.md`
+- One ticket, one confirmed plan, one implementer, N reviewers, one synchronizer
+- Keep the plan out of git
 - Planning does not skip the Jira contract, tests, evidence, or docs
 - No implementer until the human confirms the plan and Jira contract
 - Later agents receive the Jira key

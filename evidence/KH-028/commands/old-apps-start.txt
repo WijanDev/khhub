@@ -1,7 +1,0 @@
-api http://localhost:8787/hello -> {"message":"Hello from Hono API!"} 200
-api http://localhost:8787/health -> 200 {"status":"ok","timestamp":"2026-12-21T18:44:34.976Z","environment":"development"}
-web http://localhost:5173/ -> 200 Hello from Hono API!
-start http://localhost:3000/ -> 200 Hello from KH Hub!
-contains localhost:8787? False
-contains Hello from Hono API!? False
-start http://localhost:3000/health -> 404

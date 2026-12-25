@@ -1,8 +1,0 @@
-KH-44: unpadded_match=True
-KH-4: unpadded_match=True
-KH-021: unpadded_match=False
-feat/KH-44-status: unpadded_match=True
-cursor/kh-44-jira-status-loop-7fa8: unpadded_match=False
-KH-021 is padded and is not a work-item key
-Cloud cursor/ branches use lowercase kh-44. Commit messages and PR titles use KH-44.
-GitHub for Atlassian already linked KH-34 from branch cursor/kh-34-enable-github-automerge-a6fd.

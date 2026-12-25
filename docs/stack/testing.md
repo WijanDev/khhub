@@ -10,7 +10,7 @@
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
 | Vite+ | Later toolchain ([KH-33](https://wijandev.atlassian.net/browse/KH-33)) |
 | Vitest browser mode | Later browser runner after KH-33; Playwright is the provider |
-| Ticket evidence | [`evidence/`](../../evidence/README.md) |
+| Ticket evidence | Put on the pull request linked to the Jira ticket |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
 
@@ -26,9 +26,9 @@ Root Vitest runs `tests/`. Shared and server unit tests live in `tests/`.
 | Root file routes | Node inventory + jsdom pages | `tests/routes/**` |
 | Auth, functions, storage | Node | `tests/auth/**`, `tests/functions/**`, `tests/storage/**` |
 | Browser E2E | Vitest browser mode after KH-33 | Same Vitest suite; Playwright provider |
-| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | `evidence/<jira-key>/` |
+| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | Pull request linked to the Jira ticket |
 
-Test definitions and evidence stay separate: specs live in the test tree; proving artifacts live in `evidence/`. Prefer more proof, and prefer E2E proof.
+Test definitions and evidence stay separate: specs live in the test tree; proving artifacts go on the pull request linked to the Jira ticket. Prefer more proof, and prefer E2E proof. Do not commit evidence to git.
 
 Server setup mocks D1/KV: [`tests/server/test-utils/setup.ts`](../../tests/server/test-utils/setup.ts).  
 Route setup: [`tests/routes/test-utils/setup.ts`](../../tests/routes/test-utils/setup.ts).

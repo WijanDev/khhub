@@ -10,11 +10,14 @@ if (!repo || !pr) {
 }
 
 function runGh(args) {
-  const result = spawnSync('gh', args, { encoding: 'utf8' });
+  const result = spawnSync('gh', args, {
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  });
   return {
-    status: result.status ?? 1,
+    status: result.error ? 1 : (result.status ?? 1),
     stdout: result.stdout ?? '',
-    stderr: result.stderr ?? '',
+    stderr: result.stderr || (result.error ? String(result.error) : ''),
   };
 }
 

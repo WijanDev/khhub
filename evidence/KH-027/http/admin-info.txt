@@ -1,2 +1,0 @@
-Admin tenant info on port 3000
-{"file":{"key":"tenants/tenant-001/files/1797854438649-unsafe_name.txt","size":11,"contentType":"text/plain","etag":"42d28402a649f10551a233e5915cd22c","uploaded":"2026-12-21T12:00:38.650Z","metadata":{"originalName":"unsafe_name.txt","tenantId":"tenant-001","uploadedAt":"2026-12-21T12:00:38.649Z"}}}
