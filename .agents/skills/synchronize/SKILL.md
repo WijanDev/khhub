@@ -11,7 +11,7 @@ The live ticket contract is the Jira work item. There is no local ticket file. T
 
 ## Steps
 
-1. Load the Jira work item by key. If Jira cannot be read, stop. Read the confirmed plan and the last review on the pull request. If the last review is not `pass`, stop and return that gap.
+1. Load the Jira work item by key. If Jira cannot be read, stop. Read the confirmed plan and the last review returned by the reviewer. If the last review is not `pass`, stop and return that gap. After the pull request opens, record that passing review on the pull request.
 2. Confirm tests, attached evidence, and docs are ready. Confirm the change did not add a local ticket file, evidence, plan, or review file to git.
 3. Commit if the implementer left uncommitted files for this ticket. Do not commit unrelated dirty files. Do not commit evidence, plans, or reviews.
 4. Push the branch. The branch name includes the unpadded Jira key. Every commit message and the pull request title use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`.

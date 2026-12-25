@@ -25,7 +25,7 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
 8. Attach evidence with [capture-evidence](../capture-evidence/SKILL.md). Prefer more proof, and prefer E2E proof when the ticket can show it. Do not commit evidence to git.
 9. Update implicated docs with [sync-docs-roadmap](../sync-docs-roadmap/SKILL.md). Do not move a local ticket and do not mark the Jira issue Finalizado.
 10. Launch a **new** `generalPurpose` reviewer with [review-change](../review-change/SKILL.md). Pass the confirmed plan, the Jira key, and the attempt number. Do not review the change yourself.
-11. Read the review result from the reviewer and the pull request. If the result is `fail`, fix the findings, refresh tests and evidence, and launch a **different** reviewer for attempt N+1. Never reuse a reviewer agent.
+11. Read the review result returned by the reviewer. If the pull request already exists, also read the review recorded there. If the result is `fail`, fix the findings, refresh tests and evidence, and launch a **different** reviewer for attempt N+1. Never reuse a reviewer agent.
 12. Repeat until a reviewer records `pass`, or stop if a finding needs a product decision.
 13. Return the implementation result and the last review to the orchestrator. Do not open the pull request.
 

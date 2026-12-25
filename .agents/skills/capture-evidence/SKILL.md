@@ -25,7 +25,8 @@ Evidence is anything that shows the ticket outcome is true. Use as many kinds as
 3. After [KH-33](https://wijandev.atlassian.net/browse/KH-33), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
 4. Attach the proof to the Jira ticket. When the pull request is the review record, attach the proof there.
 5. Record the Jira key, use cases, commands or URLs, result, and a note per artifact on that same ticket or pull request.
-6. Do not commit secrets, session cookies, raw browser dumps, `.dev.vars`, or evidence files.
+6. If ordinary Jira tools cannot attach a file, stop and report the exact files and the missing attach path. Do not invent attachments. Do not commit the files to git.
+7. Do not commit secrets, session cookies, raw browser dumps, `.dev.vars`, or evidence files.
 
 ## Skip
 

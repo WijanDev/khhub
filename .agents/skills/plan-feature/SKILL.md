@@ -70,7 +70,7 @@ Only after the human has confirmed the plan and Jira contract, and dependencies 
 
 When the implementer returns a clean review:
 
-1. Check that the last review on the pull request is `pass`.
+1. Check that the last review returned by the reviewer is `pass`. After the pull request exists, that passing review is recorded on the pull request.
 2. Launch **one** `generalPurpose` synchronizer with [synchronize](../synchronize/SKILL.md). Pass the confirmed plan and the Jira key.
 3. The synchronizer opens the PR, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge. Opening the pull request moves the work item to En revisión. The synchronizer does not mark Finalizado.
 4. Notify the human with the PR URL, the CI result, or the blocker.

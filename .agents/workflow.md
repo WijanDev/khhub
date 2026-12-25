@@ -128,7 +128,7 @@ In the same change set:
 
 The implementer launches a **new** reviewer for each attempt and passes the confirmed plan, the Jira key, and the attempt number. Follow [skills/review-change/SKILL.md](skills/review-change/SKILL.md).
 
-The reviewer records the result on the pull request and does not fix the code. Do not commit a review file to git.
+The reviewer returns the result to the implementer and does not fix the code. After the pull request exists, that review is recorded on the pull request. Do not commit a review file to git.
 
 If the review fails:
 
@@ -158,7 +158,7 @@ The synchronizer reports the merge only when:
 - Tests for new or changed acceptance criteria pass
 - Evidence is attached to the Jira ticket or the pull request, or a recorded skip
 - Docs match the code
-- An independent reviewer recorded a passing review on the pull request
+- An independent reviewer returned a passing review, and that review is recorded on the pull request
 - The pull request exists and CI passed
 - The pull request is merged to `main`
 - No local ticket file was created

@@ -25,7 +25,7 @@ Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a lo
 
 ## Output
 
-Record the review on the pull request from [`.agents/templates/review.md`](../../templates/review.md).
+Return the review to the implementer from [`.agents/templates/review.md`](../../templates/review.md). After the pull request exists, record that same review on the pull request. Until then, keep the review in the handoff. Do not commit it to git.
 
 - `pass` only when the checklist is clean
 - `fail` with each finding, file, and expected fix

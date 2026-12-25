@@ -51,7 +51,7 @@ Every implementation task follows [`.agents/workflow.md`](.agents/workflow.md):
 6. Attach evidence to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence, plans, or reviews to git
 7. Update the implicated `docs/` files
 8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Put the unpadded Jira key on the branch, the commit message, and the pull request title. Jira Automation moves it to En revisión when the pull request opens, and to Finalizado only after the merge to `main`. Agents do not mark Finalizado
-9. Launch a new reviewer for every review attempt until a review passes. Record the review on the pull request
+9. Launch a new reviewer for every review attempt until a review passes. Record the review on the pull request once that pull request exists
 10. The synchronizer opens the PR, checks CI, and waits for the merge to `main`
 
 A task is not done if tests, evidence, docs, independent review, PR, CI, or merge were skipped.
