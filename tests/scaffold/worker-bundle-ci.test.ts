@@ -10,21 +10,22 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('KH-47 Worker bundle CI', () => {
-  it('builds the Cloudflare Worker bundle with Vite and Wrangler', () => {
+  it('builds the Cloudflare Worker bundle with Vite and cf', () => {
     const ci = readRepoFile('.github/workflows/ci.yml');
 
     expect(ci).toMatch(/name: Worker bundle/);
     expect(ci).toMatch(/npm run build/);
-    expect(ci).toMatch(/npx wrangler deploy --dry-run/);
-    expect(ci.indexOf('npm run build')).toBeLessThan(ci.indexOf('npx wrangler deploy --dry-run'));
+    expect(ci).toMatch(/npx cf deploy --dry-run/);
+    expect(ci.indexOf('npm run build')).toBeLessThan(ci.indexOf('npx cf deploy --dry-run'));
   });
 
   it('fails the Worker bundle job without deploying or starting a Node server', () => {
     const ci = readRepoFile('.github/workflows/ci.yml');
     const workerJob = ci.slice(ci.indexOf('Worker bundle'));
 
-    expect(workerJob).toMatch(/npx wrangler deploy --dry-run/);
-    expect(ci).not.toMatch(/wrangler deploy(?! --dry-run)/);
+    expect(workerJob).toMatch(/npx cf deploy --dry-run/);
+    expect(ci).not.toMatch(/cf deploy(?! --dry-run)/);
+    expect(ci).not.toMatch(/wrangler deploy/);
     expect(ci).not.toMatch(/CLOUDFLARE_API_TOKEN/);
     expect(ci).not.toMatch(/node dist/);
     expect(ci).not.toMatch(/node \.output/);
@@ -48,7 +49,7 @@ describe('KH-47 Worker bundle CI', () => {
 
     expect(testing).toMatch(/Worker bundle/);
     expect(testing).toMatch(/npm run build/);
-    expect(testing).toMatch(/wrangler deploy --dry-run/);
+    expect(testing).toMatch(/cf deploy --dry-run/);
     expect(testing).toMatch(/does \*\*not\*\* run lint/i);
     expect(testing).not.toMatch(/does \*\*not\*\* run lint or a production build/);
     expect(monorepo).toMatch(/Worker bundle|vite build/);

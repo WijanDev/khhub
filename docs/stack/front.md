@@ -6,31 +6,31 @@ Current product UI: the root TanStack Start app. It serves the current product U
 
 | Concern | Tool | Declared version |
 | --- | --- | --- |
-| UI runtime | React / React DOM | `^19.2.3` |
+| UI runtime | React / React DOM | `^19.3.1` |
 | App framework | TanStack Start | `1.170.3` |
 | Routing | TanStack Router file-based routing | `1.172.1` |
-| Server state | TanStack Query + Router SSR Query | `^5.90.16` / `^1.167.4` |
+| Server state | TanStack Query + Router SSR Query | `^5.108.9` / `^1.167.4` |
 | Forms | TanStack Form | `^1.33.6` |
-| Validation | Zod 4 in root `src/shared` | `4.3.5` |
-| Auth client | Better Auth React + admin plugin | `^1.4.10` |
+| Validation | Zod 4 in root `src/shared` | `4.6.7` |
+| Auth client | Better Auth React + admin plugin | `^1.7.32` |
 | Data path | Start server functions and same-origin `/api/auth` | |
 | Styling | Tailwind CSS 4 via `@tailwindcss/vite` | `^4.3.5` |
 | Primitives | Radix UI (checkbox, label, separator, slot) | see [`package.json`](../../package.json) |
 | Icons | lucide-react, flag-icons | |
 | i18n | i18next, react-i18next, browser language detector | |
-| Client UI state | Zustand (persisted) | `^5.1.0` |
+| Client UI state | Zustand (persisted) | `^5.1.1` |
 | Bundler | Vite 8 | `^8.4.6` |
-| Cloudflare | `@cloudflare/vite-plugin` 1.x, Wrangler | |
+| Cloudflare | `@cloudflare/vite-plugin` 2.x, `cf`, Wrangler | |
 
 shadcn/ui is used as a **style convention**, not as a generated component tree. Actual UI files live under [`src/shared/infrastructure/ui/`](../../src/shared/infrastructure/ui/).
 
 ## How it is mounted
 
-Root files: [`vite.config.ts`](../../vite.config.ts), [`wrangler.jsonc`](../../wrangler.jsonc), [`src/router.tsx`](../../src/router.tsx), and thin adapters under [`src/routes/`](../../src/routes/). UI lives in [`src/features/`](../../src/features/) and [`src/shared/`](../../src/shared/). `routeTree.gen.ts` stays gitignored.
+Root files: [`vite.config.ts`](../../vite.config.ts), [`cloudflare.config.ts`](../../cloudflare.config.ts), [`wrangler.jsonc`](../../wrangler.jsonc), [`src/router.tsx`](../../src/router.tsx), and thin adapters under [`src/routes/`](../../src/routes/). UI lives in [`src/features/`](../../src/features/) and [`src/shared/`](../../src/shared/). `routeTree.gen.ts` stays gitignored. Plugin 2 reads `cloudflare.config.ts`. `wrangler.jsonc` stays for `wrangler d1 migrations` and the existing Wrangler binding tests.
 
 Vite plugin order:
 
-1. `@cloudflare/vite-plugin` with `viteEnvironment: { name: "ssr" }`
+1. `@cloudflare/vite-plugin` with `viteEnvironment: { name: "ssr" }` and `persistState: { path: ".wrangler/state" }` so local D1 stays on the Wrangler migrate path
 2. `tanstackStart()` with file-based routing enabled
 3. `@vitejs/plugin-react`
 4. `@tailwindcss/vite`

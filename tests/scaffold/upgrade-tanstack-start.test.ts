@@ -87,13 +87,13 @@ describe('KH-46 TanStack Start upgrade', () => {
     expect(satisfiesMinimum(installedVersion('vite'), '8.0.0')).toBe(true);
   });
 
-  it('raises Node to the Start requirement and prefers Node 24 LTS', () => {
+  it('raises Node to the Start requirement and prefers Node 26 LTS', () => {
     const pkg = readJson('package.json') as {
       engines?: { node?: string };
     };
 
-    expect(pkg.engines?.node).toBe('>=22.12.0');
-    expect(readRepoFile('.nvmrc').trim()).toBe('24');
+    expect(pkg.engines?.node).toBe('>=26.0.0');
+    expect(readRepoFile('.nvmrc').trim()).toBe('26');
   });
 
   it('uses the Start stable validator API and keeps CSRF middleware', () => {

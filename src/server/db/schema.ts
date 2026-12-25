@@ -110,6 +110,7 @@ export const accounts = sqliteTable('account', {
   accessTokenExpiresAt: integer('access_token_expires_at', { mode: 'timestamp' }),
   refreshTokenExpiresAt: integer('refresh_token_expires_at', { mode: 'timestamp' }),
   scope: text('scope'),
+  idToken: text('id_token'),
   password: text('password'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
   updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),

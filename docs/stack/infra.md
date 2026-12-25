@@ -6,7 +6,7 @@ The running code is built for **Cloudflare**:
 
 | Piece | Product | Config |
 | --- | --- | --- |
-| Start Worker | Workers | [`wrangler.jsonc`](../../wrangler.jsonc) — Worker `khhub` |
+| Start Worker | Workers | [`cloudflare.config.ts`](../../cloudflare.config.ts) for plugin 2 builds; [`wrangler.jsonc`](../../wrangler.jsonc) for Wrangler D1 migrations — Worker `khhub` |
 | Database | D1 | `khhub-start-db`, local id `local-khhub-start-db` |
 | Cache | KV | binding `CACHE`, local id `local-khhub-start-cache` |
 | Files | R2 | bucket `khhub-start-storage` |
@@ -22,7 +22,7 @@ Wrangler config does **not** declare custom domain routes. Public hosting and de
 
 ```
 localhost:3000   Start app (`npm run dev`)
-.wrangler/state  local D1 (`khhub-start-db`) + KV (`CACHE`) + R2 (`khhub-start-storage`)
+.wrangler/state  local D1 (`khhub-start-db`) + KV (`CACHE`) + R2 (`khhub-start-storage`); plugin 2 `persistState` keeps this path
 .dev.vars        Start secrets (gitignored)
 ```
 
@@ -41,7 +41,7 @@ Required for a working local auth loop:
 ## Deploy gaps
 
 - Production D1, KV, and R2 ids are not configured
-- No deploy scripts or GitHub deploy job. CI builds the Worker bundle with `vite build` and validates it with `wrangler deploy --dry-run`; that check does not deploy
+- No deploy scripts or GitHub deploy job. CI builds the Worker bundle with `vite build` and validates it with `cf deploy --dry-run`; that check does not deploy
 - Live git flow is [`.agents/git-flow.md`](../../.agents/git-flow.md): PRs target `main`. Public hosting and deploy stay parked in [KH-25](https://wijandev.atlassian.net/browse/KH-25) until the local app is stable and secure
 - Better Auth trusted origins omit `khhub.app` / `www.khhub.app`
 
