@@ -20,10 +20,10 @@ Public hosting and deploy work stay parked until the local app is stable and sec
 | Use-case docs | [`docs/use-cases/`](docs/use-cases/README.md) |
 | Work tracking | [Jira project KH](https://wijandev.atlassian.net/projects/KH) |
 | Jira writing | [`.agents/skills/write-jira-ticket/SKILL.md`](.agents/skills/write-jira-ticket/SKILL.md) |
-| Feature plans | [`roadmap/plans/`](roadmap/plans/README.md) |
-| Independent reviews | [`roadmap/reviews/`](roadmap/reviews/README.md) |
+| Feature plans | Jira work item and the orchestrator handoff. Do not commit plans to git |
+| Independent reviews | The pull request. Do not commit review files to git |
 | Unification process | [`roadmap/unify-tanstack-start.md`](roadmap/unify-tanstack-start.md) |
-| Ticket evidence | [`evidence/`](evidence/README.md) |
+| Ticket evidence | Attach to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence to git |
 
 Do not invent a second docs system. Documentation lives under `docs/`: start at [`docs/docs.md`](docs/docs.md), then [`docs/features/`](docs/features/) and [`docs/use-cases/`](docs/use-cases/README.md). Name those files by feature or use-case name. Do not name documentation by a Jira key.
 
@@ -43,15 +43,15 @@ Roles: [`.agents/roles.md`](.agents/roles.md). The orchestrator must be a propos
 
 Every implementation task follows [`.agents/workflow.md`](.agents/workflow.md):
 
-1. Plan the feature with `plan-feature`, load the Jira work item, check dependencies in Jira, save the plan, write the Jira contract with `write-jira-ticket`, and wait for human confirmation
+1. Plan the feature with `plan-feature`, load the Jira work item, check dependencies in Jira, keep the plan out of git, write the Jira contract with `write-jira-ticket`, and wait for human confirmation
 2. Keep `docs/use-cases/` as product documentation. If the Jira contract or acceptance criteria are unclear, ask the human before locking them
 3. Check industry and project practices. Report differences; do not assume a side
 4. Implement with TDD: failing tests first, then the code
 5. Cover new or changed use cases with tests and run them
-6. Leave evidence under `evidence/<jira-key>/`
+6. Attach evidence to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence, plans, or reviews to git
 7. Update the implicated `docs/` files
 8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Put the unpadded Jira key on the branch, the commit message, and the pull request title. Jira Automation moves it to En revisión when the pull request opens, and to Finalizado only after the merge to `main`. Agents do not mark Finalizado
-9. Launch a new reviewer for every review attempt until a review file passes
+9. Launch a new reviewer for every review attempt until a review passes. Record the review on the pull request
 10. The synchronizer opens the PR, checks CI, and waits for the merge to `main`
 
 A task is not done if tests, evidence, docs, independent review, PR, CI, or merge were skipped.
@@ -82,6 +82,7 @@ Local Start app: `http://localhost:3000`. Local D1, KV, and R2 state lives in ro
 - Vite+ and Vitest browser mode are [KH-33](https://wijandev.atlassian.net/browse/KH-33) and [KH-32](https://wijandev.atlassian.net/browse/KH-32). Do not start that migration from another ticket.
 - Do not start public hosting or deploy work until the local app is stable and secure.
 - If Jira cannot be read, stop. Do not invent a local ticket file.
+- Do not commit ticket evidence, feature plans, or review files. Attach future evidence to the Jira ticket or the pull request.
 
 ## Skills
 
@@ -93,6 +94,6 @@ Project skills live in [`.agents/skills/`](.agents/skills/). Load the matching s
 - `develop-feature` — implementer: TDD, code, docs, evidence, launch reviewers
 - `review-practices` — check practices and report differences
 - `sync-docs-roadmap` — update docs. Do not write a local ticket file
-- `capture-evidence` — store ticket proof under `evidence/<jira-key>/`
-- `review-change` — independent reviewer; write `roadmap/reviews/<jira-key>/attempt-N.md`
+- `capture-evidence` — attach ticket proof to the Jira ticket or the pull request
+- `review-change` — independent reviewer; record the result on the pull request
 - `synchronize` — PR, CI, wait for merge. Do not mark the Jira issue Finalizado

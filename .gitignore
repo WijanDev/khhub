@@ -53,3 +53,8 @@ routeTree.gen.ts
 .cloudflare/
 .dev.vars
 
+# Ticket tracking artifacts live on Jira or the pull request
+evidence/KH-*/
+roadmap/plans/KH-*.md
+roadmap/reviews/KH-*/
+

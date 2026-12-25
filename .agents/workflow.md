@@ -2,7 +2,7 @@
 
 Use this loop for every implementation, bugfix, refactor, or migration ticket. Do not start coding from a vague request.
 
-Roles: [roles.md](roles.md). Humans start at [skills/plan-feature/SKILL.md](skills/plan-feature/SKILL.md). The orchestrator loads the work item from Jira, defines the contract with the human, writes it to Jira with [skills/write-jira-ticket/SKILL.md](skills/write-jira-ticket/SKILL.md), saves the plan, waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. The implementer runs [skills/develop-feature/SKILL.md](skills/develop-feature/SKILL.md). A new reviewer runs [skills/review-change/SKILL.md](skills/review-change/SKILL.md) on every attempt. After a pass, the orchestrator launches [skills/synchronize/SKILL.md](skills/synchronize/SKILL.md).
+Roles: [roles.md](roles.md). Humans start at [skills/plan-feature/SKILL.md](skills/plan-feature/SKILL.md). The orchestrator loads the work item from Jira, defines the contract with the human, writes it to Jira with [skills/write-jira-ticket/SKILL.md](skills/write-jira-ticket/SKILL.md), keeps the plan out of git, waits for human confirmation, then launches a separate implementer. Later agents receive the Jira key. The implementer runs [skills/develop-feature/SKILL.md](skills/develop-feature/SKILL.md). A new reviewer runs [skills/review-change/SKILL.md](skills/review-change/SKILL.md) on every attempt. After a pass, the orchestrator launches [skills/synchronize/SKILL.md](skills/synchronize/SKILL.md).
 
 The only ticket store is [Jira project KH](https://wijandev.atlassian.net/projects/KH). The only ticket id is the Jira key. If Jira cannot be read, stop. Do not create a local ticket file or any other local ticket state.
 
@@ -27,10 +27,10 @@ Copy and track:
 1. Follow [skills/plan-feature/SKILL.md](skills/plan-feature/SKILL.md). The orchestrator must be a proposing model: effort at least `high`, minimum Grok, not Composer. If the session does not qualify, stop.
 2. Load each dependency from Jira by key. Block the ticket if a dependency is not done in Jira. If Jira cannot be read, stop. If dependencies cycle, stop and unify those tickets. Do not record the block as a local ticket file.
 3. `Parent` is a tracker, not a blocking dependency. Do not implement a parent as one slice.
-4. Write the plan to `roadmap/plans/<jira-key>.md` from [templates/feature-plan.md](templates/feature-plan.md).
-5. If a product decision is missing, keep the plan file and stop. Do not invent a local blocked ticket.
+4. Write the plan from [templates/feature-plan.md](templates/feature-plan.md). Keep it on the Jira work item and in the orchestrator handoff. Do not commit the plan to git.
+5. If a product decision is missing, keep the plan in the handoff and stop. Do not invent a local blocked ticket.
 6. Show the human the plan and the Jira contract. Wait for confirmation. Do not launch the implementer in that same turn.
-7. After confirmation, launch one implementer and pass `roadmap/plans/<jira-key>.md` and the Jira key. The orchestrator does not implement.
+7. After confirmation, launch one implementer and pass the confirmed plan and the Jira key. The orchestrator does not implement.
 
 A self-scored confidence percentage is not confirmation.
 
@@ -84,7 +84,7 @@ Use TDD. Write the failing acceptance tests first, then the code that makes them
 | UI / route | `tests/` |
 | Browser E2E | Browser captures until [KH-33](https://wijandev.atlassian.net/browse/KH-33); Vitest browser mode on Vite+ after that |
 | Use case acceptance | Map each UC acceptance item to at least one test |
-| Ticket evidence | [`evidence/<jira-key>/`](../evidence/README.md) |
+| Ticket evidence | Attach to the Jira ticket, or to the pull request when that is the review record |
 
 Minimum for a new use case:
 
@@ -98,7 +98,7 @@ Run `npm test` and fix failures before continuing.
 
 Evidence is any proof that the ticket is resolved: green tests, `curl`, a Postman run, screenshots, CLI output, or a combination. Prefer more proof, and prefer E2E proof.
 
-Follow [skills/capture-evidence/SKILL.md](skills/capture-evidence/SKILL.md) and [`evidence/README.md`](../evidence/README.md).
+Follow [skills/capture-evidence/SKILL.md](skills/capture-evidence/SKILL.md). Attach the proof to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence to git.
 
 ## 7. Documentation
 
@@ -117,7 +117,7 @@ Docs describe the code as it is after the change.
 
 In the same change set:
 
-- Keep the feature plan at `roadmap/plans/<jira-key>.md`
+- Keep the feature plan on the Jira work item and in the orchestrator handoff. Do not commit it to git
 - Do not create, move, or edit a local ticket file
 - Add follow-up work as new Jira issues instead of silently expanding scope
 - Planning starts: move the work item to En curso. Implementation starts: move it to En curso if it is still Por hacer
@@ -126,9 +126,9 @@ In the same change set:
 
 ## 9. Independent review
 
-The implementer launches a **new** reviewer for each attempt and passes the plan path, the Jira key, and the attempt number. Follow [skills/review-change/SKILL.md](skills/review-change/SKILL.md).
+The implementer launches a **new** reviewer for each attempt and passes the confirmed plan, the Jira key, and the attempt number. Follow [skills/review-change/SKILL.md](skills/review-change/SKILL.md).
 
-The reviewer writes `roadmap/reviews/<jira-key>/attempt-N.md` and does not fix the code.
+The reviewer records the result on the pull request and does not fix the code. Do not commit a review file to git.
 
 If the review fails:
 
@@ -136,11 +136,11 @@ If the review fails:
 2. Re-runs the affected tests and refreshes evidence
 3. Launches a different reviewer
 
-Repeat until a reviewer writes `pass`. Do not commit a failing review. Do not reuse a reviewer agent.
+Repeat until a reviewer records `pass`. Do not reuse a reviewer agent.
 
 ## 10. Synchronize
 
-After a pass, the orchestrator launches the synchronizer and passes the Jira key with the plan path.
+After a pass, the orchestrator launches the synchronizer and passes the Jira key with the confirmed plan.
 
 1. Commit if needed, push, open a pull request against `main`. Fill the body from `.github/pull_request_template.md`, including the Jira ticket and how to test
 2. Wait for the required checks
@@ -156,13 +156,14 @@ The synchronizer reports the merge only when:
 - The work item was loaded from Jira by key
 - Jira acceptance criteria are met or explicitly deferred in a new Jira issue
 - Tests for new or changed acceptance criteria pass
-- Evidence exists under `evidence/<jira-key>/`, or a recorded skip
+- Evidence is attached to the Jira ticket or the pull request, or a recorded skip
 - Docs match the code
-- An independent reviewer wrote a passing review file
+- An independent reviewer recorded a passing review on the pull request
 - The pull request exists and CI passed
 - The pull request is merged to `main`
 - No local ticket file was created
 - The user was notified
 - No unrelated files were changed
+- No evidence, plan, or review file was committed to git
 
 If Jira cannot be read at any step that needs the ticket, stop and report that gap. Do not invent local ticket state.

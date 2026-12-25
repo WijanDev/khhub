@@ -20,7 +20,7 @@
 
 | Case | Proof |
 | --- | --- |
-| T1 | `evidence/<jira-key>/` — tests, HTTP transcript, screenshot, or other artifact |
+| T1 | Attach tests, HTTP transcript, screenshot, or other artifact to the Jira ticket or the pull request |
 
 ## Out of scope
 

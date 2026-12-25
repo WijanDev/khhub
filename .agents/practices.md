@@ -10,8 +10,8 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | [Agent Skills](https://agentskills.io/) | Procedures live in [`.agents/skills/`](skills/) |
 | Use-case driven delivery | The live ticket contract is the Jira work item. [`docs/use-cases/`](../docs/use-cases/README.md) stays product documentation, named by use-case name |
 | Test the use case, not only the unit | Each new behavior contract has acceptance tests for success and key failures |
-| Ticket evidence | Proof of resolution lives in [`evidence/<ticket-id>/`](../evidence/README.md); prefer more proof and E2E proof |
-| Independent review | A new reviewer writes `roadmap/reviews/KH-XXX/attempt-N.md`; the implementer fixes findings |
+| Ticket evidence | Proof of resolution is attached to the Jira ticket, or to the pull request when that is the review record; prefer more proof and E2E proof. Do not commit evidence to git |
+| Independent review | A new reviewer records the result on the pull request; the implementer fixes findings |
 | Pull request as the handoff | The synchronizer opens a PR and checks CI. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths wait for a human merge. Nobody can bypass the required checks |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
 | Work tracking in Jira | Jira project KH is the only ticket store. If Jira cannot be read, stop. Do not invent a local ticket file. Writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
@@ -31,7 +31,7 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
 - Languages: `es` default, plus `en` and `ca`
 - Tests: Vitest; the suite lives in `tests/` and runs with `npm test`. Server tests use Node. Route and page tests use jsdom through file-level comments
-- Ticket evidence: `evidence/<ticket-id>/`
+- Ticket evidence: attach to the Jira ticket or the pull request. Do not commit evidence to git
 - Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
 - Target toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33))
@@ -67,7 +67,7 @@ Do not rely on memory for framework APIs.
 - [ ] Unauthorized / forbidden path for private use cases
 - [ ] Validation or not-found path
 - [ ] Existing tests for touched modules still pass
-- [ ] Evidence stored under `evidence/<ticket-id>/`
+- [ ] Evidence attached to the Jira ticket or the pull request
 
 ## Documentation checklist
 

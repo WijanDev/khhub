@@ -1,13 +1,9 @@
 # Reviews
 
-Each reviewer attempt writes one file:
+New reviews are recorded on the pull request. Do not commit review files to git.
 
-```
-roadmap/reviews/<jira-key>/attempt-N.md
-```
+Older review folders in this directory are tracking leftovers. They remain until existing ticket evidence is attached to the corresponding Jira tickets. After that migration, these leftovers leave the repository.
 
-Older review folders may keep a retired local id in the directory name. Those folders stay. New reviews use the Jira key.
-
-The reviewer does not fix findings. The implementer reads the file, fixes, and launches a **new** reviewer for the next attempt. Reusing the same reviewer agent is not allowed.
+The reviewer does not fix findings. The implementer reads the pull request review, fixes, and launches a **new** reviewer for the next attempt. Reusing the same reviewer agent is not allowed.
 
 Template: [`.agents/templates/review.md`](../../.agents/templates/review.md).

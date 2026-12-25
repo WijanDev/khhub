@@ -1,7 +1,7 @@
 # Review — <jira-key> attempt N
 
 - **Jira:** <jira-key>
-- **Plan:** `roadmap/plans/<jira-key>.md`
+- **Plan:** confirmed orchestrator handoff
 - **Reviewer:** new agent for this attempt
 - **Result:** pass | fail
 - **Date:**
@@ -12,7 +12,7 @@
 - Diff vs ticket scope
 - Acceptance criteria
 - Tests
-- Evidence under `evidence/<jira-key>/`
+- Evidence attached to the Jira ticket or the pull request
 - Docs match the code
 - No local ticket file was added
 

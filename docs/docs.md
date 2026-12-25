@@ -13,7 +13,7 @@ This folder is the source of truth for how the product is built **today**. Ticke
 | [architecture/](./architecture/) | Design of the Start app, server boundary, frontend, data, auth, and tenancy |
 | [features/](./features/) | One markdown file per detected feature, named by feature, with source paths |
 | [use-cases/](./use-cases/README.md) | Product documentation for required behavior, authorization, and acceptance-test status, named by use case |
-| [`../evidence/`](../evidence/README.md) | Proof that a ticket is resolved |
+| Jira ticket or pull request | Proof that a ticket is resolved. Do not commit evidence to git |
 
 Documentation lives in this `docs/` tree. Agents start at `docs/docs.md`, then `docs/features/` and `docs/use-cases/`. Name those files by feature or use-case name.
 
@@ -26,10 +26,10 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 3. Review industry and project practices, and report differences
 4. Implement with TDD
 5. Cover new or changed use cases with tests and run them
-6. Leave evidence under `evidence/<jira-key>/`
+6. Attach evidence to the Jira ticket, or to the pull request when that is the review record. Do not commit evidence, plans, or reviews to git
 7. Update implicated `docs/` files
 8. Do not create a local ticket file. Jira holds the ticket. Planning start and implementation start move the work item to En curso. Jira Automation moves it to En revisión when the linked pull request opens, and to Finalizado only when that pull request merges to `main`. Agents do not mark Finalizado
-9. A new independent reviewer writes `roadmap/reviews/<jira-key>/attempt-N.md` on every attempt
+9. A new independent reviewer records the result on the pull request on every attempt
 10. The synchronizer opens a pull request, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge
 
 A change is incomplete if tests, evidence, docs, independent review, PR, CI, or merge were skipped. No agent merges a pull request. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge. Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. The app is one TanStack Start app. UC-PLAT-001 is implemented. The process record is [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). A later toolchain move to Vite+ and Vitest browser mode is [KH-33](https://wijandev.atlassian.net/browse/KH-33).
@@ -183,6 +183,6 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 
 ## Tickets
 
-Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). The repo does not keep a local ticket file. [`../roadmap/`](../roadmap/roadmap.md) keeps feature plans, independent reviews, and the Start unification process record.
+Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). The repo does not keep a local ticket file. [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md) keeps the Start unification process record. Feature plans, independent reviews, and ticket evidence stay out of git.
 
 Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes.
