@@ -6,9 +6,9 @@
   "main": "@tanstack/react-start/server-entry",
   "vars": {
     "ENVIRONMENT": "development",
-    "EMAIL_PROVIDER": "resend",
     "WEB_APP_URL": "http://localhost:3000"
   },
+  "send_email": [{ "name": "EMAIL" }],
   "d1_databases": [
     {
       "binding": "DB",

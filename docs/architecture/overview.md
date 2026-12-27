@@ -22,7 +22,7 @@ KH Hub is an internal congregation manager: one same-origin TanStack Start app o
                     +---- Better Auth tables
                     +---- tenants / connections / memberships
 
-External: Resend, Mailgun, or Unosend for transactional email.
+External: Cloudflare Email Sending for transactional email.
 Contracts: src/shared
 ```
 

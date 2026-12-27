@@ -86,7 +86,8 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(majorOf(pkg.dependencies?.i18next ?? '')).toBe(27);
     expect(majorOf(pkg.dependencies?.['react-i18next'] ?? '')).toBe(18);
     expect(majorOf(pkg.dependencies?.['lucide-react'] ?? '')).toBe(1);
-    expect(majorOf(pkg.dependencies?.['mailgun.js'] ?? '')).toBe(14);
+    expect(pkg.dependencies?.['mailgun.js']).toBeUndefined();
+    expect(pkg.dependencies?.resend).toBeUndefined();
 
     expect(satisfiesMinimum(pkg.dependencies?.zod ?? '', '4.6.6')).toBe(true);
     expect(satisfiesMinimum(pkg.overrides?.zod ?? '', '4.6.6')).toBe(true);
@@ -137,9 +138,8 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(cloudflareConfig).toMatch(/local-khhub-start-cache/);
     expect(cloudflareConfig).toMatch(/khhub-start-storage/);
     expect(cloudflareConfig).toMatch(/AUTH_SECRET:\s*bindings\.secret\(\)/);
-    expect(cloudflareConfig).toMatch(/RESEND_API_KEY:\s*bindings\.secret\(\)/);
-    expect(cloudflareConfig).toMatch(/MAILGUN_API_KEY:\s*bindings\.secret\(\)/);
-    expect(cloudflareConfig).toMatch(/UNOSEND_API_KEY:\s*bindings\.secret\(\)/);
+    expect(cloudflareConfig).toMatch(/EMAIL:\s*bindings\.sendEmail\(\)/);
+    expect(cloudflareConfig).not.toMatch(/RESEND_API_KEY|MAILGUN_API_KEY|UNOSEND_API_KEY/);
     expect(ci).toMatch(/npx cf deploy --dry-run/);
     expect(ci).not.toMatch(/wrangler deploy/);
     expect(readRepoFile('.gitignore')).toMatch(/^\.cloudflare\/$/m);

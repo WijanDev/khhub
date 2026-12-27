@@ -44,8 +44,7 @@ function createStartEnv(overrides: Partial<Env> = {}): Env {
   return {
     DB: {} as Env['DB'],
     ENVIRONMENT: 'development',
-    EMAIL_PROVIDER: 'resend',
-    RESEND_API_KEY: 'test-resend-key',
+    EMAIL: { send: async () => ({ messageId: 'test-message' }) },
     AUTH_SECRET: 'start-worker-secret-at-least-32-chars',
     WEB_APP_URL: 'http://localhost:3000',
     ...overrides,

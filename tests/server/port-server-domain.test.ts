@@ -47,8 +47,7 @@ function createMockEnv(overrides: Partial<Env> = {}): Env {
     CACHE: {} as Env['CACHE'],
     STORAGE: {} as Env['STORAGE'],
     ENVIRONMENT: 'test',
-    EMAIL_PROVIDER: 'resend',
-    RESEND_API_KEY: 'test-resend-key',
+    EMAIL: { send: async () => ({ messageId: 'test-message' }) },
     AUTH_SECRET: 'test-secret',
     WEB_APP_URL: 'http://localhost:3000',
     ...overrides,
@@ -127,15 +126,14 @@ describe('KH-023 port server domain off Hono Context', () => {
     }
   });
 
-  it('still fails email setup when the provider API key is missing', () => {
+  it('still fails email setup when the EMAIL binding is missing', () => {
     expect(() =>
       createEmailServiceFromEnv(
         createMockEnv({
-          EMAIL_PROVIDER: 'resend',
-          RESEND_API_KEY: undefined,
+          EMAIL: undefined,
         }),
       ),
-    ).toThrow('RESEND_API_KEY is required when EMAIL_PROVIDER is resend');
+    ).toThrow('EMAIL send_email binding is required');
   });
 
   it('keeps the server domain on root src/server after the old tree is gone', () => {

@@ -10,7 +10,7 @@ The running code is built for **Cloudflare**:
 | Database | D1 | `khhub-start-db`, local id `local-khhub-start-db` |
 | Cache | KV | binding `CACHE`, local id `local-khhub-start-cache` |
 | Files | R2 | bucket `khhub-start-storage` |
-| Email | External SaaS | Resend / Mailgun / Unosend |
+| Email | Cloudflare Email Sending | binding `EMAIL` (`send_email`) |
 
 Intended public hosts mentioned in product copy:
 
@@ -35,7 +35,7 @@ Root Start template: [`.dev.vars.example`](../../.dev.vars.example).
 Required for a working local auth loop:
 
 - `AUTH_SECRET` (required on the Start Worker)
-- `EMAIL_PROVIDER` and the matching API key
+- `EMAIL` send_email binding (no third-party mail API key)
 - `WEB_APP_URL` (local `http://localhost:3000`)
 
 ## Deploy gaps

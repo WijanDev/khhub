@@ -56,7 +56,7 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 - Authenticated app shell (dashboard, users, tenants, settings)
 - Server functions for users, tenants, tenant database connections, and cache purge
 - Authenticated storage server routes for tenant files and avatars
-- Email delivery through Resend, Mailgun, or Unosend
+- Email delivery through Cloudflare Email Sending
 - English, Spanish, and Catalan UI strings
 
 Congregation modules (publishers, families, groups, meetings, territories, field service reports, and assignments) are **not implemented**. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`). Local and development data must stay fake.
@@ -75,7 +75,7 @@ TanStack Start Worker
   ├── Better Auth at /api/auth → D1
   ├── Users/Tenants/cache server functions → D1 + KV
   ├── Storage server routes under /api/storage → R2
-  └── Email adapters → Resend / Mailgun / Unosend
+  └── Email adapter → Cloudflare Email Sending
 
 Shared contracts: src/shared
 Server domain: src/server
@@ -95,7 +95,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | Database | Cloudflare D1 + Drizzle ORM | [stack/database.md](./stack/database.md) |
 | Cache | Cloudflare KV | [stack/cache.md](./stack/cache.md) |
 | Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
-| Email | Resend (default), Mailgun, Unosend | [stack/email.md](./stack/email.md) |
+| Email | Cloudflare Email Sending | [stack/email.md](./stack/email.md) |
 | Validation | Zod 4 in `src/shared` and server-function inputs | [stack/shared.md](./stack/shared.md) |
 | Tests / CI | Vite+, Vitest, Oxlint, Oxfmt, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
 | Hosting | Wrangler, Workers + Pages/Start | [stack/infra.md](./stack/infra.md) |

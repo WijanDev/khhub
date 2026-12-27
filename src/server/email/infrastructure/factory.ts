@@ -1,58 +1,24 @@
 /**
- * Email service exports
- * Provides a unified interface for email sending with multiple provider support
+ * Email service factory.
+ * Cloudflare Email Sending is the only transactional sender.
  */
 
 import type { EmailService } from '../domain/types';
-import { UnosendEmailService } from './adapters/unosend';
-import { MailgunEmailService } from './adapters/mailgun';
-import { ResendEmailService } from './adapters/resend';
+import { CloudflareEmailService, type CloudflareSendEmailBinding } from './adapters/cloudflare';
 
 export type { EmailService, SendEmailOptions, SendEmailResult } from '../domain/types';
-export { UnosendEmailService } from './adapters/unosend';
-export { MailgunEmailService } from './adapters/mailgun';
-export { ResendEmailService } from './adapters/resend';
+export { CloudflareEmailService } from './adapters/cloudflare';
 
 /**
- * Create an email service instance based on provider configuration
+ * Create the Cloudflare Email Sending service from the Worker EMAIL binding.
  */
 export function createEmailService(
-  provider: 'unosend' | 'mailgun' | 'resend',
-  config: {
-    unosendApiKey?: string;
-    mailgunApiKey?: string;
-    mailgunDomain?: string;
-    resendApiKey?: string;
-    defaultFrom?: string;
-  }
+  binding: CloudflareSendEmailBinding | undefined,
+  defaultFrom: string = 'KH Hub <noreply@khhub.app>'
 ): EmailService {
-  const { defaultFrom = 'KH Hub <noreply@khhub.app>' } = config;
-
-  const providers: Record<string, () => EmailService> = {
-    unosend: () => {
-      if (!config.unosendApiKey) {
-        throw new Error('UNOSEND_API_KEY is required for Unosend provider');
-      }
-      return new UnosendEmailService(config.unosendApiKey, defaultFrom);
-    },
-    mailgun: () => {
-      if (!config.mailgunApiKey || !config.mailgunDomain) {
-        throw new Error('MAILGUN_API_KEY and MAILGUN_DOMAIN are required for Mailgun provider');
-      }
-      return new MailgunEmailService(config.mailgunApiKey, config.mailgunDomain, defaultFrom);
-    },
-    resend: () => {
-      if (!config.resendApiKey) {
-        throw new Error('RESEND_API_KEY is required for Resend provider');
-      }
-      return new ResendEmailService(config.resendApiKey, defaultFrom);
-    },
-  };
-
-  const createProvider = providers[provider];
-  if (!createProvider) {
-    throw new Error(`Unknown email provider: ${provider}. Must be 'unosend', 'mailgun', or 'resend'`);
+  if (!binding) {
+    throw new Error('EMAIL send_email binding is required');
   }
 
-  return createProvider();
+  return new CloudflareEmailService(binding, defaultFrom);
 }
