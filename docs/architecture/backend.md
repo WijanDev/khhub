@@ -60,7 +60,7 @@ Live repository: [`tenant.repository.ts`](../../src/server/tenants/infrastructur
 
 Use cases cover tenant CRUD and connection CRUD. Get-by-id eager-loads connections. `findBySlug` exists on the repository and is unused.
 
-A second persistence class, [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`), talks to D1 with raw SQL and is only exercised by tests. It is the unfinished “connect to the tenant’s own database” design.
+A second persistence class, [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`), talks to D1 with raw SQL and is only exercised by tests. It is leftover from an unfinished per-tenant database helper. Congregation records start in central D1. Opening a congregation database is a later hybrid step, not current behavior.
 
 ## Storage
 

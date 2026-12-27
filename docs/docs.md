@@ -45,7 +45,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 - Publishers are congregation records. A login may link to a publisher. Not every publisher has an account.
 - The product is invite-only. Public signup is current code and is meant to go away. The first admin comes from a real admin bootstrap.
 - Cloudflare stays. Public hosting stays parked. Real congregation personal data stays off until residency and the security bar are confirmed. Local and development environments use fake data only.
-- Where congregation records live (central D1, per-tenant databases, or a hybrid) is a later architecture choice. This product-scope record does not choose it.
+- Congregation records start in the central D1 `khhub-start-db`, scoped by `tenant_id`, and are accessed through a tenant-scoped data layer. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
 
 ## Product status
 
@@ -109,7 +109,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | [architecture/frontend.md](./architecture/frontend.md) | Routing, layouts, data fetching, i18n |
 | [architecture/data-model.md](./architecture/data-model.md) | D1 tables, migrations, cache keys, R2 prefixes |
 | [architecture/auth.md](./architecture/auth.md) | Sessions, cookies, guards, current gaps |
-| [architecture/multi-tenancy.md](./architecture/multi-tenancy.md) | Intended tenant model vs current behavior |
+| [architecture/multi-tenancy.md](./architecture/multi-tenancy.md) | Confirmed tenancy model vs current behavior |
 | [architecture/api.md](./architecture/api.md) | Server functions, server routes, and HTTP leftovers |
 | [architecture/security.md](./architecture/security.md) | Current security posture and risks |
 
