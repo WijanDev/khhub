@@ -1,18 +1,24 @@
 # Multi-tenancy architecture
 
-## Intended design
+## Confirmed design
 
 Product scope: **one tenant is one congregation**. The generic tenant and user admin is the platform underneath.
 
-The schema describes a **central control plane**:
+Congregation records **start in the central D1** `khhub-start-db`. Each congregation row is scoped by `tenant_id` and is read and written through a **tenant-scoped data layer**. Auth, tenants, memberships, and connection metadata stay on that same D1 control plane.
+
+A **later hybrid** keeps that central D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the tenant-scoped access layer, and tenant-bound R2 keys (`tenants/{id}/...`) are kept from the start.
+
+This decision does not add a congregation schema and does not open tenant databases. `tenant_connections` and `TenantDbManager` remain leftover metadata and an unused helper until a later hybrid-routing change.
+
+The schema already describes a **central control plane**:
 
 1. `tenants` — congregations
 2. `user_tenants` — who belongs to which congregation tenant and with which role
-3. `tenant_connections` — metadata for an optional per-tenant database
+3. `tenant_connections` — leftover metadata for a possible per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
 5. A resolved current tenant for the active request
 
-That control plane can host many congregations. Whether congregation records stay in the central D1, move to per-tenant databases, or use a hybrid is a later architecture choice. This document does not choose it.
+That control plane can host many congregations. Congregation records start on the same D1, scoped by `tenant_id`.
 
 ## What is implemented
 
@@ -22,7 +28,9 @@ That control plane can host many congregations. Whether congregation records sta
 | Connection metadata CRUD | Implemented as admin server functions |
 | Membership writes | Implemented as admin server functions |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
-| Tenant-scoped business data | Not implemented |
+| Congregation tables in central D1 | Not implemented |
+| Tenant-scoped data layer | Not implemented |
+| Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
 | Membership checks | None |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
@@ -46,8 +54,10 @@ Before publisher or report modules can hold real data, the platform needs:
 1. Authenticated requests
 2. A resolved current tenant, where that tenant is one congregation
 3. Membership + tenant-role checks
-4. A later decision: keep congregation data in the central D1, finish per-tenant databases, or use a hybrid
-5. File keys that can only be read by members of that tenant
+4. Congregation tables in central D1 `khhub-start-db`, scoped by `tenant_id`, through the tenant-scoped data layer
+5. File keys that can only be read by members of that tenant, kept under tenant-bound R2 prefixes
 6. Invite-only onboarding, a real admin bootstrap, confirmed data residency, and the rest of the security bar
+
+A later hybrid can move each congregation’s records to its own database while central D1 stays the control plane. That move stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are already in place.
 
 Until then, “multi-tenant” means “tables exist”, not “tenants are isolated”. Real congregation personal data stays off. Local and development environments use fake data only.

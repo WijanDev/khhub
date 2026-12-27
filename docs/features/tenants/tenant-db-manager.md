@@ -25,4 +25,4 @@ Intended helper for loading a tenant’s active connections and opening a client
 
 - Not wired into server functions or use cases
 - In-memory map is useless across Worker isolates
-- Dual persistence story (Drizzle repository vs raw manager) should be collapsed when multi-database tenancy is actually built
+- Dual persistence story (Drizzle repository vs raw manager) should be collapsed if a later hybrid opens each congregation’s own database

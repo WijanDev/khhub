@@ -57,7 +57,7 @@ Connection strings should be treated as credentials. They are not encrypted. D1 
 
 ## Multi-tenant isolation
 
-No membership check and no current-tenant resolver. Start tenant files require admin. Start avatar writes require the owner or an admin. See [multi-tenancy.md](./multi-tenancy.md).
+No membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require admin. Start avatar writes require the owner or an admin. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 
