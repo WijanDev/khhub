@@ -69,8 +69,8 @@ No membership check and no current-tenant resolver. Start tenant files require a
 
 - `.dev.vars` is gitignored
 - CI does not scan for secrets as a dedicated job
-- CI job `Dependency audit` runs `npm audit` and reports known dependency vulnerabilities. It does not upgrade packages. Dependabot alerts are a repository admin setting and are not enabled by this check
-- After the Node 26 and lockfile update, leftover `npm audit` findings remain for nested Miniflare Zod 3 and drizzle-kit's nested esbuild. Compatible `npm audit fix` does not clear those without `--force`, which would downgrade drizzle-kit
+- Dependabot reports dependency vulnerabilities. [`.github/dependabot.yml`](../../.github/dependabot.yml) configures weekly grouped version updates for npm and GitHub Actions. Dependabot alerts and Dependabot security updates are repository admin settings. CI does not run `npm audit`, and a vulnerability finding does not fail CI or block merge
+- After the Node 26 and lockfile update, leftover dependency findings can remain for nested packages such as Miniflare, drizzle-kit, and esbuild. Dependabot reports those findings. Compatible upgrades that need `--force` stay out of an automatic fix
 - Wrangler production IDs are placeholders, so a real production deploy is unfinished
 - There is no Start `/health` route
 
