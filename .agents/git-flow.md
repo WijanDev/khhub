@@ -29,7 +29,7 @@ feat/KH-<jira-key>-slug
 
 - Open ticket work on `feat/KH-<jira-key>-slug` from `main`
 - Put the unpadded Jira key on the branch name, the commit message, and the pull request title so GitHub for Atlassian links the work item. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` does not link
-- The `Jira key` check fails when the pull request title or a commit message has no unpadded Jira key. GitHub Free does not autolink. This is a check, not an autolink
+- The `Jira key` check fails when the pull request title or a commit message has no unpadded Jira key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink. This is a check, not an autolink
 - The synchronizer commits if needed, pushes, and opens a PR against `main`
 - Fill the pull request body from the repository template [`.github/pull_request_template.md`](../.github/pull_request_template.md). The filled body includes the Jira ticket and how to test
 - No agent merges its own pull request, and no agent runs `gh pr merge`

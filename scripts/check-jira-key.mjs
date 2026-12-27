@@ -11,7 +11,13 @@ function firstLine(message) {
   return String(message ?? '').split('\n')[0];
 }
 
-export function checkJiraKey({ title, commits }) {
+export const DEPENDABOT_AUTHOR = 'dependabot[bot]';
+
+export function checkJiraKey({ title, commits, author }) {
+  if (author === DEPENDABOT_AUTHOR) {
+    return { ok: true, errors: [] };
+  }
+
   const errors = [];
 
   if (!hasUnpaddedJiraKey(title)) {
@@ -71,6 +77,7 @@ function isDirectRun() {
 
 if (isDirectRun()) {
   const title = process.env.PR_TITLE;
+  const author = process.env.PR_AUTHOR;
   const baseSha = process.env.BASE_SHA;
   const headSha = process.env.HEAD_SHA;
 
@@ -81,7 +88,7 @@ if (isDirectRun()) {
 
   try {
     const commits = readCommitsFromGit(baseSha, headSha);
-    const result = checkJiraKey({ title, commits });
+    const result = checkJiraKey({ title, commits, author });
 
     if (!result.ok) {
       for (const error of result.errors) {
@@ -90,7 +97,11 @@ if (isDirectRun()) {
       process.exit(1);
     }
 
-    console.log('The pull request title and commit messages include an unpadded Jira key.');
+    if (author === DEPENDABOT_AUTHOR) {
+      console.log('Dependabot pull requests are exempt from the Jira key check.');
+    } else {
+      console.log('The pull request title and commit messages include an unpadded Jira key.');
+    }
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);
