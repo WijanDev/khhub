@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -76,9 +76,10 @@ describe('KH-55 npm dependency and lockfile update', () => {
 
     expect(majorOf(pkg.devDependencies?.['@cloudflare/vite-plugin'] ?? '')).toBe(2);
     expect(majorOf(pkg.devDependencies?.['@cloudflare/workers-types'] ?? '')).toBe(5);
-    expect(majorOf(pkg.devDependencies?.vitest ?? '')).toBe(5);
+    expect(pkg.devDependencies?.['vite-plus']).toBeTruthy();
     expect(majorOf(pkg.devDependencies?.['@vitest/coverage-v8'] ?? '')).toBe(5);
     expect(majorOf(pkg.devDependencies?.['@vitest/ui'] ?? '')).toBe(5);
+    expect(lock.packages?.['node_modules/vitest']?.version).toMatch(/^5\./);
     expect(majorOf(pkg.devDependencies?.typescript ?? '')).toBe(7);
     expect(majorOf(pkg.devDependencies?.jsdom ?? '')).toBe(31);
     expect(majorOf(pkg.devDependencies?.['@types/node'] ?? '')).toBe(26);
@@ -116,7 +117,7 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(satisfiesMinimum(pkg.dependencies?.['@tanstack/react-router'] ?? '', '1.172.1')).toBe(true);
   });
 
-  it('does not adopt Vite+ or add a deploy script', () => {
+  it('does not add a deploy script or enable Vitest browser mode', () => {
     const pkg = readJson('package.json') as {
       scripts?: Record<string, string>;
       dependencies?: Record<string, string>;
@@ -124,9 +125,9 @@ describe('KH-55 npm dependency and lockfile update', () => {
     };
 
     expect(pkg.scripts?.deploy).toBeUndefined();
-    expect(pkg.devDependencies?.['vite-plus']).toBeUndefined();
-    expect(pkg.dependencies?.['vite-plus']).toBeUndefined();
-    expect(readRepoFile('package.json')).not.toMatch(/vite-plus|vitest\/browser/);
+    expect(pkg.devDependencies?.playwright).toBeUndefined();
+    expect(pkg.devDependencies?.['@vitest/browser-playwright']).toBeUndefined();
+    expect(readRepoFile('package.json')).not.toMatch(/vitest\/browser|@vitest\/browser-playwright/);
   });
 
   it('adds Cloudflare plugin 2 config and keeps Wrangler D1 config', () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vite-plus/test';
 import { createDb, Database } from '../../../src/server/db/index';
 import { createMockD1 } from '../test-utils/setup';
 import * as schema from '../../../src/server/db/schema';

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vite-plus/test';
 import { CacheManager, createCacheManager, CacheKeys, CacheTTL } from '../../../src/server/cache/infrastructure/kv-cache';
 import { createMockKV } from '../test-utils/setup';
 

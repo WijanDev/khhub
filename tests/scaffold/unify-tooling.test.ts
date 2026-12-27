@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { getStartAuth } from '../../src/server/auth/better-auth';
 import type { Env } from '../../src/server/env';
 
@@ -28,6 +28,9 @@ function collectFiles(dir: string): string[] {
 
   const files: string[] = [];
   for (const entry of readdirSync(dir)) {
+    if (entry === 'node_modules') {
+      continue;
+    }
     const fullPath = join(dir, entry);
     if (statSync(fullPath).isDirectory()) {
       files.push(...collectFiles(fullPath));
@@ -54,9 +57,9 @@ describe('KH-029 unify local tooling and delete workspaces', () => {
     };
 
     expect(pkg.workspaces).toBeUndefined();
-    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
-    expect(pkg.scripts?.build).toBe('vite build');
-    expect(pkg.scripts?.test).toMatch(/vitest/);
+    expect(pkg.scripts?.dev).toBe('vp dev --port 3000');
+    expect(pkg.scripts?.build).toBe('vp build');
+    expect(pkg.scripts?.test).toMatch(/vp test/);
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit');
     expect(pkg.scripts?.['db:migrate']).toBe(
       'wrangler d1 migrations apply khhub-start-db --local',
@@ -72,7 +75,7 @@ describe('KH-029 unify local tooling and delete workspaces', () => {
     expect(JSON.stringify(pkg.scripts)).not.toMatch(/turbo/);
     expect(pkg.dependencies?.['@khhub/shared']).toBeUndefined();
     expect(pkg.dependencies?.['@tanstack/react-start']).toBe('1.170.3');
-    expect(pkg.devDependencies?.vitest).toBeTruthy();
+    expect(pkg.devDependencies?.['vite-plus']).toBeTruthy();
     expect(pkg.devDependencies?.['@vitest/coverage-v8']).toBeTruthy();
     expect(pkg.devDependencies?.['drizzle-kit']).toBeTruthy();
     expect(pkg.devDependencies?.turbo).toBeUndefined();

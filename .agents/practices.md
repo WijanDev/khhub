@@ -30,13 +30,13 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - Validation: Zod schemas; user-facing messages are i18n keys where the UI already does that
 - UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
 - Languages: `es` default, plus `en` and `ca`
-- Tests: Vitest; the suite lives in `tests/` and runs with `npm test`. Server tests use Node. Route and page tests use jsdom through file-level comments
+- Tests: Vite+ Vitest; the suite lives in `tests/` and runs with `npm test`. Server tests use Node. Route and page tests use jsdom through file-level comments
 - Ticket evidence: put it on the pull request linked to the Jira ticket. Do not commit evidence to git
 - Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
-- Target toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33))
+- Current toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33)), including Oxlint and Oxfmt
 - Target browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://wijandev.atlassian.net/browse/KH-32))
-- Until KH-33, keep the current Vitest configs and collect evidence with the available local tools
+- Until KH-32, collect browser evidence with the available local tools
 
 ## Library lookup
 
@@ -47,7 +47,7 @@ Before using or changing a library API, read current docs (Context7 or official 
 - Better Auth handlers and session APIs
 - Drizzle / D1
 - Runtime bindings and Wrangler
-- Vite+ and Vitest browser mode, once KH-33 starts
+- Vite+ APIs, and Vitest browser mode once KH-32 starts
 
 Do not rely on memory for framework APIs.
 

@@ -19,7 +19,7 @@ Current product UI: the root TanStack Start app. It serves the current product U
 | Icons | lucide-react, flag-icons | |
 | i18n | i18next, react-i18next, browser language detector | |
 | Client UI state | Zustand (persisted) | `^5.1.1` |
-| Bundler | Vite 8 | `^8.4.6` |
+| Bundler | Vite+ 1.12 (Vite 8 core) | `vite-plus@1.12.0` |
 | Cloudflare | `@cloudflare/vite-plugin` 2.x, `cf`, Wrangler | |
 
 shadcn/ui is used as a **style convention**, not as a generated component tree. Actual UI files live under [`src/shared/infrastructure/ui/`](../../src/shared/infrastructure/ui/).

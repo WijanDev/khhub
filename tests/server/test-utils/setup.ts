@@ -1,4 +1,4 @@
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 
 export function createMockKV(): KVNamespace {
   const store = new Map<string, { value: string; expiration?: number }>();

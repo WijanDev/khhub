@@ -22,7 +22,7 @@ Evidence is anything that shows the ticket outcome is true. Use as many kinds as
 
 1. Collect the strongest available proof for the happy path and one important failure or empty state when the use case requires it.
 2. For user-visible work, exercise the flow, do not only capture a still image.
-3. After [KH-33](https://wijandev.atlassian.net/browse/KH-33), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
+3. After [KH-32](https://wijandev.atlassian.net/browse/KH-32), Vitest browser mode on Vite+ can supply browser proof. Until then, use the available local tools.
 4. Put the proof on the pull request linked to the Jira ticket.
 5. If that pull request does not exist yet, keep the proof in the handoff and post it on the pull request as soon as it is linked.
 6. Record the Jira key, use cases, commands or URLs, result, and a note per artifact on that pull request.

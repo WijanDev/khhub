@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vite-plus/test';
 import { UnosendEmailService } from '../../../src/server/email/infrastructure/adapters/unosend';
 
 describe('UnosendEmailService', () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vite-plus/test';
 import { createEmailServiceFromEnv } from '../../../src/server/email/service';
 import type { Env } from '../../../src/server/env';
 

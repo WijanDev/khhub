@@ -32,7 +32,7 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 9. A new independent reviewer returns the result on every attempt, then records it on the pull request once that pull request exists
 10. The synchronizer opens a pull request, checks CI, and waits for the merge to `main`. GitHub auto-merge completes low and medium risk pull requests. Sensitive paths wait for a human merge
 
-A change is incomplete if tests, evidence, docs, independent review, PR, CI, or merge were skipped. No agent merges a pull request. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge. Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. The app is one TanStack Start app. UC-PLAT-001 is implemented. The process record is [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). A later toolchain move to Vite+ and Vitest browser mode is [KH-33](https://wijandev.atlassian.net/browse/KH-33).
+A change is incomplete if tests, evidence, docs, independent review, PR, CI, or merge were skipped. No agent merges a pull request. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge. Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. The app is one TanStack Start app. UC-PLAT-001 is implemented. The process record is [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). The local toolchain is Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33)). Vitest browser mode stays on [KH-32](https://wijandev.atlassian.net/browse/KH-32).
 
 ## Product scope
 
@@ -97,7 +97,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 | Files | Cloudflare R2 | [stack/storage.md](./stack/storage.md) |
 | Email | Resend (default), Mailgun, Unosend | [stack/email.md](./stack/email.md) |
 | Validation | Zod 4 in `src/shared` and server-function inputs | [stack/shared.md](./stack/shared.md) |
-| Tests / CI | Vitest, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
+| Tests / CI | Vite+, Vitest, Oxlint, Oxfmt, GitHub Actions, SonarCloud | [stack/testing.md](./stack/testing.md) |
 | Hosting | Wrangler, Workers + Pages/Start | [stack/infra.md](./stack/infra.md) |
 
 ## Architecture docs

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import type { Env } from '../../src/server/env';
 import { getUsersUseCases } from '../../src/server/users/users-use-cases';
 import { getTenantsUseCases } from '../../src/server/tenants/tenants-use-cases';
