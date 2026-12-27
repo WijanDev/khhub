@@ -1,6 +1,6 @@
 # KH Hub documentation
 
-KH Hub (Kingdom Hall Hub) is an internal congregation manager. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The server domain lives under root `src/server`.
+KH Hub (Kingdom Hall Hub) is an internal congregation manager. One tenant is one congregation. The generic tenant and user admin is the platform underneath. The current codebase is one local TanStack Start app at the repo root. Shared schemas and types live under root `src/shared`. The server domain lives under root `src/server`.
 
 This folder is the source of truth for how the product is built **today**. Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). Agents follow [`../AGENTS.md`](../AGENTS.md) and [`.agents/workflow.md`](../.agents/workflow.md).
 
@@ -34,19 +34,32 @@ Humans start feature work with [`plan-feature`](../.agents/skills/plan-feature/S
 
 A change is incomplete if tests, evidence, docs, independent review, PR, CI, or merge were skipped. No agent merges a pull request. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Nobody can bypass those checks. Sensitive paths still need a human merge. Git flow is [`../.agents/git-flow.md`](../.agents/git-flow.md): `main` is the live integration line and PRs target `main`. Public hosting and deploy work stay parked until the local app is stable and secure. The app is one TanStack Start app. UC-PLAT-001 is implemented. The process record is [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md). A later toolchain move to Vite+ and Vitest browser mode is [KH-33](https://wijandev.atlassian.net/browse/KH-33).
 
+## Product scope
+
+KH Hub is an internal congregation manager. Confirmed product decisions:
+
+- One tenant is one congregation.
+- The generic tenant and user admin stays as the platform underneath.
+- First users are congregation officers only. Later, publishers may get access with permissions granted by those officers. That later access model is not designed yet.
+- The product includes publishers, families, groups, meetings, territories, field service reports, and assignments. The first congregation slice is publishers and groups.
+- Publishers are congregation records. A login may link to a publisher. Not every publisher has an account.
+- The product is invite-only. Public signup is current code and is meant to go away. The first admin comes from a real admin bootstrap.
+- Cloudflare stays. Public hosting stays parked. Real congregation personal data stays off until residency and the security bar are confirmed. Local and development environments use fake data only.
+- Where congregation records live (central D1, per-tenant databases, or a hybrid) is a later architecture choice. This product-scope record does not choose it.
+
 ## Product status
 
-The repository still describes the product as a congregation manager, but the implemented domain is a **generic multi-tenant admin platform**:
+The implemented domain is still the **generic multi-tenant admin platform** underneath that congregation product:
 
 - Public landing and about pages
-- Email/password authentication with verification and password reset
+- Email/password authentication with verification, password reset, and public signup
 - Authenticated app shell (dashboard, users, tenants, settings)
 - Server functions for users, tenants, tenant database connections, and cache purge
 - Authenticated storage server routes for tenant files and avatars
 - Email delivery through Resend, Mailgun, or Unosend
 - English, Spanish, and Catalan UI strings
 
-Congregation-specific modules (publishers, groups, field service reports, territories, assignments) are **not implemented**. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`).
+Congregation modules (publishers, families, groups, meetings, territories, field service reports, and assignments) are **not implemented**. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`). Local and development data must stay fake.
 
 Treat this `docs/` tree as the current description of the TypeScript/Cloudflare app. Agents start at [`../AGENTS.md`](../AGENTS.md).
 
@@ -178,7 +191,7 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | User invite, role edit, membership UI | Not implemented |
 | Settings save / password / delete account | Display-only |
 | Storage API | Implemented; no web UI. Start storage routes require a session |
-| Congregation domain | Not started |
+| Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
 | API authorization on business routes | Start server functions require an admin session; Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Tickets

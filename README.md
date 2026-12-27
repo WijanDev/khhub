@@ -2,6 +2,8 @@
 
 Gestor interno de congregación.
 
+KH Hub is an internal congregation manager. One tenant is one congregation. The generic tenant and user admin is the platform underneath. First users are congregation officers. Publishers are congregation records; a login may link to a publisher, and not every publisher has an account. The product is invite-only. Cloudflare stays. Public hosting stays parked. Local and development environments use fake data only. Real congregation personal data stays off until residency and the security bar are confirmed.
+
 ## Docs
 
 - Product and architecture: [docs/docs.md](docs/docs.md)
