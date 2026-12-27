@@ -4,7 +4,7 @@
 
 | Store | Technology | Contents |
 | --- | --- | --- |
-| Primary DB | D1 `khhub-start-db` | Tenants, connections, Better Auth, memberships |
+| Primary DB | D1 `khhub-start-db` | Control plane: tenants, connections, Better Auth, memberships. Congregation records start here, scoped by `tenant_id` |
 | Cache | KV `CACHE` | JSON read models |
 | Files | R2 `khhub-start-storage` | Tenant files and user avatars |
 
@@ -89,4 +89,4 @@ R2 is not relational. Isolation is by key prefix only. Start download, info, and
 
 Product scope: one tenant is one congregation. Publishers are congregation records. A login user may link to a publisher. Not every publisher has an account. The product includes publishers, families, groups, meetings, territories, field service reports, and assignments.
 
-There are no tables for publishers, families, groups, meetings, territories, field service reports, or assignments. The current schema is the generic tenant and user admin platform underneath. Where those congregation records will live is a later architecture choice.
+There are no tables for publishers, families, groups, meetings, territories, field service reports, or assignments. The current schema is the generic tenant and user admin platform underneath. Congregation records start in central D1 `khhub-start-db`, scoped by `tenant_id`, and are accessed through a tenant-scoped data layer. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.

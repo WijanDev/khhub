@@ -73,6 +73,43 @@ describe('KH-50 Jira key check', () => {
     expect(mergeOnlyGap.ok).toBe(true);
   });
 
+  it('passes a Dependabot pull request that has no Jira key', () => {
+    const result = checkJiraKey({
+      title: 'Bump the github-actions group across 1 directory with 3 updates',
+      author: 'dependabot[bot]',
+      commits: [
+        {
+          message: 'Bump the github-actions group across 1 directory with 3 updates',
+          parents: ['aaa'],
+        },
+      ],
+    });
+
+    expect(result.ok).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('still fails a human or other bot pull request that has no Jira key', () => {
+    const human = checkJiraKey({
+      title: 'Bump a dependency',
+      author: 'WijanDev',
+      commits: [{ message: 'Bump a dependency', parents: ['aaa'] }],
+    });
+    const otherBot = checkJiraKey({
+      title: 'Bump a dependency',
+      author: 'github-actions[bot]',
+      commits: [{ message: 'Bump a dependency', parents: ['aaa'] }],
+    });
+    const missingAuthor = checkJiraKey({
+      title: 'Bump a dependency',
+      commits: [{ message: 'Bump a dependency', parents: ['aaa'] }],
+    });
+
+    expect(human.ok).toBe(false);
+    expect(otherBot.ok).toBe(false);
+    expect(missingAuthor.ok).toBe(false);
+  });
+
   it('adds a pull request check that re-runs when the title is edited', () => {
     const workflow = readRepoFile('.github/workflows/jira-key.yml');
 
@@ -81,7 +118,10 @@ describe('KH-50 Jira key check', () => {
     expect(workflow).toMatch(/edited/);
     expect(workflow).toMatch(/check-jira-key\.mjs/);
     expect(workflow).toMatch(/github\.event\.pull_request\.title/);
+    expect(workflow).toMatch(/PR_AUTHOR:\s*\$\{\{\s*github\.event\.pull_request\.user\.login\s*\}\}/);
+    expect(workflow).not.toMatch(/github\.actor/);
     expect(workflow).not.toMatch(/autolink/i);
+    expect(workflow).not.toMatch(/if:\s*.*dependabot/i);
   });
 
   it('does not change required checks, auto-merge, or KH-27 lint', () => {
@@ -103,8 +143,10 @@ describe('KH-50 Jira key check', () => {
     expect(docs).toMatch(/GitHub Free does not autolink/);
     expect(docs).toMatch(/Jira key/);
     expect(docs).toMatch(/fails when the pull request title or (a |the )?commit message has no Jira key/i);
+    expect(docs).toMatch(/dependabot\[bot\]/);
     expect(docs).not.toMatch(/KH-50 is the later failing check/);
     expect(testing).toMatch(/Jira key/);
     expect(testing).toMatch(/check-jira-key\.mjs|jira-key\.yml/);
+    expect(testing).toMatch(/dependabot\[bot\]/);
   });
 });

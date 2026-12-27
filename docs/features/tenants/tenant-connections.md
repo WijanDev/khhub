@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Store connection metadata for a tenant’s own database (PostgreSQL, MySQL, SQLite, or D1).
+Store leftover connection metadata for a possible later per-congregation database (PostgreSQL, MySQL, SQLite, or D1). Congregation records start in central D1. The live app does not open those databases.
 
 ## Code
 
