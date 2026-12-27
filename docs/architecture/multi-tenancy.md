@@ -2,15 +2,17 @@
 
 ## Intended design
 
+Product scope: **one tenant is one congregation**. The generic tenant and user admin is the platform underneath.
+
 The schema describes a **central control plane**:
 
-1. `tenants` — organizations (eventually congregations)
-2. `user_tenants` — who belongs to which tenant and with which role
-3. `tenant_connections` — how to reach that tenant’s own database
+1. `tenants` — congregations
+2. `user_tenants` — who belongs to which congregation tenant and with which role
+3. `tenant_connections` — metadata for an optional per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
 5. A resolved current tenant for the active request
 
-That design would let KH Hub host many congregations while keeping congregation records in separate databases.
+That control plane can host many congregations. Whether congregation records stay in the central D1, move to per-tenant databases, or use a hybrid is a later architecture choice. This document does not choose it.
 
 ## What is implemented
 
@@ -25,7 +27,7 @@ That design would let KH Hub host many congregations while keeping congregation 
 | Membership checks | None |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
-Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded organizations. Local signed-up users currently have **no** `user_tenants` rows.
+Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Local signed-up users currently have **no** `user_tenants` rows. Local and development environments use fake data only.
 
 ## Request context
 
@@ -37,12 +39,15 @@ Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller.
 
 ## Implications for the congregation product
 
-Before publisher or report modules can be built, the platform needs:
+First users of the congregation product are congregation officers. Publishers are congregation records. A login may link to a publisher; not every publisher has an account. Later publisher access, granted by those officers, is not designed yet.
+
+Before publisher or report modules can hold real data, the platform needs:
 
 1. Authenticated requests
-2. A resolved current tenant
+2. A resolved current tenant, where that tenant is one congregation
 3. Membership + tenant-role checks
-4. A decision: keep congregation data in the central D1, or finish per-tenant databases
+4. A later decision: keep congregation data in the central D1, finish per-tenant databases, or use a hybrid
 5. File keys that can only be read by members of that tenant
+6. Invite-only onboarding, a real admin bootstrap, confirmed data residency, and the rest of the security bar
 
-Until then, “multi-tenant” means “tables exist”, not “tenants are isolated”.
+Until then, “multi-tenant” means “tables exist”, not “tenants are isolated”. Real congregation personal data stays off. Local and development environments use fake data only.

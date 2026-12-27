@@ -8,6 +8,8 @@
 - Global role is `user` or `admin` (Better Auth admin plugin)
 - Tenant role is `owner` / `admin` / `member` / `viewer` on `user_tenants`
 - The web app hides `/app` from anonymous visitors
+- The congregation product is invite-only. First users are congregation officers. The first admin comes from a real admin bootstrap
+- Publishers are congregation records. A login may link to a publisher. Not every publisher has an account. Later publisher access, granted by congregation officers, is not designed yet
 
 ## Actual request path
 
@@ -51,11 +53,11 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 
 | Step | Implementation |
 | --- | --- |
-| Register | Public `/auth/signup` |
+| Register | Public `/auth/signup` today. Product intent is invite-only; public signup is meant to go away |
 | Verify email | Token link → `/auth/verify-email` |
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
-| Bootstrap admin | No remaining seed; signup creates `role: user` |
+| Bootstrap admin | No remaining seed; signup creates `role: user`. Product intent is a real first-admin bootstrap |
 | Ban / impersonate | Schema and admin plugin exist; no UI. Server functions and storage routes reject banned users. Impersonate has no route |
 
 ## Authorization matrix (today)

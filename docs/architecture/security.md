@@ -1,6 +1,6 @@
 # Security architecture
 
-This document describes the **current** posture, not the desired one. KH Hub will hold congregation personal data; the platform is not ready for that yet.
+This document describes the **current** posture, not the desired one. KH Hub is an internal congregation manager and will hold congregation personal data. The platform is not ready for that yet. Real congregation personal data stays off until residency and the security bar are confirmed. Local and development environments use fake data only. Cloudflare stays. Public hosting stays parked.
 
 ## Trust boundaries
 
@@ -29,7 +29,7 @@ Weaknesses:
 
 - Local `.dev.vars` still uses the example `AUTH_SECRET` placeholder
 - Better Auth trusted origins omit parked production apex hosts
-- Public signup with no invite and no remaining admin bootstrap
+- Public signup with no invite and no remaining admin bootstrap. Product intent is invite-only onboarding and a real first-admin bootstrap
 
 ## Authorization
 
@@ -83,5 +83,7 @@ No membership check and no current-tenant resolver. Start tenant files require a
 5. Replace public signup with invite-only onboarding and a real admin bootstrap
 6. Escape email HTML
 7. Fix the cache purge prefix bug
+8. Confirm data residency for congregation personal data
+9. Keep local and development environments on fake data only until that bar and residency are confirmed
 
 Track these in [Jira project KH](https://wijandev.atlassian.net/projects/KH).

@@ -2,7 +2,7 @@
 
 ## System context
 
-KH Hub is one same-origin TanStack Start app on Cloudflare.
+KH Hub is an internal congregation manager: one same-origin TanStack Start app on Cloudflare. One tenant is one congregation. The generic tenant and user admin is the platform underneath.
 
 ```
                  +----------------------+
@@ -67,7 +67,7 @@ Auth, storage, and cache skip some of those layers. The UI is feature-sliced at 
 | Caching | KV cache-aside for user/tenant reads |
 | Files | R2 keys namespaced by tenant or user. Start storage routes require a session |
 | i18n | Client i18next, default Spanish |
-| Multi-tenancy | Central D1 + membership table; tenant DBs are metadata only |
+| Multi-tenancy | One tenant is one congregation. Current code keeps tenants, memberships, and connection metadata in central D1. Whether congregation records stay in that D1 or move to per-tenant databases is undecided |
 
 ## Related docs
 

@@ -87,4 +87,6 @@ R2 is not relational. Isolation is by key prefix only. Start download, info, and
 
 ## Congregation domain
 
-There are no tables for publishers, families, groups, meetings, territories, or reports. The current model is a generic tenant/user admin schema.
+Product scope: one tenant is one congregation. Publishers are congregation records. A login user may link to a publisher. Not every publisher has an account. The product includes publishers, families, groups, meetings, territories, field service reports, and assignments.
+
+There are no tables for publishers, families, groups, meetings, territories, field service reports, or assignments. The current schema is the generic tenant and user admin platform underneath. Where those congregation records will live is a later architecture choice.
