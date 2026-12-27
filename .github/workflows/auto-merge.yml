@@ -7,8 +7,7 @@ on:
     types: [submitted, edited, dismissed]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   queue:
@@ -16,6 +15,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Require AUTO_MERGE_TOKEN
+        env:
+          AUTO_MERGE_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
+        run: |
+          if [ -z "${AUTO_MERGE_TOKEN}" ]; then
+            echo "AUTO_MERGE_TOKEN repository secret is missing. Auto-merge cannot fall back to GITHUB_TOKEN, because GitHub would skip release notes, CI on main, and Sonar on main after the merge."
+            exit 1
+          fi
+
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -26,7 +34,7 @@ jobs:
 
       - name: Queue auto-merge for low and medium risk
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_DRAFT: ${{ github.event.pull_request.draft }}
