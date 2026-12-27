@@ -58,3 +58,4 @@ evidence/
 roadmap/plans/KH-*.md
 roadmap/reviews/KH-*/
 
+.vitest/

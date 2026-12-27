@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -158,8 +158,8 @@ describe('KH-028 Start boundary after the old tree is gone', () => {
     };
 
     expect(pkg.workspaces).toBeUndefined();
-    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
-    expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.dev).toBe('vp dev --port 3000');
+    expect(pkg.scripts?.['dev:start']).toBe('vp dev --port 3000');
     expect(readRepoFile('wrangler.jsonc')).toContain('"migrations_dir": "migrations"');
   });
 });

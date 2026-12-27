@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -80,7 +80,7 @@ describe('KH-46 TanStack Start upgrade', () => {
       packages?: Record<string, { version?: string }>;
     };
 
-    expect(pkg.dependencies?.vite).toMatch(/^\^?8\./);
+    expect(pkg.dependencies?.vite).toMatch(/vite-plus-core@8\.|^\^?8\./);
     expect(satisfiesMinimum(lock.packages?.['node_modules/vite']?.version ?? '', '8.0.0')).toBe(
       true,
     );
@@ -120,7 +120,7 @@ describe('KH-46 TanStack Start upgrade', () => {
     expect(satisfiesMinimum(resolved, '4.0.0')).toBe(true);
   });
 
-  it('does not adopt Vite+ or rewrite hosting', () => {
+  it('does not rewrite hosting or enable Vitest browser mode', () => {
     const pkg = readJson('package.json') as {
       scripts?: Record<string, string>;
       dependencies?: Record<string, string>;
@@ -128,9 +128,9 @@ describe('KH-46 TanStack Start upgrade', () => {
     };
 
     expect(pkg.scripts?.deploy).toBeUndefined();
-    expect(pkg.devDependencies?.['vite-plus']).toBeUndefined();
-    expect(pkg.dependencies?.['vite-plus']).toBeUndefined();
-    expect(readRepoFile('package.json')).not.toMatch(/vite-plus|vitest\/browser/);
+    expect(pkg.devDependencies?.playwright).toBeUndefined();
+    expect(pkg.devDependencies?.['@vitest/browser-playwright']).toBeUndefined();
+    expect(readRepoFile('package.json')).not.toMatch(/vitest\/browser|@vitest\/browser-playwright/);
     expect(readRepoFile('wrangler.jsonc')).toMatch(/@tanstack\/react-start\/server-entry/);
   });
 });

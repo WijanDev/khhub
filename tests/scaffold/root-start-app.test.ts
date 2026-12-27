@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -99,9 +99,9 @@ describe('KH-021 root TanStack Start scaffold', () => {
     };
 
     expect(pkg.workspaces).toBeUndefined();
-    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
-    expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
-    expect(pkg.scripts?.build).toBe('vite build');
+    expect(pkg.scripts?.dev).toBe('vp dev --port 3000');
+    expect(pkg.scripts?.['dev:start']).toBe('vp dev --port 3000');
+    expect(pkg.scripts?.build).toBe('vp build');
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(existsSync(join(repoRoot, 'apps'))).toBe(false);
     expect(existsSync(join(repoRoot, 'packages'))).toBe(false);
@@ -125,7 +125,7 @@ describe('KH-021 root TanStack Start scaffold', () => {
     const pkg = readJson('package.json') as { scripts?: Record<string, string> };
 
     expect(viteConfig).toMatch(/port\s*:\s*3000/);
-    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.dev).toBe('vp dev --port 3000');
   });
 
   it('does not add Hono routes or custom Start entries', () => {

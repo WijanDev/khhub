@@ -82,7 +82,7 @@ Use TDD. Write the failing acceptance tests first, then the code that makes them
 | --- | --- |
 | Shared / server unit | `tests/` |
 | UI / route | `tests/` |
-| Browser E2E | Browser captures until [KH-33](https://wijandev.atlassian.net/browse/KH-33); Vitest browser mode on Vite+ after that |
+| Browser E2E | Browser captures until [KH-32](https://wijandev.atlassian.net/browse/KH-32); Vitest browser mode on Vite+ after that |
 | Use case acceptance | Map each UC acceptance item to at least one test |
 | Ticket evidence | Put on the pull request linked to the Jira ticket |
 

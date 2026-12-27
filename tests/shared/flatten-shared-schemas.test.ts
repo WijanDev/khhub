@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import {
   CreateTenantSchema,
   SignInSchema,
@@ -148,7 +148,7 @@ describe('KH-022 flatten shared schemas', () => {
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(sharedSource).not.toMatch(/from ['"]hono['"]/);
     expect(sharedSource).not.toMatch(/createServerFn/);
-    expect(pkg.scripts?.dev).toBe('vite dev --port 3000');
-    expect(pkg.scripts?.['dev:start']).toBe('vite dev --port 3000');
+    expect(pkg.scripts?.dev).toBe('vp dev --port 3000');
+    expect(pkg.scripts?.['dev:start']).toBe('vp dev --port 3000');
   });
 });

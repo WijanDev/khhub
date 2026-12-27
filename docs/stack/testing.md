@@ -4,17 +4,18 @@
 
 | Tool | Where |
 | --- | --- |
-| Vitest 5 | Root [`vitest.config.ts`](../../vitest.config.ts) |
-| `@vitest/coverage-v8` | Coverage |
+| Vite+ 1.12 | Root [`vite.config.ts`](../../vite.config.ts); `vp` CLI from `vite-plus` |
+| Vitest 5 | Bundled by Vite+; root [`vitest.config.ts`](../../vitest.config.ts) stays separate so Cloudflare Worker plugins do not load in Node tests |
+| `@vitest/coverage-v8` | Coverage, pinned to the bundled Vitest version |
 | `@vitest/ui` | Optional UI |
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
-| Vite+ | Later toolchain ([KH-33](https://wijandev.atlassian.net/browse/KH-33)) |
-| Vitest browser mode | Later browser runner after KH-33; Playwright is the provider |
+| Oxlint / Oxfmt | `lint` and `fmt` blocks in [`vite.config.ts`](../../vite.config.ts) |
+| Vitest browser mode | Later browser runner on [KH-32](https://wijandev.atlassian.net/browse/KH-32); Playwright is the provider |
 | Ticket evidence | Put on the pull request linked to the Jira ticket |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
 
-Root Vitest runs `tests/`. Shared and server unit tests live in `tests/`.
+Root Vite+ runs `tests/`. Shared and server unit tests live in `tests/`. Test imports use `vite-plus/test`.
 
 ## How tests are organized
 
@@ -25,7 +26,7 @@ Root Vitest runs `tests/`. Shared and server unit tests live in `tests/`.
 | Root scaffold | Node | `tests/scaffold/**` |
 | Root file routes | Node inventory + jsdom pages | `tests/routes/**` |
 | Auth, functions, storage | Node | `tests/auth/**`, `tests/functions/**`, `tests/storage/**` |
-| Browser E2E | Vitest browser mode after KH-33 | Same Vitest suite; Playwright provider |
+| Browser E2E | Vitest browser mode on KH-32 | Same Vitest suite; Playwright provider |
 | Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | Pull request linked to the Jira ticket |
 
 Test definitions and evidence stay separate: specs live in the test tree; proving artifacts go on the pull request linked to the Jira ticket. Prefer more proof, and prefer E2E proof. Do not commit evidence to git.
@@ -38,7 +39,11 @@ Run from the repo root:
 ```bash
 npm test
 npm run test:coverage
+npm run lint
+npm run fmt
 ```
+
+`npm test` and `npm run test:coverage` wrap `vp test`. CI keeps those npm scripts.
 
 ## CI
 
@@ -47,7 +52,7 @@ On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.gith
 1. `npm ci --ignore-scripts`, then `npm run test:coverage` (`Run Tests & Coverage`)
 2. SonarQube Cloud secretless analysis in that same job (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
 3. A second job generates the route tree with `node scripts/generate-route-tree.mjs`, then runs `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored. `@types/react`, `@types/react-dom`, and `@types/node` are direct dev dependencies so that job can see JSX and Node types. npm 11 does not install those packages when they are only optional peers
-4. A third job builds the Cloudflare Worker bundle (`Worker bundle`). It runs `npm run build` (`vite build` through the Cloudflare Vite plugin), then `npx cf deploy --dry-run` against `.cloudflare/output`. That dry-run validates the Worker bundle and does not deploy. A failed Vite build or `cf` dry-run fails the pull request. This job is not a standalone Node server build
+4. A third job builds the Cloudflare Worker bundle (`Worker bundle`). It runs `npm run build` (`vp build` through the Cloudflare Vite plugin), then `npx cf deploy --dry-run` against `.cloudflare/output`. That dry-run validates the Worker bundle and does not deploy. A failed Vite build or `cf` dry-run fails the pull request. This job is not a standalone Node server build
 
 Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`](../../.github/dependabot.yml) opens weekly grouped version-update pull requests for npm and GitHub Actions. Dependabot alerts and Dependabot security updates are repository admin settings. CI does not run `npm audit`, and a vulnerability finding does not fail CI or block merge.
 
@@ -69,4 +74,4 @@ Ported server tests cover email adapters, KV, R2, schema, and tenant persistence
 
 ## Lint / format
 
-ESLint is not installed and no `eslint.config.*` exists. Prettier and Stylelint configs exist without packages or scripts. Lint repair stays on later tooling work.
+Oxlint and Oxfmt run through Vite+. `npm run lint` wraps `vp lint`. `npm run fmt` wraps `vp fmt`. `npm run check` wraps `vp check`. CI still does not run lint. Stylelint config exists without a package or script.

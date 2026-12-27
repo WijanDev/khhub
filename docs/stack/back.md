@@ -75,13 +75,13 @@ Private server functions load the session themselves. UI `beforeLoad` is not the
 
 | Script | Command |
 | --- | --- |
-| `dev` | `vite dev --port 3000` |
-| `build` | `vite build` |
-| `preview` | `vite preview --port 3000` |
+| `dev` | `vp dev --port 3000` |
+| `build` | `vp build` |
+| `preview` | `vp preview --port 3000` |
 | `db:generate` | `drizzle-kit generate` |
 | `db:migrate` | `wrangler d1 migrations apply khhub-start-db --local` |
 | `db:studio` | Drizzle Kit |
-| `test` | Root Vitest against `tests/` |
+| `test` | Root `vp test` against `tests/` |
 | `typecheck` | `tsc --noEmit` |
 
 ## Tests
