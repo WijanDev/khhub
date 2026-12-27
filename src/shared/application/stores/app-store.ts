@@ -29,7 +29,7 @@ export const useAppStore = create<AppState>()(
             setSidebarOpen: (open) => set((state) => ({ settings: { ...state.settings, sidebarOpen: open } })),
             closeSidebar: () => set((state) => ({ settings: { ...state.settings, sidebarOpen: false } })),
             setLanguage: (language) => {
-                i18n.changeLanguage(language);
+                void i18n.changeLanguage(language);
                 set((state) => ({ settings: { ...state.settings, language } }))
             },
             toggleLanguageSwitcher: () => set((state) => ({ settings: { ...state.settings, languageSwitcherOpen: !state.settings.languageSwitcherOpen } })),

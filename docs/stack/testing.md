@@ -64,13 +64,13 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 [`.github/workflows/auto-merge.yml`](../../.github/workflows/auto-merge.yml) queues auto-merge with the repository secret `AUTO_MERGE_TOKEN`. The job fails when that secret is missing and does not fall back to `GITHUB_TOKEN`, so a completed auto-merge can still start release notes, CI on `main`, and Sonar on `main`.
 
-CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. CI does not add a coverage gate.
+CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. Coverage is evaluated in the Sonar quality gate. `main` must pass that gate. CI does not add a coverage gate.
 
 Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not a required status check. Ticket proof stays on the pull request linked to the Jira ticket. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 
-Ported server tests cover email adapters, KV, R2, schema, and tenant persistence **in isolation**. Use cases and live Drizzle repositories have no dedicated tests. Root Start storage-route tests assert session, ban, admin, and avatar-ownership checks. Root route tests cover public/auth pages, app shell guards, and several UI primitives.
+Ported server tests cover email adapters, KV, R2, schema, and tenant persistence. Use cases, Drizzle repositories, query helpers, and remaining auth and app pages have dedicated tests. Root Start storage-route tests assert session, ban, admin, and avatar-ownership checks. Root route tests cover public/auth pages, app shell guards, and several UI primitives.
 
 ## Lint / format
 
