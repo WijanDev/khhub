@@ -53,7 +53,7 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 [`.github/workflows/review-gate.yml`](../../.github/workflows/review-gate.yml) runs on pull requests and pull request reviews. Its check `No failing reviews` fails while a reviewer's newest approval-bearing review is `CHANGES_REQUESTED`. A later comment does not clear that request. A later `APPROVED` or `DISMISSED` review does.
 
-[`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. Its check `Jira key` runs `node scripts/check-jira-key.mjs` and fails when the pull request title or a non-merge commit message has no unpadded Jira key. GitHub Free does not autolink Jira keys. This is a check, not an autolink.
+[`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. Its check `Jira key` runs `node scripts/check-jira-key.mjs` and fails when the pull request title or a non-merge commit message has no unpadded Jira key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink Jira keys. This is a check, not an autolink.
 
 [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) runs when a pull request closes against `main`. If that pull request merged, the job publishes a GitHub Release whose notes GitHub generates from merged pull requests. See [release notes](../features/release-notes.md).
 
@@ -61,7 +61,7 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. CI does not add a coverage gate.
 
-Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key. It is not a required status check until a later admin change adds it. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
+Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 
