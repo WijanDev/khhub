@@ -101,9 +101,9 @@ export function useDeleteUser() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteUser,
-    onSuccess: () => {
+    onSuccess: async () => {
       // Invalidate users list to refresh the data
-      queryClient.invalidateQueries({ queryKey: userKeys.list() });
+      await queryClient.invalidateQueries({ queryKey: userKeys.list() });
     },
   });
 }
