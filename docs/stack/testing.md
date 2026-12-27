@@ -10,7 +10,7 @@
 | `@vitest/ui` | Optional UI |
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
 | Oxlint / Oxfmt | `lint` and `fmt` blocks in [`vite.config.ts`](../../vite.config.ts) |
-| Vitest browser mode | Later browser runner on [KH-32](https://wijandev.atlassian.net/browse/KH-32); Playwright is the provider |
+| Vitest browser mode | [`tests/browser/`](../../tests/browser/); Playwright is the provider, not a second runner ([KH-32](https://wijandev.atlassian.net/browse/KH-32)) |
 | Ticket evidence | Put on the pull request linked to the Jira ticket |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
@@ -26,7 +26,7 @@ Root Vite+ runs `tests/`. Shared and server unit tests live in `tests/`. Test im
 | Root scaffold | Node | `tests/scaffold/**` |
 | Root file routes | Node inventory + jsdom pages | `tests/routes/**` |
 | Auth, functions, storage | Node | `tests/auth/**`, `tests/functions/**`, `tests/storage/**` |
-| Browser E2E | Vitest browser mode on KH-32 | Same Vitest suite; Playwright provider |
+| Browser E2E | Vitest browser mode | `tests/browser/**`; Playwright provider against `http://localhost:3000` |
 | Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | Pull request linked to the Jira ticket |
 
 Test definitions and evidence stay separate: specs live in the test tree; proving artifacts go on the pull request linked to the Jira ticket. Prefer more proof, and prefer E2E proof. Do not commit evidence to git.
@@ -43,13 +43,13 @@ npm run lint
 npm run fmt
 ```
 
-`npm test` and `npm run test:coverage` wrap `vp test`. CI keeps those npm scripts.
+`npm test` and `npm run test:coverage` wrap `vp test`. CI keeps those npm scripts. The same suite runs Node specs and Vitest browser-mode specs. Browser specs open the local Start app on `http://localhost:3000`. Playwright is installed as `@vitest/browser-playwright` plus `playwright`. After `npm install`, the `prepare` script runs `playwright install --only-shell chromium`. CI uses `npm ci --ignore-scripts`, so the test job installs Chromium with `npx playwright install --with-deps chromium` before `npm run test:coverage`.
 
 ## CI
 
 On push to `main` and on pull requests, [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs three jobs:
 
-1. `npm ci --ignore-scripts`, then `npm run test:coverage` (`Run Tests & Coverage`)
+1. `npm ci --ignore-scripts`, `npx playwright install --with-deps chromium`, then `npm run test:coverage` (`Run Tests & Coverage`). That suite includes Vitest browser mode against the local app on port 3000
 2. SonarQube Cloud secretless analysis in that same job (`sonarqube-auth-action` exchanges a GitHub OIDC token; no stored `SONARCLOUD_TOKEN`). The check name is `SonarCloud Code Analysis`
 3. A second job generates the route tree with `node scripts/generate-route-tree.mjs`, then runs `npm run typecheck` (`Typecheck`). `src/routeTree.gen.ts` stays gitignored. `@types/react`, `@types/react-dom`, and `@types/node` are direct dev dependencies so that job can see JSX and Node types. npm 11 does not install those packages when they are only optional peers
 4. A third job builds the Cloudflare Worker bundle (`Worker bundle`). It runs `npm run build` (`vp build` through the Cloudflare Vite plugin), then `npx cf deploy --dry-run` against `.cloudflare/output`. That dry-run validates the Worker bundle and does not deploy. A failed Vite build or `cf` dry-run fails the pull request. This job is not a standalone Node server build
@@ -66,7 +66,7 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. CI does not add a coverage gate.
 
-Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not required until that job exists. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
+Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not a required status check. Ticket proof stays on the pull request linked to the Jira ticket. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 

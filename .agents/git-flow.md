@@ -36,7 +36,7 @@ feat/KH-<jira-key>-slug
 - GitHub auto-merge queues a low or medium risk pull request and merges it after the required checks are green and no review requests changes
 - Nobody can bypass the required checks
 - Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
-- Evidence presence is not a required check until [KH-32](https://wijandev.atlassian.net/browse/KH-32) adds that job
+- Evidence presence is not a required check. Ticket proof stays on the pull request linked to the Jira ticket
 - Do not commit ticket evidence, feature plans, or review files. Put future evidence on the pull request linked to the Jira ticket
 - Planning starts: move the work item to En curso. Implementation starts: Branch created moves it to En curso
 - A linked pull request that opens against `main` moves the work item to En revisión

@@ -29,8 +29,16 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Install Playwright Chromium for Vitest browser mode
+        run: npx playwright install --with-deps chromium
+
+      - name: Prepare local Start secrets for browser tests
+        run: test -f .dev.vars || cp .dev.vars.example .dev.vars
+
       - name: Run tests with coverage
         run: npm run test:coverage
+        env:
+          KH_HUB_BROWSER_APP: http://localhost:3000
 
       - name: Authenticate to SonarQube Cloud
         uses: SonarSource/sonarqube-auth-action@v1

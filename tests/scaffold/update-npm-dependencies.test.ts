@@ -117,17 +117,12 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(satisfiesMinimum(pkg.dependencies?.['@tanstack/react-router'] ?? '', '1.172.1')).toBe(true);
   });
 
-  it('does not add a deploy script or enable Vitest browser mode', () => {
+  it('does not add a deploy script', () => {
     const pkg = readJson('package.json') as {
       scripts?: Record<string, string>;
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
     };
 
     expect(pkg.scripts?.deploy).toBeUndefined();
-    expect(pkg.devDependencies?.playwright).toBeUndefined();
-    expect(pkg.devDependencies?.['@vitest/browser-playwright']).toBeUndefined();
-    expect(readRepoFile('package.json')).not.toMatch(/vitest\/browser|@vitest\/browser-playwright/);
   });
 
   it('adds Cloudflare plugin 2 config and keeps Wrangler D1 config', () => {
