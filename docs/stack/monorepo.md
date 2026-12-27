@@ -23,15 +23,15 @@ khhub
 │   ├── features/     product UI
 │   ├── shared/       Zod schemas, UI kit, i18n, clients
 │   └── server/       Drizzle, use cases, email, KV, R2, Better Auth config
-├── tests/            shared, server, route, and ticket tests
+├── tests/            shared, server, route, browser, and ticket tests
 ├── migrations/       handwritten D1 SQL
 ├── vite.config.ts
-├── vitest.config.ts      Node test runner; kept separate from Worker plugins
+├── vitest.config.ts      Node and Vitest browser-mode runner; kept separate from Worker plugins
 ├── cloudflare.config.ts  Cloudflare Vite plugin 2 Worker config
 └── wrangler.jsonc        Wrangler D1 migrations and local Worker bindings
 ```
 
-Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the `cf` CLI, Vitest coverage/UI packages, Drizzle Kit, the server-domain packages, and the UI packages the pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Radix).
+Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the `cf` CLI, Vitest coverage/UI packages, `@vitest/browser-playwright`, Playwright, Drizzle Kit, the server-domain packages, and the UI packages the pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Radix).
 
 ## Scripts
 
@@ -41,8 +41,8 @@ Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), Ta
 | `npm run dev:start` | Alias of `npm run dev` |
 | `npm run build` | Root `vp build` |
 | `npm run typecheck` | Root `tsc --noEmit` |
-| `npm test` | Root `vp test` against `tests/` |
-| `npm run test:coverage` | Root `vp test` coverage |
+| `npm test` | Root `vp test` against `tests/`, including Vitest browser mode |
+| `npm run test:coverage` | Root `vp test` coverage, including Vitest browser mode |
 | `npm run lint` | Root `vp lint` (Oxlint) |
 | `npm run fmt` | Root `vp fmt` (Oxfmt) |
 | `npm run check` | Root `vp check` |

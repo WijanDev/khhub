@@ -35,6 +35,8 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+__screenshots__/
+
 
 # Cache
 .cache/

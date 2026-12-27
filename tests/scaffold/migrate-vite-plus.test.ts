@@ -31,7 +31,7 @@ function collectFiles(dir: string): string[] {
 }
 
 describe('KH-33 migrate the unified app toolchain to Vite+', () => {
-  it('adds vite-plus, keeps Node 26, and does not enable Vitest browser mode', () => {
+  it('adds vite-plus and keeps Node 26', () => {
     const pkg = readJson('package.json') as {
       engines?: { node?: string };
       dependencies?: Record<string, string>;
@@ -43,11 +43,6 @@ describe('KH-33 migrate the unified app toolchain to Vite+', () => {
     expect(pkg.engines?.node).toBe('>=26.0.0');
     expect(readRepoFile('.nvmrc').trim()).toBe('26');
     expect(pkg.scripts?.deploy).toBeUndefined();
-    expect(readRepoFile('package.json')).not.toMatch(
-      /vitest\/browser|@vitest\/browser-playwright|playwright/
-    );
-    expect(pkg.devDependencies?.playwright).toBeUndefined();
-    expect(pkg.devDependencies?.['@vitest/browser-playwright']).toBeUndefined();
   });
 
   it('wraps Vite+ commands in the existing npm scripts used by CI', () => {

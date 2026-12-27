@@ -35,8 +35,7 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
 - Current toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33)), including Oxlint and Oxfmt
-- Target browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://wijandev.atlassian.net/browse/KH-32))
-- Until KH-32, collect browser evidence with the available local tools
+- Browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://wijandev.atlassian.net/browse/KH-32)). Specs live in `tests/browser/` and run with `npm test` against `http://localhost:3000`
 
 ## Library lookup
 
@@ -47,7 +46,7 @@ Before using or changing a library API, read current docs (Context7 or official 
 - Better Auth handlers and session APIs
 - Drizzle / D1
 - Runtime bindings and Wrangler
-- Vite+ APIs, and Vitest browser mode once KH-32 starts
+- Vite+ APIs and Vitest browser mode
 
 Do not rely on memory for framework APIs.
 
