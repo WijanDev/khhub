@@ -9,6 +9,40 @@ export type LocalAppVisit = {
   screenshotBase64: string;
 };
 
+export type LocalAppRequest = {
+  path: string;
+  method?: string;
+  headers?: Record<string, string>;
+};
+
+export type LocalAppResponse = {
+  status: number;
+  bodyText: string;
+};
+
+export const requestLocalApp: BrowserCommand<[LocalAppRequest], LocalAppResponse> = async (
+  _ctx,
+  request,
+) => {
+  const method = request.method ?? 'GET';
+  const response = await fetch(new URL(request.path, localAppOrigin), {
+    method,
+    headers: {
+      'Sec-Fetch-Site': 'same-origin',
+      Origin: localAppOrigin,
+      Referer: `${localAppOrigin}/`,
+      ...request.headers,
+    },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(20_000),
+  });
+
+  return {
+    status: response.status,
+    bodyText: await response.text(),
+  };
+};
+
 export const openLocalApp: BrowserCommand<[string], LocalAppVisit> = async (ctx, path) => {
   if (ctx.provider.name !== 'playwright') {
     throw new Error(`openLocalApp requires the Playwright provider, got ${ctx.provider.name}`);

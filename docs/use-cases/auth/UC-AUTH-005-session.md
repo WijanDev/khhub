@@ -31,7 +31,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - Anonymous: public and auth pages only
 - Signed-in: app shell
-- Server data boundary must enforce the same rule (KH-15)
+- Server data boundary enforces the same session rule
 
 ## Acceptance tests
 
@@ -39,6 +39,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 - [x] Root Start session cookies are first-party on the Start origin — the evidence on [PR 37](https://github.com/WijanDev/khhub/pull/37)
 - [x] Private server functions reject anonymous callers — `tests/functions/server-functions-users-tenants.test.ts`
 - [x] Private Start storage routes reject anonymous and banned callers — `tests/storage/storage-server-routes.test.ts`
+- [x] Live Start server functions and storage routes reject requests without cookies — `tests/browser/kh-15-server-boundary.browser.test.ts`
 
 ## Code references
 
@@ -51,5 +52,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts)
 - [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+- [`tests/functions/kh-15-start-server-boundary.test.ts`](../../../tests/functions/kh-15-start-server-boundary.test.ts)
+- [`tests/browser/kh-15-server-boundary.browser.test.ts`](../../../tests/browser/kh-15-server-boundary.browser.test.ts)
 
 Status note: the current path is the Start session and same-origin `/api/auth`. The old `apps/` paths are gone.

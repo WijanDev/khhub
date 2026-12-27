@@ -11,7 +11,7 @@ An administrator sees every tenant in the control plane.
 
 ## Preconditions
 
-- Actor is signed in as admin (required after KH-15)
+- Actor is signed in as admin
 
 ## Main flow
 
@@ -33,6 +33,7 @@ An administrator sees every tenant in the control plane.
 ## Acceptance tests
 
 - [x] Anonymous list is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Private Start server functions reject callers without cookies — `tests/browser/kh-15-server-boundary.browser.test.ts`
 
 ## Code references
 
@@ -42,5 +43,7 @@ An administrator sees every tenant in the control plane.
 ## Test references
 
 - [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+- [`tests/functions/kh-15-start-server-boundary.test.ts`](../../../tests/functions/kh-15-start-server-boundary.test.ts)
+- [`tests/browser/kh-15-server-boundary.browser.test.ts`](../../../tests/browser/kh-15-server-boundary.browser.test.ts)
 
 Status note: the current path is the Start tenants page and admin server function. The old `apps/` paths are gone.

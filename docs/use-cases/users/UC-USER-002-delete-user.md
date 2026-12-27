@@ -38,6 +38,7 @@ An administrator deletes a user account and the user is notified by email.
 
 - [x] Delete mutation wiring on the users page
 - [x] Anonymous delete is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Private Start server functions reject callers without cookies — `tests/browser/kh-15-server-boundary.browser.test.ts`
 
 ## Code references
 

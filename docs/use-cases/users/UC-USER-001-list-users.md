@@ -12,7 +12,7 @@ An administrator sees every user account.
 ## Preconditions
 
 - Actor is signed in
-- Actor has admin role (required after KH-15)
+- Actor has admin role
 
 ## Main flow
 
@@ -34,6 +34,7 @@ An administrator sees every user account.
 ## Acceptance tests
 
 - [x] Anonymous list is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
+- [x] Private Start server functions reject callers without cookies — `tests/browser/kh-15-server-boundary.browser.test.ts`
 
 ## Code references
 
@@ -43,5 +44,7 @@ An administrator sees every user account.
 ## Test references
 
 - [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
+- [`tests/functions/kh-15-start-server-boundary.test.ts`](../../../tests/functions/kh-15-start-server-boundary.test.ts)
+- [`tests/browser/kh-15-server-boundary.browser.test.ts`](../../../tests/browser/kh-15-server-boundary.browser.test.ts)
 
 Status note: the current path is the Start users page and admin server function. The old `apps/` paths are gone.
