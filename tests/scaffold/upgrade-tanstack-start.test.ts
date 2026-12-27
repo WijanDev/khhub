@@ -120,7 +120,7 @@ describe('KH-46 TanStack Start upgrade', () => {
     expect(satisfiesMinimum(resolved, '4.0.0')).toBe(true);
   });
 
-  it('does not adopt Vite+, rewrite hosting, or enable Dependabot', () => {
+  it('does not adopt Vite+ or rewrite hosting', () => {
     const pkg = readJson('package.json') as {
       scripts?: Record<string, string>;
       dependencies?: Record<string, string>;
@@ -130,7 +130,6 @@ describe('KH-46 TanStack Start upgrade', () => {
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(pkg.devDependencies?.['vite-plus']).toBeUndefined();
     expect(pkg.dependencies?.['vite-plus']).toBeUndefined();
-    expect(existsSync(join(repoRoot, '.github/dependabot.yml'))).toBe(false);
     expect(readRepoFile('package.json')).not.toMatch(/vite-plus|vitest\/browser/);
     expect(readRepoFile('wrangler.jsonc')).toMatch(/@tanstack\/react-start\/server-entry/);
   });

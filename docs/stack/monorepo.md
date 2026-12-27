@@ -58,7 +58,8 @@ Root `package.json` lists React, Vite, TanStack Query, TanStack Router, TanStack
 | [`.prettierrc`](../../.prettierrc) | Present; Prettier is not a dependency or script |
 | [`.stylelintrc.json`](../../.stylelintrc.json) | Present; Stylelint is not a dependency or script |
 | [`sonar-project.properties`](../../sonar-project.properties) | SonarCloud project `WijanDev_khhub`; sources `src`, tests `tests` |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, the Cloudflare Worker bundle build (`vite build` then `cf deploy --dry-run`), and `npm audit` dependency reporting on `main` and PRs |
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, and the Cloudflare Worker bundle build (`vite build` then `cf deploy --dry-run`) on `main` and PRs |
+| [`.github/dependabot.yml`](../../.github/dependabot.yml) | Weekly grouped Dependabot version updates for npm and GitHub Actions |
 | [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key |
 | [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) | Generates GitHub Release notes from a pull request that merges to `main` |
 | [`.github/workflows/auto-merge.yml`](../../.github/workflows/auto-merge.yml) | Queues auto-merge for low and medium risk pull requests with `AUTO_MERGE_TOKEN` |

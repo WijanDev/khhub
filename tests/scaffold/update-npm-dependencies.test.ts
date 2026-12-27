@@ -116,18 +116,13 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(satisfiesMinimum(pkg.dependencies?.['@tanstack/react-router'] ?? '', '1.172.1')).toBe(true);
   });
 
-  it('does not add a CI npm audit job, enable Dependabot, or adopt Vite+', () => {
-    const ci = readRepoFile('.github/workflows/ci.yml');
+  it('does not adopt Vite+ or add a deploy script', () => {
     const pkg = readJson('package.json') as {
       scripts?: Record<string, string>;
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
     };
 
-    expect(ci.match(/name: Dependency audit/g)?.length).toBe(1);
-    expect(ci).toMatch(/npm-audit-report\.mjs/);
-    expect(ci).not.toMatch(/npm audit fix/);
-    expect(existsSync(join(repoRoot, '.github/dependabot.yml'))).toBe(false);
     expect(pkg.scripts?.deploy).toBeUndefined();
     expect(pkg.devDependencies?.['vite-plus']).toBeUndefined();
     expect(pkg.dependencies?.['vite-plus']).toBeUndefined();

@@ -47,7 +47,6 @@ describe('KH-49 Jira CI-failure comment', () => {
     expect(ci).not.toMatch(/jira/i);
     expect(ci).not.toMatch(/JIRA_/);
     expect(ruleset).not.toMatch(/KH-49/);
-    expect(existsSync(join(repoRoot, '.github/dependabot.yml'))).toBe(false);
   });
 
   it('leaves KH-27 lint and KH-34 auto-merge unchanged', () => {
