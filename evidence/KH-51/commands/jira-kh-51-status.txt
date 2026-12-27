@@ -1,6 +1,0 @@
-KH-51
-Summary: KH-51 — Fill the pull request body from the repository template
-Status before implementation: Por hacer
-Status after implementation start: En curso
-Updated: 2026-12-23T17:25+0100 (Europe/Madrid)
-Finalizado: not marked

@@ -7,7 +7,10 @@ import { resolve } from 'node:path';
 
 export default defineConfig({
   plugins: [
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({
+      viteEnvironment: { name: 'ssr' },
+      persistState: { path: '.wrangler/state' },
+    }),
     tanstackStart(),
     react(),
     tailwindcss(),

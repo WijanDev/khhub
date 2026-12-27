@@ -36,7 +36,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Acceptance tests
 
 - [x] App layout redirects anonymous users — `tests/routes/guards.test.ts`
-- [x] Root Start session cookies are first-party on the Start origin — `evidence/KH-025/`
+- [x] Root Start session cookies are first-party on the Start origin — the evidence on [PR 37](https://github.com/WijanDev/khhub/pull/37)
 - [x] Private server functions reject anonymous callers — `tests/functions/server-functions-users-tenants.test.ts`
 - [x] Private Start storage routes reject anonymous and banned callers — `tests/storage/storage-server-routes.test.ts`
 

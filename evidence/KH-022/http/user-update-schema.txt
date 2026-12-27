@@ -1,4 +1,0 @@
-UserSchema live true
-UserSchema stale false
-UpdateUserSchema aligned {"success":true,"data":{"name":"Updated","image":"https://cdn.example.com/avatar.png","role":"admin","banned":true}}
-UpdateUserSchema shape name,image,role,banned

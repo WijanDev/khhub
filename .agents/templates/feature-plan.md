@@ -1,6 +1,6 @@
 # Feature plan — KH-XXX
 
-- **Path:** `roadmap/plans/<jira-key>.md`
+- **Store:** Jira work item and orchestrator handoff. Do not commit this plan to git
 - **Request:**
 - **Ticket:** KH-XXX
 - **Parent:**
@@ -51,7 +51,7 @@
 
 ## Evidence
 
-- `evidence/<jira-key>/`
+- Put proof on the pull request linked to the Jira ticket
 - Strongest proof expected:
 
 ## Docs and roadmap
@@ -71,4 +71,4 @@
 
 ## Handoff
 
-The orchestrator writes this file, writes the Jira contract, waits for human confirmation, then launches one implementer with this path and the Jira key. The implementer follows `develop-feature`. Reviewers write `roadmap/reviews/<jira-key>/attempt-N.md`. The synchronizer opens the PR after a pass and uses the Jira key in the PR title. Do not create a local ticket file. If Jira cannot be read, stop.
+The orchestrator writes this plan, writes the Jira contract, waits for human confirmation, then launches one implementer with the confirmed plan and the Jira key. The implementer follows `develop-feature`. Reviewers record the result on the pull request. The synchronizer opens the PR after a pass and uses the Jira key in the PR title. Do not create a local ticket file. Do not commit this plan to git. If Jira cannot be read, stop.

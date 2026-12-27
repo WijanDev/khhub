@@ -8,16 +8,16 @@ The running server is the root TanStack Start Worker. Users, tenants, connection
 | --- | --- | --- |
 | App server | TanStack Start `createServerFn` and server routes | `1.170.3` |
 | Runtime | Cloudflare Workers | Wrangler `^4.177.0` |
-| Validation | Zod 4 on server-function inputs and shared schemas | `4.3.5` |
-| Auth | Better Auth + Drizzle adapter + admin plugin | `^1.4.10` |
-| ORM | Drizzle ORM | `^0.45.1` |
+| Validation | Zod 4 on server-function inputs and shared schemas | `4.6.7` |
+| Auth | Better Auth + Drizzle adapter + admin plugin | `^1.7.32` |
+| ORM | Drizzle ORM | `^0.45.4` |
 | SQL | Cloudflare D1 (SQLite) | binding `DB` |
 | Cache | Cloudflare KV | binding `CACHE` |
 | Files | Cloudflare R2 | binding `STORAGE` |
 | Email | `resend`, `mailgun.js`, Unosend HTTP | |
 | Shared contracts | root [`src/shared`](../../src/shared) | |
 
-Manifest: [`package.json`](../../package.json). Worker config: [`wrangler.jsonc`](../../wrangler.jsonc). Compatibility date `2024-12-30`, flag `nodejs_compat`. Entry: `@tanstack/react-start/server-entry`.
+Manifest: [`package.json`](../../package.json). Plugin 2 Worker config: [`cloudflare.config.ts`](../../cloudflare.config.ts). Wrangler D1 and local bindings: [`wrangler.jsonc`](../../wrangler.jsonc). Compatibility date `2024-12-30`, flag `nodejs_compat`. Entry: `@tanstack/react-start/server-entry`.
 
 ## How the Worker is mounted
 
@@ -53,7 +53,7 @@ Typed in [`src/server/env.ts`](../../src/server/env.ts):
 - Bindings: `DB`, `CACHE`, `STORAGE`
 - Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `EMAIL_PROVIDER`, provider keys, `WEB_APP_URL`
 
-Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). `getStartAuth()` requires `AUTH_SECRET`. `src/server` stays free of `cloudflare:workers`.
+Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). Plugin 2 loads those values only for keys declared with `bindings.secret()` in [`cloudflare.config.ts`](../../cloudflare.config.ts). `getStartAuth()` requires `AUTH_SECRET`. `src/server` stays free of `cloudflare:workers`.
 
 ## Request handling pattern
 

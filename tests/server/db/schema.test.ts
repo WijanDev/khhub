@@ -151,6 +151,7 @@ describe('Schema Tables', () => {
       expect(accounts.accessTokenExpiresAt).toBeDefined();
       expect(accounts.refreshTokenExpiresAt).toBeDefined();
       expect(accounts.scope).toBeDefined();
+      expect(accounts.idToken).toBeDefined();
       expect(accounts.password).toBeDefined();
       expect(accounts.createdAt).toBeDefined();
       expect(accounts.updatedAt).toBeDefined();
@@ -440,6 +441,7 @@ describe('Schema Types', () => {
         accessTokenExpiresAt: null,
         refreshTokenExpiresAt: null,
         scope: null,
+        idToken: null,
         password: null,
         createdAt: new Date(),
         updatedAt: new Date(),

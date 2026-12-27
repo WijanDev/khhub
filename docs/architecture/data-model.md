@@ -51,7 +51,7 @@ Identity, email, verification, image, global `role` (`user`/`admin`), ban fields
 
 ### `session`, `account`, `verification`
 
-Standard Better Auth tables. `account.password` holds the credential hash for email/password. Sessions are opaque tokens, not JWTs.
+Standard Better Auth tables. `account.password` holds the credential hash for email/password. `account.id_token` stores an optional provider ID token. Sessions are opaque tokens, not JWTs.
 
 ### `user_tenants`
 
@@ -64,6 +64,7 @@ Membership of a user in a tenant with role `owner` / `admin` / `member` / `viewe
 | 0001 | Demo tenants, placeholder connections, old `users` rows |
 | 0002 | Drops old users/sessions; seeds `admin-001` / `admin@example.com` without a password account |
 | 0003 | Drops auth tables and memberships again; **admin seed is gone** |
+| 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation |
 
 After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users.
 

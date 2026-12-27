@@ -54,7 +54,7 @@ describe('KH-022 flatten shared schemas', () => {
     };
 
     expect(pkg.dependencies?.zod).toBeTruthy();
-    expect(pkg.overrides?.zod).toBe('4.3.5');
+    expect(pkg.overrides?.zod).toBe('4.6.7');
   });
 
   it('keeps validation helpers working on the root modules', () => {

@@ -37,7 +37,7 @@ A registered user signs in and reaches `/app/dashboard`.
 
 - [x] Form render and validation — `tests/routes/pages.test.tsx`
 - [ ] Unverified email path covered as a dedicated acceptance test
-- [x] Same-origin session on the root Start app — `tests/auth/same-origin-better-auth.test.ts` and `evidence/KH-025/`
+- [x] Same-origin session on the root Start app — `tests/auth/same-origin-better-auth.test.ts` and the evidence on [PR 37](https://github.com/WijanDev/khhub/pull/37)
 
 ## Code references
 

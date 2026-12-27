@@ -30,12 +30,11 @@ const retiredTicketLink =
   /\]\([^)]*(?:todo|backlog|blocked|done|in-progress)\/KH-\d+/;
 
 describe('KH-45 Jira is the only ticket store', () => {
-  it('keeps plans, reviews, and the unification process', () => {
-    expect(existsSync(join(repoRoot, 'roadmap/plans'))).toBe(true);
-    expect(existsSync(join(repoRoot, 'roadmap/reviews'))).toBe(true);
+  it('keeps the unification process and does not require plans or reviews in git', () => {
     expect(existsSync(join(repoRoot, 'roadmap/unify-tanstack-start.md'))).toBe(true);
-    expect(readRepoFile('roadmap/plans/README.md').length).toBeGreaterThan(0);
-    expect(readRepoFile('roadmap/reviews/README.md').length).toBeGreaterThan(0);
+    const loop = [readRepoFile('AGENTS.md'), readRepoFile('.agents/workflow.md')].join('\n');
+    expect(loop).not.toMatch(/roadmap\/plans\/<jira-key>\.md/);
+    expect(loop).not.toMatch(/roadmap\/reviews\/<jira-key>/);
   });
 
   it('removes local ticket markdown', () => {

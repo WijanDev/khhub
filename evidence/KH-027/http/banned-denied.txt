@@ -1,3 +1,0 @@
-Banned user avatar download on port 3000
-HTTP 403
-{"error":"Forbidden: banned"}

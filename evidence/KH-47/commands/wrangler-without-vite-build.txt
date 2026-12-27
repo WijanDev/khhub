@@ -1,9 +1,0 @@
-
- ⛅️ wrangler 4.58.0 (update available 4.177.0)
-──────────────────────────────────────────────
-
-✘ [ERROR] The entry-point file at "@tanstack/react-start/server-entry" was not found.
-
-
-🪵  Logs were written to "/home/ubuntu/.config/.wrangler/logs/wrangler-2026-12-23_12-56-00_403.log"
-exit:1

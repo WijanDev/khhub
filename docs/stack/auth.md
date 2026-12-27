@@ -4,7 +4,7 @@
 
 | Side | Library | How it is used |
 | --- | --- | --- |
-| API | `better-auth` `^1.4.10` | Email/password, email verification, password reset, sessions, admin plugin |
+| API | `better-auth` `^1.7.32` | Email/password, email verification, password reset, sessions, admin plugin |
 | API | `better-auth/adapters/drizzle` | Persists to D1 via Drizzle tables `user`, `session`, `account`, `verification` |
 | Web | `better-auth/react` | `createAuthClient`, `useSession`, sign-in/up helpers |
 | Web | `better-auth/client/plugins` `adminClient` | Registered; no admin UI calls it yet |
@@ -13,7 +13,7 @@
 
 Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts).
 
-- Drizzle adapter, SQLite provider, explicit table mapping
+- Drizzle adapter, SQLite provider, explicit table mapping. Better Auth 1.7 validates that `account.idToken` exists
 - The Start Worker uses `basePath: '/api/auth'`
 - Email + password enabled
 - `requireEmailVerification: true`

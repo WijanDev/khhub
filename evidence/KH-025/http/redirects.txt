@@ -1,7 +1,0 @@
-anon GET /app/dashboard -> (307, '/auth/signin')
-anon GET /auth/signin -> (200, None)
-signed-in GET /app -> (307, '/app/dashboard')
-signed-in GET /app/dashboard -> (200, None)
-signed-in GET /auth/signin -> (307, '/app/dashboard')
-after sign-out GET /app/dashboard -> (307, '/auth/signin')
-cookies omitted

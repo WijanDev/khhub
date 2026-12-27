@@ -1,33 +1,34 @@
 ---
 name: review-change
-description: Independent KH Hub review of one ticket attempt. A reviewer agent that did not implement the change inspects the plan, Jira contract, diff, acceptance criteria, and evidence, then writes a review file. Use when the implementer needs a validation pass.
+description: Independent KH Hub review of one ticket attempt. A reviewer agent that did not implement the change inspects the plan, Jira contract, diff, acceptance criteria, and evidence, then records the result on the pull request. Use when the implementer needs a validation pass.
 ---
 
 # Review change
 
 This skill is the **reviewer**. The reviewer is never the implementer and never a reviewer from an earlier attempt on this ticket.
 
-Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a local ticket. Read the confirmed plan, the diff, the tests, and the evidence folder named for the Jira key. Do not edit application code. Do not fix findings.
+Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a local ticket. Read the confirmed plan, the diff, the tests, and the evidence on the pull request linked to the Jira ticket. If that pull request does not exist yet, read the evidence in the handoff. Do not edit application code. Do not fix findings. Do not commit a review file to git.
 
 ## Checklist
 
-- The change matches `roadmap/plans/<jira-key>.md` and the confirmed Jira acceptance criteria
+- The change matches the confirmed plan and the confirmed Jira acceptance criteria
 - Ticket scope only; no unrelated files
 - Acceptance criteria covered or deferred in a named follow-up Jira issue
 - Tests for new or changed acceptance criteria exist and pass
-- Evidence under `evidence/<jira-key>/` actually proves the ticket, with stronger E2E proof preferred
+- Evidence on the pull request linked to the Jira ticket, or in the handoff until that pull request exists, actually proves the ticket, with stronger E2E proof preferred
 - Docs match the code
 - No local ticket file was added
+- No evidence, plan, or review file was committed to git
 - No secrets, `.dev.vars`, debug logs, or raw browser dumps
 - Authorization stays on the server boundary
 - New server work stays on the Start server boundary
 
 ## Output
 
-Write `roadmap/reviews/<jira-key>/attempt-N.md` from [`.agents/templates/review.md`](../../templates/review.md).
+Return the review to the implementer from [`.agents/templates/review.md`](../../templates/review.md). After the pull request exists, record that same review on the pull request. Until then, keep the review in the handoff. Do not commit it to git.
 
 - `pass` only when the checklist is clean
 - `fail` with each finding, file, and expected fix
-- If a finding needs a product decision, say so in the file
+- If a finding needs a product decision, say so in the review
 
-Return the result and the review file path to the implementer. Do not start the next attempt.
+Return the result to the implementer. Do not start the next attempt.

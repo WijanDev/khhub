@@ -1,4 +1,0 @@
-KH-44 status after implementation start
-status: En curso
-updated: 2026-12-23T12:18+0100
-transition: Por hacer -> En curso
