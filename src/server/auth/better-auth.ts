@@ -10,6 +10,22 @@ import { createEmailServiceFromEnv } from '../email/service';
 import { EmailTemplates } from '../email/application/templates';
 import { requireStrongAuthSecret } from './auth-secret';
 
+export async function keepPublicSignupAsUser<TUser extends Record<string, unknown>>(
+    user: TUser,
+    context: { path?: string } | null,
+): Promise<{ data: TUser & { role: 'user' } } | void> {
+    if (context?.path === '/admin/create-user') {
+        return;
+    }
+
+    return {
+        data: {
+            ...user,
+            role: 'user',
+        },
+    };
+}
+
 interface AuthOptions {
     baseURL: string;
     secret: string;
@@ -71,6 +87,13 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
                     subject: 'Verify your email - KH Hub',
                     html: EmailTemplates.emailVerification(user.name, verificationUrl),
                 });
+            },
+        },
+        databaseHooks: {
+            user: {
+                create: {
+                    before: async (user, context) => keepPublicSignupAsUser(user, context),
+                },
             },
         },
         plugins: [

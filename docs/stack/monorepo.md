@@ -50,6 +50,7 @@ Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), Ta
 | `npm run db:migrate` | Local D1 migrations for `khhub-start-db` from root `migrations/` (`wrangler d1 migrations apply khhub-start-db --local`) |
 | `npm run db:generate` | Drizzle Kit generate into `migrations/` |
 | `npm run db:studio` | Drizzle Kit studio against local sqlite. Needs `@libsql/client` after `npm i` |
+| `npm run bootstrap:admin` | Creates the first local admin from `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` |
 | `npm run clean` | `rm -rf node_modules` |
 
 ## TypeScript layout

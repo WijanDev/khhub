@@ -62,7 +62,7 @@ From `0001` only:
 - Tenants `tenant-001` Acme Corp, `tenant-002` Stark Industries
 - Placeholder connection strings (`postgresql://user:pass@localhost:...`). These seed rows stay legacy plaintext until rewritten
 
-Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from real sign-ups.
+Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from real sign-ups. The first admin comes from `npm run bootstrap:admin`.
 
 ## Congregation data and leftover connection metadata
 
