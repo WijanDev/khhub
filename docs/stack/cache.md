@@ -33,7 +33,7 @@ The Start app purges through admin server functions in [`src/functions/cache.ts`
 | `user(id)` | `user:{id}` | Yes, TTL 300s |
 | `allTenants` | `tenants:all` | Yes, TTL 900s |
 | `tenant(id)` | `tenant:{id}` | Yes, TTL 300s |
-| `tenantConnections(id)` | `tenant:{id}:connections` | Yes, TTL 3600s (includes connection strings) |
+| `tenantConnections(id)` | `tenant:{id}:connections` | Yes, TTL 3600s (omits `connectionString`) |
 | `tenantBySlug` | `tenant:slug:{slug}` | Deleted on tenant update; never written |
 | `userTenants` | `user:{id}:tenants` | Defined, unused |
 | `userSession` | `session:{tokenHash}` | Defined, unused (Better Auth owns sessions) |

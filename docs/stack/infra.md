@@ -24,7 +24,7 @@ Wrangler config does **not** declare custom domain routes. Public hosting and de
 localhost:3000   Start app (`npm run dev`); Worker stays local
 .wrangler/state  local D1 (`khhub-start-db`) + KV (`CACHE`) + R2 (`khhub-start-storage`); plugin 2 `persistState` keeps this path
 EMAIL            development remote only; Cloudflare Email Sending delivers real mail
-.dev.vars        Start secrets (gitignored)
+.dev.vars        Start secrets (gitignored). Dashboard or Wrangler holds the same Worker secrets when hosting is enabled
 ```
 
 `npm run db:migrate` applies root `migrations/` to local `khhub-start-db`. API-era local data stayed in the deleted tree’s persist path and is not copied into root `.wrangler/state`. A developer who needs a clean Start database runs the root migrate, or deletes root `.wrangler/state` and migrates again.

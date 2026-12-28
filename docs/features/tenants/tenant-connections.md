@@ -23,13 +23,14 @@ Store leftover connection metadata for a possible later per-congregation databas
 - List is cached for 1 hour under `tenant:{id}:connections`
 - Create body uses snake_case: `name`, `db_type`, `connection_string`, `is_primary`
 - Update/delete identify the row by `connectionId`; tenant id is used for cache only
-- Start function responses omit `connectionString`; D1 still stores the string
+- New and updated strings are encrypted with AES-GCM using a key derived from the Worker secret `AUTH_SECRET` before they are stored in D1
+- Seed rows from migration `0001` stay readable as legacy plaintext until they are updated
+- KV cache entries and Start function responses omit `connectionString`
 - Calls require an admin session
 
 ## Gaps
 
-- Secrets are not encrypted; Start responses omit the string
 - No ownership check that the connection belongs to the named tenant
 - Nothing opens the remote database
 - No UI
-- Seed connections from migration 0001 still contain placeholder passwords
+- Seed connections from migration 0001 still contain placeholder passwords until those rows are rewritten

@@ -73,7 +73,7 @@ No dedicated email HTTP routes. Templates render HTML. The factory uses Cloudfla
 
 ## Cache
 
-KV is both an application cache and an admin purge path. List endpoints cache entire collections (`users:all`, `tenants:all`). Connection lists are cached for an hour, including connection strings.
+KV is both an application cache and an admin purge path. List endpoints cache entire collections (`users:all`, `tenants:all`). Connection lists are cached for an hour and omit `connectionString`.
 
 ## Shared kernel
 

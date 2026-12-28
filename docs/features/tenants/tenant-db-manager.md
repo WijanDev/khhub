@@ -18,6 +18,7 @@ Intended helper for loading a tenant’s active connections and opening a client
 ## Behavior
 
 - Reads `tenant_connections` with raw D1 SQL
+- Decrypts encrypted `connection_string` values when constructed with `AUTH_SECRET`; seed plaintext stays readable
 - Caches connections in a process `Map`
 - `createClient` returns `{ connection, connectionString }` and does not construct PostgreSQL, MySQL, SQLite, or remote D1 clients
 

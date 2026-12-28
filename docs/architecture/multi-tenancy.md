@@ -43,7 +43,7 @@ Tenant server functions take the tenant id from the function input. Storage rout
 
 ## Cache interaction
 
-Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller. Connection lists cache secrets under `tenant:{id}:connections`. There is no per-tenant authorization before those reads. Admin session is required.
+Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller. Tenant detail and connection cache entries omit `connectionString`. There is no per-tenant authorization before those reads. Admin session is required.
 
 ## Implications for the congregation product
 

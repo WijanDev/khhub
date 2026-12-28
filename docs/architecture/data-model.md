@@ -39,7 +39,7 @@ verification   (standalone tokens)
 | `tenant_id` | FK cascade |
 | `name` | Connection label |
 | `db_type` | `postgresql` / `mysql` / `sqlite` / `d1` |
-| `connection_string` | Stored in plaintext in D1. Start function responses omit it |
+| `connection_string` | Encrypted in D1 with a key derived from `AUTH_SECRET`. Seed rows from `0001` remain legacy plaintext until updated. KV and Start responses omit the string |
 | `is_primary` | boolean |
 | `status` | `active` / `inactive` / `error` |
 
@@ -75,7 +75,7 @@ Keys are prefixed `khhub:`. Important entries:
 - `users:all`, `user:{id}`
 - `tenants:all`, `tenant:{id}`, `tenant:{id}:connections`
 
-Connection cache stores the same plaintext strings as D1.
+Tenant detail and connection cache entries omit `connectionString`.
 
 ## Object storage model
 

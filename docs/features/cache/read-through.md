@@ -27,7 +27,7 @@ Avoid repeat D1 reads for user and tenant lists/details.
 ## Gaps
 
 - Caches global lists, not per-user authorized views
-- Connection cache stores secrets
+- Tenant and connection cache entries omit `connectionString`
 - Start reads use the same cache through server functions and the local KV binding
 - Some declared keys are never written (`tenantBySlug`, `userTenants`, `tenantUsers`, `userSession`)
 - `deleteByPrefix` does not paginate KV list results
