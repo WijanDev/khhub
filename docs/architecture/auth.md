@@ -30,7 +30,7 @@ Password reset and verification emails contain links back to the Start app (`WEB
 | App | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
 | Auth pages | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. The loader forwards SSR cookies |
 
-These guards are **UI-only**. Start server functions and storage routes load the session themselves.
+These guards are **UI-only**. Start server functions and storage routes load the session themselves. A signed-in non-admin who opens an admin page sees the access-denied page in the app shell. That page explains the missing permission and links home and to the dashboard. It does not replace the server check.
 
 ## Server checks
 

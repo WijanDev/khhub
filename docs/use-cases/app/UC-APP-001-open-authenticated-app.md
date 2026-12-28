@@ -24,6 +24,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 
 - No session → `/auth/signin`
 - `/app` lands on `/app/dashboard`. The Start app mounts that redirect.
+- Signed-in person opens an admin page without permission → access-denied page inside this shell. Server authorization is unchanged
 
 ## Authorization
 

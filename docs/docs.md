@@ -53,7 +53,7 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 
 - Public landing and about pages
 - Email/password authentication with verification, password reset, and public signup
-- Authenticated app shell (dashboard, users, tenants, settings)
+- Authenticated app shell (dashboard, users, tenants, settings). A signed-in person without permission sees an access-denied page in that shell
 - Server functions for users, tenants, tenant database connections, and cache purge
 - Authenticated storage server routes for tenant files and avatars
 - Email delivery through Cloudflare Email Sending
@@ -192,7 +192,7 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Settings save / password / delete account | Display-only |
 | Storage API | Implemented; no web UI. Start storage routes require a session |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
-| API authorization on business routes | Start server functions require an admin session; Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
+| API authorization on business routes | Start server functions require an admin session. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Tickets
 

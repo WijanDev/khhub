@@ -22,8 +22,9 @@ An administrator sees every user account.
 
 ## Failure flows
 
-- Anonymous or non-admin caller → unauthorized on the Start server function
-- Load failure → error state
+- Anonymous visitor opens `/app/users` → redirect to `/auth/signin`
+- Signed-in non-admin opens `/app/users` → usable access-denied page in the app shell. It says they do not have permission to view this page and should request permissions from an administrator. The list server function still rejects the caller
+- Other load failure → usable route error page in the app shell
 
 ## Authorization
 
@@ -35,6 +36,7 @@ An administrator sees every user account.
 
 - [x] Anonymous list is rejected on the Start server function — `tests/functions/server-functions-users-tenants.test.ts`
 - [x] Private Start server functions reject callers without cookies — `tests/browser/kh-15-server-boundary.browser.test.ts`
+- [x] Signed-in non-admin sees the access-denied page, not the router error overlay — `tests/routes/access-denied.test.tsx`
 
 ## Code references
 
@@ -46,5 +48,6 @@ An administrator sees every user account.
 - [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts)
 - [`tests/functions/kh-15-start-server-boundary.test.ts`](../../../tests/functions/kh-15-start-server-boundary.test.ts)
 - [`tests/browser/kh-15-server-boundary.browser.test.ts`](../../../tests/browser/kh-15-server-boundary.browser.test.ts)
+- [`tests/routes/access-denied.test.tsx`](../../../tests/routes/access-denied.test.tsx)
 
 Status note: the current path is the Start users page and admin server function. The old `apps/` paths are gone.

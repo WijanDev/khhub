@@ -258,6 +258,14 @@
       "purgeCacheSuccess": "Users cache purged successfully",
       "purgeCacheError": "Failed to purge cache. Please try again."
     },
+    "accessDenied": {
+      "title": "You do not have permission to view this page",
+      "description": "Request permissions from an administrator."
+    },
+    "routeError": {
+      "title": "This page could not be opened",
+      "description": "Go back and try again."
+    },
     "settings": {
       "title": "Settings",
       "description": "Manage your account settings",

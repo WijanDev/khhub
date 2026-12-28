@@ -19,6 +19,7 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 | User chip | [`src/features/app/presentation/ui/user-info.tsx`](../../../src/features/app/presentation/ui/user-info.tsx) |
 | Sign out | [`src/features/app/presentation/ui/signout.tsx`](../../../src/features/app/presentation/ui/signout.tsx) |
 | Root header | [`src/shared/presentation/routing/root.tsx`](../../../src/shared/presentation/routing/root.tsx) |
+| Access-denied page | [`src/features/app/presentation/ui/route-error.tsx`](../../../src/features/app/presentation/ui/route-error.tsx) |
 | Sidebar state | [`src/shared/application/stores/app-store.ts`](../../../src/shared/application/stores/app-store.ts) |
 | Tests | [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts), [`tests/routes/adapters.test.ts`](../../../tests/routes/adapters.test.ts) |
 
@@ -31,5 +32,5 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 
 ## Gaps
 
-- Users/Tenants are not admin-only in the UI. Server functions require an admin session
+- Users/Tenants are not admin-only in the UI. Server functions require an admin session. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
 - No tenant switcher
