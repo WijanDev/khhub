@@ -11,6 +11,7 @@
 | Vite+ | `1.12.0` | Unified toolchain: Vite, Vitest, Oxlint, Oxfmt, and `vp` |
 | Vitest | bundled `5.1.2` | Root test runner through `vite-plus/test` |
 | Drizzle Kit | `^0.31.11` | Local generate and studio |
+| `@libsql/client` | `^0.18.0` | Development driver for `db:studio` after `npm i` |
 
 Root manifest: [`package.json`](../../package.json). TypeScript base: [`tsconfig.base.json`](../../tsconfig.base.json).
 
@@ -31,7 +32,7 @@ khhub
 └── wrangler.jsonc        Wrangler D1 migrations and local Worker bindings
 ```
 
-Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the `cf` CLI, Vitest coverage/UI packages, `@vitest/browser-playwright`, Playwright, Drizzle Kit, the server-domain packages, and the UI packages the pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Radix).
+Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), TanStack Query, TanStack Router, TanStack Start, the Cloudflare Vite plugin, the React Vite plugin, Wrangler, the `cf` CLI, Vitest coverage/UI packages, `@vitest/browser-playwright`, Playwright, Drizzle Kit, `@libsql/client`, the server-domain packages, and the UI packages the pages need (`tailwindcss`, i18n, Zustand, TanStack Form, Radix).
 
 ## Scripts
 
@@ -46,9 +47,9 @@ Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), Ta
 | `npm run lint` | Root `vp lint` (Oxlint) |
 | `npm run fmt` | Root `vp fmt` (Oxfmt) |
 | `npm run check` | Root `vp check` |
-| `npm run db:migrate` | Local D1 migrations for `khhub-start-db` from root `migrations/` |
+| `npm run db:migrate` | Local D1 migrations for `khhub-start-db` from root `migrations/` (`wrangler d1 migrations apply khhub-start-db --local`) |
 | `npm run db:generate` | Drizzle Kit generate into `migrations/` |
-| `npm run db:studio` | Drizzle Kit studio against local sqlite |
+| `npm run db:studio` | Drizzle Kit studio against local sqlite. Needs `@libsql/client` after `npm i` |
 | `npm run clean` | `rm -rf node_modules` |
 
 ## TypeScript layout

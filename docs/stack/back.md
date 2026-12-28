@@ -80,7 +80,7 @@ Private server functions load the session themselves. UI `beforeLoad` is not the
 | `preview` | `vp preview --port 3000` |
 | `db:generate` | `drizzle-kit generate` |
 | `db:migrate` | `wrangler d1 migrations apply khhub-start-db --local` |
-| `db:studio` | Drizzle Kit |
+| `db:studio` | Drizzle Kit. Needs `@libsql/client` after `npm i` |
 | `test` | Root `vp test` against `tests/` |
 | `typecheck` | `tsc --noEmit` |
 

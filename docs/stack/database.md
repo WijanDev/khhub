@@ -7,6 +7,7 @@
 | Cloudflare D1 | Primary SQLite database, Worker binding `DB`, database name `khhub-start-db` |
 | Drizzle ORM `^0.45.4` | Typed queries and schema |
 | Drizzle Kit `^0.31.11` | Studio / generate (migrations in repo are handwritten SQL) |
+| `@libsql/client` `^0.18.0` | Development SQLite driver so `db:studio` can open the local Miniflare file after `npm i` |
 | Wrangler D1 migrations | Applies root `migrations/*.sql` locally |
 
 Schema: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).  
@@ -18,6 +19,8 @@ Kit config: [`drizzle.config.ts`](../../drizzle.config.ts).
 The Worker receives `env.DB`. Use-case factories call `createDb(env.DB)` and pass the Drizzle instance into repositories.
 
 Local development stores D1 under root `.wrangler/state/v3/d1/` for `khhub-start-db`. Drizzle Kit finds the first `.sqlite` file there. Plugin 2 would otherwise persist under `.cloudflare/state`; `vite.config.ts` sets `persistState` to `.wrangler/state` so migrate, studio, and the running Worker share that database.
+
+`npm run db:studio` uses Drizzle Kit against that local SQLite file. Drizzle Kit 0.31.11 needs `@libsql/client` or `better-sqlite3` to open it. `npm i` installs `@libsql/client` as a development dependency because those packages are optional peers of `drizzle-orm`. The Worker still uses `drizzle-orm/d1` against the D1 binding. This driver is only for Drizzle Kit on a developer machine.
 
 ## Migrations
 
@@ -32,7 +35,7 @@ Handwritten files, applied in order:
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
-Apply locally:
+Apply locally with Wrangler raw SQL. `db:migrate` and `db:migrate:start` stay `wrangler d1 migrations apply khhub-start-db --local`. They do not use Drizzle Kit.
 
 ```bash
 npm run db:migrate
