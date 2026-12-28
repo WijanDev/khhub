@@ -9,20 +9,10 @@ ENVIRONMENT=development
 # Required on the Start Worker in every environment. Use a random string of at least 32 characters.
 AUTH_SECRET=change-this-in-production-use-random-32-chars
 
-# Email Provider Configuration
-# Options: 'unosend', 'mailgun', or 'resend'
-EMAIL_PROVIDER=resend
-
-# Email API Keys (only set the one for your EMAIL_PROVIDER)
-# Unosend API Key (if using unosend)
-UNOSEND_API_KEY=your-unosend-api-key
-
-# Mailgun API Key and Domain (if using mailgun)
-MAILGUN_API_KEY=your-mailgun-api-key
-MAILGUN_DOMAIN=your-mailgun-domain
-
-# Resend API Key (if using resend)
-RESEND_API_KEY=your-resend-api-key
+# Email
+# Transactional mail uses the Cloudflare Email Sending `EMAIL` send_email binding.
+# No third-party mail API key is required. Onboard the sending domain in the
+# Cloudflare dashboard under Compute > Email Service > Email Sending.
 
 # Web App URL for verification and reset links
 WEB_APP_URL=http://localhost:3000

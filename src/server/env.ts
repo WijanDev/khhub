@@ -1,16 +1,13 @@
+import type { CloudflareSendEmailBinding } from './email/infrastructure/adapters/cloudflare';
+
 // Environment bindings
 export interface Env {
   DB: D1Database;
   CACHE: KVNamespace;
   STORAGE: R2Bucket;
+  EMAIL?: CloudflareSendEmailBinding;
   ENVIRONMENT?: string;
   AUTH_SECRET?: string;
-  // Email provider configuration
-  EMAIL_PROVIDER?: 'unosend' | 'mailgun' | 'resend';
-  UNOSEND_API_KEY?: string;
-  MAILGUN_API_KEY?: string;
-  MAILGUN_DOMAIN?: string;
-  RESEND_API_KEY?: string;
   WEB_APP_URL?: string;
 }
 

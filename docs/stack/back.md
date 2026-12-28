@@ -14,7 +14,7 @@ The running server is the root TanStack Start Worker. Users, tenants, connection
 | SQL | Cloudflare D1 (SQLite) | binding `DB` |
 | Cache | Cloudflare KV | binding `CACHE` |
 | Files | Cloudflare R2 | binding `STORAGE` |
-| Email | `resend`, `mailgun.js`, Unosend HTTP | |
+| Email | Cloudflare Email Sending `EMAIL` binding | |
 | Shared contracts | root [`src/shared`](../../src/shared) | |
 
 Manifest: [`package.json`](../../package.json). Plugin 2 Worker config: [`cloudflare.config.ts`](../../cloudflare.config.ts). Wrangler D1 and local bindings: [`wrangler.jsonc`](../../wrangler.jsonc). Compatibility date `2024-12-30`, flag `nodejs_compat`. Entry: `@tanstack/react-start/server-entry`.
@@ -50,8 +50,8 @@ Defined in [`tsconfig.json`](../../tsconfig.json), [`vite.config.ts`](../../vite
 
 Typed in [`src/server/env.ts`](../../src/server/env.ts):
 
-- Bindings: `DB`, `CACHE`, `STORAGE`
-- Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `EMAIL_PROVIDER`, provider keys, `WEB_APP_URL`
+- Bindings: `DB`, `CACHE`, `STORAGE`, `EMAIL`
+- Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `WEB_APP_URL`
 
 Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). Plugin 2 loads those values only for keys declared with `bindings.secret()` in [`cloudflare.config.ts`](../../cloudflare.config.ts). `getStartAuth()` requires `AUTH_SECRET`. `src/server` stays free of `cloudflare:workers`.
 

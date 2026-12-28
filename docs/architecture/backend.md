@@ -41,7 +41,7 @@ src/routes/api/storage/                       authenticated storage server route
 | tenants | same | Drizzle `DrizzleTenantRepository` |
 | storage | application, infrastructure | R2 adapter, no repository |
 | cache | application, infrastructure | KV adapter |
-| email | domain, application, infrastructure | External HTTP/SDK |
+| email | domain, application, infrastructure | Cloudflare Email Sending binding |
 | auth | infrastructure | Better Auth + Drizzle |
 
 ## Users
@@ -69,7 +69,7 @@ Use cases talk to [`r2-storage.ts`](../../src/server/storage/infrastructure/r2-s
 
 ## Email
 
-No dedicated email HTTP routes. Templates render HTML. The factory picks Resend, Mailgun, or Unosend from `EMAIL_PROVIDER`. Auth and user deletion are the only production callers. Source: [`src/server/email`](../../src/server/email).
+No dedicated email HTTP routes. Templates render HTML. The factory uses Cloudflare Email Sending through the `EMAIL` binding. Auth and user deletion are the only production callers. Source: [`src/server/email`](../../src/server/email).
 
 ## Cache
 

@@ -239,8 +239,7 @@ describe('KH-029 unify local tooling and delete workspaces', () => {
         {
           DB: {} as Env['DB'],
           ENVIRONMENT: 'development',
-          EMAIL_PROVIDER: 'resend',
-          RESEND_API_KEY: 'test-resend-key',
+          EMAIL: { send: async () => ({ messageId: 'test-message' }) },
           AUTH_SECRET: undefined,
           WEB_APP_URL: 'http://localhost:3000',
         },
