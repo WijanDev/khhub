@@ -66,7 +66,7 @@ Membership of a user in a tenant with role `owner` / `admin` / `member` / `viewe
 | 0003 | Drops auth tables and memberships again; **admin seed is gone** |
 | 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation |
 
-After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users.
+After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users. Create the first admin with `npm run bootstrap:admin`.
 
 ## Cache model
 

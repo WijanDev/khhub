@@ -29,7 +29,7 @@ Strengths:
 Weaknesses:
 
 - Better Auth trusted origins omit parked production apex hosts
-- Public signup with no invite and no remaining admin bootstrap. Product intent is invite-only onboarding and a real first-admin bootstrap
+- Public signup with no invite. The first admin comes from local `npm run bootstrap:admin`. Product intent remains invite-only onboarding
 
 ## Authorization
 
@@ -82,7 +82,7 @@ No membership check and no current-tenant resolver. Congregation records start i
 2. Keep connection strings encrypted at rest and omitted from cache and client responses
 3. Scope storage keys to the caller’s tenant membership when that check exists
 4. Keep a strong `AUTH_SECRET` with no weak local placeholder
-5. Replace public signup with invite-only onboarding and a real admin bootstrap
+5. Replace public signup with invite-only onboarding. Keep the first-admin bootstrap
 6. Escape email HTML
 7. Fix the cache purge prefix bug
 8. Confirm data residency for congregation personal data

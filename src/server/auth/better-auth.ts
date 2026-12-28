@@ -73,6 +73,23 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
                 });
             },
         },
+        databaseHooks: {
+            user: {
+                create: {
+                    before: async (user, context) => {
+                        if (context?.path === '/admin/create-user') {
+                            return;
+                        }
+                        return {
+                            data: {
+                                ...user,
+                                role: 'user',
+                            },
+                        };
+                    },
+                },
+            },
+        },
         plugins: [
             admin(),
         ],

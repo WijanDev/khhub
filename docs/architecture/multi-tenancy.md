@@ -56,7 +56,7 @@ Before publisher or report modules can hold real data, the platform needs:
 3. Membership + tenant-role checks
 4. Congregation tables in central D1 `khhub-start-db`, scoped by `tenant_id`, through the tenant-scoped data layer
 5. File keys that can only be read by members of that tenant, kept under tenant-bound R2 prefixes
-6. Invite-only onboarding, a real admin bootstrap, confirmed data residency, and the rest of the security bar
+6. Invite-only onboarding, confirmed data residency, and the rest of the security bar. Local first-admin bootstrap is available
 
 A later hybrid can move each congregation’s records to its own database while central D1 stays the control plane. That move stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are already in place.
 

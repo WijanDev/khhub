@@ -43,7 +43,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 - First users are congregation officers only. Later, publishers may get access with permissions granted by those officers. That later access model is not designed yet.
 - The product includes publishers, families, groups, meetings, territories, field service reports, and assignments. The first congregation slice is publishers and groups.
 - Publishers are congregation records. A login may link to a publisher. Not every publisher has an account.
-- The product is invite-only. Public signup is current code and is meant to go away. The first admin comes from a real admin bootstrap.
+- The product is invite-only. Public signup is current code and is meant to go away. The first admin comes from local `npm run bootstrap:admin`.
 - Cloudflare stays. Public hosting stays parked. Real congregation personal data stays off until residency and the security bar are confirmed. Local and development environments use fake data only.
 - Congregation records start in the central D1 `khhub-start-db`, scoped by `tenant_id`, and are accessed through a tenant-scoped data layer. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
 
@@ -119,6 +119,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 
 - [Sign in](./features/auth/sign-in.md)
 - [Sign up](./features/auth/sign-up.md)
+- [Admin bootstrap](./features/auth/admin-bootstrap.md)
 - [Email verification](./features/auth/email-verification.md)
 - [Forgot password](./features/auth/forgot-password.md)
 - [Reset password](./features/auth/reset-password.md)
@@ -174,8 +175,9 @@ From the repository root, after `npm install`:
 
 1. Copy `.dev.vars.example` to `.dev.vars` and fill secrets. Generate `AUTH_SECRET` with `openssl rand -base64 32`. The Start Worker refuses a missing, short, or placeholder value.
 2. Apply local D1 migrations: `npm run db:migrate` for `khhub-start-db` from root `migrations/`.
-3. Start the app: `npm run dev` on port 3000.
-4. Local D1, KV, and R2 state lives in root `.wrangler/state`. Plugin 2 defaults to `.cloudflare/state`; this repo sets `persistState` back to `.wrangler/state` so `npm run db:migrate` and the Start app share one database.
+3. Create the first local admin: set `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` in `.dev.vars`, then `npm run bootstrap:admin`.
+4. Start the app: `npm run dev` on port 3000.
+5. Local D1, KV, and R2 state lives in root `.wrangler/state`. Plugin 2 defaults to `.cloudflare/state`; this repo sets `persistState` back to `.wrangler/state` so `npm run db:migrate` and the Start app share one database.
 
 Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deployment placeholders and unfinished Wrangler IDs are listed in [stack/infra.md](./stack/infra.md).
 

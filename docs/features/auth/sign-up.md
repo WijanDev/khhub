@@ -26,10 +26,11 @@ Create a new account with name, email, and password. Public registration is enab
 - On success the page shows a verification notice instead of logging the user in
 - Better Auth sends a verification email (`sendOnSignUp: true`)
 - New users get global role `user` and are **not** attached to a tenant
+- Signup cannot set `role` to `admin`. The first admin comes from the local bootstrap command
 - Signup posts to `/api/auth` on port 3000
 
 ## Gaps
 
 - No invite-only mode
-- No first-admin bootstrap
 - Welcome email template is unused
+- First admin comes from [admin bootstrap](./admin-bootstrap.md), not from signup

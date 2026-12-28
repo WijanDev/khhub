@@ -35,7 +35,8 @@ A visitor creates an account and is asked to verify email.
 ## Acceptance tests
 
 - [x] Form render and validation — Start signup page
-- [ ] New user cannot access admin operations
+- [x] New user cannot access admin operations
+- [x] Signup creates `role: user`
 
 Root Start signup talks to the Start origin at `/api/auth`.
 

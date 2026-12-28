@@ -26,6 +26,7 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | [UC-AUTH-004](auth/UC-AUTH-004-reset-password.md) | Reset a forgotten password | implemented | [reset-password](../features/auth/reset-password.md) |
 | [UC-AUTH-005](auth/UC-AUTH-005-session.md) | Keep a signed-in session | partial | [session](../features/auth/session.md) |
 | [UC-AUTH-006](auth/UC-AUTH-006-sign-out.md) | Sign out | implemented | [sign-out](../features/auth/sign-out.md) |
+| [UC-AUTH-007](auth/UC-AUTH-007-bootstrap-admin.md) | Bootstrap the first admin | tested | [admin-bootstrap](../features/auth/admin-bootstrap.md) |
 
 ### Users and tenants
 
