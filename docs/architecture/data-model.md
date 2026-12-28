@@ -75,7 +75,7 @@ Keys are prefixed `khhub:`. Important entries:
 - `users:all`, `user:{id}`
 - `tenants:all`, `tenant:{id}`, `tenant:{id}:connections`
 
-Connection cache stores the same plaintext strings as D1.
+Tenant detail and connection cache entries omit `connectionString`.
 
 ## Object storage model
 
