@@ -10,7 +10,7 @@ The running code is built for **Cloudflare**:
 | Database | D1 | `khhub-start-db`, local id `local-khhub-start-db` |
 | Cache | KV | binding `CACHE`, local id `local-khhub-start-cache` |
 | Files | R2 | bucket `khhub-start-storage` |
-| Email | Cloudflare Email Sending | binding `EMAIL` (`send_email`) |
+| Email | Cloudflare Email Sending | binding `EMAIL` (`send_email`, development remote) |
 
 Intended public hosts mentioned in product copy:
 
@@ -21,8 +21,9 @@ Wrangler config does **not** declare custom domain routes. Public hosting and de
 ## Local topology
 
 ```
-localhost:3000   Start app (`npm run dev`)
+localhost:3000   Start app (`npm run dev`); Worker stays local
 .wrangler/state  local D1 (`khhub-start-db`) + KV (`CACHE`) + R2 (`khhub-start-storage`); plugin 2 `persistState` keeps this path
+EMAIL            development remote only; Cloudflare Email Sending delivers real mail
 .dev.vars        Start secrets (gitignored)
 ```
 
@@ -37,6 +38,8 @@ Required for a working local auth loop:
 - `AUTH_SECRET` (required on the Start Worker)
 - `EMAIL` send_email binding (no third-party mail API key)
 - `WEB_APP_URL` (local `http://localhost:3000`)
+
+Real local delivery also needs `cf auth login` or `CLOUDFLARE_API_TOKEN`, and the onboarded `khhub.app` sending domain. Remote is enabled only on `EMAIL`. D1, KV, R2, and the cache stay local. Remote EMAIL sends real mail. `npm test` and CI disable remote bindings.
 
 ## Deploy gaps
 
