@@ -46,7 +46,7 @@ describe('KH-59 Cloudflare Email Sending', () => {
 
     expect(wrangler).toMatch(/"send_email"\s*:\s*\[\s*\{\s*"name"\s*:\s*"EMAIL"/);
     expect(wrangler).not.toMatch(/EMAIL_PROVIDER/);
-    expect(cloudflareConfig).toMatch(/EMAIL:\s*bindings\.sendEmail\(\)/);
+    expect(cloudflareConfig).toMatch(/EMAIL:\s*bindings\.sendEmail\(/);
     expect(cloudflareConfig).not.toMatch(/RESEND_API_KEY|MAILGUN_API_KEY|UNOSEND_API_KEY/);
     expect(cloudflareConfig).not.toMatch(/EMAIL_PROVIDER/);
   });

@@ -22,9 +22,17 @@ There are **no email HTTP routes**. Callers construct a service from Worker env:
 - Better Auth verification and password reset — [`better-auth.ts`](../../src/server/auth/better-auth.ts)
 - Account deletion notice — [`delete-user.use-case.ts`](../../src/server/users/application/use-cases/delete-user.use-case.ts)
 
-The `EMAIL` binding is declared in [`cloudflare.config.ts`](../../cloudflare.config.ts) (`bindings.sendEmail()`) and [`wrangler.jsonc`](../../wrangler.jsonc) (`send_email`). A missing binding throws when the service is created, which also fails auth and user-delete setup.
+The `EMAIL` binding is declared in [`cloudflare.config.ts`](../../cloudflare.config.ts) (`bindings.sendEmail({ dev: { remote: true } })`) and [`wrangler.jsonc`](../../wrangler.jsonc) (`send_email` with `"remote": true`). A missing binding throws when the service is created, which also fails auth and user-delete setup.
 
-No mail API key is required. Wijan must onboard the sending domain in the Cloudflare dashboard under Compute > Email Service > Email Sending. The from-address domain must belong to that onboarded domain. Local `wrangler` / Vite development simulates the binding unless `remote` is enabled on the binding.
+No mail API key is required. Onboard `khhub.app` in the Cloudflare dashboard under Compute > Email Service > Email Sending. The from-address domain must belong to that onboarded domain.
+
+Local `npm run dev` keeps the Worker on the machine. Plugin 2 loads `cloudflare.config.ts`, so development remote is enabled only on `EMAIL`. `DB` (D1), `CACHE` (KV), `STORAGE` (R2), and the cache stay on local `.wrangler/state` resources. Wrangler paths that load `wrangler.jsonc` use the same EMAIL-only remote setting.
+
+Remote EMAIL sends real mail to real recipients. Use a test inbox. On the Workers Free plan, delivery reaches only verified destination addresses on the account.
+
+Plugin 2 remote bindings need a `cf` session. Run `cf auth login`, or set `CLOUDFLARE_API_TOKEN`. A Wrangler login is not reused by `cf`. Without credentials, local start can fail with `Failed to start the remote proxy session`.
+
+`npm test` and CI start the local app with remote bindings disabled, so browser tests keep the EMAIL simulator, do not send real mail, and do not need Cloudflare credentials. Unit tests continue to mock `EMAIL`.
 
 Local config: [`.dev.vars.example`](../../.dev.vars.example). Production secrets stay unused while public hosting is parked.
 

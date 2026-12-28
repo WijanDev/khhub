@@ -138,7 +138,7 @@ describe('KH-55 npm dependency and lockfile update', () => {
     expect(cloudflareConfig).toMatch(/local-khhub-start-cache/);
     expect(cloudflareConfig).toMatch(/khhub-start-storage/);
     expect(cloudflareConfig).toMatch(/AUTH_SECRET:\s*bindings\.secret\(\)/);
-    expect(cloudflareConfig).toMatch(/EMAIL:\s*bindings\.sendEmail\(\)/);
+    expect(cloudflareConfig).toMatch(/EMAIL:\s*bindings\.sendEmail\(/);
     expect(cloudflareConfig).not.toMatch(/RESEND_API_KEY|MAILGUN_API_KEY|UNOSEND_API_KEY/);
     expect(ci).toMatch(/npx cf deploy --dry-run/);
     expect(ci).not.toMatch(/wrangler deploy/);

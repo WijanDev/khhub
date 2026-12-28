@@ -30,7 +30,7 @@ Root files: [`vite.config.ts`](../../vite.config.ts), [`cloudflare.config.ts`](.
 
 Vite plugin order:
 
-1. `@cloudflare/vite-plugin` with `viteEnvironment: { name: "ssr" }` and `persistState: { path: ".wrangler/state" }` so local D1 stays on the Wrangler migrate path
+1. `@cloudflare/vite-plugin` with `viteEnvironment: { name: "ssr" }` and `persistState: { path: ".wrangler/state" }` so local D1 stays on the Wrangler migrate path. `npm run dev` leaves remote bindings enabled, and Plugin 2 then uses development remote only on `EMAIL`. Browser tests set `KH_HUB_DISABLE_REMOTE_BINDINGS=1` so `npm test` and CI keep EMAIL simulated
 2. `tanstackStart()` with file-based routing enabled
 3. `@vitejs/plugin-react`
 4. `@tailwindcss/vite`
@@ -65,7 +65,7 @@ The about page still lists Hono and still prints the deleted `apps/` / `packages
 
 ## Deploy config
 
-[`wrangler.jsonc`](../../wrangler.jsonc) is a Worker (`main: "@tanstack/react-start/server-entry"`). D1, KV, and R2 are bound locally. Public hosting stays parked. See [infra.md](./infra.md).
+[`wrangler.jsonc`](../../wrangler.jsonc) is a Worker (`main: "@tanstack/react-start/server-entry"`). D1, KV, and R2 stay local. `EMAIL` has `"remote": true` for Wrangler local paths. Plugin 2 reads the matching `dev.remote` flag from `cloudflare.config.ts`. Public hosting stays parked. See [infra.md](./infra.md) and [email.md](./email.md).
 
 ## Tests
 

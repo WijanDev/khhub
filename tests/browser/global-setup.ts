@@ -52,7 +52,10 @@ export default async function setup(): Promise<() => Promise<void>> {
   const child: ChildProcess = spawn('npm', ['run', 'dev'], {
     cwd: repoRoot,
     stdio: 'pipe',
-    env: process.env,
+    env: {
+      ...process.env,
+      KH_HUB_DISABLE_REMOTE_BINDINGS: '1',
+    },
     detached: true,
   });
 

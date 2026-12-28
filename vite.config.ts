@@ -28,6 +28,7 @@ export default defineConfig({
     cloudflare({
       viteEnvironment: { name: 'ssr' },
       persistState: { path: '.wrangler/state' },
+      remoteBindings: process.env.KH_HUB_DISABLE_REMOTE_BINDINGS !== '1',
     }),
     tanstackStart(),
     react(),
