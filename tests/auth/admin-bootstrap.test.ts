@@ -1,6 +1,7 @@
 import { createClient, type Client } from '@libsql/client';
 import { hashPassword, verifyPassword } from 'better-auth/crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
@@ -194,9 +195,65 @@ describe('admin bootstrap', () => {
         name: 'First Officer',
       }),
     ).rejects.toThrow(/8|password/i);
+    await expect(
+      bootstrapFirstAdmin(client, {
+        email: 'not-an-email',
+        password: 'bootstrap-pass-1',
+        name: 'First Officer',
+      }),
+    ).rejects.toThrow(/email/i);
+    await expect(
+      bootstrapFirstAdmin(client, {
+        email: 'officer@example.test',
+        password: 'x'.repeat(129),
+        name: 'First Officer',
+      }),
+    ).rejects.toThrow(/128|password/i);
 
     const users = await client.execute('SELECT id FROM user');
     expect(users.rows).toHaveLength(0);
+  });
+
+  it('defaults the admin name and parses local env files', async () => {
+    const { bootstrapFirstAdmin, parseDevVars, findLocalStartD1Path } = await import(
+      '../../src/server/auth/admin-bootstrap'
+    );
+    const { keepPublicSignupAsUser } = await import('../../src/server/auth/better-auth');
+    const client = await createMigratedClient();
+    clients.push(client);
+
+    const result = await bootstrapFirstAdmin(client, {
+      email: '  Officer@Example.Test  ',
+      password: 'bootstrap-pass-1',
+    });
+    expect(result).toMatchObject({
+      created: true,
+      email: 'officer@example.test',
+      role: 'admin',
+    });
+    const users = await client.execute('SELECT name FROM user');
+    expect(users.rows[0]?.name).toBe('Admin');
+
+    expect(
+      parseDevVars('# comment\n\nBOOTSTRAP_ADMIN_EMAIL=officer@example.test\nnot a pair\n=missing\n'),
+    ).toEqual({ BOOTSTRAP_ADMIN_EMAIL: 'officer@example.test' });
+
+    const root = mkdtempSync(join(tmpdir(), 'khhub-d1-'));
+    expect(() => findLocalStartD1Path(root)).toThrow(/db:migrate/);
+    const d1Dir = join(root, '.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
+    mkdirSync(d1Dir, { recursive: true });
+    writeFileSync(join(d1Dir, 'metadata.sqlite'), '');
+    writeFileSync(join(d1Dir, 'local.sqlite'), '');
+    expect(findLocalStartD1Path(root)).toMatch(/\.sqlite$/);
+    expect(findLocalStartD1Path(root).startsWith(d1Dir)).toBe(true);
+    rmSync(root, { recursive: true, force: true });
+
+    expect(keepPublicSignupAsUser({ email: 'a@example.test', role: 'admin' }, null)).toEqual({
+      data: { email: 'a@example.test', role: 'user' },
+    });
+    expect(
+      keepPublicSignupAsUser({ email: 'a@example.test' }, { path: '/admin/create-user' }),
+    ).toBeUndefined();
   });
 
   it('keeps public signup from creating an admin and documents the local bootstrap', () => {
@@ -209,6 +266,7 @@ describe('admin bootstrap', () => {
     const signUp = readRepoFile('docs/features/auth/sign-up.md');
 
     expect(betterAuth).toMatch(/admin\(\)/);
+    expect(betterAuth).toMatch(/keepPublicSignupAsUser/);
     expect(betterAuth).toMatch(/role:\s*['"]user['"]/);
     expect(packageJson).toMatch(/"bootstrap:admin"/);
     expect(existsSync(join(repoRoot, 'scripts/bootstrap-admin.ts'))).toBe(true);
