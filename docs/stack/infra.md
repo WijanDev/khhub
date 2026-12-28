@@ -35,7 +35,7 @@ Root Start template: [`.dev.vars.example`](../../.dev.vars.example).
 
 Required for a working local auth loop:
 
-- `AUTH_SECRET` (required on the Start Worker)
+- `AUTH_SECRET` (required on the Start Worker; at least 32 random characters, never the example placeholder)
 - `EMAIL` send_email binding (no third-party mail API key)
 - `WEB_APP_URL` (local `http://localhost:3000`)
 

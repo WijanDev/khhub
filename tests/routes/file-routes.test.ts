@@ -148,7 +148,9 @@ describe('KH-024 file-based routing inventory', () => {
   it('trusts the Start origin and keeps WEB_APP_URL on port 3000', () => {
     const authConfig = readRepoFile('src/server/auth/better-auth.ts');
 
-    expect(authConfig).toContain('http://localhost:3000');
+    expect(authConfig).toMatch(/env\.WEB_APP_URL/);
+    expect(authConfig).toMatch(/trustedOrigins:\s*\[startOrigin\]/);
+    expect(authConfig).not.toMatch(/localhost:5173/);
     expect(readRepoFile('wrangler.jsonc')).toContain('"WEB_APP_URL": "http://localhost:3000"');
   });
 

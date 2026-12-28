@@ -1,11 +1,17 @@
+import { requireStrongAuthSecret } from '../../auth/auth-secret';
+
 const ENCRYPTED_PREFIX = 'enc:v1:';
 const IV_BYTES = 12;
 
 function requireAuthSecret(secret: string | undefined): string {
-  if (!secret) {
-    throw new Error('AUTH_SECRET is required to protect connection strings');
+  try {
+    return requireStrongAuthSecret(secret);
+  } catch (error) {
+    if (!secret) {
+      throw new Error('AUTH_SECRET is required to protect connection strings');
+    }
+    throw error;
   }
-  return secret;
 }
 
 async function importAesKey(secret: string): Promise<CryptoKey> {

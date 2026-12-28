@@ -21,10 +21,11 @@ Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts)
 - Session lifetime 7 days, refresh daily
 - Admin plugin enabled (`role`, ban fields on `user`)
 - `disableOriginCheck` when `ENVIRONMENT !== 'production'`
-- The Start Worker trusts the Start origin (`WEB_APP_URL`, local `http://localhost:3000`)
+- Better Auth `baseURL` and `trustedOrigins` are the Start origin (`WEB_APP_URL`, local `http://localhost:3000`)
+- Session cookies are first-party: `HttpOnly`, `SameSite=Lax`, path `/`, and `Secure` in production. Cross-subdomain cookies stay off
 - Verification and reset emails go through the email feature; links use `WEB_APP_URL`
 
-A new Better Auth instance is created per request. Start `getStartAuth()` requires `AUTH_SECRET` in local and production.
+A new Better Auth instance is created per request. Start `getStartAuth()` requires a strong `AUTH_SECRET` in local and production: at least 32 characters, and not a documented placeholder.
 
 HTTP mount:
 

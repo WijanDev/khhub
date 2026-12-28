@@ -47,7 +47,7 @@ Tenant membership is not checked. UI `beforeLoad` is not the control.
 
 ## Origins and cookies
 
-The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth trusts the Start origin. `getStartAuth()` refuses a missing `AUTH_SECRET`. Parked production hosts are not a live deploy path.
+The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth `baseURL` and `trustedOrigins` use the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). Session cookies stay first-party on that origin: `HttpOnly`, `SameSite=Lax`, and `Secure` when `ENVIRONMENT` is `production`. `getStartAuth()` refuses a missing, short, or placeholder `AUTH_SECRET`. Parked production hosts are not a live deploy path.
 
 ## Account lifecycle
 

@@ -53,7 +53,7 @@ Typed in [`src/server/env.ts`](../../src/server/env.ts):
 - Bindings: `DB`, `CACHE`, `STORAGE`, `EMAIL`
 - Vars/secrets: `ENVIRONMENT`, `AUTH_SECRET`, `WEB_APP_URL`
 
-Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). Plugin 2 loads those values only for keys declared with `bindings.secret()` in [`cloudflare.config.ts`](../../cloudflare.config.ts). Wrangler lists `AUTH_SECRET` under `secrets.required`. `getStartAuth()` requires `AUTH_SECRET`. Connection strings are encrypted with a key derived from that secret. R2 objects are reached only through the server `STORAGE` binding. `src/server` stays free of `cloudflare:workers`.
+Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.example`](../../.dev.vars.example). Generate `AUTH_SECRET` with `openssl rand -base64 32` and keep it only in `.dev.vars`. Plugin 2 loads those values only for keys declared with `bindings.secret()` in [`cloudflare.config.ts`](../../cloudflare.config.ts). Wrangler lists `AUTH_SECRET` under `secrets.required`. `getStartAuth()` requires a strong `AUTH_SECRET`. Connection strings are encrypted with a key derived from that secret. R2 objects are reached only through the server `STORAGE` binding. `src/server` stays free of `cloudflare:workers`.
 
 ## Request handling pattern
 
