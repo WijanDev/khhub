@@ -19,7 +19,7 @@ Show every user account to an administrator.
 | Use case | [`src/server/users/application/use-cases/get-all-users.use-case.ts`](../../../src/server/users/application/use-cases/get-all-users.use-case.ts) |
 | Repository | [`src/server/users/infrastructure/persistence/user.repository.ts`](../../../src/server/users/infrastructure/persistence/user.repository.ts) |
 | Cache key | `users:all` in [`kv-cache.ts`](../../../src/server/cache/infrastructure/kv-cache.ts) |
-| Tests | [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts) |
+| Tests | [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts), [`tests/routes/access-denied.test.tsx`](../../../tests/routes/access-denied.test.tsx) |
 
 ## Behavior
 
@@ -28,7 +28,7 @@ Show every user account to an administrator.
 - List is cached in KV for 15 minutes
 - UI shows avatar/initial, email verification, role, banned/active
 - Refresh invalidates the query; the users page calls the `purgeCache` server function
-- The list requires an admin session. Anonymous, banned, and non-admin callers fail
+- The list requires an admin session. Anonymous callers are redirected to sign-in. A signed-in non-admin or banned caller still fails the server function and sees the access-denied page in the app shell
 
 ## Gaps
 

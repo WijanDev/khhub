@@ -258,6 +258,14 @@
       "purgeCacheSuccess": "Memòria cau d'usuaris purgada correctament",
       "purgeCacheError": "Error en purgar la memòria cau. Si us plau, torna-ho a intentar."
     },
+    "accessDenied": {
+      "title": "No tens permís per veure aquesta pàgina",
+      "description": "Demana permisos a un administrador."
+    },
+    "routeError": {
+      "title": "No s'ha pogut obrir aquesta pàgina",
+      "description": "Torna enrere i torna-ho a provar."
+    },
     "settings": {
       "title": "Configuració",
       "description": "Gestiona la configuració del teu compte",

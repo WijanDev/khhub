@@ -35,7 +35,7 @@ Weaknesses:
 
 Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted.
 
-The web app’s admin screens do not hide Users or Tenants from non-admin signed-in users. The server functions reject those callers.
+The web app’s admin screens do not hide Users or Tenants from non-admin signed-in users. The server functions reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
 
 ## Secrets and sensitive fields
 

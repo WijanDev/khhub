@@ -44,7 +44,7 @@ Root chrome lives in [`src/shared/presentation/routing/root.tsx`](../../src/shar
 | Auth | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard. The loader forwards SSR cookies |
 | App | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | Missing session → `/auth/signin`. SSR forwards request headers |
 
-There are no role guards and no tenant-context guards. Any signed-in user sees Users, Tenants, and Settings. Those UI guards are not authorization.
+There are no role guards and no tenant-context guards. Any signed-in user sees Users, Tenants, and Settings. Those UI guards are not authorization. The router `defaultErrorComponent` is the app route error page. When an admin server function rejects a signed-in person, that page says they do not have permission to view this page and should request permissions from an administrator. It stays inside the app shell, so the header, sidebar, and home link remain. Anonymous visitors are still redirected to sign-in by the app loader.
 
 Public pages sit under the root padded `<main>` **and** `PublicLayout`’s own header/main/footer. Auth pages are not children of `_public`, so they have no public chrome.
 

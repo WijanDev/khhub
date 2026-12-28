@@ -258,6 +258,14 @@
       "purgeCacheSuccess": "Caché de usuarios purgada exitosamente",
       "purgeCacheError": "Error al purgar la caché. Por favor, inténtalo de nuevo."
     },
+    "accessDenied": {
+      "title": "No tienes permiso para ver esta página",
+      "description": "Solicita permisos a un administrador."
+    },
+    "routeError": {
+      "title": "No se ha podido abrir esta página",
+      "description": "Vuelve atrás e inténtalo de nuevo."
+    },
     "settings": {
       "title": "Configuración",
       "description": "Gestiona la configuración de tu cuenta",

@@ -87,6 +87,8 @@ KV is both an application cache and an admin purge path. List endpoints cache en
 
 Server functions throw `Unauthorized` or `Forbidden` from the admin session check. Storage routes map those failures to 401 or 403 JSON. Missing entities are 404. There is no domain error type or Result/Either pattern.
 
+A signed-in person who opens an admin page without permission still receives that server rejection. The Start router renders it as an access-denied page in the app shell: the person does not have permission to view the page and should request permissions from an administrator. The page keeps the usual header, typography, and navigation, including a way back home and to the dashboard. Anonymous visitors never reach that page; the app loader redirects them to sign-in before the admin server function runs.
+
 ## Testing architecture
 
 Server tests sit under `tests/server` and mock D1/KV. Function tests sit under `tests/functions`. Storage-route tests sit under `tests/storage` and assert session, ban, admin, and avatar-ownership checks.

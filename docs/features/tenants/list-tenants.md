@@ -18,7 +18,7 @@ Show every tenant (organization) in the control plane.
 | Server function | [`src/functions/tenants.ts`](../../../src/functions/tenants.ts) `listTenants` |
 | Use case | [`src/server/tenants/application/use-cases/get-all-tenants.use-case.ts`](../../../src/server/tenants/application/use-cases/get-all-tenants.use-case.ts) |
 | Repository | [`src/server/tenants/infrastructure/persistence/tenant.repository.ts`](../../../src/server/tenants/infrastructure/persistence/tenant.repository.ts) |
-| Tests | [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts) |
+| Tests | [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts), [`tests/routes/access-denied.test.tsx`](../../../tests/routes/access-denied.test.tsx) |
 
 ## Behavior
 
@@ -32,5 +32,5 @@ Show every tenant (organization) in the control plane.
 - No prefetch loader, despite suspense usage and a comment that data is prefetched
 - Create buttons have no handlers
 - Cards are not links
-- Start list requires admin
+- Start list requires admin. A signed-in non-admin sees the access-denied page; the server function still rejects the list. Anonymous visitors redirect to sign-in
 - No filter by membership: every caller sees every tenant

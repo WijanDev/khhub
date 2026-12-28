@@ -24,6 +24,7 @@ Serve the web UI in Spanish, English, and Catalan.
 - Detection: `localStorage` → navigator → `htmlTag`
 - Region codes are stripped (`es-ES` → `es`)
 - Single i18next namespace `translation` with keys `validation`, `common`, `nav`, `landing`, `about`, `auth`, `app`
+- The access-denied page uses `app.accessDenied` in Spanish, English, and Catalan
 - Root sets `<html lang>`
 
 ## Gaps
