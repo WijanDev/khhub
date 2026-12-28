@@ -54,12 +54,12 @@ function RouteMessage({
   description,
   testId,
   icon,
-}: {
+}: Readonly<{
   title: string;
   description: string;
   testId: string;
   icon: ReactNode;
-}) {
+}>) {
   const { t } = useTranslation();
 
   return (
@@ -87,7 +87,7 @@ function RouteMessage({
   );
 }
 
-export function RouteErrorPage({ error }: ErrorComponentProps) {
+export function RouteErrorPage({ error }: Readonly<ErrorComponentProps>) {
   const { t } = useTranslation();
 
   if (isPermissionError(error)) {

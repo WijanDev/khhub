@@ -83,6 +83,25 @@ describe('access denied page', () => {
     await i18n.changeLanguage('en');
   });
 
+  it('classifies permission failures without showing them', async () => {
+    const { isPermissionError, RouteErrorPage } =
+      await import('@/features/app/presentation/ui/route-error');
+
+    expect(isPermissionError('Forbidden: admin required')).toBe(true);
+    expect(isPermissionError('not this')).toBe(false);
+    expect(isPermissionError(403)).toBe(true);
+    expect(isPermissionError(500)).toBe(false);
+    expect(isPermissionError(true)).toBe(false);
+    expect(isPermissionError(null)).toBe(false);
+    expect(isPermissionError({ status: 403 })).toBe(true);
+    expect(isPermissionError({ statusCode: 403 })).toBe(true);
+    expect(isPermissionError({ message: 'nope' }, 6)).toBe(false);
+
+    render(<RouteErrorPage error="Forbidden: admin required" />);
+    expect(screen.getByTestId('access-denied')).toBeDefined();
+    expect(document.body.textContent).not.toMatch(/Forbidden: admin required/);
+  });
+
   it('keeps the router error boundary and server admin check', () => {
     expect(readRepoFile('src/router.tsx')).toMatch(/defaultErrorComponent/);
     expect(readRepoFile('src/router.tsx')).toMatch(/RouteErrorPage/);
