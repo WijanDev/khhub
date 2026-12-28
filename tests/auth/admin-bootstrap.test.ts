@@ -248,12 +248,12 @@ describe('admin bootstrap', () => {
     expect(findLocalStartD1Path(root).startsWith(d1Dir)).toBe(true);
     rmSync(root, { recursive: true, force: true });
 
-    expect(keepPublicSignupAsUser({ email: 'a@example.test', role: 'admin' }, null)).toEqual({
+    await expect(keepPublicSignupAsUser({ email: 'a@example.test', role: 'admin' }, null)).resolves.toEqual({
       data: { email: 'a@example.test', role: 'user' },
     });
-    expect(
+    await expect(
       keepPublicSignupAsUser({ email: 'a@example.test' }, { path: '/admin/create-user' }),
-    ).toBeUndefined();
+    ).resolves.toBeUndefined();
   });
 
   it('keeps public signup from creating an admin and documents the local bootstrap', () => {
