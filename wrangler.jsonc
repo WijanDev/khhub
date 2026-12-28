@@ -8,6 +8,9 @@
     "ENVIRONMENT": "development",
     "WEB_APP_URL": "http://localhost:3000"
   },
+  "secrets": {
+    "required": ["AUTH_SECRET"]
+  },
   "send_email": [{ "name": "EMAIL", "remote": true }],
   "d1_databases": [
     {

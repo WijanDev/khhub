@@ -46,7 +46,7 @@ npm run db:migrate
 | Table | Owner | Notes |
 | --- | --- | --- |
 | `tenants` | App | `name`, unique `slug`, `status`, text timestamps |
-| `tenant_connections` | App | Per-tenant external DB descriptors, including plaintext `connection_string` |
+| `tenant_connections` | App | Per-tenant external DB descriptors. New `connection_string` values are encrypted at rest |
 | `user` | Better Auth | email, verification, `image`, `role` (`user`/`admin`), ban fields, integer timestamps |
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
 | `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
@@ -60,7 +60,7 @@ Details and drift vs migrations: [../architecture/data-model.md](../architecture
 From `0001` only:
 
 - Tenants `tenant-001` Acme Corp, `tenant-002` Stark Industries
-- Placeholder connection strings (`postgresql://user:pass@localhost:...`)
+- Placeholder connection strings (`postgresql://user:pass@localhost:...`). These seed rows stay legacy plaintext until rewritten
 
 Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from real sign-ups.
 

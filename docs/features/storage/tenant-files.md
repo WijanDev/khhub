@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Upload, list, download, inspect, and delete files in R2 under a tenant prefix.
+Upload, list, download, inspect, and delete files in R2 under a tenant prefix. The Worker reaches the bucket only through the server `STORAGE` binding.
 
 ## Code
 

@@ -15,7 +15,7 @@ import type { Env } from '../env';
 export const getTenantsUseCases = (env: Env) => {
     const db = createDb(env.DB);
     const cacheManager = createCacheManager(env.CACHE);
-    const tenantRepository = new DrizzleTenantRepository(db);
+    const tenantRepository = new DrizzleTenantRepository(db, env.AUTH_SECRET);
 
     return {
         getAllTenants: new GetAllTenantsUseCase(tenantRepository, cacheManager),

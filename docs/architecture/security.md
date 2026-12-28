@@ -41,12 +41,13 @@ The web app’s admin screens do not hide Users or Tenants from non-admin signed
 
 | Secret / field | Handling |
 | --- | --- |
-| Email API keys, `AUTH_SECRET` | Root `.dev.vars` locally; production secrets unused while hosting is parked |
-| Tenant `connection_string` | Plaintext in D1 and KV. Start function responses omit `connectionString` |
+| Email API keys, `AUTH_SECRET` | Root `.dev.vars` locally; production uses a Cloudflare Worker secret from the dashboard or Wrangler. Hosting stays parked |
+| Tenant `connection_string` | Encrypted in D1 with a key derived from `AUTH_SECRET`. KV cache entries and Start function responses omit `connectionString` |
 | Session tokens | D1 `session.token` |
-| Seed connections | `0001` inserts localhost URLs with `user:pass` |
+| Seed connections | `0001` inserts localhost URLs with `user:pass`. Those rows stay legacy plaintext until updated |
+| R2 objects | Server-only `STORAGE` binding. No R2 access keys in git or the client |
 
-Connection strings should be treated as credentials. They are not encrypted. D1 still stores them. Start function responses omit `connectionString`.
+Connection strings are credentials. The Worker encrypts them at rest. Dashboard and Wrangler still configure D1, KV, and R2 bindings and the `AUTH_SECRET` Worker secret. Those values stay out of git.
 
 ## Input and content risks
 
@@ -67,7 +68,8 @@ No membership check and no current-tenant resolver. Congregation records start i
 
 ## Operational security
 
-- `.dev.vars` is gitignored
+- `.dev.vars` and `.dev.vars.*` are gitignored; `.dev.vars.example` stays committed
+- Wrangler `vars` hold non-secret values only. `AUTH_SECRET` is a required Worker secret
 - CI does not scan for secrets as a dedicated job
 - Dependabot reports dependency vulnerabilities. [`.github/dependabot.yml`](../../.github/dependabot.yml) configures weekly grouped version updates for npm and GitHub Actions. Dependabot alerts and Dependabot security updates are repository admin settings. CI does not run `npm audit`, and a vulnerability finding does not fail CI or block merge
 - After the Node 26 and lockfile update, leftover dependency findings can remain for nested packages such as Miniflare, drizzle-kit, and esbuild. Dependabot reports those findings. Compatible upgrades that need `--force` stay out of an automatic fix
@@ -77,7 +79,7 @@ No membership check and no current-tenant resolver. Congregation records start i
 ## Minimum bar before real congregation data
 
 1. Keep session, ban, admin, and ownership checks on every private server function and storage route
-2. Stop storing connection strings in plaintext; encrypt or vault them
+2. Keep connection strings encrypted at rest and omitted from cache and client responses
 3. Scope storage keys to the caller’s tenant membership when that check exists
 4. Require a strong `AUTH_SECRET` with no weak local placeholder
 5. Replace public signup with invite-only onboarding and a real admin bootstrap

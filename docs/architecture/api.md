@@ -54,7 +54,7 @@ Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
 
 ### Tenants
 
-Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, delete, and connection CRUD. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`.
+Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, delete, and connection CRUD. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
 
 ### Storage
 

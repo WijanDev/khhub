@@ -1,4 +1,5 @@
 import type { TenantConnection } from '../../../env';
+import { decryptConnectionString } from '../connection-secret';
 
 interface RawTenantConnection {
   id: string;
@@ -19,7 +20,10 @@ interface RawTenantConnection {
 export class TenantDbManager {
   private readonly connections: Map<string, TenantConnection[]> = new Map();
 
-  constructor(private readonly centralDb: D1Database) { }
+  constructor(
+    private readonly centralDb: D1Database,
+    private readonly connectionSecret?: string,
+  ) { }
 
   /**
    * Get all connections for a tenant
@@ -36,17 +40,21 @@ export class TenantDbManager {
       .bind(tenantId, 'active')
       .all<RawTenantConnection>();
 
-    const mappedResults: TenantConnection[] = results.map((row) => ({
-      id: row.id,
-      tenantId: row.tenant_id,
-      name: row.name,
-      dbType: (row.db_type as 'd1' | 'postgresql' | 'mysql' | 'sqlite'),
-      connectionString: row.connection_string,
-      isPrimary: row.is_primary === 1 ? true : null,
-      status: row.status as 'active' | 'inactive' | 'error' | null,
-      createdAt: row.created_at || null,
-      updatedAt: row.updated_at || null,
-    }));
+    const mappedResults: TenantConnection[] = await Promise.all(
+      results.map(async (row) => ({
+        id: row.id,
+        tenantId: row.tenant_id,
+        name: row.name,
+        dbType: (row.db_type as 'd1' | 'postgresql' | 'mysql' | 'sqlite'),
+        connectionString: this.connectionSecret
+          ? await decryptConnectionString(row.connection_string, this.connectionSecret)
+          : row.connection_string,
+        isPrimary: row.is_primary === 1 ? true : null,
+        status: row.status as 'active' | 'inactive' | 'error' | null,
+        createdAt: row.created_at || null,
+        updatedAt: row.updated_at || null,
+      })),
+    );
 
     this.connections.set(tenantId, mappedResults);
     return mappedResults;
@@ -105,7 +113,9 @@ export class TenantDbManager {
 /**
  * Factory function to create TenantDbManager
  */
-export function createTenantDbManager(centralDb: D1Database): TenantDbManager {
-  return new TenantDbManager(centralDb);
+export function createTenantDbManager(
+  centralDb: D1Database,
+  connectionSecret?: string,
+): TenantDbManager {
+  return new TenantDbManager(centralDb, connectionSecret);
 }
-

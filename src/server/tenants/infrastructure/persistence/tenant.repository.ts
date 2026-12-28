@@ -3,9 +3,54 @@ import { tenants, tenantConnections } from '../../../db/schema';
 import type { ITenantRepository } from '../../domain/repositories/tenant.repository';
 import type { Tenant, TenantConnection } from '../../../db/schema';
 import type { Database } from '../../../db';
+import {
+    decryptConnectionString,
+    encryptConnectionString,
+} from '../connection-secret';
 
 export class DrizzleTenantRepository implements ITenantRepository {
-    constructor(private readonly db: Database) { }
+    constructor(
+        private readonly db: Database,
+        private readonly connectionSecret?: string,
+    ) { }
+
+    private async protectConnectionString(connectionString: string): Promise<string> {
+        if (!this.connectionSecret) {
+            return connectionString;
+        }
+        return encryptConnectionString(connectionString, this.connectionSecret);
+    }
+
+    private async revealConnection<T extends { connectionString: string }>(
+        connection: T,
+    ): Promise<T> {
+        if (!this.connectionSecret) {
+            return connection;
+        }
+        return {
+            ...connection,
+            connectionString: await decryptConnectionString(
+                connection.connectionString,
+                this.connectionSecret,
+            ),
+        };
+    }
+
+    private async revealTenant(tenant: Tenant | undefined): Promise<Tenant | undefined> {
+        if (!tenant) {
+            return tenant;
+        }
+
+        const connections = (tenant as Tenant & { connections?: TenantConnection[] }).connections;
+        if (!connections) {
+            return tenant;
+        }
+
+        return {
+            ...tenant,
+            connections: await Promise.all(connections.map((connection) => this.revealConnection(connection))),
+        } as Tenant;
+    }
 
     async findAll(): Promise<Tenant[]> {
         return this.db.query.tenants.findMany({
@@ -22,7 +67,7 @@ export class DrizzleTenantRepository implements ITenantRepository {
                 },
             },
         });
-        return tenant as Tenant | undefined;
+        return this.revealTenant(tenant as Tenant | undefined);
     }
 
     async findBySlug(slug: string): Promise<Tenant | undefined> {
@@ -61,10 +106,11 @@ export class DrizzleTenantRepository implements ITenantRepository {
 
     // Connections
     async findConnections(tenantId: string): Promise<TenantConnection[]> {
-        return this.db.query.tenantConnections.findMany({
+        const connections = await this.db.query.tenantConnections.findMany({
             where: eq(tenantConnections.tenantId, tenantId),
             orderBy: (conn, { desc, asc }) => [desc(conn.isPrimary), asc(conn.name)],
         });
+        return Promise.all(connections.map((connection) => this.revealConnection(connection)));
     }
 
     async createConnection(data: {
@@ -80,11 +126,11 @@ export class DrizzleTenantRepository implements ITenantRepository {
                 tenantId: data.tenantId,
                 name: data.name,
                 dbType: data.dbType as any,
-                connectionString: data.connectionString,
+                connectionString: await this.protectConnectionString(data.connectionString),
                 isPrimary: data.isPrimary,
             })
             .returning();
-        return connection;
+        return this.revealConnection(connection);
     }
 
     async updateConnection(id: string, data: Partial<TenantConnection>): Promise<TenantConnection | undefined> {
@@ -95,13 +141,17 @@ export class DrizzleTenantRepository implements ITenantRepository {
 
         Object.keys(updateData).forEach(key => updateData[key] === undefined && delete updateData[key]);
 
+        if (typeof updateData.connectionString === 'string') {
+            updateData.connectionString = await this.protectConnectionString(updateData.connectionString);
+        }
+
         const [connection] = await this.db
             .update(tenantConnections)
             .set(updateData)
             .where(eq(tenantConnections.id, id))
             .returning();
 
-        return connection;
+        return connection ? this.revealConnection(connection) : connection;
     }
 
     async deleteConnection(id: string): Promise<TenantConnection | undefined> {
@@ -109,7 +159,7 @@ export class DrizzleTenantRepository implements ITenantRepository {
             .delete(tenantConnections)
             .where(eq(tenantConnections.id, id))
             .returning();
-        return connection;
+        return connection ? this.revealConnection(connection) : connection;
     }
 
     async unsetPrimaryConnections(tenantId: string): Promise<void> {
