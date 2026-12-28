@@ -18,7 +18,7 @@ Each factory:
 3. Instantiates repositories and use cases
 4. For user deletion, also creates the email service from env
 
-Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires `AUTH_SECRET`.
+Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
 
 ## Feature module shape
 

@@ -172,7 +172,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 
 From the repository root, after `npm install`:
 
-1. Copy `.dev.vars.example` to `.dev.vars` and fill secrets. `AUTH_SECRET` is required.
+1. Copy `.dev.vars.example` to `.dev.vars` and fill secrets. Generate `AUTH_SECRET` with `openssl rand -base64 32`. The Start Worker refuses a missing, short, or placeholder value.
 2. Apply local D1 migrations: `npm run db:migrate` for `khhub-start-db` from root `migrations/`.
 3. Start the app: `npm run dev` on port 3000.
 4. Local D1, KV, and R2 state lives in root `.wrangler/state`. Plugin 2 defaults to `.cloudflare/state`; this repo sets `persistState` back to `.wrangler/state` so `npm run db:migrate` and the Start app share one database.

@@ -6,8 +6,11 @@
 ENVIRONMENT=development
 
 # Auth
-# Required on the Start Worker in every environment. Use a random string of at least 32 characters.
-AUTH_SECRET=change-this-in-production-use-random-32-chars
+# Required on the Start Worker in every environment.
+# Generate a random secret of at least 32 characters:
+#   openssl rand -base64 32
+# Put the generated value only in gitignored .dev.vars. Do not commit it.
+AUTH_SECRET=
 
 # Email
 # Transactional mail uses the Cloudflare Email Sending `EMAIL` send_email binding.

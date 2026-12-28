@@ -23,11 +23,11 @@ Strengths:
 - Email verification required
 - First-party session cookies on the same origin
 - Reset/verify tokens stored in `verification`
-- Start `getStartAuth()` requires `AUTH_SECRET`
+- Start `getStartAuth()` requires a strong `AUTH_SECRET` of at least 32 characters and rejects placeholder values
+- Session cookies are `HttpOnly`, `SameSite=Lax`, and `Secure` in production
 
 Weaknesses:
 
-- Local `.dev.vars` still uses the example `AUTH_SECRET` placeholder
 - Better Auth trusted origins omit parked production apex hosts
 - Public signup with no invite and no remaining admin bootstrap. Product intent is invite-only onboarding and a real first-admin bootstrap
 
@@ -81,7 +81,7 @@ No membership check and no current-tenant resolver. Congregation records start i
 1. Keep session, ban, admin, and ownership checks on every private server function and storage route
 2. Keep connection strings encrypted at rest and omitted from cache and client responses
 3. Scope storage keys to the caller’s tenant membership when that check exists
-4. Require a strong `AUTH_SECRET` with no weak local placeholder
+4. Keep a strong `AUTH_SECRET` with no weak local placeholder
 5. Replace public signup with invite-only onboarding and a real admin bootstrap
 6. Escape email HTML
 7. Fix the cache purge prefix bug

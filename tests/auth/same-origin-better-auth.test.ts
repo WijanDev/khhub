@@ -123,7 +123,8 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(readRepoFile('.gitignore')).toMatch(/\.dev\.vars/);
     expect(readRepoFile('.dev.vars.example')).toMatch(/AUTH_SECRET=/);
     expect(readRepoFile('.dev.vars.example')).toMatch(/WEB_APP_URL=http:\/\/localhost:3000/);
-    expect(readRepoFile('.dev.vars.example')).not.toMatch(/AUTH_SECRET=\s*$/m);
+    expect(readRepoFile('.dev.vars.example')).toMatch(/openssl rand -base64 32/);
+    expect(readRepoFile('.dev.vars.example')).not.toMatch(/change-this-in-production/);
   });
 
   it('requires AUTH_SECRET on the Start Worker', () => {

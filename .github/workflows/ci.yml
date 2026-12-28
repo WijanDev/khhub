@@ -33,7 +33,18 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Prepare local Start secrets for browser tests
-        run: test -f .dev.vars || cp .dev.vars.example .dev.vars
+        run: |
+          node --input-type=module -e '
+            import { randomBytes } from "node:crypto";
+            import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+            if (!existsSync(".dev.vars")) copyFileSync(".dev.vars.example", ".dev.vars");
+            const contents = readFileSync(".dev.vars", "utf8");
+            const secret = randomBytes(32).toString("base64");
+            const next = /^AUTH_SECRET=/m.test(contents)
+              ? contents.replace(/^AUTH_SECRET=.*$/m, "AUTH_SECRET=" + secret)
+              : contents.trimEnd() + "\nAUTH_SECRET=" + secret + "\n";
+            writeFileSync(".dev.vars", next);
+          '
 
       - name: Run tests with coverage
         run: npm run test:coverage

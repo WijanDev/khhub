@@ -1,5 +1,6 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, existsSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,11 +27,31 @@ async function waitForLocalApp(timeoutMs: number): Promise<void> {
   throw new Error(`Local Start app did not become ready at ${localApp}`);
 }
 
+function readAuthSecret(contents: string): string | undefined {
+  const match = contents.match(/^AUTH_SECRET=(.*)$/m);
+  return match?.[1]?.trim();
+}
+
+function isWeakAuthSecret(secret: string | undefined): boolean {
+  return !secret || secret.length < 32 || /change-this-in-production/i.test(secret);
+}
+
 function ensureLocalSecrets(): void {
   const secretsPath = join(repoRoot, '.dev.vars');
   if (!existsSync(secretsPath)) {
     copyFileSync(join(repoRoot, '.dev.vars.example'), secretsPath);
   }
+
+  const contents = readFileSync(secretsPath, 'utf8');
+  if (!isWeakAuthSecret(readAuthSecret(contents))) {
+    return;
+  }
+
+  const generated = randomBytes(32).toString('base64');
+  const next = /^AUTH_SECRET=/m.test(contents)
+    ? contents.replace(/^AUTH_SECRET=.*$/m, `AUTH_SECRET=${generated}`)
+    : `${contents.trimEnd()}\nAUTH_SECRET=${generated}\n`;
+  writeFileSync(secretsPath, next);
 }
 
 export default async function setup(): Promise<() => Promise<void>> {

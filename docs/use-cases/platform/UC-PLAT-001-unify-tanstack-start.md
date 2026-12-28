@@ -24,7 +24,7 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 ## Failure flows
 
 - Anonymous private server function → unauthorized
-- Missing `AUTH_SECRET` in production → refuse to start
+- Missing, short, or placeholder `AUTH_SECRET` → refuse to start
 
 ## Authorization
 

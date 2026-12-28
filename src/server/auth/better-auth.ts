@@ -8,6 +8,7 @@ import * as schema from '../db/schema';
 import { type EmailService } from '../email/domain/types';
 import { createEmailServiceFromEnv } from '../email/service';
 import { EmailTemplates } from '../email/application/templates';
+import { requireStrongAuthSecret } from './auth-secret';
 
 interface AuthOptions {
     baseURL: string;
@@ -19,16 +20,9 @@ interface AuthOptions {
     trustedOrigins?: string[];
 }
 
-const API_TRUSTED_ORIGINS = [
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'http://localhost:4173',
-    'http://localhost:3000',
-    'https://khhub-web.pages.dev',
-];
-
 export function createAuth(d1: D1Database, options: AuthOptions) {
     const db = drizzle(d1, { schema });
+    const isProduction = options.environment === 'production';
 
     return betterAuth({
         database: drizzleAdapter(db, {
@@ -43,18 +37,21 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
         baseURL: options.baseURL,
         basePath: options.basePath ?? '/auth',
         secret: options.secret,
-        // Advanced configuration for Cloudflare Workers
         advanced: {
-            // Disable origin check in development (enable in production)
-            // This prevents 403 errors when origin header doesn't match trustedOrigins
-            disableOriginCheck: options.environment !== 'production',
+            disableOriginCheck: !isProduction,
+            useSecureCookies: options.environment === 'production',
+            defaultCookieAttributes: {
+                httpOnly: true,
+                sameSite: 'lax',
+                secure: isProduction,
+                path: '/',
+            },
         },
         emailAndPassword: {
             enabled: true,
             requireEmailVerification: true,
             minPasswordLength: 8,
             maxPasswordLength: 128,
-            // Password reset email handler
             sendResetPassword: async ({ user, token }) => {
                 const resetPasswordUrl = `${options.webAppUrl}/auth/reset-password?token=${token}`;
                 await options.emailService.sendEmail({
@@ -83,7 +80,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
             expiresIn: 60 * 60 * 24 * 7, // 7 days
             updateAge: 60 * 60 * 24, // 1 day
         },
-        trustedOrigins: options.trustedOrigins ?? API_TRUSTED_ORIGINS,
+        trustedOrigins: options.trustedOrigins ?? [options.baseURL],
     });
 }
 
@@ -91,26 +88,26 @@ export type Auth = ReturnType<typeof createAuth>;
 
 /**
  * Get Better Auth for the Start Worker.
- * Requires AUTH_SECRET in every environment and mounts /api/auth.
+ * Requires a strong AUTH_SECRET in every environment and mounts /api/auth.
  */
 export function getStartAuth(env: Env, requestUrl: string): Auth {
-    if (!env.AUTH_SECRET) {
-        throw new Error('AUTH_SECRET is required');
-    }
-
+    const secret = requireStrongAuthSecret(env.AUTH_SECRET);
     const emailService = createEmailServiceFromEnv(env);
-    const baseURL = getBaseURL(requestUrl);
-    const startOrigin = env.WEB_APP_URL || baseURL;
+    const startOrigin = normalizeOrigin(env.WEB_APP_URL || getBaseURL(requestUrl));
 
     return createAuth(env.DB, {
-        baseURL,
-        secret: env.AUTH_SECRET,
+        baseURL: startOrigin,
+        secret,
         emailService,
         webAppUrl: env.WEB_APP_URL,
         environment: env.ENVIRONMENT,
         basePath: '/api/auth',
         trustedOrigins: [startOrigin],
     });
+}
+
+function normalizeOrigin(value: string): string {
+    return value.replace(/\/$/, '');
 }
 
 /**
