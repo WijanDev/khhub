@@ -1,7 +1,7 @@
 import { Button } from "@/shared/infrastructure/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { LayoutDashboard, Building2, Users, Settings } from "lucide-react";
+import { LayoutDashboard, Building2, Users, Settings, MailPlus } from "lucide-react";
 import { useAppStore } from "@/shared/application/stores/app-store";
 
 export function AppNavigation() {
@@ -12,6 +12,7 @@ export function AppNavigation() {
         { to: '/app/dashboard', label: t('app.sidebar.dashboard'), icon: LayoutDashboard },
         { to: '/app/tenants', label: t('app.sidebar.tenants'), icon: Building2 },
         { to: '/app/users', label: t('app.sidebar.users'), icon: Users },
+        { to: '/app/invitations', label: t('app.sidebar.invitations'), icon: MailPlus },
         { to: '/app/settings', label: t('app.sidebar.settings'), icon: Settings },
     ] as const;
 

@@ -70,7 +70,7 @@ function PublicHeader({ isAuthRoute }: Readonly<{ isAuthRoute: boolean }>) {
                                         <Link to={'/auth/signin'}>{t('nav.signIn')}</Link>
                                     </Button>
                                     <Button variant="default" size="sm" asChild>
-                                        <Link to={'/auth/signup'}>{t('nav.getStarted')}</Link>
+                                        <Link to={'/auth/signin'}>{t('nav.signIn')}</Link>
                                     </Button>
                                 </>
                             )}

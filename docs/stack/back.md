@@ -1,6 +1,6 @@
 # Backend stack
 
-The running server is the root TanStack Start Worker. Users, tenants, connections, and cache purge run as authenticated `createServerFn` handlers in [`src/functions`](../../src/functions). Storage runs as authenticated server routes under [`src/routes/api/storage`](../../src/routes/api/storage). Better Auth runs as a same-origin server route at [`src/routes/api/auth/$.ts`](../../src/routes/api/auth/$.ts). The previous Hono API tree is gone.
+The running server is the root TanStack Start Worker. Users, tenants, connections, cache purge, and invitations run as `createServerFn` handlers in [`src/functions`](../../src/functions). Storage runs as authenticated server routes under [`src/routes/api/storage`](../../src/routes/api/storage). Better Auth runs as a same-origin server route at [`src/routes/api/auth/$.ts`](../../src/routes/api/auth/$.ts). The previous Hono API tree is gone.
 
 ## Frameworks and libraries
 
@@ -25,7 +25,7 @@ Manifest: [`package.json`](../../package.json). Plugin 2 Worker config: [`cloudf
 TanStack Start Worker on port 3000
   file routes under src/routes
   GET/POST /api/auth/$     Better Auth
-  server functions         hello, users, tenants, connections, cache purge
+  server functions         hello, users, tenants, connections, cache purge, invitations
   /api/storage/*           authenticated storage server routes
 ```
 
@@ -60,7 +60,7 @@ Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.exampl
 Most business features follow:
 
 1. File route or UI query helper
-2. Server function in [`src/functions`](../../src/functions) with `adminMiddleware`, or a storage server route with session middleware
+2. Server function in [`src/functions`](../../src/functions) with `adminMiddleware` or `invitationMiddleware`, or a storage server route with session middleware. Invitation preview and accept use a valid invitation token
 3. Use case class under `src/server/<feature>/application/use-cases/*.use-case.ts`
 4. Repository interface + Drizzle implementation (users, tenants)
 5. Direct adapters for storage (R2) and cache (KV)

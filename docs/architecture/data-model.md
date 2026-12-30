@@ -17,6 +17,8 @@ tenants 1──* tenant_connections
 tenants 1──* user_tenants *──1 user
 user    1──* session
 user    1──* account
+user    1──* invitations
+tenants 1──* invitations
 verification   (standalone tokens)
 ```
 
@@ -55,7 +57,11 @@ Standard Better Auth tables. `account.password` holds the credential hash for em
 
 ### `user_tenants`
 
-Membership of a user in a tenant with role `owner` / `coordinator` / `member` / `viewer`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». Global `user.role` stays `user` / `admin`. Timestamps are text. Migrations `0002`/`0003` dropped the original unique `(user_id, tenant_id)` and did not restore it. Duplicate memberships are possible at the SQL level.
+Membership of a user in a tenant with role `owner` / `coordinator` / `member` / `viewer`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». Global `user.role` stays `user` / `admin`. Timestamps are text. A unique index on `user_id` keeps one congregation membership per person.
+
+### `invitations`
+
+Pending invite for one email and one congregation. `token_hash` stores a SHA-256 hash of the accept token. `membership_role` is `member` or `coordinator`. Status is `pending`, `accepted`, or `revoked`.
 
 ## Migration history and leftover seed
 
@@ -67,8 +73,9 @@ Membership of a user in a tenant with role `owner` / `coordinator` / `member` / 
 | 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation |
 | 0005 | Recreates `user_tenants` so membership `admin` becomes stored `coordinator`. Global `user.role` stays `user` / `admin` |
 | 0006 | Converts a leftover stored `coordinador` identifier to `coordinator` |
+| 0007 | Adds `invitations` and a unique congregation membership per user |
 
-After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users. Create the first admin with `npm run bootstrap:admin`.
+After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 may contain earlier accounts. Create the first admin with `npm run bootstrap:admin`. New accounts come from invitations.
 
 ## Cache model
 

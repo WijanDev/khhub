@@ -28,7 +28,7 @@ Authenticate an existing user with email and password, then send them to the app
 - Submit calls `signIn.email`
 - Unverified email shows [`EmailVerificationCard`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)
 - Success navigates to `/app/dashboard`
-- Already signed-in visitors hitting `/auth/*` are redirected to the dashboard
+- Already signed-in visitors hitting `/auth/*` are redirected to the dashboard, except `/auth/invite`
 - Sign-in talks to `/api/auth` on port 3000
 
 ## Gaps

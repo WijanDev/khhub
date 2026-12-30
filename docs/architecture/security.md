@@ -13,7 +13,7 @@ Untrusted browser
             → email provider
 ```
 
-The Start app protects users, tenants, connections, and cache purge with an admin server-function check, and protects storage with authenticated server routes. UI login is not a control.
+The Start app protects users, tenants, connections, and cache purge with an admin server-function check, protects invitation create with a signed-in admin or coordinator check, protects invitation context with a signed-in, non-banned session, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
 
 ## Authentication
 
@@ -29,11 +29,11 @@ Strengths:
 Weaknesses:
 
 - Better Auth trusted origins omit parked production apex hosts
-- Public signup with no invite. The first admin comes from local `npm run bootstrap:admin`. Product intent remains invite-only onboarding
+- Public signup is closed. Onboarding is invite-only. The first admin comes from local `npm run bootstrap:admin`
 
 ## Authorization
 
-Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted.
+Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context requires a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
 
 The web app’s admin screens do not hide Users or Tenants from non-admin signed-in users. The server functions reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
 
@@ -58,7 +58,7 @@ Connection strings are credentials. The Worker encrypts them at rest. Dashboard 
 
 ## Multi-tenant isolation
 
-No membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require the global `admin`. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant those global operations. See [multi-tenancy.md](./multi-tenancy.md).
+Invitation create checks coordinator membership for the named congregation. Other requests still have no membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require the global `admin`. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant those global operations. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 
@@ -82,7 +82,7 @@ No membership check and no current-tenant resolver. Congregation records start i
 2. Keep connection strings encrypted at rest and omitted from cache and client responses
 3. Scope storage keys to the caller’s tenant membership when that check exists
 4. Keep a strong `AUTH_SECRET` with no weak local placeholder
-5. Replace public signup with invite-only onboarding. Keep the first-admin bootstrap
+5. Keep invite-only onboarding and the first-admin bootstrap
 6. Escape email HTML
 7. Fix the cache purge prefix bug
 8. Confirm data residency for congregation personal data

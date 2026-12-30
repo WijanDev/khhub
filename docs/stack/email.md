@@ -20,6 +20,7 @@ Cloudflare Email Sending is the only transactional mail sender. The Workers bind
 There are **no email HTTP routes**. Callers construct a service from Worker env:
 
 - Better Auth verification and password reset — [`better-auth.ts`](../../src/server/auth/better-auth.ts)
+- Invitation send — [`invitations.ts`](../../src/server/invitations/invitations.ts)
 - Account deletion notice — [`delete-user.use-case.ts`](../../src/server/users/application/use-cases/delete-user.use-case.ts)
 
 The `EMAIL` binding is declared in [`cloudflare.config.ts`](../../cloudflare.config.ts) (`bindings.sendEmail({ dev: { remote: true } })`) and [`wrangler.jsonc`](../../wrangler.jsonc) (`send_email` with `"remote": true`). A missing binding throws when the service is created, which also fails auth and user-delete setup.
@@ -44,7 +45,8 @@ Official API: [Email Sending Workers API](https://developers.cloudflare.com/emai
 
 | Template | Used? |
 | --- | --- |
-| `emailVerification` | Yes, on signup |
+| `emailVerification` | Configured; public signup is closed |
+| `invitation` | Yes, on invitation send |
 | `passwordReset` | Yes, forgot-password |
 | `accountDeleted` | Yes, user delete |
 | `welcome` | Defined, never sent |

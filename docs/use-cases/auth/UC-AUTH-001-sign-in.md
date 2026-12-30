@@ -26,12 +26,12 @@ A registered user signs in and reaches `/app/dashboard`.
 
 - Invalid credentials → error on the form
 - Unverified email → verification card, no session
-- Already signed in → `/auth/*` redirects to the dashboard
+- Already signed in → `/auth/*` redirects to the dashboard, except `/auth/invite`
 
 ## Authorization
 
 - Anonymous: can open the form
-- Signed-in user: redirected away from auth pages
+- Signed-in user: redirected away from auth pages, except `/auth/invite`
 
 ## Acceptance tests
 

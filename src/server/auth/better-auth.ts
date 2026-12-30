@@ -65,6 +65,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
         },
         emailAndPassword: {
             enabled: true,
+            disableSignUp: true,
             requireEmailVerification: true,
             minPasswordLength: 8,
             maxPasswordLength: 128,

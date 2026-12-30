@@ -11,8 +11,9 @@ The account owner confirms the email address so password sign-in can succeed.
 
 ## Preconditions
 
-- Signup created an unverified user
+- An existing account is still unverified
 - Verification email contains a valid token
+- Invitation acceptance marks the invited email verified, so that path does not need this page
 
 ## Main flow
 

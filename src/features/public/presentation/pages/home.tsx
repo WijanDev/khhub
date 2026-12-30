@@ -59,7 +59,7 @@ export function HomePage() {
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                     <Button size="lg" className="font-semibold" asChild>
-                        <Link to="/auth/signup">{t('nav.getStarted')}</Link>
+                        <Link to="/auth/signin">{t('nav.getStarted')}</Link>
                     </Button>
                     <Button size="lg" variant="outline" asChild>
                         <a href="https://github.com" target="_blank" rel="noopener noreferrer">
@@ -112,7 +112,7 @@ export function HomePage() {
                     {t('landing.cta.description')}
                 </p>
                 <Button size="lg" asChild>
-                    <Link to="/auth/signup">{t('landing.cta.button')}</Link>
+                    <Link to="/auth/signin">{t('landing.cta.button')}</Link>
                 </Button>
             </section>
         </div>

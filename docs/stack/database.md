@@ -34,6 +34,7 @@ Handwritten files, applied in order:
 | [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql) | Adds optional `account.id_token` required by Better Auth 1.7 schema validation |
 | [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator` |
 | [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator` |
+| [`0007_invitations.sql`](../../migrations/0007_invitations.sql) | Adds hashed invitation records and one congregation membership per user |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -53,7 +54,8 @@ npm run db:migrate
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
 | `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
 | `verification` | Better Auth | email verify / reset tokens |
-| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role` |
+| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role`. One membership per user |
+| `invitations` | App | hashed invite token, congregation, membership role, expiry |
 
 Details and drift vs migrations: [../architecture/data-model.md](../architecture/data-model.md).
 
@@ -64,7 +66,7 @@ From `0001` only:
 - Tenants `tenant-001` Acme Corp, `tenant-002` Stark Industries
 - Placeholder connection strings (`postgresql://user:pass@localhost:...`). These seed rows stay legacy plaintext until rewritten
 
-Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from real sign-ups. The first admin comes from `npm run bootstrap:admin`.
+Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from invitations or earlier sign-ups. The first admin comes from `npm run bootstrap:admin`.
 
 ## Congregation data and leftover connection metadata
 

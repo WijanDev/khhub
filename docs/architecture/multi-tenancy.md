@@ -26,16 +26,17 @@ That control plane can host many congregations. Congregation records start on th
 | --- | --- |
 | Tenant rows and CRUD | Implemented as admin server functions |
 | Connection metadata CRUD | Implemented as admin server functions |
-| Membership writes | Implemented as global admin server functions. Stored tenant management role is `coordinator` |
+| Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
+| Invite-only onboarding | Implemented. Public signup is closed |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
 | Congregation tables in central D1 | Not implemented |
 | Tenant-scoped data layer | Not implemented |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
-| Membership checks | None |
+| Membership checks | Invitation create consults coordinator membership. Other requests do not |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
-Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Local signed-up users currently have **no** `user_tenants` rows. Local and development environments use fake data only.
+Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.
 
 ## Request context
 
@@ -47,7 +48,7 @@ Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller.
 
 ## Implications for the congregation product
 
-First users of the congregation product are congregation officers. Publishers are congregation records. A login may link to a publisher; not every publisher has an account. Later publisher access, granted by those officers, is not designed yet.
+A global admin can invite anyone. A coordinator invites publishers to the assigned congregation. Publishers are congregation records. A login may link to a publisher; not every publisher has an account.
 
 Before publisher or report modules can hold real data, the platform needs:
 

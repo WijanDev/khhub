@@ -1,36 +1,30 @@
 # Sign up
 
-**Status:** implemented  
+**Status:** closed; invite-only  
 **Group:** auth  
 **Use case:** [UC-AUTH-002](../../use-cases/auth/UC-AUTH-002-sign-up.md)
 
 ## Purpose
 
-Create a new account with name, email, and password. Public registration is enabled.
+Public registration is closed. `/auth/signup` tells a visitor that KH Hub is invite-only. New accounts come from an accepted invitation. The first admin still comes from local bootstrap.
 
 ## Code
 
 | Layer | Path |
 | --- | --- |
 | Page / route | [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx) |
-| Confirm password field | [`src/features/auth/presentation/ui/confirm-password-field.tsx`](../../../src/features/auth/presentation/ui/confirm-password-field.tsx) |
-| Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`signUp.email`) |
-| Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignUpSchema`; `SignUpWithConfirmSchema` exists and is unused) |
-| Verification email | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
+| Better Auth | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`disableSignUp: true`) |
+| Invitations | [invitations](./invitations.md) |
+| Tests | [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts), [`tests/browser/invite-only.browser.test.ts`](../../../tests/browser/invite-only.browser.test.ts) |
 
 ## Behavior
 
 - Route: `/auth/signup`
-- UI extends `SignUpSchema` with `confirmPassword`
-- On success the page shows a verification notice instead of logging the user in
-- Better Auth sends a verification email (`sendOnSignUp: true`)
-- New users get global role `user` and are **not** attached to a tenant
-- Signup cannot set `role` to `admin`. The first admin comes from the local bootstrap command
-- Signup posts to `/api/auth` on port 3000
+- The page does not collect name, email, or password
+- Better Auth email sign-up is disabled, so `POST /api/auth/sign-up/email` does not create an account
+- Public home and header links send visitors to sign-in
+- First admin comes from [admin bootstrap](./admin-bootstrap.md)
 
 ## Gaps
 
-- No invite-only mode
 - Welcome email template is unused
-- First admin comes from [admin bootstrap](./admin-bootstrap.md), not from signup

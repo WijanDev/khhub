@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { relations, sql } from 'drizzle-orm';
 
 // ============================================================================
@@ -154,6 +154,27 @@ export const userTenants = sqliteTable('user_tenants', {
 }, (table) => [
   index('idx_user_tenants_user').on(table.userId),
   index('idx_user_tenants_tenant').on(table.tenantId),
+  uniqueIndex('idx_user_tenants_one_congregation').on(table.userId),
+]);
+
+// ============================================================================
+// INVITATIONS
+// ============================================================================
+
+export const invitations = sqliteTable('invitations', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  email: text('email').notNull(),
+  tenantId: text('tenant_id').notNull().references(() => tenants.id, { onDelete: 'cascade' }),
+  membershipRole: text('membership_role', { enum: ['coordinator', 'member'] }).notNull(),
+  tokenHash: text('token_hash').notNull().unique(),
+  invitedBy: text('invited_by').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  status: text('status', { enum: ['pending', 'accepted', 'revoked'] }).notNull().default('pending'),
+  expiresAt: text('expires_at').notNull(),
+  createdAt: text('created_at').default(sql`(datetime('now'))`),
+  acceptedAt: text('accepted_at'),
+}, (table) => [
+  index('idx_invitations_email').on(table.email),
+  index('idx_invitations_tenant').on(table.tenantId),
 ]);
 
 export const userTenantsRelations = relations(userTenants, ({ one }) => ({
@@ -164,6 +185,17 @@ export const userTenantsRelations = relations(userTenants, ({ one }) => ({
   tenant: one(tenants, {
     fields: [userTenants.tenantId],
     references: [tenants.id],
+  }),
+}));
+
+export const invitationsRelations = relations(invitations, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [invitations.tenantId],
+    references: [tenants.id],
+  }),
+  inviter: one(users, {
+    fields: [invitations.invitedBy],
+    references: [users.id],
   }),
 }));
 
@@ -191,3 +223,6 @@ export type NewVerification = typeof verifications.$inferInsert;
 
 export type UserTenant = typeof userTenants.$inferSelect;
 export type NewUserTenant = typeof userTenants.$inferInsert;
+
+export type Invitation = typeof invitations.$inferSelect;
+export type NewInvitation = typeof invitations.$inferInsert;

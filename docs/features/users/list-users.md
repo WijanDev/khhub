@@ -33,6 +33,6 @@ Show every user account to an administrator.
 
 ## Gaps
 
-- Invite button has no handler
+- Invite opens `/app/invitations`
 - No pagination, search, or filters (`PaginationParamsSchema` is unused)
 - Shared `UserSchema` matches the Better Auth `image`, `role`, and `banned` fields; date fields are still strings

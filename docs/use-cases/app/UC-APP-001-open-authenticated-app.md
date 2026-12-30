@@ -7,7 +7,7 @@
 
 ## Actor and goal
 
-A signed-in user opens `/app` and can navigate dashboard, users, tenants, and settings.
+A signed-in user opens `/app` and can navigate dashboard, users, invitations, tenants, and settings.
 
 ## Preconditions
 
@@ -30,7 +30,7 @@ A signed-in user opens `/app` and can navigate dashboard, users, tenants, and se
 
 - Anonymous: deny
 - Signed-in: allow shell
-- Admin-only destinations are not hidden in the UI. Users, tenants, and cache server functions reject non-admin sessions
+- Admin-only destinations are not hidden in the UI. Users, tenants, and cache server functions reject non-admin sessions. Invitation create rejects publishers, banned users, and anonymous callers
 
 ## Acceptance tests
 

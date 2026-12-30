@@ -42,7 +42,7 @@ Start source: [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/
 Route guards:
 
 - `/app/*`: [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) redirects anonymous users to `/auth/signin`
-- `/auth/*`: [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) redirects signed-in users to `/app/dashboard`
+- `/auth/*`: [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) redirects signed-in users to `/app/dashboard`, except `/auth/invite`
 
 ## Session model
 
@@ -53,7 +53,8 @@ The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Be
 ## What auth does not do yet
 
 - Start users, tenants, connections, and cache purge reject missing sessions, banned users, and non-admin roles
-- Start storage routes under `/api/storage` require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
-- Public signup is enabled; there is no invite-only bootstrap
+- Invitation create requires a signed-in, non-banned admin or coordinator. Invitation context requires a signed-in, non-banned session. Preview and accept use a valid invitation token
+- Start storage routes under `/api/storage` require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership
+- Public signup is disabled (`disableSignUp: true`). New accounts come from invitation acceptance
 - No first-admin seed remains after migration `0003`. Local `npm run bootstrap:admin` creates the first admin
-- Public signup creates `role: user` and cannot self-promote
+- Invitation acceptance creates `role: user` and cannot self-promote to global admin

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, and settings.
+Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, invitations, and settings.
 
 ## Code
 
@@ -26,11 +26,11 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 ## Behavior
 
 - Anonymous `/app/*` redirects to `/auth/signin`
-- Sidebar shows the signed-in user and four destinations for every role
+- Sidebar shows the signed-in user and five destinations for every role: dashboard, tenants, users, invitations, and settings
 - Mobile: overlay + toggle stored in Zustand
 - [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`
 
 ## Gaps
 
-- Users/Tenants are not admin-only in the UI. Server functions require an admin session. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
+- Users, Invitations, and Tenants are not hidden by role in the UI. Users and tenants server functions require an admin session. Invitation create requires an admin or coordinator. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
 - No tenant switcher

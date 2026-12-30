@@ -122,7 +122,7 @@ describe('KH-022 flatten shared schemas', () => {
     expect(readRepoFile('src/features/auth/presentation/pages/signin.tsx')).toMatch(
       /from ['"]@shared(?:\/[^'"]*)?['"]/,
     );
-    expect(readRepoFile('src/features/auth/presentation/pages/signup.tsx')).toMatch(
+    expect(readRepoFile('src/features/auth/presentation/pages/invite.tsx')).toMatch(
       /from ['"]@shared(?:\/[^'"]*)?['"]/,
     );
     expect(readRepoFile('src/features/users/presentation/pages/users.tsx')).not.toMatch(

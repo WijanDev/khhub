@@ -1,52 +1,43 @@
 # UC-AUTH-002 — Register a new account
 
-- **Status:** partial
+- **Status:** deprecated
 - **Area:** auth
-- **Tickets:** KH-36, KH-24
 - **Feature docs:** [docs/features/auth/sign-up.md](../../features/auth/sign-up.md)
 
 ## Actor and goal
 
-A visitor creates an account and is asked to verify email.
+A visitor cannot create an account through public signup. KH Hub is invite-only.
 
 ## Preconditions
 
-- Email is unused
-- Password meets length rules
+- Public signup is closed
 
 ## Main flow
 
 1. Visitor opens `/auth/signup`
-2. Visitor submits name, email, password, confirmation
-3. Account is created with role `user`
-4. Verification email is sent
-5. UI shows the verification notice
+2. The page explains that an invitation is required
+3. Visitor uses sign-in or an invitation link
 
 ## Failure flows
 
-- Mismatched passwords or invalid fields → validation errors
-- Email already used → server error on the form
+- Better Auth email sign-up → rejected; no account is created
 
 ## Authorization
 
-- Anonymous: public signup is currently allowed
-- Target product direction may switch to invite-only (KH-24)
+- Anonymous: public signup is closed
+- Invited person: see [UC-AUTH-008](./UC-AUTH-008-invite-only-onboarding.md)
 
 ## Acceptance tests
 
-- [x] Form render and validation — Start signup page
-- [x] New user cannot access admin operations
-- [x] Signup creates `role: user`
-
-Root Start signup talks to the Start origin at `/api/auth`.
+- [x] Public signup page shows invite-only copy
+- [x] Better Auth email sign-up is disabled
 
 ## Code references
 
 - [`src/features/auth/presentation/pages/signup.tsx`](../../../src/features/auth/presentation/pages/signup.tsx)
-- [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
+- [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts)
 
 ## Test references
 
-- [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts)
-
-Status note: the current path is the Start signup page and same-origin `/api/auth`. The old `apps/` paths are gone.
+- [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts)
+- [`tests/browser/invite-only.browser.test.ts`](../../../tests/browser/invite-only.browser.test.ts)

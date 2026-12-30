@@ -144,22 +144,13 @@ describe('uncovered auth and app pages', () => {
     expect(await screen.findByText('auth.signUp.success.title')).toBeDefined();
   });
 
-  it('covers sign-up success and server error', async () => {
-    const user = userEvent.setup();
+  it('shows invite-only copy instead of a public signup form', async () => {
     const { SignUpPage } = await import('@/features/auth/presentation/pages/signup');
     render(<SignUpPage />);
 
-    await user.type(screen.getByLabelText('auth.signUp.name'), 'Ada Lovelace');
-    await user.type(screen.getByLabelText('auth.signUp.email'), 'ada@example.com');
-    await user.type(screen.getByLabelText('auth.signUp.password'), 'password1');
-    await user.type(screen.getByLabelText('auth.signUp.confirmPassword'), 'password1');
-    signUpEmail.mockResolvedValueOnce({ error: { message: 'taken' } });
-    await user.click(screen.getByRole('button', { name: 'auth.signUp.submit' }));
-    expect(await screen.findByText('taken')).toBeDefined();
-
-    signUpEmail.mockResolvedValueOnce({});
-    await user.click(screen.getByRole('button', { name: 'auth.signUp.submit' }));
-    expect(await screen.findByText('auth.signUp.success.title')).toBeDefined();
+    expect(screen.getByText('auth.signUp.inviteOnlyTitle')).toBeDefined();
+    expect(screen.queryByLabelText('auth.signUp.name')).toBeNull();
+    expect(signUpEmail).not.toHaveBeenCalled();
   });
 
   it('covers forgot-password success and retry', async () => {

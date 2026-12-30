@@ -17,7 +17,7 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 1. Root Start app serves UI and server work
 2. Better Auth runs as a same-origin server route
-3. Users, tenants, and cache use authenticated server functions
+3. Users, tenants, cache, and invitations use authenticated server functions
 4. Storage uses authenticated server routes
 5. Old `apps/` and `packages/` trees are removed
 
@@ -46,4 +46,4 @@ A developer or signed-in user works against one origin and one Worker. UI data l
 
 ## Test references
 
-- Tests live under `tests/`. The repo is one local Start app, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, and cache purge have an authenticated Start server-function path, storage has an authenticated Start server-route path, and no remaining source file imports Hono. Current-state docs describe that Start app. Status is `implemented`.
+- Tests live under `tests/`. The repo is one local Start app, shared schemas live under root `src/shared`, the server domain lives under root `src/server`, the current product URLs exist as root file routes, Better Auth runs as a same-origin server route, users, tenants, cache purge, and invitations have an authenticated Start server-function path, storage has an authenticated Start server-route path, and no remaining source file imports Hono. Current-state docs describe that Start app. Status is `implemented`.

@@ -10,8 +10,8 @@
 - Role labels are translatable. Spanish shows `coordinator` as «coordinador». English shows «coordinator»
 - A `coordinator` manages only the congregation/tenant of that membership. That tenant role does not grant global application administration
 - The web app hides `/app` from anonymous visitors
-- The congregation product is invite-only. First users are congregation officers. The first admin comes from the local admin bootstrap
-- Publishers are congregation records. A login may link to a publisher. Not every publisher has an account. Later publisher access, granted by congregation officers, is not designed yet
+- The congregation product is invite-only. A global admin can invite anyone. A coordinator invites publishers to the assigned congregation. The first admin comes from the local admin bootstrap
+- Publishers are congregation records. A login may link to a publisher. Not every publisher has an account. A coordinator can invite a publisher, including an elder or a responsible person invited as publisher
 
 ## Actual request path
 
@@ -30,7 +30,7 @@ Password reset and verification emails contain links back to the Start app (`WEB
 | Guard | File | Behavior |
 | --- | --- | --- |
 | App | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
-| Auth pages | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard. The loader forwards SSR cookies |
+| Auth pages | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard, except `/auth/invite`. The loader forwards SSR cookies |
 
 These guards are **UI-only**. Start server functions and storage routes load the session themselves. A signed-in non-admin who opens an admin page sees the access-denied page in the app shell. That page explains the missing permission and links home and to the dashboard. It does not replace the server check.
 
@@ -39,13 +39,16 @@ These guards are **UI-only**. Start server functions and storage routes load the
 | Boundary | Behavior |
 | --- | --- |
 | Users, tenants, connections, cache purge | Global `admin` session required; banned users rejected |
+| Invitation create | Signed-in, not banned. Admin may invite anyone. Coordinator may invite publishers only to the assigned congregation |
+| Invitation context | Signed-in, not banned |
+| Invitation preview and accept | Valid invitation token |
 | Storage routes | Session required; banned users rejected |
 | Tenant files | Global `admin` required |
 | Avatar writes | Owner or global `admin` |
 | Avatar reads | Any signed-in non-banned user |
 | Home hello | Public |
 
-Tenant membership is not checked on current admin APIs. UI `beforeLoad` is not the control. Global admin operations still require the global `admin` role. A coordinator who is not a global `admin` is rejected from those operations.
+Invitation create consults coordinator membership. Other admin APIs still do not use membership as the authorization check. UI `beforeLoad` is not the control. Global admin operations still require the global `admin` role. A coordinator who is not a global `admin` is rejected from those operations.
 
 ## Origins and cookies
 
@@ -55,11 +58,11 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 
 | Step | Implementation |
 | --- | --- |
-| Register | Public `/auth/signup` today. Product intent is invite-only; public signup is meant to go away |
+| Register | Invite-only. Public `/auth/signup` does not create an account. Acceptance is `/auth/invite?token=` |
 | Verify email | Token link → `/auth/verify-email` |
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
-| Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Signup still creates `role: user` |
+| Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Invitation acceptance creates `role: user` |
 | Ban / impersonate | Schema and admin plugin exist; no UI. Server functions and storage routes reject banned users. Impersonate has no route |
 
 ## Authorization matrix (today)
@@ -70,6 +73,9 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | List/update/delete users | Any signed-in UI user | Admin session |
 | Promote `role` to `admin` or ban | No UI | Admin session |
 | Tenant CRUD and connection strings | List UI for signed-in users | Admin; responses omit `connectionString` |
+| Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
+| Invitation context | `/app/invitations` | Signed-in, not banned |
+| Preview or accept invitation | `/auth/invite` | Valid invitation token |
 | Storage read/write | No UI | Session required; banned users rejected; tenant files require admin; avatar writes require the owner or an admin; membership is not consulted |
 | Cache purge | Users page button | Admin session |
 

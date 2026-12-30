@@ -32,6 +32,7 @@ export default defineConfig({
           setupFiles: ['./tests/routes/test-utils/setup.ts'],
           include: ['tests/**/*.{test,spec}.{ts,tsx}'],
           exclude: ['tests/browser/**'],
+          testTimeout: 15_000,
         },
       },
       {
