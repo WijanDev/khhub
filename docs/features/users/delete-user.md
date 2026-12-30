@@ -23,6 +23,7 @@ Remove a user account and notify them by email.
 
 - Users page asks for confirmation (English `confirm()`), then deletes
 - The server function deletes the D1 user (sessions/accounts cascade) and invalidates cache
+- Deleting the current coordinator is rejected until `replaceCoordinatorFn` assigns another member of the same congregation in the same operation
 - Deletion email failure is swallowed so the delete still succeeds
 - Returns `{ message, user }` with id, email, name
 - Anonymous, banned, and non-admin callers fail

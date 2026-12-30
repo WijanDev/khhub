@@ -139,16 +139,7 @@ export async function replaceCoordinator(
   }
 
   const successor = await loadMember(client, tenant.id, input.successorUserId);
-  await client.execute({
-    sql: `UPDATE user_tenants SET role = 'member', updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenant.id, current.userId],
-  });
-  await client.execute({
-    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenant.id, successor.userId],
-  });
+  await replaceCoordinatorMembership(client, tenant.id, current.userId, successor.userId);
 
   const remaining = await client.execute({
     sql: `SELECT user_id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator'`,
@@ -350,6 +341,52 @@ export async function assertLeftoverUserDelete(
   });
   if (result.rows[0]?.tenant_id) {
     throw new Error('Replace the coordinator and assign another congregation member in the same operation');
+  }
+}
+
+async function replaceCoordinatorMembership(
+  client: CongregationSqlClient,
+  tenantId: string,
+  currentUserId: string,
+  successorUserId: string,
+): Promise<void> {
+  const demote = {
+    sql: `UPDATE user_tenants SET role = 'member', updated_at = datetime('now')
+          WHERE tenant_id = ? AND user_id = ?`,
+    args: [tenantId, currentUserId],
+  };
+  const promote = {
+    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
+          WHERE tenant_id = ? AND user_id = ?`,
+    args: [tenantId, successorUserId],
+  };
+  const restore = {
+    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
+          WHERE tenant_id = ? AND user_id = ?`,
+    args: [tenantId, currentUserId],
+  };
+
+  try {
+    if (client.batch) {
+      await client.batch([demote, promote]);
+    } else {
+      await client.execute(demote);
+      await client.execute(promote);
+    }
+  } catch (error) {
+    const remaining = await loadCoordinator(client, tenantId);
+    if (!remaining) {
+      await client.execute(restore);
+    }
+    throw error;
+  }
+
+  const remaining = await loadCoordinator(client, tenantId);
+  if (!remaining || remaining.userId !== successorUserId) {
+    if (!remaining) {
+      await client.execute(restore);
+    }
+    throw new Error('A congregation has exactly one coordinator');
   }
 }
 

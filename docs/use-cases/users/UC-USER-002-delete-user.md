@@ -26,6 +26,7 @@ An administrator deletes a user account and the user is notified by email.
 
 - Unknown user → not found
 - Anonymous caller → unauthorized on the Start server function
+- Current coordinator → rejected until a successor is assigned in the same replace operation
 - Email failure does not roll back deletion
 
 ## Authorization

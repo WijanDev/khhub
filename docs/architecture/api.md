@@ -57,7 +57,7 @@ Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
 | `listUsers` | Cached full user rows; admin session |
 | `getUser` | User plus tenants |
 | `updateUser` | name, image, role, banned |
-| `deleteUser` | Deletes user, sends email |
+| `deleteUser` | Deletes user, sends email. Cannot delete the current coordinator until `replaceCoordinatorFn` assigns a successor in the same operation |
 | `addUserToTenant` | Add membership. Cannot assign `coordinator` |
 | `updateUserRole` | Change membership role. Cannot promote to `coordinator` or demote the current coordinator |
 | `removeUserFromTenant` | Remove membership. Cannot remove the current coordinator |

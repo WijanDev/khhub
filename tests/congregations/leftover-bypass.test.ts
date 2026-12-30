@@ -204,4 +204,60 @@ describe('leftover tenant and membership bypasses', () => {
       ),
     ).rejects.toThrow(/Forbidden|coordinator member list/);
   });
+
+  it('keeps exactly one coordinator if replacement fails after the current coordinator is demoted', async () => {
+    const { created, domain, client } = await seedCongregation();
+    await domain.assignCoordinator(
+      client,
+      { id: 'admin-1', role: 'admin', banned: false },
+      { tenantId: created.id, userId: 'coord-1' },
+    );
+
+    const failingClient = {
+      execute: async (statement: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof statement === 'string' ? statement : statement.sql;
+        const args = typeof statement === 'string' ? [] : (statement.args ?? []);
+        if (sql.includes("SET role = 'coordinator'") && args.includes('elder-2')) {
+          throw new Error('successor write failed');
+        }
+        return client.execute(statement);
+      },
+      batch: async () => {
+        throw new Error('successor write failed');
+      },
+    };
+
+    await expect(
+      domain.replaceCoordinator(
+        failingClient,
+        { id: 'admin-1', role: 'admin', banned: false },
+        { tenantId: created.id, successorUserId: 'elder-2' },
+      ),
+    ).rejects.toThrow(/successor write failed/);
+
+    const coordinators = await client.execute({
+      sql: `SELECT user_id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator'`,
+      args: [created.id],
+    });
+    expect(coordinators.rows).toHaveLength(1);
+    expect(coordinators.rows[0]?.user_id).toBe('coord-1');
+
+    const sequentialClient = {
+      execute: failingClient.execute,
+    };
+    await expect(
+      domain.replaceCoordinator(
+        sequentialClient,
+        { id: 'admin-1', role: 'admin', banned: false },
+        { tenantId: created.id, successorUserId: 'elder-2' },
+      ),
+    ).rejects.toThrow(/successor write failed/);
+
+    const restored = await client.execute({
+      sql: `SELECT user_id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator'`,
+      args: [created.id],
+    });
+    expect(restored.rows).toHaveLength(1);
+    expect(restored.rows[0]?.user_id).toBe('coord-1');
+  });
 });
