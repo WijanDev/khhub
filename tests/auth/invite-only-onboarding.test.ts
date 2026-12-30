@@ -561,6 +561,192 @@ describe('invite-only onboarding', () => {
     ).rejects.toThrow(/Invitation is not valid/);
   });
 
+  it('covers remaining invitation validation, context, and preview branches', async () => {
+    const {
+      createInvitation,
+      getInvitationContext,
+      previewInvitation,
+      acceptInvitation,
+    } = await import('../../src/server/invitations/invitations');
+    const client = await createMigratedClient();
+    clients.push(client);
+    const tenants = await tenantIds(client);
+    const email = createEmailSpy();
+
+    await insertUser(client, {
+      id: 'admin-1',
+      email: 'admin@example.test',
+      name: 'Global Admin',
+      role: 'admin',
+      verified: true,
+    });
+    await insertUser(client, {
+      id: 'coord-1',
+      email: 'coord@example.test',
+      name: 'Congregation Coordinator',
+      role: 'user',
+      verified: true,
+    });
+    await insertMembership(client, {
+      userId: 'coord-1',
+      tenantId: tenants.acme,
+      role: 'coordinator',
+    });
+    await insertUser(client, {
+      id: 'member-1',
+      email: 'member@example.test',
+      name: 'Publisher',
+      role: 'user',
+      verified: true,
+    });
+    await insertMembership(client, {
+      userId: 'member-1',
+      tenantId: tenants.acme,
+      role: 'member',
+    });
+
+    await expect(
+      createInvitation(client, email, {
+        actor: { id: 'admin-1', role: 'admin', banned: false },
+        email: 'not-an-email',
+        tenantId: tenants.acme,
+        membershipRole: 'member',
+        webAppUrl: 'http://localhost:3000',
+      }),
+    ).rejects.toThrow(/Email must be valid/);
+
+    await expect(
+      createInvitation(client, email, {
+        actor: { id: 'admin-1', role: 'admin', banned: false },
+        email: 'new@example.test',
+        tenantId: '   ',
+        membershipRole: 'member',
+        webAppUrl: 'http://localhost:3000',
+      }),
+    ).rejects.toThrow(/Tenant is required/);
+
+    await expect(
+      createInvitation(client, email, {
+        actor: { id: 'admin-1', role: 'admin', banned: false },
+        email: 'new@example.test',
+        tenantId: 'missing-tenant',
+        membershipRole: 'member',
+        webAppUrl: 'http://localhost:3000',
+      }),
+    ).rejects.toThrow(/Tenant not found/);
+
+    email.sendEmail.mockRejectedValueOnce(new Error('smtp down'));
+    await expect(
+      createInvitation(client, email, {
+        actor: { id: 'admin-1', role: 'admin', banned: false },
+        email: 'throw@example.test',
+        tenantId: tenants.acme,
+        webAppUrl: 'http://localhost:3000/',
+      }),
+    ).rejects.toThrow(/Invitation email was not sent/);
+
+    await expect(getInvitationContext(client, null)).rejects.toThrow(/Unauthorized/);
+    await expect(
+      getInvitationContext(client, { id: 'admin-1', role: 'admin', banned: true }),
+    ).rejects.toThrow(/Forbidden: banned/);
+
+    const adminContext = await getInvitationContext(client, {
+      id: 'admin-1',
+      role: 'admin',
+      banned: false,
+    });
+    expect(adminContext.canInviteAnyone).toBe(true);
+    expect(adminContext.tenants.map((tenant) => tenant.slug).sort()).toEqual(['acme', 'stark']);
+
+    const coordinatorContext = await getInvitationContext(client, {
+      id: 'coord-1',
+      role: 'user',
+      banned: false,
+    });
+    expect(coordinatorContext).toMatchObject({
+      canInvite: true,
+      canInviteAnyone: false,
+      canAssignCoordinator: false,
+    });
+    expect(coordinatorContext.tenants).toHaveLength(1);
+
+    const publisherContext = await getInvitationContext(client, {
+      id: 'member-1',
+      role: 'user',
+      banned: false,
+    });
+    expect(publisherContext.canInvite).toBe(false);
+
+    await expect(previewInvitation(client, '   ')).rejects.toThrow(/Invitation is not valid/);
+
+    await createInvitation(client, email, {
+      actor: { id: 'admin-1', role: 'admin', banned: false },
+      email: 'preview@example.test',
+      tenantId: tenants.acme,
+      membershipRole: 'member',
+      webAppUrl: 'http://localhost:3000',
+    });
+    const previewToken = String(email.sendEmail.mock.calls.at(-1)?.[0]?.html ?? '').match(
+      /token=([A-Za-z0-9_-]+)/,
+    )?.[1];
+    expect(previewToken).toBeTruthy();
+    const preview = await previewInvitation(client, previewToken ?? '');
+    expect(preview).toMatchObject({
+      email: 'preview@example.test',
+      tenantName: 'Acme Corp',
+      membershipRole: 'member',
+      accountExists: false,
+    });
+
+    await expect(
+      previewInvitation(
+        {
+          execute: async () => ({
+            rows: [
+              {
+                id: 'inv-bad-role',
+                email: 'preview@example.test',
+                tenant_id: tenants.acme,
+                membership_role: 'owner',
+                status: 'pending',
+                expires_at: '2099-01-01 00:00:00',
+              },
+            ],
+          }),
+        },
+        previewToken ?? '',
+      ),
+    ).rejects.toThrow(/Invitation is not valid/);
+
+    await createInvitation(client, email, {
+      actor: { id: 'admin-1', role: 'admin', banned: false },
+      email: 'short@example.test',
+      tenantId: tenants.acme,
+      membershipRole: 'member',
+      webAppUrl: 'http://localhost:3000',
+    });
+    const shortToken = String(email.sendEmail.mock.calls.at(-1)?.[0]?.html ?? '').match(
+      /token=([A-Za-z0-9_-]+)/,
+    )?.[1];
+    await expect(
+      acceptInvitation(client, { token: shortToken ?? '', name: 'A', password: 'invite-pass-1' }),
+    ).rejects.toThrow(/Name must be 2 to 100 characters/);
+    await expect(
+      acceptInvitation(client, {
+        token: shortToken ?? '',
+        name: 'Valid Name',
+        password: 'short',
+      }),
+    ).rejects.toThrow(/Password must be 8 to 128 characters/);
+    await expect(
+      acceptInvitation(client, {
+        token: shortToken ?? '',
+        name: 'Valid Name',
+        password: 'x'.repeat(129),
+      }),
+    ).rejects.toThrow(/Password must be 8 to 128 characters/);
+  });
+
   it('keeps stored coordinator and Spanish coordinador, and keeps global admin as admin', () => {
     expect(readRepoFile('src/shared/types/roles.ts')).toMatch(/TENANT_COORDINATOR_ROLE = 'coordinator'/);
     expect(readRepoFile('src/shared/infrastructure/i18n/locales/es.json')).toMatch(

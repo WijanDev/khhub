@@ -1,7 +1,7 @@
 import { Outlet, redirect } from '@tanstack/react-router';
 import { authClient } from '@/shared/infrastructure/lib/auth-client';
 
-export const authLoader = async () => {
+export const authLoader = async ({ location }: { location: { pathname: string } }) => {
     let headers: HeadersInit | undefined;
 
     // Only fetch headers on the server
@@ -16,14 +16,8 @@ export const authLoader = async () => {
             headers,
         },
     });
-    if (session) {
-        const pathname =
-            typeof window !== 'undefined'
-                ? window.location.pathname
-                : new URL((await import('@tanstack/react-start/server')).getRequest().url).pathname;
-        if (!pathname.startsWith('/auth/invite')) {
-            throw redirect({ to: '/app/dashboard' });
-        }
+    if (session && !location.pathname.startsWith('/auth/invite')) {
+        throw redirect({ to: '/app/dashboard' });
     }
 };
 

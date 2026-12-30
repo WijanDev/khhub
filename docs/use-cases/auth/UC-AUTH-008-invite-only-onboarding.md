@@ -55,3 +55,5 @@ A global admin or a congregation coordinator invites a person. The invited perso
 
 - [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts)
 - [`tests/functions/invitations-authz.test.ts`](../../../tests/functions/invitations-authz.test.ts)
+- [`tests/functions/invitations-coverage.test.ts`](../../../tests/functions/invitations-coverage.test.ts)
+- [`tests/routes/invitation-pages.test.tsx`](../../../tests/routes/invitation-pages.test.tsx)

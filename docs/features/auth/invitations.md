@@ -18,7 +18,7 @@ Invite a person into one congregation and let that person accept the invitation 
 | Invite UI | [`src/features/invitations/presentation/pages/invitations.tsx`](../../../src/features/invitations/presentation/pages/invitations.tsx) |
 | Accept UI | [`src/features/auth/presentation/pages/invite.tsx`](../../../src/features/auth/presentation/pages/invite.tsx) |
 | Table | [`invitations`](../../../src/server/db/schema.ts) |
-| Tests | [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts) |
+| Tests | [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts), [`tests/functions/invitations-authz.test.ts`](../../../tests/functions/invitations-authz.test.ts), [`tests/functions/invitations-coverage.test.ts`](../../../tests/functions/invitations-coverage.test.ts), [`tests/routes/invitation-pages.test.tsx`](../../../tests/routes/invitation-pages.test.tsx) |
 
 ## Behavior
 
