@@ -57,7 +57,7 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 - Authenticated app shell (dashboard, users, invitations, congregations, congregation status, settings). A signed-in person without permission sees an access-denied page in that shell
 - Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming
 - Server functions for users, tenants, tenant database connections, cache purge, invitations, congregation lifecycle, and current-tenant resolution
-- Authenticated storage server routes for tenant files and avatars. Tenant files require congregation membership, or a global admin
+- Authenticated storage server routes for tenant files and avatars. Tenant files require congregation membership, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator
 - Email delivery through Cloudflare Email Sending
 - English, Spanish, and Catalan UI strings
 
@@ -83,7 +83,7 @@ Shared contracts: src/shared
 Server domain: src/server
 ```
 
-The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as admin server functions. Invitation create requires a signed-in admin or coordinator. Invitation context and current-tenant resolution require a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Tenant files require membership of the named congregation, or a global admin. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.
+The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as admin server functions. Invitation create requires a signed-in admin or coordinator. Invitation context and current-tenant resolution require a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Tenant files require membership of the named congregation, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.
 
 ## Stack at a glance
 
@@ -200,9 +200,9 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | User invite | Implemented as invite-only onboarding |
 | Role edit, membership UI | Coordinator assignment is on the congregation admin page |
 | Settings save / password / delete account | Display-only |
-| Storage API | Implemented; no web UI. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin |
+| Storage API | Implemented; no web UI. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. Inactive coordinator access is allowed. Archived files stay closed for non-admin members |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
-| API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin |
+| API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator. Avatar writes require the owner or an admin |
 
 ## Tickets
 

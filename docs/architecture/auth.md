@@ -44,7 +44,7 @@ These guards are **UI-only**. Start server functions and storage routes load the
 | Invitation preview and accept | Valid invitation token |
 | Current tenant | Signed-in, not banned |
 | Storage routes | Session required; banned users rejected |
-| Tenant files | Membership of the named congregation, or global `admin`. Mutations require the coordinator or global `admin` |
+| Tenant files | Membership of the named congregation, or global `admin`. Mutations require the coordinator or global `admin`. The coordinator of an inactive congregation may read and mutate those files before activation. Publisher members of an inactive congregation cannot use tenant files. Archived congregation tenant files stay closed for every non-admin member, including the coordinator |
 | Avatar writes | Owner or global `admin` |
 | Avatar reads | Any signed-in non-banned user |
 | Home hello | Public |
@@ -82,7 +82,7 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Invitation context | `/app/invitations` | Signed-in, not banned |
 | Preview or accept invitation | `/auth/invite` | Valid invitation token |
 | Current tenant | Dashboard | Signed-in, not banned |
-| Storage read/write | No UI | Session required; banned users rejected; tenant files require membership of that congregation or a global admin; file mutations require the coordinator or a global admin; avatar writes require the owner or an admin |
+| Storage read/write | No UI | Session required; banned users rejected; tenant files require membership of that congregation or a global admin; file mutations require the coordinator or a global admin; the coordinator of an inactive congregation may use those files before activation; publisher members of an inactive congregation cannot; archived congregation files stay closed for every non-admin member, including the coordinator; avatar writes require the owner or an admin |
 | Cache purge | Users page button | Admin session |
 
 Remaining gaps stay on their own tickets. See [security.md](./security.md).

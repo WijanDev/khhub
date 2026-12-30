@@ -94,7 +94,10 @@ export function requireTenantMutation(context: CurrentTenantContext, tenantId: s
     context.membership?.tenantId === tenantId &&
     isTenantCoordinatorRole(context.membership.role)
   ) {
-    return;
+    if (congregationAllowsCoordinatorFiles(context, tenantId)) {
+      return;
+    }
+    throw new Error('Forbidden: congregation is not active');
   }
   throw new Error('Forbidden: coordinator required');
 }
@@ -112,11 +115,22 @@ export function requireActiveTenantMembership(
   }
   if (
     context.membership?.tenantId === tenantId &&
-    isTenantCoordinatorRole(context.membership.role)
+    isTenantCoordinatorRole(context.membership.role) &&
+    congregationAllowsCoordinatorFiles(context, tenantId)
   ) {
     return;
   }
   throw new Error('Forbidden: congregation is not active');
+}
+
+function congregationAllowsCoordinatorFiles(
+  context: CurrentTenantContext,
+  tenantId: string
+): boolean {
+  return (
+    context.tenant?.id === tenantId &&
+    (context.tenant.status === 'active' || context.tenant.status === 'inactive')
+  );
 }
 
 function requireActor(actor: TenantActor | null): TenantActor {

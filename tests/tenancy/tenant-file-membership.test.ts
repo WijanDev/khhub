@@ -104,7 +104,9 @@ describe('tenant file membership', () => {
     await client.execute({
       sql: `INSERT INTO tenants (id, name, slug, status) VALUES
             ('north', 'North Hall', 'north-hall', 'active'),
-            ('south', 'South Hall', 'south-hall', 'active')`,
+            ('south', 'South Hall', 'south-hall', 'active'),
+            ('waiting', 'Waiting Hall', 'waiting-hall', 'inactive'),
+            ('archived', 'Archived Hall', 'archived-hall', 'archived')`,
     });
     await insertUser(client, {
       id: 'admin-1',
@@ -130,11 +132,38 @@ describe('tenant file membership', () => {
       name: 'South Member',
       role: 'user',
     });
+    await insertUser(client, {
+      id: 'wait-1',
+      email: 'wait@example.test',
+      name: 'Waiting Member',
+      role: 'user',
+    });
+    await insertUser(client, {
+      id: 'wait-coord-1',
+      email: 'wait-coord@example.test',
+      name: 'Waiting Coordinator',
+      role: 'user',
+    });
+    await insertUser(client, {
+      id: 'archived-coord-1',
+      email: 'archived-coord@example.test',
+      name: 'Archived Coordinator',
+      role: 'user',
+    });
+    await insertUser(client, {
+      id: 'nobody-1',
+      email: 'nobody@example.test',
+      name: 'No Membership',
+      role: 'user',
+    });
     await client.execute({
       sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES
             ('m1', 'coord-1', 'north', 'coordinator', 1),
             ('m2', 'member-1', 'north', 'member', 0),
-            ('m3', 'south-1', 'south', 'member', 0)`,
+            ('m3', 'south-1', 'south', 'member', 0),
+            ('m4', 'wait-1', 'waiting', 'member', 0),
+            ('m5', 'wait-coord-1', 'waiting', 'coordinator', 1),
+            ('m6', 'archived-coord-1', 'archived', 'coordinator', 1)`,
     });
     return createStartEnv(d1FromLibsql(client));
   }
@@ -171,7 +200,7 @@ describe('tenant file membership', () => {
       env,
       new Request('http://localhost:3000/api/storage/tenants/north/files'),
       { tenantId: 'north' },
-      { user: { id: 'nobody', role: 'user', banned: false } }
+      { user: { id: 'nobody-1', role: 'user', banned: false } }
     );
     expect(loner.status).toBe(403);
   });
@@ -229,5 +258,91 @@ describe('tenant file membership', () => {
       { user: { id: 'admin-1', role: 'admin', banned: false } }
     );
     expect(response.status).toBe(200);
+  });
+
+  it('lets the coordinator of an inactive congregation list and upload before activation', async () => {
+    const env = await setup();
+    const { listTenantFilesHandler, uploadTenantFileHandler } =
+      await import('../../src/functions/storage.server');
+    const formData = new FormData();
+    formData.append('file', new File(['note'], 'notes.txt', { type: 'text/plain' }));
+
+    const listed = await listTenantFilesHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/waiting/files'),
+      { tenantId: 'waiting' },
+      { user: { id: 'wait-coord-1', role: 'user', banned: false } }
+    );
+    expect(listed.status).toBe(200);
+    expect(storageUseCases.listTenantFiles.execute).toHaveBeenCalledWith('waiting', 50, undefined);
+
+    const uploaded = await uploadTenantFileHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/waiting/files', {
+        method: 'POST',
+        body: formData,
+      }),
+      { tenantId: 'waiting' },
+      { user: { id: 'wait-coord-1', role: 'user', banned: false } }
+    );
+    expect(uploaded.status).toBe(201);
+  });
+
+  it('rejects a publisher member of an inactive congregation on tenant file handlers', async () => {
+    const env = await setup();
+    const { listTenantFilesHandler, uploadTenantFileHandler } =
+      await import('../../src/functions/storage.server');
+    const formData = new FormData();
+    formData.append('file', new File(['note'], 'notes.txt', { type: 'text/plain' }));
+
+    const listed = await listTenantFilesHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/waiting/files'),
+      { tenantId: 'waiting' },
+      { user: { id: 'wait-1', role: 'user', banned: false } }
+    );
+    expect(listed.status).toBe(403);
+    expect(storageUseCases.listTenantFiles.execute).not.toHaveBeenCalled();
+
+    const uploaded = await uploadTenantFileHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/waiting/files', {
+        method: 'POST',
+        body: formData,
+      }),
+      { tenantId: 'waiting' },
+      { user: { id: 'wait-1', role: 'user', banned: false } }
+    );
+    expect(uploaded.status).toBe(403);
+    expect(storageUseCases.uploadTenantFile.execute).not.toHaveBeenCalled();
+  });
+
+  it('rejects the coordinator of an archived congregation on tenant file list and upload', async () => {
+    const env = await setup();
+    const { listTenantFilesHandler, uploadTenantFileHandler } =
+      await import('../../src/functions/storage.server');
+    const formData = new FormData();
+    formData.append('file', new File(['note'], 'notes.txt', { type: 'text/plain' }));
+
+    const listed = await listTenantFilesHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/archived/files'),
+      { tenantId: 'archived' },
+      { user: { id: 'archived-coord-1', role: 'user', banned: false } }
+    );
+    expect(listed.status).toBe(403);
+    expect(storageUseCases.listTenantFiles.execute).not.toHaveBeenCalled();
+
+    const uploaded = await uploadTenantFileHandler(
+      env,
+      new Request('http://localhost:3000/api/storage/tenants/archived/files', {
+        method: 'POST',
+        body: formData,
+      }),
+      { tenantId: 'archived' },
+      { user: { id: 'archived-coord-1', role: 'user', banned: false } }
+    );
+    expect(uploaded.status).toBe(403);
+    expect(storageUseCases.uploadTenantFile.execute).not.toHaveBeenCalled();
   });
 });

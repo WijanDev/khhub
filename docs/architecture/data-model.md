@@ -90,7 +90,7 @@ Tenant detail and connection cache entries omit `connectionString`.
 
 ## Object storage model
 
-R2 is not relational. Isolation is by key prefix and congregation membership. Start download, info, and delete stay inside `tenants/{tenantId}/files/` or `users/{userId}/avatar`. Start storage routes require a session and reject banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin.
+R2 is not relational. Isolation is by key prefix and congregation membership. Start download, info, and delete stay inside `tenants/{tenantId}/files/` or `users/{userId}/avatar`. Start storage routes require a session and reject banned users. Tenant files require membership of that congregation, or a global admin. File mutations require the coordinator of that congregation, or a global admin. The coordinator of an inactive congregation may read and mutate those files before activation. Publisher members of an inactive congregation cannot use tenant files. Archived congregation tenant files stay closed for every non-admin member, including the coordinator. Avatar writes require the owner or an admin.
 
 ## Shared TypeScript model vs database
 

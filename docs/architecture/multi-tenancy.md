@@ -35,7 +35,7 @@ That control plane can host many congregations. Congregation records start on th
 | Active tenant in the web app | No switcher |
 | Current tenant | Implemented. A signed-in member resolves their single congregation. A global admin resolves without membership |
 | Membership checks | Invitation create, coordinator activation, congregation waiting state, current-tenant resolution, and tenant files consult membership |
-| Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership of that congregation is required, unless the caller is a global admin |
+| Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership of that congregation is required, unless the caller is a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator |
 
 Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.
 
