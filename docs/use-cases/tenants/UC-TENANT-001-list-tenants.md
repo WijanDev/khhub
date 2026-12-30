@@ -7,7 +7,7 @@
 
 ## Actor and goal
 
-An administrator sees every tenant in the control plane.
+An administrator sees every congregation in the control plane.
 
 ## Preconditions
 

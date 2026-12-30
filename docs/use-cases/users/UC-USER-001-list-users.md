@@ -18,7 +18,7 @@ An administrator sees every user account.
 
 1. Admin opens `/app/users`
 2. App loads the user list
-3. UI shows name, email, verification, role, and ban state
+3. UI shows name, email, verification, role, and ban state, with ban and name-admin actions
 
 ## Failure flows
 

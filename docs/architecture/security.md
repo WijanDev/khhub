@@ -13,7 +13,7 @@ Untrusted browser
             → email provider
 ```
 
-The Start app protects users, tenants, connections, and cache purge with an admin server-function check, protects invitation create with a signed-in admin or coordinator check, protects invitation context with a signed-in, non-banned session, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
+The Start app protects users, tenants, connections, cache purge, and congregation admin operations with an admin server-function check, protects congregation activation with coordinator or admin rules, protects invitation create with a signed-in admin or coordinator check, protects invitation context and congregation access with a signed-in, non-banned session, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
 
 ## Authentication
 
@@ -33,9 +33,9 @@ Weaknesses:
 
 ## Authorization
 
-Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context requires a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
+Start server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session and reject banned users. Congregation activation requires the assigned coordinator or an admin, and only after a coordinator exists. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context and congregation access require a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
 
-The web app’s admin screens do not hide Users or Tenants from non-admin signed-in users. The server functions reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
+The web app hides congregations and users from non-admin signed-in users. The server functions still reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
 
 ## Secrets and sensitive fields
 

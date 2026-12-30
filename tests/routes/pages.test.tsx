@@ -60,6 +60,7 @@ vi.mock('@/shared/infrastructure/lib/queries/users', () => ({
   useUsersSuspense: () => ({ data: { users: [] } }),
   userKeys: { list: () => ['users'] },
   useDeleteUser: () => ({ mutateAsync: vi.fn() }),
+  useUpdateUser: () => ({ mutateAsync: vi.fn() }),
   prefetchUsers: vi.fn(),
 }));
 

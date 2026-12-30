@@ -77,7 +77,7 @@ export class DrizzleTenantRepository implements ITenantRepository {
     }
 
     async create(data: { name: string; slug: string }): Promise<Tenant> {
-        const [tenant] = await this.db.insert(tenants).values(data).returning();
+        const [tenant] = await this.db.insert(tenants).values({ ...data, status: 'inactive' }).returning();
         return tenant;
     }
 

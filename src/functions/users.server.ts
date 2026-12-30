@@ -1,3 +1,10 @@
+import {
+  assertLeftoverMembershipAdd,
+  assertLeftoverMembershipRemove,
+  assertLeftoverMembershipRoleChange,
+  assertLeftoverUserDelete,
+} from '@/server/congregations/congregations';
+import { createD1CongregationClient } from '@/server/congregations/sql';
 import { getUsersUseCases } from '@/server/users/users-use-cases';
 import type { Env } from '@/server/env';
 import type { UpdateUserInput, AddUserToTenantInput, UpdateUserRoleInput } from '@/shared/validation';
@@ -34,6 +41,7 @@ export async function updateUserHandler(
 }
 
 export async function deleteUserHandler(env: Env, data: { id: string }) {
+  await assertLeftoverUserDelete(createD1CongregationClient(env.DB), data.id);
   const user = await getUsersUseCases(env).deleteUser.execute(data.id);
   if (!user) {
     throw new Error('User not found');
@@ -48,6 +56,9 @@ export async function addUserToTenantHandler(
   env: Env,
   data: { id: string } & AddUserToTenantInput,
 ) {
+  await assertLeftoverMembershipAdd({
+    role: data.role ?? 'member',
+  });
   const membership = await getUsersUseCases(env).addUserToTenant.execute(
     data.id,
     data.tenant_id,
@@ -60,6 +71,11 @@ export async function updateUserRoleHandler(
   env: Env,
   data: { id: string; tenantId: string } & UpdateUserRoleInput,
 ) {
+  await assertLeftoverMembershipRoleChange(createD1CongregationClient(env.DB), {
+    userId: data.id,
+    tenantId: data.tenantId,
+    role: data.role,
+  });
   const membership = await getUsersUseCases(env).updateUserRole.execute(
     data.id,
     data.tenantId,
@@ -75,6 +91,10 @@ export async function removeUserFromTenantHandler(
   env: Env,
   data: { id: string; tenantId: string },
 ) {
+  await assertLeftoverMembershipRemove(createD1CongregationClient(env.DB), {
+    userId: data.id,
+    tenantId: data.tenantId,
+  });
   const membership = await getUsersUseCases(env).removeUserFromTenant.execute(
     data.id,
     data.tenantId,

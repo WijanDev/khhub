@@ -8,6 +8,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 const listUsers = vi.fn();
 const getUser = vi.fn();
 const deleteUser = vi.fn();
+const updateUser = vi.fn();
 const listTenants = vi.fn();
 const getTenant = vi.fn();
 const listTenantConnections = vi.fn();
@@ -16,6 +17,7 @@ vi.mock('@/functions/users', () => ({
   listUsers: (...args: unknown[]) => listUsers(...args),
   getUser: (...args: unknown[]) => getUser(...args),
   deleteUser: (...args: unknown[]) => deleteUser(...args),
+  updateUser: (...args: unknown[]) => updateUser(...args),
 }));
 
 vi.mock('@/functions/tenants', () => ({
@@ -76,6 +78,7 @@ describe('user and tenant query helpers', () => {
     listUsers.mockReset();
     getUser.mockReset();
     deleteUser.mockReset();
+    updateUser.mockReset();
     listTenants.mockReset();
     getTenant.mockReset();
     listTenantConnections.mockReset();
@@ -111,6 +114,11 @@ describe('user and tenant query helpers', () => {
     const mutation = renderHook(() => usersApi.useDeleteUser(), { wrapper: wrapperFor(client) });
     await mutation.result.current.mutateAsync('user-1');
     expect(deleteUser).toHaveBeenCalled();
+
+    updateUser.mockResolvedValue({ message: 'updated', user: { id: 'user-1', role: 'admin' } });
+    const update = renderHook(() => usersApi.useUpdateUser(), { wrapper: wrapperFor(client) });
+    await update.result.current.mutateAsync({ id: 'user-1', banned: true });
+    expect(updateUser).toHaveBeenCalled();
   });
 
   it('prefetches tenants and connections', async () => {

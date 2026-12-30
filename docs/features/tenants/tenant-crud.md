@@ -1,6 +1,6 @@
 # Tenant CRUD
 
-**Status:** server functions implemented; web create/edit/delete missing  
+**Status:** admin create, edit, and archive implemented; congregations are not deleted  
 **Group:** tenants
 
 ## Purpose
@@ -23,15 +23,16 @@ Create, read, update, and delete tenant records.
 
 | Action | Function | Notes |
 | --- | --- | --- |
-| Create | `createTenant` | `name` + `slug` (`a-z0-9-`) |
+| Create | `createCongregationFn` / `createTenant` | `name` + `slug` (`a-z0-9-`). New congregations start `inactive` |
 | Read | `getTenant` | Loads connections; missing tenant fails |
-| Update | `updateTenant` | Optional `name`, `status`; slug cannot change |
-| Delete | `deleteTenant` | Cascades connections and memberships |
+| Update | `updateCongregationFn` / `updateTenant` | Optional `name` only. Slug cannot change. Lifecycle status cannot be set here; activation and archive are the status paths |
+| Archive | `archiveCongregationFn` | Sets `archived` and keeps the row |
+| Delete | `deleteTenant` | Rejected. Congregations are archived, not deleted |
 
 Reads use KV (`tenant:{id}`). Writes invalidate tenant list, detail, slug, and connection keys. Calls require an admin session.
 
 ## Gaps
 
-- No web forms
+- Connection forms remain leftover platform UI
 - `findBySlug` is unused
-- Delete does not clean R2 tenant prefixes
+- Congregation delete is out of scope. No archive duration before a later delete is defined

@@ -23,6 +23,7 @@ const requiredRouteFiles = [
   'src/routes/app.users.tsx',
   'src/routes/app.invitations.tsx',
   'src/routes/app.tenants.tsx',
+  'src/routes/app.congregation.tsx',
   'src/routes/app.settings.tsx',
 ] as const;
 
@@ -42,6 +43,7 @@ const requiredFeatureFiles = [
   'src/features/users/presentation/pages/users.tsx',
   'src/features/invitations/presentation/pages/invitations.tsx',
   'src/features/tenants/presentation/pages/tenants.tsx',
+  'src/features/congregations/presentation/pages/congregation-access.tsx',
   'src/features/settings/presentation/pages/settings.tsx',
 ] as const;
 

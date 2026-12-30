@@ -5,7 +5,7 @@ export interface Tenant {
   id: string;
   name: string;
   slug: string;
-  status: 'active' | 'inactive' | 'suspended' | null;
+  status: 'active' | 'inactive' | 'suspended' | 'archived' | null;
   createdAt: string | null;
   updatedAt: string | null;
   connections?: TenantConnection[];

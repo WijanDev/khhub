@@ -13,7 +13,7 @@ This decision does not add a congregation schema and does not open tenant databa
 The schema already describes a **central control plane**:
 
 1. `tenants` — congregations
-2. `user_tenants` — who belongs to which congregation tenant and with which role. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador». The global application administrator stays `admin`
+2. `user_tenants` — who belongs to which congregation tenant and with which role. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador». The global application administrator stays `admin`. `is_elder` is the minimal elder mark required to assign or replace the coordinator
 3. `tenant_connections` — leftover metadata for a possible per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
 5. A resolved current tenant for the active request
@@ -24,7 +24,7 @@ That control plane can host many congregations. Congregation records start on th
 
 | Piece | Status |
 | --- | --- |
-| Tenant rows and CRUD | Implemented as admin server functions |
+| Tenant rows and CRUD | Implemented as admin server functions. New congregations start inactive. Archive keeps the row |
 | Connection metadata CRUD | Implemented as admin server functions |
 | Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
 | Invite-only onboarding | Implemented. Public signup is closed |
@@ -33,7 +33,7 @@ That control plane can host many congregations. Congregation records start on th
 | Tenant-scoped data layer | Not implemented |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
-| Membership checks | Invitation create consults coordinator membership. Other requests do not |
+| Membership checks | Invitation create, coordinator activation, and congregation waiting state consult membership. Other requests do not |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
 Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.

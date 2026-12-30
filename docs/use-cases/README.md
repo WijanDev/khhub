@@ -36,6 +36,7 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | [UC-USER-001](users/UC-USER-001-list-users.md) | List users | partial | [list-users](../features/users/list-users.md) |
 | [UC-USER-002](users/UC-USER-002-delete-user.md) | Delete a user | partial | [delete-user](../features/users/delete-user.md) |
 | [UC-TENANT-001](tenants/UC-TENANT-001-list-tenants.md) | List tenants | partial | [list-tenants](../features/tenants/list-tenants.md) |
+| [UC-ADMIN-001](admin/UC-ADMIN-001-global-admin-module.md) | Manage congregations and global accounts | tested | [global admin module](../features/admin/global-admin-module.md) |
 
 ### App and platform
 

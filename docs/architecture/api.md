@@ -3,7 +3,7 @@
 ## Style
 
 - The Start app is same-origin on port 3000
-- Home status, users, tenants, connections, cache purge, and invitations use `createServerFn`
+- Home status, users, tenants, connections, cache purge, invitations, and congregation lifecycle use `createServerFn`
 - Storage uses authenticated server routes under `/api/storage`
 - Better Auth owns `/api/auth/*`
 - The previous Hono client and second origin are gone
@@ -21,7 +21,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 | Concern | Implementation |
 | --- | --- |
 | Validation | Zod on server-function inputs and shared schemas |
-| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, and cache purge require an admin session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access requires a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
 | CSRF | Mutating storage routes reject a cross-origin mutation |
 | UI guards | UX only. `beforeLoad` is not the data boundary |
 
@@ -57,15 +57,25 @@ Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
 | `listUsers` | Cached full user rows; admin session |
 | `getUser` | User plus tenants |
 | `updateUser` | name, image, role, banned |
-| `deleteUser` | Deletes user, sends email |
-| `addUserToTenant` | Add membership |
-| `updateUserRole` | Change membership role |
-| `removeUserFromTenant` | Remove membership |
+| `deleteUser` | Deletes user, sends email. Cannot delete the current coordinator until `replaceCoordinatorFn` assigns a successor in the same operation |
+| `addUserToTenant` | Add membership. Cannot assign `coordinator` |
+| `updateUserRole` | Change membership role. Cannot promote to `coordinator` or demote the current coordinator |
+| `removeUserFromTenant` | Remove membership. Cannot remove the current coordinator |
 | `purgeUsersCache` | Users cache purge |
 
 ### Tenants
 
-Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, delete, and connection CRUD. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
+Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, and connection CRUD. `updateTenant` may change the name and cannot change lifecycle status. `deleteTenant` rejects deletion because congregations are archived, not deleted. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
+
+### Congregations
+
+Server functions in [`src/functions/congregations.ts`](../../src/functions/congregations.ts):
+
+| Function | Auth |
+| --- | --- |
+| `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `markCongregationElderFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session. Assigning the coordinator requires the elder mark |
+| `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain. Replacement requires an elder successor |
+| `getCongregationAccessFn` | Signed-in, not banned |
 
 ### Storage
 

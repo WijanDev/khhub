@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 import { useSession } from '@/shared/infrastructure/lib/auth-client';
+import { getCongregationAccessFn } from '@/functions/congregations';
+import { isGlobalAdminRole } from '@/shared/types/roles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
 import {
@@ -15,6 +18,17 @@ import {
 export function DashboardPage() {
     const { t } = useTranslation();
     const { data: session } = useSession();
+    const [waiting, setWaiting] = useState(false);
+
+    useEffect(() => {
+        if (!session?.user || isGlobalAdminRole(session.user.role)) {
+            setWaiting(false);
+            return;
+        }
+        getCongregationAccessFn()
+            .then((access) => setWaiting(access.kind === 'waiting'))
+            .catch(() => setWaiting(false));
+    }, [session]);
 
     const stats = [
         {
@@ -64,6 +78,22 @@ export function DashboardPage() {
                     {t('app.dashboard.welcome', { name: session?.user?.name })}
                 </p>
             </div>
+
+            {waiting ? (
+                <Card className="border-border/50 bg-card/50">
+                    <CardHeader>
+                        <CardTitle>{t('app.congregation.waitingTitle')}</CardTitle>
+                        <CardDescription>{t('app.congregation.waitingDescription')}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                        <p>{t('app.congregation.registrationComplete')}</p>
+                        <p>{t('app.congregation.notYetActive')}</p>
+                        <Button asChild variant="outline">
+                            <Link to="/app/congregation">{t('app.congregation.open')}</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            ) : null}
 
             {/* Stats Grid */}
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

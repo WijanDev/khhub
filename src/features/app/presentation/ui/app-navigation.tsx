@@ -1,20 +1,28 @@
 import { Button } from "@/shared/infrastructure/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { LayoutDashboard, Building2, Users, Settings, MailPlus } from "lucide-react";
+import { LayoutDashboard, Building2, Users, Settings, MailPlus, Landmark } from "lucide-react";
 import { useAppStore } from "@/shared/application/stores/app-store";
+import { useSession } from "@/shared/infrastructure/lib/auth-client";
+import { isGlobalAdminRole } from "@/shared/types/roles";
 
 export function AppNavigation() {
     const { closeSidebar } = useAppStore();
     const { t } = useTranslation();
+    const { data: session } = useSession();
+    const isAdmin = isGlobalAdminRole(session?.user?.role);
 
     const sidebarLinks = [
         { to: '/app/dashboard', label: t('app.sidebar.dashboard'), icon: LayoutDashboard },
-        { to: '/app/tenants', label: t('app.sidebar.tenants'), icon: Building2 },
-        { to: '/app/users', label: t('app.sidebar.users'), icon: Users },
+        ...(isAdmin
+            ? [
+                { to: '/app/tenants' as const, label: t('app.sidebar.tenants'), icon: Building2 },
+                { to: '/app/users' as const, label: t('app.sidebar.users'), icon: Users },
+            ]
+            : [{ to: '/app/congregation' as const, label: t('app.sidebar.congregation'), icon: Landmark }]),
         { to: '/app/invitations', label: t('app.sidebar.invitations'), icon: MailPlus },
         { to: '/app/settings', label: t('app.sidebar.settings'), icon: Settings },
-    ] as const;
+    ];
 
     return (
         <nav className="flex-1 space-y-1 p-4">
