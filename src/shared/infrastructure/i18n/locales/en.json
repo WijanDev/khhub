@@ -306,6 +306,7 @@
       "open": "View congregation status",
       "adminTitle": "Global admin",
       "adminDescription": "Manage congregations from the congregations page.",
+      "inactiveAdminDescription": "This congregation is not yet active.",
       "replaceCoordinator": "Change coordinator",
       "replaceError": "The coordinator could not be changed."
     },

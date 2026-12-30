@@ -49,7 +49,7 @@ These guards are **UI-only**. Start server functions and storage routes load the
 | Avatar reads | Any signed-in non-banned user |
 | Home hello | Public |
 
-Invitation create consults coordinator membership. Current-tenant resolution and tenant files consult membership. Global admin APIs still require the global `admin` role and do not use membership as the authorization check. UI `beforeLoad` is not the control. A coordinator who is not a global `admin` is rejected from those global operations.
+Invitation create consults coordinator membership. Current-tenant resolution and tenant files consult membership, including a global admin who belongs to a congregation. Global admin APIs still require the global `admin` role. Membership does not grant that global module. UI `beforeLoad` is not the control. A coordinator who is not a global `admin` is rejected from those global operations.
 
 ## Origins and cookies
 
@@ -77,7 +77,7 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Congregation activation | `/app/congregation` | Assigned coordinator or admin; coordinator required |
 | Mark elder | `/app/tenants` | Admin session |
 | Change coordinator | `/app/tenants` or `/app/congregation` | Current coordinator or admin; successor is an elder of the same congregation |
-| Congregation waiting state | `/app/congregation` | Signed-in member of that congregation |
+| Congregation waiting state | `/app/congregation` | Signed-in member of that congregation. A global admin whose congregation is inactive does not see the waiting screen |
 | Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
 | Invitation context | `/app/invitations` | Signed-in, not banned |
 | Preview or accept invitation | `/auth/invite` | Valid invitation token |

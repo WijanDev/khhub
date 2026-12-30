@@ -32,14 +32,7 @@ export async function resolveCurrentTenant(
   actor: TenantActor | null
 ): Promise<CurrentTenantContext> {
   const signedIn = requireActor(actor);
-  if (isGlobalAdminRole(signedIn.role)) {
-    return {
-      actor: signedIn,
-      isAdmin: true,
-      tenant: null,
-      membership: null,
-    };
-  }
+  const isAdmin = isGlobalAdminRole(signedIn.role);
 
   const result = await client.execute({
     sql: `SELECT ut.role, ut.is_elder, t.id, t.name, t.slug, t.status
@@ -53,7 +46,7 @@ export async function resolveCurrentTenant(
   if (!row?.id) {
     return {
       actor: signedIn,
-      isAdmin: false,
+      isAdmin,
       tenant: null,
       membership: null,
     };
@@ -61,7 +54,7 @@ export async function resolveCurrentTenant(
 
   return {
     actor: signedIn,
-    isAdmin: false,
+    isAdmin,
     tenant: {
       id: asText(row.id),
       name: asText(row.name),

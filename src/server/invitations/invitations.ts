@@ -86,6 +86,15 @@ export async function createInvitation(
   }
 
   const membershipRole = await resolveInviteRole(client, actor, tenantId, input.membershipRole);
+  if (isGlobalAdminRole(actor.role) && membershipRole === 'coordinator') {
+    const actorAccount = await client.execute({
+      sql: 'SELECT email FROM user WHERE id = ? LIMIT 1',
+      args: [actor.id],
+    });
+    if (normalizeEmail(String(actorAccount.rows[0]?.email ?? '')) === email) {
+      throw new Error('Admin cannot appoint themselves');
+    }
+  }
   if (membershipRole === 'coordinator') {
     const existingCoordinator = await client.execute({
       sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,

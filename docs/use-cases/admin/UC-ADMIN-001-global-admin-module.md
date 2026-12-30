@@ -6,7 +6,7 @@
 
 ## Actor and goal
 
-The global administrator creates, edits, and archives congregations, invites people, assigns the coordinator, and manages global accounts. A coordinator activates their congregation. A publisher who enters before activation sees that registration is complete and that the congregation is not yet active.
+The global administrator creates, edits, and archives congregations, invites people, assigns the coordinator, and manages global accounts. A coordinator activates their congregation. A publisher who enters before activation sees that registration is complete and that the congregation is not yet active. A global admin who belongs to a congregation keeps this module and also enters that congregation as a member.
 
 ## Preconditions
 
@@ -31,6 +31,7 @@ The global administrator creates, edits, and archives congregations, invites peo
 - Activation without a coordinator → congregation stays inactive
 - Coordinator change by someone who is neither the current coordinator nor the admin → server rejects
 - Assigning or replacing the coordinator with a non-elder member → server rejects
+- Admin marks themselves as elder or appoints themselves as coordinator → server rejects
 - Archive keeps the congregation row
 
 ## Authorization
@@ -51,3 +52,4 @@ The global administrator creates, edits, and archives congregations, invites peo
 - [x] Leftover tenant and membership bypasses — `tests/congregations/leftover-bypass.test.ts`
 - [x] Coordinator replace UI — `tests/routes/congregation-admin-ui.test.tsx`
 - [x] Elder mark required to assign or replace the coordinator — `tests/congregations/elder-coordinator.test.ts`
+- [x] Admin with membership enters as that member and cannot appoint themselves — `tests/congregations/admin-congregation-membership.test.ts`

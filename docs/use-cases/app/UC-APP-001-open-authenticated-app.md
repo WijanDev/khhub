@@ -7,7 +7,7 @@
 
 ## Actor and goal
 
-A signed-in user opens `/app` and can navigate dashboard, invitations, settings, and either the admin congregation module or congregation status.
+A signed-in user opens `/app` and can navigate dashboard, invitations, settings, and congregation status. A global admin also opens the admin congregation module. A global admin who belongs to a congregation sees both that module and congregation status.
 
 ## Preconditions
 

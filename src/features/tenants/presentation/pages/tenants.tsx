@@ -8,6 +8,7 @@ import { Input } from '@shared/infrastructure/ui/input';
 import { Label } from '@shared/infrastructure/ui/label';
 import { Building2, Plus, RefreshCw } from 'lucide-react';
 import { useTenantsSuspense, tenantKeys } from '@shared/infrastructure/lib/queries/tenants';
+import { useSession } from '@/shared/infrastructure/lib/auth-client';
 import {
     activateCongregationFn,
     archiveCongregationFn,
@@ -25,7 +26,9 @@ type Member = { userId: string; name: string; email: string; role: string; isEld
 export function TenantsListPage() {
     const { t } = useTranslation();
     const queryClient = useQueryClient();
+    const { data: session } = useSession();
     const { data } = useTenantsSuspense();
+    const selfId = session?.user?.id;
     const tenants = data.tenants;
     const [name, setName] = useState('');
     const [slug, setSlug] = useState('');
@@ -222,7 +225,10 @@ export function TenantsListPage() {
                         const members = membersByTenant[tenant.id] ?? [];
                         const coordinator = members.find((member) => member.role === 'coordinator');
                         const candidates = members.filter(
-                            (member) => member.role !== 'coordinator' && member.isElder,
+                            (member) =>
+                                member.role !== 'coordinator' &&
+                                member.isElder &&
+                                member.userId !== selfId,
                         );
                         return (
                             <Card key={tenant.id} className="border-border/50 bg-card/50">
@@ -303,7 +309,7 @@ export function TenantsListPage() {
                                                         {member.name} ({t(roleLabelKey(member.role) ?? 'roles.member')})
                                                         {member.isElder ? ` · ${t('app.tenants.elder')}` : ''}
                                                     </span>
-                                                    {!member.isElder ? (
+                                                    {!member.isElder && member.userId !== selfId ? (
                                                         <Button
                                                             variant="outline"
                                                             size="sm"

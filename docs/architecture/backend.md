@@ -59,7 +59,7 @@ Reads go through KV. Writes invalidate `users:all` and `user:{id}`.
 Resolver: [`src/server/tenancy/current-tenant.ts`](../../src/server/tenancy/current-tenant.ts).  
 Server function: [`src/functions/tenancy.ts`](../../src/functions/tenancy.ts) `getCurrentTenantFn`.
 
-A signed-in member resolves their single congregation. A global admin resolves without membership. Tenant file handlers use that context to reject callers who are not members of the named congregation.
+A signed-in member resolves their single congregation. A global admin with membership also resolves that congregation and keeps the admin flag. A global admin without membership still resolves as admin with no current tenant. Tenant file handlers use that context to reject callers who are not members of the named congregation.
 
 ## Tenants
 

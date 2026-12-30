@@ -164,6 +164,32 @@ describe('invite-only onboarding', () => {
     expect(coordinatorInvite.membershipRole).toBe('coordinator');
   });
 
+  it('rejects a global admin inviting their own email as coordinator', async () => {
+    const { createInvitation } = await import('../../src/server/invitations/invitations');
+    const client = await createMigratedClient();
+    clients.push(client);
+    const tenants = await tenantIds(client);
+    const email = createEmailSpy();
+
+    await insertUser(client, {
+      id: 'admin-1',
+      email: 'admin@example.test',
+      name: 'Global Admin',
+      role: 'admin',
+      verified: true,
+    });
+
+    await expect(
+      createInvitation(client, email, {
+        actor: { id: 'admin-1', role: 'admin', banned: false },
+        email: 'admin@example.test',
+        tenantId: tenants.acme,
+        membershipRole: 'coordinator',
+        webAppUrl: 'http://localhost:3000',
+      }),
+    ).rejects.toThrow(/appoint themselves/);
+  });
+
   it('does not report invitation success when the invitation email fails to send', async () => {
     const { createInvitation } = await import('../../src/server/invitations/invitations');
     const client = await createMigratedClient();

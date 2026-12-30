@@ -116,24 +116,28 @@ export function CongregationAccessPage() {
                     <CardTitle>
                         {access.kind === 'waiting'
                             ? t('app.congregation.waitingTitle')
-                            : access.kind === 'active'
+                            : access.kind === 'active' && access.congregationActive
                               ? t('app.congregation.activeTitle')
-                              : access.kind === 'archived'
-                                ? t('app.congregation.archivedTitle')
-                                : access.kind === 'admin'
-                                  ? t('app.congregation.adminTitle')
-                                  : t('app.congregation.none')}
+                              : access.kind === 'active'
+                                ? t('app.congregation.title')
+                                : access.kind === 'archived'
+                                  ? t('app.congregation.archivedTitle')
+                                  : access.kind === 'admin'
+                                    ? t('app.congregation.adminTitle')
+                                    : t('app.congregation.none')}
                     </CardTitle>
                     <CardDescription>
                         {access.kind === 'waiting'
                             ? t('app.congregation.waitingDescription')
-                            : access.kind === 'active'
+                            : access.kind === 'active' && access.congregationActive
                               ? t('app.congregation.activeDescription')
-                              : access.kind === 'archived'
-                                ? t('app.congregation.archivedDescription')
-                                : access.kind === 'admin'
-                                  ? t('app.congregation.adminDescription')
-                                  : t('app.congregation.noneDescription')}
+                              : access.kind === 'active'
+                                ? t('app.congregation.inactiveAdminDescription')
+                                : access.kind === 'archived'
+                                  ? t('app.congregation.archivedDescription')
+                                  : access.kind === 'admin'
+                                    ? t('app.congregation.adminDescription')
+                                    : t('app.congregation.noneDescription')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -149,6 +153,14 @@ export function CongregationAccessPage() {
                                 <p className="text-sm text-muted-foreground">{t('app.congregation.waitForCoordinator')}</p>
                             )}
                         </>
+                    ) : null}
+                    {access.isCoordinator &&
+                    !access.congregationActive &&
+                    access.kind !== 'waiting' &&
+                    access.kind !== 'archived' ? (
+                        <Button onClick={handleActivate} disabled={activating}>
+                            {activating ? t('app.congregation.activating') : t('app.congregation.activate')}
+                        </Button>
                     ) : null}
                     {access.isCoordinator && access.kind !== 'archived' && successors.length > 0 ? (
                         <div className="flex flex-wrap items-end gap-2">

@@ -34,7 +34,23 @@ function collectFiles(dir: string): string[] {
   return files;
 }
 
-function createStartEnv(db: Env['DB'] = {} as Env['DB']): Env {
+function emptyMembershipDb(): Env['DB'] {
+  return {
+    prepare() {
+      const statement = {
+        bind() {
+          return statement;
+        },
+        async all() {
+          return { results: [] };
+        },
+      };
+      return statement;
+    },
+  } as unknown as Env['DB'];
+}
+
+function createStartEnv(db: Env['DB'] = emptyMembershipDb()): Env {
   return {
     DB: db,
     CACHE: {} as Env['CACHE'],
