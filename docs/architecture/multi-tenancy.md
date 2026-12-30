@@ -13,7 +13,7 @@ This decision does not add a congregation schema and does not open tenant databa
 The schema already describes a **central control plane**:
 
 1. `tenants` — congregations
-2. `user_tenants` — who belongs to which congregation tenant and with which role
+2. `user_tenants` — who belongs to which congregation tenant and with which role. The tenant management role is `coordinador`. The global application administrator stays `admin`
 3. `tenant_connections` — leftover metadata for a possible per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
 5. A resolved current tenant for the active request
@@ -26,7 +26,7 @@ That control plane can host many congregations. Congregation records start on th
 | --- | --- |
 | Tenant rows and CRUD | Implemented as admin server functions |
 | Connection metadata CRUD | Implemented as admin server functions |
-| Membership writes | Implemented as admin server functions |
+| Membership writes | Implemented as global admin server functions. Stored tenant management role is `coordinador` |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
 | Congregation tables in central D1 | Not implemented |
 | Tenant-scoped data layer | Not implemented |
@@ -53,7 +53,7 @@ Before publisher or report modules can hold real data, the platform needs:
 
 1. Authenticated requests
 2. A resolved current tenant, where that tenant is one congregation
-3. Membership + tenant-role checks
+3. Membership + tenant-role checks, using `coordinador` as the tenant management role. A coordinator manages only their own congregation
 4. Congregation tables in central D1 `khhub-start-db`, scoped by `tenant_id`, through the tenant-scoped data layer
 5. File keys that can only be read by members of that tenant, kept under tenant-bound R2 prefixes
 6. Invite-only onboarding, confirmed data residency, and the rest of the security bar. Local first-admin bootstrap is available

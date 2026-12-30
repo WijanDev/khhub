@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TENANT_MEMBERSHIP_ROLES } from './roles';
 
 /**
  * Common types and schemas used across the application
@@ -14,7 +15,7 @@ export type UserStatus = z.infer<typeof UserStatusSchema>;
 export const ConnectionStatusSchema = z.enum(['active', 'inactive', 'error']);
 export type ConnectionStatus = z.infer<typeof ConnectionStatusSchema>;
 
-export const UserRoleSchema = z.enum(['owner', 'admin', 'member', 'viewer']);
+export const UserRoleSchema = z.enum(TENANT_MEMBERSHIP_ROLES);
 export type UserRole = z.infer<typeof UserRoleSchema>;
 
 export const DbTypeSchema = z.enum(['postgresql', 'mysql', 'sqlite', 'd1']);

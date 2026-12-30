@@ -80,7 +80,7 @@ describe('user and tenant use cases', () => {
       new AddUserToTenantUseCase(repo as never, cache as never).execute('user-1', 'tenant-1', 'member'),
     ).resolves.toEqual(membership);
     await expect(
-      new UpdateUserRoleUseCase(repo as never, cache as never).execute('user-1', 'tenant-1', 'admin'),
+      new UpdateUserRoleUseCase(repo as never, cache as never).execute('user-1', 'tenant-1', 'coordinador'),
     ).resolves.toEqual(membership);
     await expect(
       new RemoveUserFromTenantUseCase(repo as never, cache as never).execute('user-1', 'tenant-1'),
@@ -102,7 +102,7 @@ describe('user and tenant use cases', () => {
     ).resolves.toBeUndefined();
     repo.updateTenantRole.mockResolvedValueOnce(undefined);
     await expect(
-      new UpdateUserRoleUseCase(repo as never, cache as never).execute('user-1', 'tenant-1', 'admin'),
+      new UpdateUserRoleUseCase(repo as never, cache as never).execute('user-1', 'tenant-1', 'coordinador'),
     ).resolves.toBeUndefined();
     repo.removeTenantMembership.mockResolvedValueOnce(undefined);
     await expect(
@@ -210,7 +210,7 @@ describe('drizzle repositories', () => {
           findMany: vi.fn(async () => [user]),
           findFirst: vi.fn(async () => ({
             ...user,
-            userTenants: [{ tenant: { id: 'tenant-1' }, role: 'admin' }],
+            userTenants: [{ tenant: { id: 'tenant-1' }, role: 'coordinador' }],
           })),
         },
       },
@@ -223,7 +223,7 @@ describe('drizzle repositories', () => {
     await expect(repo.findAll()).resolves.toEqual([user]);
     await expect(repo.findByIdWithTenants('user-1')).resolves.toMatchObject({
       id: 'user-1',
-      tenants: [{ role: 'admin' }],
+      tenants: [{ role: 'coordinador' }],
     });
     db.query.users.findFirst.mockResolvedValueOnce(null);
     await expect(repo.findByIdWithTenants('missing')).resolves.toBeNull();
@@ -232,7 +232,7 @@ describe('drizzle repositories', () => {
     db.insert.mockReturnValueOnce(insertChain);
     await expect(repo.addTenantMembership('user-1', 'tenant-1', 'member')).resolves.toEqual(membership);
     db.update.mockReturnValueOnce(roleChain);
-    await expect(repo.updateTenantRole('user-1', 'tenant-1', 'admin')).resolves.toEqual(membership);
+    await expect(repo.updateTenantRole('user-1', 'tenant-1', 'coordinador')).resolves.toEqual(membership);
     db.delete.mockReturnValueOnce(removeChain);
     await expect(repo.removeTenantMembership('user-1', 'tenant-1')).resolves.toEqual(membership);
   });

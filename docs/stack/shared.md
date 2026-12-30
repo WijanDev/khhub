@@ -17,6 +17,7 @@ Consumers import from `@shared` or `@/shared`.
 | File | Contents |
 | --- | --- |
 | [`src/shared/types/common.ts`](../../src/shared/types/common.ts) | Tenant/user/connection status, membership roles, DB types, pagination, API envelope types |
+| [`src/shared/types/roles.ts`](../../src/shared/types/roles.ts) | Global `admin` and tenant `coordinador` role names and helpers |
 | [`src/shared/types/auth.ts`](../../src/shared/types/auth.ts) | Sign-in/up, forgot/reset/change password, session user schemas. Messages are i18n keys (`validation.*`) |
 | [`src/shared/types/tenant.ts`](../../src/shared/types/tenant.ts) | Tenant and connection entities; create/update payloads (snake_case request fields) |
 | [`src/shared/types/user.ts`](../../src/shared/types/user.ts) | User entity aligned with Better Auth (`image`, `role`, `banned`) plus membership schemas |

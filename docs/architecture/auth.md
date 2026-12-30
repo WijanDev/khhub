@@ -5,8 +5,9 @@
 - Browser users authenticate with email and password
 - Better Auth issues a same-origin session cookie
 - Email must be verified before password sign-in succeeds
-- Global role is `user` or `admin` (Better Auth admin plugin)
-- Tenant role is `owner` / `admin` / `member` / `viewer` on `user_tenants`
+- Global role is `user` or `admin` (Better Auth admin plugin). The global application administrator stays `admin`
+- Tenant membership role is `owner` / `coordinador` / `member` / `viewer` on `user_tenants`. The tenant management role is `coordinador`. It is not named `admin` or administrador
+- A `coordinador` manages only the congregation/tenant of that membership. That tenant role does not grant global application administration
 - The web app hides `/app` from anonymous visitors
 - The congregation product is invite-only. First users are congregation officers. The first admin comes from the local admin bootstrap
 - Publishers are congregation records. A login may link to a publisher. Not every publisher has an account. Later publisher access, granted by congregation officers, is not designed yet
@@ -36,14 +37,14 @@ These guards are **UI-only**. Start server functions and storage routes load the
 
 | Boundary | Behavior |
 | --- | --- |
-| Users, tenants, connections, cache purge | Admin session required; banned users rejected |
+| Users, tenants, connections, cache purge | Global `admin` session required; banned users rejected |
 | Storage routes | Session required; banned users rejected |
-| Tenant files | Admin required |
-| Avatar writes | Owner or admin |
+| Tenant files | Global `admin` required |
+| Avatar writes | Owner or global `admin` |
 | Avatar reads | Any signed-in non-banned user |
 | Home hello | Public |
 
-Tenant membership is not checked. UI `beforeLoad` is not the control.
+Tenant membership is not checked on current admin APIs. UI `beforeLoad` is not the control. Global admin operations still require the global `admin` role. A coordinator who is not a global `admin` is rejected from those operations.
 
 ## Origins and cookies
 

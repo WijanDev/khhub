@@ -58,7 +58,7 @@ Connection strings are credentials. The Worker encrypts them at rest. Dashboard 
 
 ## Multi-tenant isolation
 
-No membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require admin. Start avatar writes require the owner or an admin. See [multi-tenancy.md](./multi-tenancy.md).
+No membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require the global `admin`. Start avatar writes require the owner or a global `admin`. The tenant management role is `coordinador` and does not grant those global operations. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 

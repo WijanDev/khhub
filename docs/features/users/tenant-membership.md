@@ -25,7 +25,7 @@ Attach a user to a tenant, change their tenant role, or remove them.
 | Change role | `updateUserRole` `{ role }` | Updated membership or missing |
 | Remove | `removeUserFromTenant` | Removed membership or missing |
 
-Roles: `owner`, `admin`, `member`, `viewer`. Cache keys for the user and tenant user lists are invalidated. Calls require an admin session.
+Roles: `owner`, `coordinador`, `member`, `viewer`. The tenant management role is `coordinador`. It is not named `admin` or administrador. Global application administration stays on `user.role = admin`. A coordinator manages only their own tenant. Cache keys for the user and tenant user lists are invalidated. Calls currently require a global admin session. Membership is not yet consulted for authorization.
 
 ## Gaps
 
