@@ -1,6 +1,6 @@
 # Session
 
-**Status:** implemented; required by Start users, tenants, cache functions, and storage routes  
+**Status:** implemented; required by Start users, tenants, cache functions, invitation create and context, and storage routes  
 **Group:** auth  
 **Use case:** [UC-AUTH-005](../../use-cases/auth/UC-AUTH-005-session.md)
 

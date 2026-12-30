@@ -60,7 +60,7 @@ Local secrets live in root `.dev.vars` (gitignored). Example: [`.dev.vars.exampl
 Most business features follow:
 
 1. File route or UI query helper
-2. Server function in [`src/functions`](../../src/functions) with `adminMiddleware`, or a storage server route with session middleware
+2. Server function in [`src/functions`](../../src/functions) with `adminMiddleware` or `invitationMiddleware`, or a storage server route with session middleware. Invitation preview and accept use a valid invitation token
 3. Use case class under `src/server/<feature>/application/use-cases/*.use-case.ts`
 4. Repository interface + Drizzle implementation (users, tenants)
 5. Direct adapters for storage (R2) and cache (KV)

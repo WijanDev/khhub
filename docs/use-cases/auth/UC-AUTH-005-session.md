@@ -24,6 +24,7 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 
 - Missing or expired session on `/app` → redirect to `/auth/signin`
 - Root Start users, tenants, connections, and cache server functions reject a missing session
+- Invitation create and context reject a missing session
 - Root Start storage routes reject a missing session and a banned user. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
 - Private Start server functions and storage routes reject a missing session
 

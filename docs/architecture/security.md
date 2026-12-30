@@ -13,7 +13,7 @@ Untrusted browser
             → email provider
 ```
 
-The Start app protects users, tenants, connections, and cache purge with an admin server-function check, and protects storage with authenticated server routes. UI login is not a control.
+The Start app protects users, tenants, connections, and cache purge with an admin server-function check, protects invitation create and context with a signed-in admin or coordinator check, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
 
 ## Authentication
 
