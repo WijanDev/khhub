@@ -268,4 +268,99 @@ describe('settings account actions', () => {
     expect(screen.getByText('app.settings.profile.language')).toBeDefined();
     expect(screen.queryByText('Language')).toBeNull();
   });
+
+  it('rejects a profile name that is too short', async () => {
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    const name = screen.getByLabelText('app.settings.profile.name');
+    await user.clear(name);
+    await user.type(name, 'A');
+    await user.click(screen.getByRole('button', { name: 'app.settings.profile.save' }));
+
+    expect(updateUser).not.toHaveBeenCalled();
+    expect(screen.getByText('validation.name.minLength')).toBeDefined();
+  });
+
+  it('shows the Better Auth error when saving the profile fails', async () => {
+    updateUser.mockResolvedValue({ data: null, error: { message: 'Name is taken' } });
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(screen.getByRole('button', { name: 'app.settings.profile.save' }));
+
+    await waitFor(() => expect(screen.getByText('Name is taken')).toBeDefined());
+  });
+
+  it('shows a fallback error when saving the profile throws', async () => {
+    updateUser.mockRejectedValue(new Error('network'));
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(screen.getByRole('button', { name: 'app.settings.profile.save' }));
+
+    await waitFor(() => expect(screen.getByText('app.settings.profile.saveError')).toBeDefined());
+  });
+
+  it('shows the Better Auth error when changing the password fails', async () => {
+    changePassword.mockResolvedValue({ data: null, error: { message: 'Current password is wrong' } });
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.type(screen.getByLabelText('app.settings.security.currentPassword'), 'old-password');
+    await user.type(screen.getByLabelText('app.settings.security.newPassword'), 'new-password');
+    await user.type(screen.getByLabelText('app.settings.security.confirmPassword'), 'new-password');
+    await user.click(screen.getByRole('button', { name: 'app.settings.security.update' }));
+
+    await waitFor(() => expect(screen.getByText('Current password is wrong')).toBeDefined());
+  });
+
+  it('shows a fallback error when changing the password throws', async () => {
+    changePassword.mockRejectedValue(new Error('network'));
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.type(screen.getByLabelText('app.settings.security.currentPassword'), 'old-password');
+    await user.type(screen.getByLabelText('app.settings.security.newPassword'), 'new-password');
+    await user.type(screen.getByLabelText('app.settings.security.confirmPassword'), 'new-password');
+    await user.click(screen.getByRole('button', { name: 'app.settings.security.update' }));
+
+    await waitFor(() => expect(screen.getByText('app.settings.security.updateError')).toBeDefined());
+  });
+
+  it('shows the Better Auth error when self-delete is blocked', async () => {
+    deleteUser.mockResolvedValue({
+      data: null,
+      error: { message: 'The last global admin cannot delete their account' },
+    });
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(screen.getByRole('button', { name: 'app.settings.danger.deleteAccount' }));
+    await user.click(screen.getByRole('button', { name: 'app.settings.danger.confirmDelete' }));
+
+    await waitFor(() =>
+      expect(screen.getByText('The last global admin cannot delete their account')).toBeDefined()
+    );
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('shows a fallback error when self-delete throws', async () => {
+    deleteUser.mockRejectedValue(new Error('network'));
+    const user = userEvent.setup();
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(screen.getByRole('button', { name: 'app.settings.danger.deleteAccount' }));
+    await user.click(screen.getByRole('button', { name: 'app.settings.danger.confirmDelete' }));
+
+    await waitFor(() => expect(screen.getByText('app.settings.danger.deleteError')).toBeDefined());
+    expect(navigate).not.toHaveBeenCalled();
+  });
 });

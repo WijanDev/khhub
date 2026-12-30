@@ -148,4 +148,79 @@ describe('self-service account deletion rules', () => {
       assertSelfAccountDelete(sql, { id: 'admin-2', role: 'admin' })
     ).resolves.toBeUndefined();
   });
+
+  it('falls back to the session role when the stored role is missing', async () => {
+    const { assertSelfAccountDelete } = await import('../../src/server/auth/self-account-delete');
+    const sql = {
+      execute: async (statement: { sql: string }) => {
+        if (statement.sql.includes('user_tenants')) {
+          return { rows: [] };
+        }
+        if (statement.sql.includes('FROM user WHERE id')) {
+          return { rows: [{}] };
+        }
+        return { rows: [{ count: 2 }] };
+      },
+    };
+
+    await expect(
+      assertSelfAccountDelete(sql, { id: 'admin-2', role: 'admin' })
+    ).resolves.toBeUndefined();
+  });
+
+  it('treats a missing admin count as zero and blocks deletion', async () => {
+    const { assertSelfAccountDelete } = await import('../../src/server/auth/self-account-delete');
+    const sql = {
+      execute: async (statement: { sql: string }) => {
+        if (statement.sql.includes('user_tenants')) {
+          return { rows: [] };
+        }
+        if (statement.sql.includes('FROM user WHERE id')) {
+          return { rows: [{ role: 'admin' }] };
+        }
+        return { rows: [{}] };
+      },
+    };
+
+    await expect(assertSelfAccountDelete(sql, { id: 'admin-1', role: 'admin' })).rejects.toThrow(
+      /admin/i
+    );
+  });
+
+  it('turns a blocked self-delete into a Better Auth bad request', async () => {
+    const sql = await setup();
+    const { rejectDisallowedSelfAccountDelete } = await import('../../src/server/auth/better-auth');
+
+    await expect(rejectDisallowedSelfAccountDelete(sql, { id: 'coord-1' })).rejects.toThrow(
+      /coordinator/i
+    );
+    await expect(
+      rejectDisallowedSelfAccountDelete(sql, { id: 'member-1' })
+    ).resolves.toBeUndefined();
+
+    const lastAdminClient = await createMigratedClient();
+    clients.push(lastAdminClient);
+    await insertUser(lastAdminClient, {
+      id: 'admin-1',
+      email: 'admin@example.test',
+      name: 'Global Admin',
+      role: 'admin',
+    });
+    await expect(
+      rejectDisallowedSelfAccountDelete(sqlFromLibsql(lastAdminClient), { id: 'admin-1' })
+    ).rejects.toThrow(/admin/i);
+  });
+
+  it('uses a fallback message when self-delete fails without an Error', async () => {
+    const { rejectDisallowedSelfAccountDelete } = await import('../../src/server/auth/better-auth');
+    const sql = {
+      execute: async () => {
+        throw 'blocked';
+      },
+    };
+
+    await expect(rejectDisallowedSelfAccountDelete(sql, { id: 'member-1' })).rejects.toThrow(
+      'Account deletion is not allowed'
+    );
+  });
 });
