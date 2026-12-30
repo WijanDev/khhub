@@ -35,6 +35,8 @@ Handwritten files, applied in order:
 | [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator` |
 | [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator` |
 | [`0007_invitations.sql`](../../migrations/0007_invitations.sql) | Adds hashed invitation records and one congregation membership per user |
+| [`0008_congregation_admin.sql`](../../migrations/0008_congregation_admin.sql) | Adds archived congregation status, defaults new congregations to inactive, and keeps at most one coordinator per congregation |
+| [`0009_congregation_elder.sql`](../../migrations/0009_congregation_elder.sql) | Adds `user_tenants.is_elder` and marks existing coordinators as elders |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -54,7 +56,7 @@ npm run db:migrate
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
 | `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
 | `verification` | Better Auth | email verify / reset tokens |
-| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role`. One membership per user |
+| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. `is_elder` is the minimal elder mark used to assign or replace the coordinator. Global `admin` stays on `user.role`. One membership per user |
 | `invitations` | App | hashed invite token, congregation, membership role, expiry |
 
 Details and drift vs migrations: [../architecture/data-model.md](../architecture/data-model.md).

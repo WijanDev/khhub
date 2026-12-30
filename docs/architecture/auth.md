@@ -6,7 +6,7 @@
 - Better Auth issues a same-origin session cookie
 - Email must be verified before password sign-in succeeds
 - Global role is `user` or `admin` (Better Auth admin plugin). The global application administrator stays `admin`
-- Tenant membership role is `owner` / `coordinator` / `member` / `viewer` on `user_tenants`. The stored tenant management identifier is English `coordinator`. It is not stored as `admin`, administrador, or `coordinador`
+- Tenant membership role is `owner` / `coordinator` / `member` / `viewer` on `user_tenants`. The stored tenant management identifier is English `coordinator`. It is not stored as `admin`, administrador, or `coordinador`. `is_elder` is the minimal elder mark required to assign or replace the coordinator
 - Role labels are translatable. Spanish shows `coordinator` as «coordinador». English shows «coordinator»
 - A `coordinator` manages only the congregation/tenant of that membership. That tenant role does not grant global application administration
 - The web app hides `/app` from anonymous visitors

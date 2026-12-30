@@ -13,7 +13,7 @@ This decision does not add a congregation schema and does not open tenant databa
 The schema already describes a **central control plane**:
 
 1. `tenants` — congregations
-2. `user_tenants` — who belongs to which congregation tenant and with which role. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador». The global application administrator stays `admin`
+2. `user_tenants` — who belongs to which congregation tenant and with which role. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador». The global application administrator stays `admin`. `is_elder` is the minimal elder mark required to assign or replace the coordinator
 3. `tenant_connections` — leftover metadata for a possible per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
 5. A resolved current tenant for the active request
