@@ -157,6 +157,23 @@ describe('user and tenant query helpers', () => {
     expect(connectionSuspense.result.current.data.connections).toHaveLength(1);
   });
 
+  it('swallows prefetch errors for users and tenants', async () => {
+    const usersApi = await import('../../src/shared/infrastructure/lib/queries/users');
+    const tenantsApi = await import('../../src/shared/infrastructure/lib/queries/tenants');
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    listUsers.mockRejectedValue(new Error('users failed'));
+    getUser.mockRejectedValue(new Error('user failed'));
+    listTenants.mockRejectedValue(new Error('tenants failed'));
+    getTenant.mockRejectedValue(new Error('tenant failed'));
+    listTenantConnections.mockRejectedValue(new Error('connections failed'));
+
+    await expect(usersApi.prefetchUsers(client)).resolves.toBeUndefined();
+    await expect(usersApi.prefetchUser(client, 'user-1')).resolves.toBeUndefined();
+    await expect(tenantsApi.prefetchTenants(client)).resolves.toBeUndefined();
+    await expect(tenantsApi.prefetchTenant(client, 'tenant-1')).resolves.toBeUndefined();
+    await expect(tenantsApi.prefetchTenantConnections(client, 'tenant-1')).resolves.toBeUndefined();
+  });
+
   it('reads a query client from router context', async () => {
     const { getQueryClientFromContext } = await import('../../src/shared/infrastructure/lib/router-utils');
     const queryClient = new QueryClient();

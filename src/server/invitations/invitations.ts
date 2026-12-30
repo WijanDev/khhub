@@ -3,8 +3,8 @@ import type { EmailService } from '../email/domain/types';
 import { EmailTemplates } from '../email/application/templates';
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
 import type { InvitationSqlClient } from './sql';
+import { isValidEmail, sqlText } from '../sql-text';
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INVITE_TTL_DAYS = 7;
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
@@ -81,7 +81,7 @@ export async function createInvitation(
   if (!tenant.rows[0]?.id) {
     throw new Error('Tenant not found');
   }
-  if (String(tenant.rows[0]?.status) === 'archived') {
+  if (sqlText(tenant.rows[0]?.status) === 'archived') {
     throw new Error('Archived congregations cannot receive invitations');
   }
 
@@ -91,7 +91,7 @@ export async function createInvitation(
       sql: 'SELECT email FROM user WHERE id = ? LIMIT 1',
       args: [actor.id],
     });
-    if (normalizeEmail(String(actorAccount.rows[0]?.email ?? '')) === email) {
+    if (normalizeEmail(sqlText(actorAccount.rows[0]?.email)) === email) {
       throw new Error('Admin cannot appoint themselves');
     }
   }
@@ -166,7 +166,7 @@ export async function previewInvitation(
   return {
     email: invitation.email,
     tenantId: invitation.tenantId,
-    tenantName: String(tenant.rows[0]?.name ?? ''),
+    tenantName: sqlText(tenant.rows[0]?.name),
     membershipRole: invitation.membershipRole,
     accountExists: Boolean(existing.rows[0]?.id),
   };
@@ -184,7 +184,7 @@ export async function acceptInvitation(
 
   let userId: string;
   if (existing.rows[0]?.id) {
-    userId = String(existing.rows[0].id);
+    userId = sqlText(existing.rows[0].id);
     const membership = await client.execute({
       sql: 'SELECT id FROM user_tenants WHERE user_id = ? LIMIT 1',
       args: [userId],
@@ -319,7 +319,7 @@ async function resolveInviteRole(
     sql: 'SELECT role FROM user_tenants WHERE user_id = ? AND tenant_id = ? LIMIT 1',
     args: [actor.id, tenantId],
   });
-  if (!isTenantCoordinatorRole(String(membership.rows[0]?.role ?? ''))) {
+  if (!isTenantCoordinatorRole(sqlText(membership.rows[0]?.role))) {
     throw new Error('Forbidden: invitation not allowed');
   }
   if (requestedRole && requestedRole !== 'member') {
@@ -396,7 +396,7 @@ async function createInvitedUser(
 
 function normalizeEmail(email: string): string {
   const value = email.trim().toLowerCase();
-  if (!EMAIL_PATTERN.test(value)) {
+  if (!isValidEmail(value)) {
     throw new Error('Email must be valid');
   }
   return value;

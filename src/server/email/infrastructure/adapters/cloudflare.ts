@@ -23,10 +23,10 @@ export interface CloudflareSendEmailBinding {
   }): Promise<{ messageId: string }>;
 }
 
-const NAMED_ADDRESS = /^(.*)<([^>]+)>$/;
+const NAMED_ADDRESS = /^([^<]*)<([^>]+)>$/;
 
 export function toCloudflareAddress(value: string): CloudflareEmailAddress {
-  const match = value.trim().match(NAMED_ADDRESS);
+  const match = NAMED_ADDRESS.exec(value.trim());
   if (!match) {
     return value.trim();
   }

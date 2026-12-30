@@ -38,7 +38,7 @@ export function isDisplayRole(role: string | null | undefined): role is DisplayR
 }
 
 export function roleLabelKey(
-  role: string | null | undefined,
+  role: string | null | undefined = 'user',
 ): `roles.${DisplayRole}` | null {
   const value = role || 'user';
   return isDisplayRole(value) ? `roles.${value}` : null;

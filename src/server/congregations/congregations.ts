@@ -1,4 +1,5 @@
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
+import { sqlText } from '../sql-text';
 import type { CongregationSqlClient } from './sql';
 
 export type CongregationStatus = 'active' | 'inactive' | 'suspended' | 'archived';
@@ -290,7 +291,7 @@ export async function listCongregationMembers(
   await loadCongregation(client, input.tenantId);
   if (!isGlobalAdminRole(signedIn.role)) {
     const coordinator = await loadCoordinator(client, input.tenantId);
-    if (!coordinator || coordinator.userId !== signedIn.id) {
+    if (coordinator?.userId !== signedIn.id) {
       throw new Error('Forbidden: coordinator member list not allowed');
     }
   }
@@ -336,7 +337,7 @@ export function assertLeftoverTenantUpdate(input: { status?: unknown }): void {
   }
 }
 
-export async function assertLeftoverMembershipAdd(input: { role?: string }): Promise<void> {
+export function assertLeftoverMembershipAdd(input: { role?: string }): void {
   if (input.role === 'coordinator') {
     throw new Error('Assign or replace the coordinator through the congregation coordinator operation');
   }
@@ -416,7 +417,7 @@ async function replaceCoordinatorMembership(
   }
 
   const remaining = await loadCoordinator(client, tenantId);
-  if (!remaining || remaining.userId !== successorUserId) {
+  if (remaining?.userId !== successorUserId) {
     if (!remaining) {
       await client.execute(restore);
     }
@@ -533,7 +534,7 @@ async function loadMember(
 }
 
 function toCongregation(row: Record<string, unknown>): CongregationRecord {
-  const status = String(row.status ?? 'inactive');
+  const status = sqlText(row.status, 'inactive');
   return {
     id: String(row.id),
     name: String(row.name),

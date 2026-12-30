@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -71,7 +71,7 @@ export function TenantsListPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tenants.map((tenant) => tenant.id).join(',')]);
 
-    const handleCreate = async (event: FormEvent) => {
+    const handleCreate = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError('');
         try {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
@@ -38,7 +38,7 @@ export function InvitationsPage() {
         throw new Error('Forbidden: invitation not allowed');
     }
 
-    const handleSubmit = async (event: FormEvent) => {
+    const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError('');
         setSuccess('');
