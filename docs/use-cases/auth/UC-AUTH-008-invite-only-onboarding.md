@@ -40,6 +40,7 @@ A global admin or a congregation coordinator invites a person. The invited perso
 ## Acceptance tests
 
 - [x] Admin invite stores a pending invitation and sends email
+- [x] Failed invitation email does not report success and revokes the pending invitation
 - [x] Coordinator invite stores `member` for the assigned congregation
 - [x] Forbidden invite attempts are rejected
 - [x] Acceptance creates or attaches the account and one membership

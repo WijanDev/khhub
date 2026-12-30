@@ -13,7 +13,7 @@ Render branded HTML for account emails.
 | --- | --- |
 | Templates | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) |
 | Tests | [`tests/server/email/templates.test.ts`](../../../tests/server/email/templates.test.ts) |
-| Call sites | [`better-auth.ts`](../../../src/server/auth/better-auth.ts), [`delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
+| Call sites | [`better-auth.ts`](../../../src/server/auth/better-auth.ts), [`invitations.ts`](../../../src/server/invitations/invitations.ts), [`delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
 
 ## Templates
 

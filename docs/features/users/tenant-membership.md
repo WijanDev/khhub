@@ -25,11 +25,11 @@ Attach a user to a tenant, change their tenant role, or remove them.
 | Change role | `updateUserRole` `{ role }` | Updated membership or missing |
 | Remove | `removeUserFromTenant` | Removed membership or missing |
 
-Roles: `owner`, `coordinator`, `member`, `viewer`. The stored tenant management identifier is `coordinator`. It is not stored as `admin`, administrador, or `coordinador`. Role labels are translatable: Spanish shows `coordinator` as «coordinador»; English shows «coordinator». Global application administration stays on `user.role = admin`. A coordinator manages only their own tenant. Cache keys for the user and tenant user lists are invalidated. Calls currently require a global admin session. Membership is not yet consulted for authorization. Membership role labels are ready for the missing membership UI.
+Roles: `owner`, `coordinator`, `member`, `viewer`. The stored tenant management identifier is `coordinator`. It is not stored as `admin`, administrador, or `coordinador`. Role labels are translatable: Spanish shows `coordinator` as «coordinador»; English shows «coordinator». Global application administration stays on `user.role = admin`. A coordinator manages only their own tenant. Cache keys for the user and tenant user lists are invalidated. Membership add, role change, and remove currently require a global admin session. Invitation create consults coordinator membership. Other admin APIs still do not consult membership for authorization. Membership role labels are ready for the missing membership UI.
 
 ## Gaps
 
 - No UI
 - Insert does not pre-check that user and tenant exist (FK errors become failures)
 - Unique `(user_id, tenant_id)` was dropped in later migrations
-- Membership is never consulted for authorization
+- Membership is consulted when a coordinator creates an invitation. Other requests still do not consult membership

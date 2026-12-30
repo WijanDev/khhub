@@ -25,6 +25,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Global `admin` can invite any email to a named congregation as publisher (`member`) or as `coordinator`
 - A `coordinator` invites publishers (`member`) only to the congregation they were assigned to, including an elder or a responsible person invited as publisher
 - Invitation tokens are stored hashed. The email link is `/auth/invite?token=...` and expires after 7 days
+- If the invitation email fails to send, create fails and the pending invitation is revoked
 - Acceptance creates a verified `user` account when needed, or attaches membership to an existing account with that email and no congregation
 - A person who already belongs to a congregation cannot accept another invitation
 - Authorization is on the server. Anonymous, banned, and publisher callers cannot create invitations

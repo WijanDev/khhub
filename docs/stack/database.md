@@ -34,6 +34,7 @@ Handwritten files, applied in order:
 | [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql) | Adds optional `account.id_token` required by Better Auth 1.7 schema validation |
 | [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator` |
 | [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator` |
+| [`0007_invitations.sql`](../../migrations/0007_invitations.sql) | Adds hashed invitation records and one congregation membership per user |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 

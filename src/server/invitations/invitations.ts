@@ -102,11 +102,22 @@ export async function createInvitation(
   });
 
   const inviteUrl = `${input.webAppUrl.replace(/\/$/, '')}/auth/invite?token=${token}`;
-  await emailService.sendEmail({
-    to: email,
-    subject: 'You are invited to KH Hub',
-    html: EmailTemplates.invitation(inviteUrl),
-  });
+  try {
+    const sendResult = await emailService.sendEmail({
+      to: email,
+      subject: 'You are invited to KH Hub',
+      html: EmailTemplates.invitation(inviteUrl),
+    });
+    if (sendResult?.status === 'failed') {
+      throw new Error(sendResult.error || 'Invitation email was not sent');
+    }
+  } catch {
+    await client.execute({
+      sql: `UPDATE invitations SET status = 'revoked' WHERE id = ?`,
+      args: [id],
+    });
+    throw new Error('Invitation email was not sent');
+  }
 
   return {
     id,

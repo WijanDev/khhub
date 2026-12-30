@@ -69,7 +69,7 @@ Use cases talk to [`r2-storage.ts`](../../src/server/storage/infrastructure/r2-s
 
 ## Email
 
-No dedicated email HTTP routes. Templates render HTML. The factory uses Cloudflare Email Sending through the `EMAIL` binding. Auth and user deletion are the only production callers. Source: [`src/server/email`](../../src/server/email).
+No dedicated email HTTP routes. Templates render HTML. The factory uses Cloudflare Email Sending through the `EMAIL` binding. Auth, invitation send, and user deletion are the production callers. Source: [`src/server/email`](../../src/server/email).
 
 ## Cache
 
