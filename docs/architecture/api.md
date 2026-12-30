@@ -21,7 +21,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 | Concern | Implementation |
 | --- | --- |
 | Validation | Zod on server-function inputs and shared schemas |
-| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, and cache purge require an admin session. Invitation create and context require a signed-in admin or coordinator. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, and cache purge require an admin session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
 | CSRF | Mutating storage routes reject a cross-origin mutation |
 | UI guards | UX only. `beforeLoad` is not the data boundary |
 

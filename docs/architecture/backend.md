@@ -18,7 +18,7 @@ Each factory:
 3. Instantiates repositories and use cases
 4. For user deletion, also creates the email service from env
 
-Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Invitation server functions use the invitation domain after a signed-in admin or coordinator check, or after a valid invitation token for preview and accept. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
+Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Invitation create uses the invitation domain after a signed-in admin or coordinator check. Invitation context uses the invitation domain after a signed-in, non-banned session check. Invitation preview and accept use the invitation domain after a valid invitation token. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
 
 ## Feature module shape
 

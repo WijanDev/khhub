@@ -39,7 +39,8 @@ These guards are **UI-only**. Start server functions and storage routes load the
 | Boundary | Behavior |
 | --- | --- |
 | Users, tenants, connections, cache purge | Global `admin` session required; banned users rejected |
-| Invitation create and context | Signed-in, not banned. Admin may invite anyone. Coordinator may invite publishers only to the assigned congregation |
+| Invitation create | Signed-in, not banned. Admin may invite anyone. Coordinator may invite publishers only to the assigned congregation |
+| Invitation context | Signed-in, not banned |
 | Invitation preview and accept | Valid invitation token |
 | Storage routes | Session required; banned users rejected |
 | Tenant files | Global `admin` required |

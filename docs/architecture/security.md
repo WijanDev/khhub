@@ -13,7 +13,7 @@ Untrusted browser
             → email provider
 ```
 
-The Start app protects users, tenants, connections, and cache purge with an admin server-function check, protects invitation create and context with a signed-in admin or coordinator check, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
+The Start app protects users, tenants, connections, and cache purge with an admin server-function check, protects invitation create with a signed-in admin or coordinator check, protects invitation context with a signed-in, non-banned session, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
 
 ## Authentication
 
@@ -33,7 +33,7 @@ Weaknesses:
 
 ## Authorization
 
-Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
+Start server functions for users, tenants, connections, and cache purge require an admin session and reject banned users. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context requires a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
 
 The web app’s admin screens do not hide Users or Tenants from non-admin signed-in users. The server functions reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
 
