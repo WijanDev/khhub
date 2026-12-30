@@ -36,7 +36,7 @@ That control plane can host many congregations. Congregation records start on th
 | Membership checks | Invitation create consults coordinator membership. Other requests do not |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
-Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Local signed-up users currently have **no** `user_tenants` rows. Local and development environments use fake data only.
+Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.
 
 ## Request context
 

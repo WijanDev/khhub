@@ -18,7 +18,7 @@ Each factory:
 3. Instantiates repositories and use cases
 4. For user deletion, also creates the email service from env
 
-Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
+Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Invitation server functions use the invitation domain after a signed-in admin or coordinator check, or after a valid invitation token for preview and accept. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
 
 ## Feature module shape
 
@@ -43,6 +43,7 @@ src/routes/api/storage/                       authenticated storage server route
 | cache | application, infrastructure | KV adapter |
 | email | domain, application, infrastructure | Cloudflare Email Sending binding |
 | auth | infrastructure | Better Auth + Drizzle |
+| invitations | domain | D1 SQL for hashed invitation records |
 
 ## Users
 
@@ -85,7 +86,7 @@ KV is both an application cache and an admin purge path. List endpoints cache en
 
 ## Error handling
 
-Server functions throw `Unauthorized` or `Forbidden` from the admin session check. Storage routes map those failures to 401 or 403 JSON. Missing entities are 404. There is no domain error type or Result/Either pattern.
+Admin server functions throw `Unauthorized` or `Forbidden` from the admin session check. Invitation create and context throw `Unauthorized` or `Forbidden` from the invitation session check. Invitation preview and accept throw when the token is not valid. Storage routes map those failures to 401 or 403 JSON. Missing entities are 404. There is no domain error type or Result/Either pattern.
 
 A signed-in person who opens an admin page without permission still receives that server rejection. The Start router renders it as an access-denied page in the app shell: the person does not have permission to view the page and should request permissions from an administrator. The page keeps the usual header, typography, and navigation, including a way back home and to the dashboard. Anonymous visitors never reach that page; the app loader redirects them to sign-in before the admin server function runs.
 

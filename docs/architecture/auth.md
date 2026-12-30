@@ -72,6 +72,9 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | List/update/delete users | Any signed-in UI user | Admin session |
 | Promote `role` to `admin` or ban | No UI | Admin session |
 | Tenant CRUD and connection strings | List UI for signed-in users | Admin; responses omit `connectionString` |
+| Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
+| Invitation context | `/app/invitations` | Signed-in, not banned |
+| Preview or accept invitation | `/auth/invite` | Valid invitation token |
 | Storage read/write | No UI | Session required; banned users rejected; tenant files require admin; avatar writes require the owner or an admin; membership is not consulted |
 | Cache purge | Users page button | Admin session |
 

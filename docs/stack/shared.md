@@ -25,7 +25,7 @@ Consumers import from `@shared` or `@/shared`.
 
 ## How the app uses it
 
-- Sign-in/sign-up import `SignInSchema` and `SignUpSchema`
+- Sign-in imports `SignInSchema`. Invitation acceptance imports `SignUpSchema` without email. The public signup page does not collect those fields
 - Tenant server functions import create/update tenant and connection schemas
 - User server functions import membership schemas and the aligned `UpdateUserSchema`
 

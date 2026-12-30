@@ -32,5 +32,5 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 
 ## Gaps
 
-- Users/Tenants are not admin-only in the UI. Server functions require an admin session. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
+- Users, Invitations, and Tenants are not hidden by role in the UI. Users and tenants server functions require an admin session. Invitation create requires an admin or coordinator. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
 - No tenant switcher

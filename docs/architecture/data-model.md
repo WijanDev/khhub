@@ -75,7 +75,7 @@ Pending invite for one email and one congregation. `token_hash` stores a SHA-256
 | 0006 | Converts a leftover stored `coordinador` identifier to `coordinator` |
 | 0007 | Adds `invitations` and a unique congregation membership per user |
 
-After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users. Create the first admin with `npm run bootstrap:admin`.
+After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 may contain earlier accounts. Create the first admin with `npm run bootstrap:admin`. New accounts come from invitations.
 
 ## Cache model
 

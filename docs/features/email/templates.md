@@ -31,4 +31,4 @@ Layout is a dark branded HTML email. Subjects are English.
 
 - User-controlled `name` is interpolated without HTML escaping
 - No localization of email bodies (UI has es/en/ca)
-- Welcome mail is dead code until signup sends it
+- Welcome mail is unused while public signup is closed
