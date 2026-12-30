@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Tell a signed-in congregation member whether registration is complete and whether the congregation is active. Let the coordinator activate an inactive congregation.
+Tell a signed-in congregation member whether registration is complete and whether the congregation is active. Let the coordinator activate an inactive congregation and replace the coordinator with another member of the same congregation.
 
 ## Code
 
@@ -13,7 +13,7 @@ Tell a signed-in congregation member whether registration is complete and whethe
 | --- | --- |
 | Page | [`src/features/congregations/presentation/pages/congregation-access.tsx`](../../../src/features/congregations/presentation/pages/congregation-access.tsx) |
 | Route | [`src/routes/app.congregation.tsx`](../../../src/routes/app.congregation.tsx) |
-| Server function | [`src/functions/congregations.ts`](../../../src/functions/congregations.ts) `getCongregationAccessFn`, `activateCongregationFn` |
+| Server function | [`src/functions/congregations.ts`](../../../src/functions/congregations.ts) `getCongregationAccessFn`, `activateCongregationFn`, `listOwnCongregationMembersFn`, `replaceCoordinatorFn` |
 | Tests | [`tests/congregations/global-admin-module.test.ts`](../../../tests/congregations/global-admin-module.test.ts), [`tests/routes/congregation-pages.test.tsx`](../../../tests/routes/congregation-pages.test.tsx), [`tests/routes/congregation-admin-ui.test.tsx`](../../../tests/routes/congregation-admin-ui.test.tsx) |
 
 ## Behavior
@@ -22,5 +22,6 @@ Tell a signed-in congregation member whether registration is complete and whethe
 - A global admin who opens this page is directed to manage congregations from the congregations page
 - A publisher who belongs to an inactive congregation sees that registration is complete and that the congregation is not yet active
 - The assigned coordinator can activate that congregation
+- The assigned coordinator can list members of the same congregation and replace the coordinator
 - Activation fails while no coordinator is assigned
 - The server checks the session and the caller’s membership. A UI guard is not authorization

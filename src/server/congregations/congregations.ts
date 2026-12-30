@@ -262,8 +262,14 @@ export async function listCongregationMembers(
   actor: CongregationActor | null,
   input: { tenantId: string },
 ): Promise<CongregationMember[]> {
-  requireAdmin(actor);
+  const signedIn = requireActor(actor);
   await loadCongregation(client, input.tenantId);
+  if (!isGlobalAdminRole(signedIn.role)) {
+    const coordinator = await loadCoordinator(client, input.tenantId);
+    if (!coordinator || coordinator.userId !== signedIn.id) {
+      throw new Error('Forbidden: coordinator member list not allowed');
+    }
+  }
   const result = await client.execute({
     sql: `SELECT ut.user_id, ut.role, u.name, u.email
           FROM user_tenants ut
@@ -297,6 +303,54 @@ function requireActor(actor: CongregationActor | null): CongregationActor {
     throw new Error('Forbidden: banned');
   }
   return actor;
+}
+
+export function assertLeftoverTenantUpdate(input: { status?: unknown }): void {
+  if (input.status !== undefined) {
+    throw new Error('Congregation status changes go through activation or archive');
+  }
+}
+
+export async function assertLeftoverMembershipAdd(input: { role?: string }): Promise<void> {
+  if (input.role === 'coordinator') {
+    throw new Error('Assign or replace the coordinator through the congregation coordinator operation');
+  }
+}
+
+export async function assertLeftoverMembershipRoleChange(
+  client: CongregationSqlClient,
+  input: { userId: string; tenantId: string; role: string },
+): Promise<void> {
+  if (input.role === 'coordinator') {
+    throw new Error('Assign or replace the coordinator through the congregation coordinator operation');
+  }
+  const coordinator = await loadCoordinator(client, input.tenantId);
+  if (coordinator?.userId === input.userId) {
+    throw new Error('Replace the coordinator and assign another congregation member in the same operation');
+  }
+}
+
+export async function assertLeftoverMembershipRemove(
+  client: CongregationSqlClient,
+  input: { userId: string; tenantId: string },
+): Promise<void> {
+  const coordinator = await loadCoordinator(client, input.tenantId);
+  if (coordinator?.userId === input.userId) {
+    throw new Error('Replace the coordinator and assign another congregation member in the same operation');
+  }
+}
+
+export async function assertLeftoverUserDelete(
+  client: CongregationSqlClient,
+  userId: string,
+): Promise<void> {
+  const result = await client.execute({
+    sql: `SELECT tenant_id FROM user_tenants WHERE user_id = ? AND role = 'coordinator' LIMIT 1`,
+    args: [userId],
+  });
+  if (result.rows[0]?.tenant_id) {
+    throw new Error('Replace the coordinator and assign another congregation member in the same operation');
+  }
 }
 
 function requireAdmin(actor: CongregationActor | null): CongregationActor {

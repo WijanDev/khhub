@@ -29,10 +29,11 @@ export const CreateTenantSchema = z.object({
 export type CreateTenantInput = z.infer<typeof CreateTenantSchema>;
 
 // Update Tenant
-export const UpdateTenantSchema = z.object({
-  name: z.string().min(2, 'validation.name.minLength').max(100, 'validation.name.maxLength').optional(),
-  status: TenantStatusSchema.optional(),
-});
+export const UpdateTenantSchema = z
+  .object({
+    name: z.string().min(2, 'validation.name.minLength').max(100, 'validation.name.maxLength').optional(),
+  })
+  .strict();
 export type UpdateTenantInput = z.infer<typeof UpdateTenantSchema>;
 
 // Tenant Connection

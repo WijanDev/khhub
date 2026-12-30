@@ -58,14 +58,14 @@ Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
 | `getUser` | User plus tenants |
 | `updateUser` | name, image, role, banned |
 | `deleteUser` | Deletes user, sends email |
-| `addUserToTenant` | Add membership |
-| `updateUserRole` | Change membership role |
-| `removeUserFromTenant` | Remove membership |
+| `addUserToTenant` | Add membership. Cannot assign `coordinator` |
+| `updateUserRole` | Change membership role. Cannot promote to `coordinator` or demote the current coordinator |
+| `removeUserFromTenant` | Remove membership. Cannot remove the current coordinator |
 | `purgeUsersCache` | Users cache purge |
 
 ### Tenants
 
-Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, and connection CRUD. `deleteTenant` rejects deletion because congregations are archived, not deleted. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
+Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, and connection CRUD. `updateTenant` may change the name and cannot change lifecycle status. `deleteTenant` rejects deletion because congregations are archived, not deleted. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
 
 ### Congregations
 
@@ -74,7 +74,7 @@ Server functions in [`src/functions/congregations.ts`](../../src/functions/congr
 | Function | Auth |
 | --- | --- |
 | `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session |
-| `activateCongregationFn`, `replaceCoordinatorFn` | Signed-in session; coordinator or admin rules in the domain |
+| `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain |
 | `getCongregationAccessFn` | Signed-in, not banned |
 
 ### Storage

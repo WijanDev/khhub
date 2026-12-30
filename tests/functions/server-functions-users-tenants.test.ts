@@ -98,6 +98,18 @@ vi.mock('../../src/server/cache/cache-use-cases', () => ({
   getCacheUseCases,
 }));
 
+vi.mock('../../src/server/congregations/sql', async () => {
+  const actual = await vi.importActual<typeof import('../../src/server/congregations/sql')>(
+    '../../src/server/congregations/sql',
+  );
+  return {
+    ...actual,
+    createD1CongregationClient: () => ({
+      execute: async () => ({ rows: [] }),
+    }),
+  };
+});
+
 const sampleUser = {
   id: 'user-1',
   name: 'Ada',
@@ -249,7 +261,7 @@ describe('KH-026 server-function handlers', () => {
     const handlers = await import('../../src/functions/users.server');
     usersUseCases.updateUser.execute.mockResolvedValue(sampleUser);
     usersUseCases.addUserToTenant.execute.mockResolvedValue({ id: 'membership-1' });
-    usersUseCases.updateUserRole.execute.mockResolvedValue({ id: 'membership-1', role: 'coordinator' });
+    usersUseCases.updateUserRole.execute.mockResolvedValue({ id: 'membership-1', role: 'member' });
     usersUseCases.removeUserFromTenant.execute.mockResolvedValue({ id: 'membership-1' });
     usersUseCases.purgeUsersCache.execute.mockResolvedValue(3);
 
@@ -262,7 +274,7 @@ describe('KH-026 server-function handlers', () => {
     await handlers.updateUserRoleHandler(createStartEnv(), {
       id: 'user-1',
       tenantId: 'tenant-1',
-      role: 'coordinator',
+      role: 'member',
     });
     await handlers.removeUserFromTenantHandler(createStartEnv(), {
       id: 'user-1',
@@ -273,7 +285,7 @@ describe('KH-026 server-function handlers', () => {
     expect(getUsersUseCases).toHaveBeenCalled();
     expect(usersUseCases.updateUser.execute).toHaveBeenCalled();
     expect(usersUseCases.addUserToTenant.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'member');
-    expect(usersUseCases.updateUserRole.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'coordinator');
+    expect(usersUseCases.updateUserRole.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'member');
     expect(usersUseCases.removeUserFromTenant.execute).toHaveBeenCalledWith('user-1', 'tenant-1');
     expect(usersUseCases.purgeUsersCache.execute).toHaveBeenCalled();
   });

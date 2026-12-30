@@ -302,7 +302,9 @@
       "loadError": "No se pudo cargar el estado de la congregación.",
       "open": "Ver estado de la congregación",
       "adminTitle": "Administración global",
-      "adminDescription": "Gestiona las congregaciones desde la página de congregaciones."
+      "adminDescription": "Gestiona las congregaciones desde la página de congregaciones.",
+      "replaceCoordinator": "Cambiar coordinador",
+      "replaceError": "No se pudo cambiar el coordinador."
     },
     "users": {
       "title": "Usuarios",

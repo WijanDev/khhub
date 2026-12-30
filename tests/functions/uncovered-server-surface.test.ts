@@ -15,6 +15,18 @@ vi.mock('../../src/server/auth/better-auth', () => ({
   })),
 }));
 
+vi.mock('../../src/server/congregations/sql', async () => {
+  const actual = await vi.importActual<typeof import('../../src/server/congregations/sql')>(
+    '../../src/server/congregations/sql',
+  );
+  return {
+    ...actual,
+    createD1CongregationClient: () => ({
+      execute: async () => ({ rows: [] }),
+    }),
+  };
+});
+
 function createStartEnv(): Env {
   return {
     DB: {} as Env['DB'],

@@ -302,7 +302,9 @@
       "loadError": "Congregation status could not be loaded.",
       "open": "View congregation status",
       "adminTitle": "Global admin",
-      "adminDescription": "Manage congregations from the congregations page."
+      "adminDescription": "Manage congregations from the congregations page.",
+      "replaceCoordinator": "Change coordinator",
+      "replaceError": "The coordinator could not be changed."
     },
     "users": {
       "title": "Users",

@@ -49,6 +49,7 @@ vi.mock('@/functions/congregations', () => ({
   assignCoordinatorFn: vi.fn(),
   replaceCoordinatorFn: vi.fn(),
   listCongregationMembersFn: vi.fn(async () => ({ members: [] })),
+  listOwnCongregationMembersFn: vi.fn(async () => ({ members: [] })),
   getCongregationAccessFn: vi.fn(async () => ({
     kind: 'waiting',
     registrationComplete: true,

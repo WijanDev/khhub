@@ -1,3 +1,4 @@
+import { assertLeftoverTenantUpdate } from '@/server/congregations/congregations';
 import { getTenantsUseCases } from '@/server/tenants/tenants-use-cases';
 import type { Env } from '@/server/env';
 import type {
@@ -33,9 +34,10 @@ export async function createTenantHandler(env: Env, data: CreateTenantInput) {
 
 export async function updateTenantHandler(
   env: Env,
-  data: { id: string } & UpdateTenantInput,
+  data: { id: string; status?: string } & UpdateTenantInput,
 ) {
-  const { id, ...update } = data;
+  const { id, status, ...update } = data;
+  assertLeftoverTenantUpdate({ status });
   const tenant = await getTenantsUseCases(env).updateTenant.execute(id, update);
   if (!tenant) {
     throw new Error('Tenant not found');

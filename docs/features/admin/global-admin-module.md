@@ -26,8 +26,9 @@ Give the global `admin` a reserved module to create, edit, and archive congregat
 - The admin invites anyone through the existing invitation flow
 - A congregation cannot activate until it has a coordinator. The coordinator is the normal activator. The admin can activate if needed
 - Stored tenant management role is `coordinator`. Spanish UI shows «coordinador». Global admin stays `admin`
-- A congregation has at most one coordinator. Replacing the coordinator assigns another member of the same congregation in the same operation
+- After a coordinator is assigned, a congregation has exactly one coordinator. Replacing the coordinator assigns another member of the same congregation in the same operation
 - Only the current coordinator or the admin can change the coordinator
+- Leftover tenant update cannot change lifecycle status. Leftover membership add, role change, remove, and user delete cannot assign, demote, or remove the coordinator
 - Account management lists users, bans, deletes, and names another `admin`
 - Publisher, profile, and responsibility modules are not part of this module. Elder profile checks wait until those modules exist. Until then, the successor must already belong to the same congregation
 

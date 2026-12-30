@@ -140,3 +140,10 @@ export const replaceCoordinatorFn = createServerFn({ method: 'POST' })
 export const getCongregationAccessFn = createServerFn({ method: 'GET' })
   .middleware([invitationMiddleware])
   .handler(async ({ context }) => getCongregationAccessHandler(getWorkerEnv(), context.actor));
+
+export const listOwnCongregationMembersFn = createServerFn({ method: 'GET' })
+  .middleware([invitationMiddleware])
+  .validator(TenantIdSchema)
+  .handler(async ({ data, context }) =>
+    listCongregationMembersHandler(getWorkerEnv(), context.actor, data),
+  );

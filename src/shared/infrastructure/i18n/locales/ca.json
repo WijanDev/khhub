@@ -302,7 +302,9 @@
       "loadError": "No s'ha pogut carregar l'estat de la congregació.",
       "open": "Veure l'estat de la congregació",
       "adminTitle": "Administració global",
-      "adminDescription": "Gestiona les congregacions des de la pàgina de congregacions."
+      "adminDescription": "Gestiona les congregacions des de la pàgina de congregacions.",
+      "replaceCoordinator": "Canviar coordinador",
+      "replaceError": "No s'ha pogut canviar el coordinador."
     },
     "users": {
       "title": "Usuaris",

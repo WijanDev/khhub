@@ -22,7 +22,8 @@ The global administrator creates, edits, and archives congregations, invites peo
 4. Invited people accept and enter
 5. Admin assigns one coordinator from members of that congregation
 6. Coordinator opens `/app/congregation` and activates it
-7. Admin lists, bans, deletes, or names another admin on `/app/users`
+7. Coordinator or admin replaces the coordinator with another member of the same congregation
+8. Admin lists, bans, deletes, or names another admin on `/app/users`
 
 ## Failure flows
 
@@ -37,6 +38,7 @@ The global administrator creates, edits, and archives congregations, invites peo
 - Non-admin admin-module operations: deny
 - Coordinator activation: allow for the assigned coordinator
 - Admin activation: allow when a coordinator is already assigned
+- Coordinator replacement: allow for the current coordinator or the admin
 
 ## Acceptance tests
 
@@ -45,3 +47,5 @@ The global administrator creates, edits, and archives congregations, invites peo
 - [x] Admin UI and waiting publisher copy — `tests/routes/congregation-pages.test.tsx`
 - [x] Admin create, edit, archive, assign, replace, and activate UI — `tests/routes/congregation-admin-ui.test.tsx`
 - [x] Coordinator replacement and activation guards — `tests/congregations/congregation-domain-coverage.test.ts`
+- [x] Leftover tenant and membership bypasses — `tests/congregations/leftover-bypass.test.ts`
+- [x] Coordinator replace UI — `tests/routes/congregation-admin-ui.test.tsx`

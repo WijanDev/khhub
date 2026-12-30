@@ -58,6 +58,7 @@ vi.mock('@/functions/congregations', () => ({
   assignCoordinatorFn: (...args: unknown[]) => assignCoordinatorFn(...args),
   replaceCoordinatorFn: (...args: unknown[]) => replaceCoordinatorFn(...args),
   listCongregationMembersFn: (...args: unknown[]) => listCongregationMembersFn(...args),
+  listOwnCongregationMembersFn: (...args: unknown[]) => listCongregationMembersFn(...args),
   getCongregationAccessFn: (...args: unknown[]) => getCongregationAccessFn(...args),
 }));
 
@@ -224,5 +225,28 @@ describe('congregation admin UI coverage', () => {
     render(<CongregationAccessPage />);
     await user.click(await screen.findByRole('button', { name: 'app.congregation.activate' }));
     expect(await screen.findByText('activate failed')).toBeDefined();
+  });
+
+  it('lets the current coordinator replace the coordinator from the congregation page', async () => {
+    const user = userEvent.setup();
+    const { CongregationAccessPage } = await import(
+      '@/features/congregations/presentation/pages/congregation-access'
+    );
+    getCongregationAccessFn.mockResolvedValue({
+      kind: 'active',
+      registrationComplete: true,
+      congregationActive: true,
+      isCoordinator: true,
+      tenant: { id: 't1', name: 'North Congregation', status: 'active' },
+    });
+    listCongregationMembersFn.mockResolvedValue({
+      members: [
+        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator' },
+        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member' },
+      ],
+    });
+    render(<CongregationAccessPage />);
+    await user.click(await screen.findByRole('button', { name: 'app.congregation.replaceCoordinator' }));
+    await waitFor(() => expect(replaceCoordinatorFn).toHaveBeenCalled());
   });
 });

@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
-import { activateCongregationFn, getCongregationAccessFn } from '@/functions/congregations';
+import { Label } from '@/shared/infrastructure/ui/label';
+import {
+    activateCongregationFn,
+    getCongregationAccessFn,
+    listOwnCongregationMembersFn,
+    replaceCoordinatorFn,
+} from '@/functions/congregations';
+import { roleLabelKey } from '@/shared/types/roles';
 
 type Access = {
     kind: 'admin' | 'waiting' | 'active' | 'archived' | 'none';
@@ -12,11 +19,16 @@ type Access = {
     tenant: { id: string; name: string; status: string } | null;
 };
 
+type Member = { userId: string; name: string; email: string; role: string };
+
 export function CongregationAccessPage() {
     const { t } = useTranslation();
     const [access, setAccess] = useState<Access | null>(null);
+    const [members, setMembers] = useState<Member[]>([]);
+    const [successorUserId, setSuccessorUserId] = useState('');
     const [error, setError] = useState('');
     const [activating, setActivating] = useState(false);
+    const [replacing, setReplacing] = useState(false);
 
     useEffect(() => {
         getCongregationAccessFn()
@@ -25,6 +37,21 @@ export function CongregationAccessPage() {
                 setError(loadError instanceof Error ? loadError.message : t('app.congregation.loadError'));
             });
     }, [t]);
+
+    useEffect(() => {
+        if (!access?.isCoordinator || !access.tenant?.id || access.kind === 'archived') {
+            setMembers([]);
+            return;
+        }
+        listOwnCongregationMembersFn({ data: { tenantId: access.tenant.id } })
+            .then((result) => {
+                const nextMembers = result.members as Member[];
+                setMembers(nextMembers);
+                const successor = nextMembers.find((member) => member.role !== 'coordinator');
+                setSuccessorUserId(successor?.userId ?? '');
+            })
+            .catch(() => setMembers([]));
+    }, [access]);
 
     const handleActivate = async () => {
         if (!access?.tenant?.id) {
@@ -43,6 +70,25 @@ export function CongregationAccessPage() {
         }
     };
 
+    const handleReplace = async () => {
+        if (!access?.tenant?.id || !successorUserId) {
+            return;
+        }
+        setReplacing(true);
+        setError('');
+        try {
+            await replaceCoordinatorFn({
+                data: { tenantId: access.tenant.id, successorUserId },
+            });
+            const next = await getCongregationAccessFn();
+            setAccess(next as Access);
+        } catch (replaceError) {
+            setError(replaceError instanceof Error ? replaceError.message : t('app.congregation.replaceError'));
+        } finally {
+            setReplacing(false);
+        }
+    };
+
     if (error && !access) {
         return <p className="text-sm text-destructive">{error}</p>;
     }
@@ -50,6 +96,8 @@ export function CongregationAccessPage() {
     if (!access) {
         return <p className="text-muted-foreground">{t('common.loading')}</p>;
     }
+
+    const successors = members.filter((member) => member.role !== 'coordinator');
 
     return (
         <div className="space-y-8">
@@ -99,6 +147,28 @@ export function CongregationAccessPage() {
                                 <p className="text-sm text-muted-foreground">{t('app.congregation.waitForCoordinator')}</p>
                             )}
                         </>
+                    ) : null}
+                    {access.isCoordinator && access.kind !== 'archived' && successors.length > 0 ? (
+                        <div className="flex flex-wrap items-end gap-2">
+                            <div className="space-y-2">
+                                <Label htmlFor="successor-coordinator">{t('app.congregation.replaceCoordinator')}</Label>
+                                <select
+                                    id="successor-coordinator"
+                                    className="border-input h-9 rounded-md border bg-transparent px-3 text-sm"
+                                    value={successorUserId}
+                                    onChange={(event) => setSuccessorUserId(event.target.value)}
+                                >
+                                    {successors.map((member) => (
+                                        <option key={member.userId} value={member.userId}>
+                                            {member.name} ({t(roleLabelKey(member.role) ?? 'roles.member')})
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <Button onClick={handleReplace} disabled={replacing}>
+                                {t('app.congregation.replaceCoordinator')}
+                            </Button>
+                        </div>
                     ) : null}
                     {error ? <p className="text-sm text-destructive">{error}</p> : null}
                 </CardContent>

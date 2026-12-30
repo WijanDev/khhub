@@ -25,7 +25,7 @@ Create, read, update, and delete tenant records.
 | --- | --- | --- |
 | Create | `createCongregationFn` / `createTenant` | `name` + `slug` (`a-z0-9-`). New congregations start `inactive` |
 | Read | `getTenant` | Loads connections; missing tenant fails |
-| Update | `updateCongregationFn` / `updateTenant` | Optional `name`; slug cannot change |
+| Update | `updateCongregationFn` / `updateTenant` | Optional `name` only. Slug cannot change. Lifecycle status cannot be set here; activation and archive are the status paths |
 | Archive | `archiveCongregationFn` | Sets `archived` and keeps the row |
 | Delete | `deleteTenant` | Rejected. Congregations are archived, not deleted |
 
