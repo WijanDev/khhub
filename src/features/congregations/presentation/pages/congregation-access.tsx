@@ -69,12 +69,12 @@ function WaitingPanel({
     activating,
     onActivate,
     t,
-}: {
+}: Readonly<{
     access: Access;
     activating: boolean;
     onActivate: () => void;
     t: Translate;
-}) {
+}>) {
     if (access.kind !== 'waiting') {
         return null;
     }
@@ -99,12 +99,12 @@ function InactiveActivateButton({
     activating,
     onActivate,
     t,
-}: {
+}: Readonly<{
     access: Access;
     activating: boolean;
     onActivate: () => void;
     t: Translate;
-}) {
+}>) {
     if (!access.isCoordinator || access.congregationActive || access.kind === 'waiting' || access.kind === 'archived') {
         return null;
     }
@@ -124,7 +124,7 @@ function ReplaceCoordinatorForm({
     onSuccessorChange,
     onReplace,
     t,
-}: {
+}: Readonly<{
     access: Access;
     successors: Member[];
     successorUserId: string;
@@ -132,7 +132,7 @@ function ReplaceCoordinatorForm({
     onSuccessorChange: (userId: string) => void;
     onReplace: () => void;
     t: Translate;
-}) {
+}>) {
     if (!access.isCoordinator || access.kind === 'archived' || successors.length === 0) {
         return null;
     }

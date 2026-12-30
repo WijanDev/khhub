@@ -93,7 +93,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
         databaseHooks: {
             user: {
                 create: {
-                    before: (user, context) => keepPublicSignupAsUser(user, context),
+                    before: keepPublicSignupAsUser,
                 },
             },
         },

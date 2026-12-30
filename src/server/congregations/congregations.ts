@@ -1,4 +1,5 @@
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
+import { sqlText } from '../sql-text';
 import type { CongregationSqlClient } from './sql';
 
 export type CongregationStatus = 'active' | 'inactive' | 'suspended' | 'archived';
@@ -530,19 +531,6 @@ async function loadMember(
     role: String(row.role),
     isElder: isElderMark(row.is_elder),
   };
-}
-
-function sqlText(value: unknown, fallback = ''): string {
-  if (typeof value === 'string') {
-    return value;
-  }
-  if (typeof value === 'number' && Number.isFinite(value)) {
-    return String(value);
-  }
-  if (typeof value === 'bigint' || typeof value === 'boolean') {
-    return String(value);
-  }
-  return fallback;
 }
 
 function toCongregation(row: Record<string, unknown>): CongregationRecord {
