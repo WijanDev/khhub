@@ -148,7 +148,7 @@ export const userTenants = sqliteTable('user_tenants', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   tenantId: text('tenant_id').notNull().references(() => tenants.id, { onDelete: 'cascade' }),
-  role: text('role', { enum: ['owner', 'coordinador', 'member', 'viewer'] }).notNull().default('member'),
+  role: text('role', { enum: ['owner', 'coordinator', 'member', 'viewer'] }).notNull().default('member'),
   createdAt: text('created_at').default(sql`(datetime('now'))`),
   updatedAt: text('updated_at').default(sql`(datetime('now'))`),
 }, (table) => [

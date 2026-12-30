@@ -33,6 +33,14 @@
       "maxLength": "Connection string cannot exceed 500 characters"
     }
   },
+  "roles": {
+    "user": "user",
+    "admin": "admin",
+    "owner": "owner",
+    "coordinator": "coordinator",
+    "member": "member",
+    "viewer": "viewer"
+  },
   "common": {
     "loading": "Loading...",
     "error": "Error",

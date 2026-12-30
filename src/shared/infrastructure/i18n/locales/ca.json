@@ -33,6 +33,14 @@
       "maxLength": "La cadena de connexió no pot excedir 500 caràcters"
     }
   },
+  "roles": {
+    "user": "usuari",
+    "admin": "administrador",
+    "owner": "propietari",
+    "coordinator": "coordinador",
+    "member": "membre",
+    "viewer": "lector"
+  },
   "common": {
     "loading": "Carregant...",
     "error": "Error",

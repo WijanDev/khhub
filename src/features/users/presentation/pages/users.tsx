@@ -9,6 +9,7 @@ import { Checkbox } from '@/shared/infrastructure/ui/checkbox';
 import { purgeCache } from '@/functions/cache';
 import { getQueryClientFromContext } from '@/shared/infrastructure/lib/router-utils';
 import type { MyRouterContext } from '@/shared/presentation/routing/root';
+import { roleLabelKey } from '@/shared/types/roles';
 
 export async function usersLoader({ context }: { context: MyRouterContext }) {
     // Prefetch users data in the loader
@@ -125,7 +126,9 @@ export function UsersListPage() {
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
-                            {users.map((user) => (
+                            {users.map((user) => {
+                                const roleKey = roleLabelKey(user.role);
+                                return (
                                 <div
                                     key={user.id}
                                     className="flex items-center justify-between rounded-lg border border-border/40 p-4"
@@ -155,7 +158,7 @@ export function UsersListPage() {
                                             </span>
                                         </div>
                                         <span className="rounded-full bg-accent px-2 py-1 text-xs font-medium">
-                                            {user.role || 'user'}
+                                            {roleKey ? t(roleKey) : user.role || 'user'}
                                         </span>
                                         <span
                                             className={`rounded-full px-2 py-1 text-xs font-medium ${user.banned === true
@@ -180,7 +183,8 @@ export function UsersListPage() {
                                         </Button>
                                     </div>
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </CardContent>
                 </Card>

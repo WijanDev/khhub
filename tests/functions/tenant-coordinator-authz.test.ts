@@ -42,10 +42,10 @@ describe('coordinator is not a global application administrator', () => {
     ).rejects.toThrow(/Forbidden: admin required/);
   });
 
-  it('rejects a session whose global role is coordinador', async () => {
+  it('rejects a session whose global role is coordinator', async () => {
     const { requireAdminSession } = await import('../../src/functions/admin');
     getSession.mockResolvedValue({
-      user: { id: 'coord-1', role: 'coordinador', banned: false },
+      user: { id: 'coord-1', role: 'coordinator', banned: false },
     });
 
     await expect(
