@@ -19,6 +19,7 @@ Landing page after sign-in. Intended to summarize congregation or tenant activit
 
 - Route: `/app/dashboard` (parent `/app` requires a session)
 - Greets the user with the session name
+- Shows the resolved current congregation for a signed-in member
 - Shows hardcoded stats (for example `2,543` users, `48` tenants) and hardcoded activity
 - A member of an inactive congregation sees that registration is complete and that the congregation is not yet active
 - Quick-action buttons have no handlers

@@ -237,6 +237,7 @@
     "dashboard": {
       "title": "Dashboard",
       "welcome": "Welcome back, {{name}}! Here's what's happening.",
+      "currentCongregation": "Congregation: {{name}}",
       "stats": {
         "totalUsers": "Total Users",
         "activeTenants": "Active Tenants",

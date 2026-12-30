@@ -116,7 +116,7 @@ describe('KH-15 Start server boundary inventory', () => {
     }
   });
 
-  it('requires a session on every storage server route and admin on tenant files', () => {
+  it('requires a session on every storage server route and membership on tenant files', () => {
     const routeFiles = collectFiles(join(repoRoot, 'src/routes/api/storage')).filter((file) =>
       file.endsWith('.ts'),
     );
@@ -125,10 +125,10 @@ describe('KH-15 Start server boundary inventory', () => {
     for (const file of routeFiles) {
       const source = readFileSync(file, 'utf8');
       expect(source, file).toMatch(/storageSessionMiddleware/);
-      if (file.includes('/tenants/')) {
-        expect(source, file).toMatch(/storageAdminMiddleware/);
-      }
     }
+
+    expect(readRepoFile('src/functions/storage.server.ts')).toMatch(/requireActiveTenantMembership/);
+    expect(readRepoFile('src/functions/storage.server.ts')).toMatch(/requireTenantMutation/);
 
     const avatar = readRepoFile('src/routes/api/storage/users/$userId/avatar.ts');
     expect(avatar).toMatch(/storageSessionMiddleware/);

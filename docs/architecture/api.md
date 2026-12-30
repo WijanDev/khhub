@@ -21,7 +21,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 | Concern | Implementation |
 | --- | --- |
 | Validation | Zod on server-function inputs and shared schemas |
-| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access requires a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Tenant files require membership of the named congregation, or a global admin. Mutating storage routes use `createCsrfMiddleware()` |
 | CSRF | Mutating storage routes reject a cross-origin mutation |
 | UI guards | UX only. `beforeLoad` is not the data boundary |
 
@@ -76,6 +76,7 @@ Server functions in [`src/functions/congregations.ts`](../../src/functions/congr
 | `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `markCongregationElderFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session. Assigning the coordinator requires the elder mark |
 | `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain. Replacement requires an elder successor |
 | `getCongregationAccessFn` | Signed-in, not banned |
+| `getCurrentTenantFn` | Signed-in, not banned. Returns the caller’s current congregation |
 
 ### Storage
 
@@ -83,9 +84,11 @@ Session required:
 
 | Method | Path | Auth |
 | --- | --- | --- |
-| POST/GET | `/api/storage/tenants/:tenantId/files` | Admin |
-| GET | `/api/storage/tenants/:tenantId/files/info/*` | Admin |
-| GET/DELETE | `/api/storage/tenants/:tenantId/files/*` | Admin |
+| GET | `/api/storage/tenants/:tenantId/files` | Member of that congregation, or admin |
+| POST | `/api/storage/tenants/:tenantId/files` | Coordinator of that congregation, or admin |
+| GET | `/api/storage/tenants/:tenantId/files/info/*` | Member of that congregation, or admin |
+| GET | `/api/storage/tenants/:tenantId/files/*` | Member of that congregation, or admin |
+| DELETE | `/api/storage/tenants/:tenantId/files/*` | Coordinator of that congregation, or admin |
 | GET | `/api/storage/users/:userId/avatar` | Signed-in, not banned |
 | POST/DELETE | `/api/storage/users/:userId/avatar` | Owner or admin |
 

@@ -1,0 +1,53 @@
+# UC-TENANT-002 — Resolve the current tenant and enforce membership
+
+- **Status:** tested
+- **Area:** tenants
+- **Feature docs:** [current tenant](../../features/tenants/current-tenant.md), [tenant membership](../../features/users/tenant-membership.md), [tenant files](../../features/storage/tenant-files.md)
+
+## Actor and goal
+
+A signed-in person uses the congregation they belong to. The server resolves that congregation as the current tenant and rejects callers who are not members of a named congregation.
+
+## Preconditions
+
+- Valid session
+- One tenant is one congregation
+- A person belongs to one congregation
+- The stored tenant management role is `coordinator`
+- Global administration stays `admin`
+
+## Main flow
+
+1. A signed-in member calls a tenant-scoped operation or opens the dashboard
+2. The server loads the caller’s single `user_tenants` row and the matching congregation
+3. The current tenant is that congregation
+4. A member of an active congregation can read that congregation’s files
+5. The coordinator of that congregation can upload or delete those files
+6. A global admin can resolve without a membership and can manage any congregation’s files
+
+## Failure flows
+
+- Anonymous caller → unauthorized
+- Banned caller → forbidden
+- Signed-in person with no membership → no current tenant; tenant-scoped operations forbidden
+- Member of congregation A names congregation B → forbidden
+- Publisher mutates tenant files → forbidden
+- Member of an inactive congregation → current tenant is still resolved; waiting screen stays; tenant files stay closed until activation
+
+## Authorization
+
+- Anonymous: deny
+- Banned: deny
+- Member: allow current-tenant reads for the assigned congregation
+- Coordinator: allow mutations for the assigned congregation
+- Global admin: allow without membership
+- UI route guard: not authorization
+
+## Acceptance tests
+
+- [x] Resolve member, coordinator, admin, and missing membership — `tests/tenancy/current-tenant.test.ts`
+- [x] Membership and coordinator mutation checks — `tests/tenancy/current-tenant.test.ts`
+- [x] Inactive congregation stays visible and blocks tenant files — `tests/tenancy/current-tenant.test.ts`
+- [x] Tenant file membership on storage handlers — `tests/tenancy/tenant-file-membership.test.ts`
+- [x] Current-tenant server handler — `tests/tenancy/current-tenant-handler.test.ts`
+- [x] Dashboard shows the resolved congregation — `tests/routes/dashboard-tenant.test.tsx`

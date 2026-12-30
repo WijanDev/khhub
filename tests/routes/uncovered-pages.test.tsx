@@ -95,6 +95,10 @@ vi.mock('@/functions/cache', () => ({
   purgeCache: (...args: unknown[]) => purgeCache(...args),
 }));
 
+vi.mock('@/functions/tenancy', () => ({
+  getCurrentTenantFn: vi.fn(async () => ({ tenant: null, membership: null, isAdmin: false })),
+}));
+
 vi.mock('@/functions/congregations', () => ({
   createCongregationFn: vi.fn(),
   updateCongregationFn: vi.fn(),

@@ -42,7 +42,7 @@ Tenant upload checks size only. It does not apply `AllowedFileTypes`. Start uplo
 - Start file and avatar responses use `Cache-Control: private`
 - Mutating Start storage routes use `createCsrfMiddleware()`
 - Start avatar upload response URL is `/api/storage/users/{userId}/avatar`
-- Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
+- Tenant file reads require membership of the named congregation, or a global admin. File mutations require the coordinator or a global admin. Avatar writes require the owner or an admin
 
 `StorageManager` also implements `copy`, `move`, `exists`, and `deleteMany`. Routes do not use those helpers. `createTenantStorage` / `createUserStorage` exist and are unused by use cases.
 

@@ -34,4 +34,4 @@ Authenticate an existing user with email and password, then send them to the app
 ## Gaps
 
 - No rate-limit UI
-- Storage routes require the session created here, reject banned users, and do not consult membership
+- Storage routes require the session created here and reject banned users. Tenant files also require membership of the named congregation, or a global admin

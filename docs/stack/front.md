@@ -1,6 +1,6 @@
 # Frontend stack
 
-Current product UI: the root TanStack Start app. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge call admin server functions. Invitation pages call invitation server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Invitation create consults coordinator membership. Other requests still do not consult membership. The home page calls a public Start server function. The previous two-origin web tree is gone.
+Current product UI: the root TanStack Start app. It serves the current product URLs as file routes and Better Auth on the same origin. Users, tenants, and cache purge call admin server functions. Invitation pages call invitation server functions. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes. Those routes reject missing sessions and banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin. Invitation create consults coordinator membership. Current-tenant resolution consults membership. The home page calls a public Start server function. The previous two-origin web tree is gone.
 
 ## Frameworks and libraries
 

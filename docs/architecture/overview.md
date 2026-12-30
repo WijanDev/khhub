@@ -28,7 +28,7 @@ Contracts: src/shared
 
 The Start app is the only first-party client. There is no mobile app and no public third-party API program.
 
-It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge use admin server functions. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership. The home page uses a public Start server function. There is no `/health` route.
+It serves the current product URLs as file routes on port 3000 and Better Auth at `/api/auth` on that same origin. Users, tenants, connections, and cache purge use admin server functions. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context and current-tenant resolution require a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage upload, list, info, download, delete, and avatars use authenticated Start server routes under `/api/storage`. Those routes reject missing sessions and banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin. The home page uses a public Start server function. There is no `/health` route.
 
 ## Repository layout
 

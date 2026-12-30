@@ -42,13 +42,14 @@ These guards are **UI-only**. Start server functions and storage routes load the
 | Invitation create | Signed-in, not banned. Admin may invite anyone. Coordinator may invite publishers only to the assigned congregation |
 | Invitation context | Signed-in, not banned |
 | Invitation preview and accept | Valid invitation token |
+| Current tenant | Signed-in, not banned |
 | Storage routes | Session required; banned users rejected |
-| Tenant files | Global `admin` required |
+| Tenant files | Membership of the named congregation, or global `admin`. Mutations require the coordinator or global `admin` |
 | Avatar writes | Owner or global `admin` |
 | Avatar reads | Any signed-in non-banned user |
 | Home hello | Public |
 
-Invitation create consults coordinator membership. Other admin APIs still do not use membership as the authorization check. UI `beforeLoad` is not the control. Global admin operations still require the global `admin` role. A coordinator who is not a global `admin` is rejected from those operations.
+Invitation create consults coordinator membership. Current-tenant resolution and tenant files consult membership. Global admin APIs still require the global `admin` role and do not use membership as the authorization check. UI `beforeLoad` is not the control. A coordinator who is not a global `admin` is rejected from those global operations.
 
 ## Origins and cookies
 
@@ -80,7 +81,8 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
 | Invitation context | `/app/invitations` | Signed-in, not banned |
 | Preview or accept invitation | `/auth/invite` | Valid invitation token |
-| Storage read/write | No UI | Session required; banned users rejected; tenant files require admin; avatar writes require the owner or an admin; membership is not consulted |
+| Current tenant | Dashboard | Signed-in, not banned |
+| Storage read/write | No UI | Session required; banned users rejected; tenant files require membership of that congregation or a global admin; file mutations require the coordinator or a global admin; avatar writes require the owner or an admin |
 | Cache purge | Users page button | Admin session |
 
 Remaining gaps stay on their own tickets. See [security.md](./security.md).

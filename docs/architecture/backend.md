@@ -54,6 +54,13 @@ Use cases cover list, get-with-tenants, update, delete (plus deletion email), me
 
 Reads go through KV. Writes invalidate `users:all` and `user:{id}`.
 
+## Current tenant
+
+Resolver: [`src/server/tenancy/current-tenant.ts`](../../src/server/tenancy/current-tenant.ts).  
+Server function: [`src/functions/tenancy.ts`](../../src/functions/tenancy.ts) `getCurrentTenantFn`.
+
+A signed-in member resolves their single congregation. A global admin resolves without membership. Tenant file handlers use that context to reject callers who are not members of the named congregation.
+
 ## Tenants
 
 Server functions: [`src/functions/tenants.ts`](../../src/functions/tenants.ts).  
@@ -92,4 +99,4 @@ A signed-in person who opens an admin page without permission still receives tha
 
 ## Testing architecture
 
-Server tests sit under `tests/server` and mock D1/KV. Function tests sit under `tests/functions`. Storage-route tests sit under `tests/storage` and assert session, ban, admin, and avatar-ownership checks.
+Server tests sit under `tests/server` and mock D1/KV. Function tests sit under `tests/functions`. Storage-route tests sit under `tests/storage` and assert session, ban, membership, and avatar-ownership checks. Current-tenant tests sit under `tests/tenancy`.

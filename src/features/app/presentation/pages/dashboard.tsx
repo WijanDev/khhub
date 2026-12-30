@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useSession } from '@/shared/infrastructure/lib/auth-client';
 import { getCongregationAccessFn } from '@/functions/congregations';
+import { getCurrentTenantFn } from '@/functions/tenancy';
 import { isGlobalAdminRole } from '@/shared/types/roles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
@@ -19,15 +20,20 @@ export function DashboardPage() {
     const { t } = useTranslation();
     const { data: session } = useSession();
     const [waiting, setWaiting] = useState(false);
+    const [congregationName, setCongregationName] = useState<string | null>(null);
 
     useEffect(() => {
         if (!session?.user || isGlobalAdminRole(session.user.role)) {
             setWaiting(false);
+            setCongregationName(null);
             return;
         }
         getCongregationAccessFn()
             .then((access) => setWaiting(access.kind === 'waiting'))
             .catch(() => setWaiting(false));
+        getCurrentTenantFn()
+            .then((current) => setCongregationName(current.tenant?.name ?? null))
+            .catch(() => setCongregationName(null));
     }, [session]);
 
     const stats = [
@@ -77,6 +83,11 @@ export function DashboardPage() {
                 <p className="text-muted-foreground">
                     {t('app.dashboard.welcome', { name: session?.user?.name })}
                 </p>
+                {congregationName ? (
+                    <p className="text-muted-foreground">
+                        {t('app.dashboard.currentCongregation', { name: congregationName })}
+                    </p>
+                ) : null}
             </div>
 
             {waiting ? (
