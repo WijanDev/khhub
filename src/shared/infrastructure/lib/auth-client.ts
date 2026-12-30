@@ -26,7 +26,10 @@ export const {
   verifyEmail,
   resetPassword,
   sendVerificationEmail,
-  requestPasswordReset
+  requestPasswordReset,
+  updateUser,
+  changePassword,
+  deleteUser,
 } = authClient;
 
 // Type exports

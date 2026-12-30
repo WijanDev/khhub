@@ -58,3 +58,4 @@ The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Be
 - Public signup is disabled (`disableSignUp: true`). New accounts come from invitation acceptance
 - No first-admin seed remains after migration `0003`. Local `npm run bootstrap:admin` creates the first admin
 - Invitation acceptance creates `role: user` and cannot self-promote to global admin
+- Signed-in settings can update the profile name, change the password, and delete the current account through Better Auth. Self-delete is blocked for the current coordinator and the last global admin

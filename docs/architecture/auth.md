@@ -63,6 +63,9 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Verify email | Token link → `/auth/verify-email` |
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
+| Change password | Settings, signed-in Better Auth `changePassword` |
+| Update profile name | Settings, signed-in Better Auth `updateUser` |
+| Delete own account | Settings, Better Auth `deleteUser`. Blocked for the current coordinator and the last global admin |
 | Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Invitation acceptance creates `role: user` |
 | Ban / impersonate | Users page can ban. Server functions and storage routes reject banned users. Impersonate has no route |
 
@@ -82,6 +85,7 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Invitation context | `/app/invitations` | Signed-in, not banned |
 | Preview or accept invitation | `/auth/invite` | Valid invitation token |
 | Current tenant | Dashboard | Signed-in, not banned |
+| Update own name, password, or delete own account | Settings | Signed-in Better Auth session. Self-delete rejects the current coordinator and the last global admin |
 | Storage read/write | No UI | Session required; banned users rejected; tenant files require membership of that congregation or a global admin; file mutations require the coordinator or a global admin; the coordinator of an inactive congregation may use those files before activation; publisher members of an inactive congregation cannot; archived congregation files stay closed for every non-admin member, including the coordinator; avatar writes require the owner or an admin |
 | Cache purge | Users page button | Admin session |
 

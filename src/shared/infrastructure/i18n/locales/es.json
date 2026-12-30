@@ -236,26 +236,15 @@
     },
     "dashboard": {
       "title": "Panel",
-      "welcome": "Bienvenido, {{name}}! Esto es lo que está pasando.",
+      "welcome": "Bienvenido, {{name}}!",
       "currentCongregation": "Congregación: {{name}}",
-      "stats": {
-        "totalUsers": "Total de usuarios",
-        "activeTenants": "Organizaciones activas",
-        "totalSessions": "Total de sesiones",
-        "growthRate": "Tasa de crecimiento"
-      },
-      "recentActivity": {
-        "title": "Actividad reciente",
-        "description": "Últimas acciones en tu espacio de trabajo"
+      "links": {
+        "title": "Ir a",
+        "description": "Abre las pantallas disponibles para tu cuenta"
       },
       "quickActions": {
-        "title": "Acciones rápidas",
-        "description": "Tareas comunes y accesos directos",
-        "inviteTeam": "Invitar miembro del equipo",
-        "createTenant": "Crear nueva organización",
-        "viewAnalytics": "Ver analíticas"
-      },
-      "fromLastMonth": "desde el mes pasado"
+        "inviteTeam": "Invitar miembro del equipo"
+      }
     },
     "tenants": {
       "title": "Congregaciones",
@@ -367,7 +356,10 @@
         "name": "Nombre",
         "email": "Correo electrónico",
         "emailHint": "El correo no se puede cambiar. Contacta a soporte si es necesario.",
-        "save": "Guardar cambios"
+        "language": "Idioma",
+        "save": "Guardar cambios",
+        "saved": "Perfil guardado.",
+        "saveError": "No se pudo guardar el perfil."
       },
       "security": {
         "title": "Seguridad",
@@ -375,13 +367,17 @@
         "currentPassword": "Contraseña actual",
         "newPassword": "Nueva contraseña",
         "confirmPassword": "Confirmar nueva contraseña",
-        "update": "Actualizar contraseña"
+        "update": "Actualizar contraseña",
+        "updated": "Contraseña actualizada.",
+        "updateError": "No se pudo actualizar la contraseña."
       },
       "danger": {
         "title": "Zona de peligro",
         "description": "Acciones irreversibles y destructivas",
         "deleteAccount": "Eliminar cuenta",
-        "deleteAccountDescription": "Eliminar permanentemente tu cuenta y todos los datos asociados."
+        "deleteAccountDescription": "Eliminar permanentemente tu cuenta y todos los datos asociados.",
+        "confirmDelete": "Confirmar eliminación de la cuenta",
+        "deleteError": "No se pudo eliminar la cuenta."
       }
     }
   }

@@ -236,26 +236,15 @@
     },
     "dashboard": {
       "title": "Panell",
-      "welcome": "Benvingut, {{name}}! Això és el que està passant.",
+      "welcome": "Benvingut, {{name}}!",
       "currentCongregation": "Congregació: {{name}}",
-      "stats": {
-        "totalUsers": "Total d'usuaris",
-        "activeTenants": "Organitzacions actives",
-        "totalSessions": "Total de sessions",
-        "growthRate": "Taxa de creixement"
-      },
-      "recentActivity": {
-        "title": "Activitat recent",
-        "description": "Últimes accions al teu espai de treball"
+      "links": {
+        "title": "Vés a",
+        "description": "Obre les pantalles disponibles per al teu compte"
       },
       "quickActions": {
-        "title": "Accions ràpides",
-        "description": "Tasques comunes i accessos directes",
-        "inviteTeam": "Convidar membre de l'equip",
-        "createTenant": "Crear nova organització",
-        "viewAnalytics": "Veure analítiques"
-      },
-      "fromLastMonth": "des del mes passat"
+        "inviteTeam": "Convidar membre de l'equip"
+      }
     },
     "tenants": {
       "title": "Congregacions",
@@ -367,7 +356,10 @@
         "name": "Nom",
         "email": "Correu electrònic",
         "emailHint": "El correu no es pot canviar. Contacta amb suport si cal.",
-        "save": "Desar canvis"
+        "language": "Idioma",
+        "save": "Desar canvis",
+        "saved": "Perfil desat.",
+        "saveError": "No s'ha pogut desar el perfil."
       },
       "security": {
         "title": "Seguretat",
@@ -375,13 +367,17 @@
         "currentPassword": "Contrasenya actual",
         "newPassword": "Nova contrasenya",
         "confirmPassword": "Confirmar nova contrasenya",
-        "update": "Actualitzar contrasenya"
+        "update": "Actualitzar contrasenya",
+        "updated": "Contrasenya actualitzada.",
+        "updateError": "No s'ha pogut actualitzar la contrasenya."
       },
       "danger": {
         "title": "Zona de perill",
         "description": "Accions irreversibles i destructives",
         "deleteAccount": "Eliminar compte",
-        "deleteAccountDescription": "Eliminar permanentment el teu compte i totes les dades associades."
+        "deleteAccountDescription": "Eliminar permanentment el teu compte i totes les dades associades.",
+        "confirmDelete": "Confirmar l'eliminació del compte",
+        "deleteError": "No s'ha pogut eliminar el compte."
       }
     }
   }

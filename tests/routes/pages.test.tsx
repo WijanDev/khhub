@@ -54,6 +54,9 @@ vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   verifyEmail: vi.fn(),
   resetPassword: vi.fn(),
   requestPasswordReset: vi.fn(),
+  updateUser: vi.fn(),
+  changePassword: vi.fn(),
+  deleteUser: vi.fn(),
 }));
 
 vi.mock('@/shared/infrastructure/lib/queries/users', () => ({
