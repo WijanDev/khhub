@@ -27,7 +27,7 @@ Send transactional email through Cloudflare Email Sending.
 - The Worker calls `env.EMAIL.send()` with `to`, `from`, `subject`, `html`, and optional `text`, `cc`, `bcc`, `replyTo`, and `headers`
 - A missing `EMAIL` binding throws at service construction
 - Default from: `KH Hub <noreply@khhub.app>`
-- Callers: Better Auth (verify, reset) and user deletion
+- Callers: Better Auth (verify, reset), invitation send, and user deletion
 - Domain onboarding is a Cloudflare dashboard step. No third-party mail API key is used
 - Local `npm run dev` enables remote only on `EMAIL`, so Cloudflare Email Sending delivers real mail while D1, KV, R2, and the cache stay local
 - Remote EMAIL needs `cf auth login` or `CLOUDFLARE_API_TOKEN`, and `khhub.app` must be onboarded for sending

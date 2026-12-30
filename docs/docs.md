@@ -54,8 +54,8 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 
 - Public landing and about pages
 - Email/password authentication with verification, password reset, and invite-only onboarding
-- Authenticated app shell (dashboard, users, tenants, settings). A signed-in person without permission sees an access-denied page in that shell
-- Server functions for users, tenants, tenant database connections, and cache purge
+- Authenticated app shell (dashboard, users, invitations, tenants, settings). A signed-in person without permission sees an access-denied page in that shell
+- Server functions for users, tenants, tenant database connections, cache purge, and invitations
 - Authenticated storage server routes for tenant files and avatars
 - Email delivery through Cloudflare Email Sending
 - English, Spanish, and Catalan UI strings
@@ -74,7 +74,7 @@ Browser
        v
 TanStack Start Worker
   ├── Better Auth at /api/auth → D1
-  ├── Users/Tenants/cache server functions → D1 + KV
+  ├── Users/Tenants/cache/invitation server functions → D1 + KV
   ├── Storage server routes under /api/storage → R2
   └── Email adapter → Cloudflare Email Sending
 
@@ -82,7 +82,7 @@ Shared contracts: src/shared
 Server domain: src/server
 ```
 
-The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as authenticated server functions. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.
+The Start app listens on `localhost:3000` with `npm run dev`. It serves the current product URLs as file routes and Better Auth as a same-origin server route at `/api/auth`. Users, tenants, connections, and cache purge run as admin server functions. Invitation create and context require a signed-in admin or coordinator. Invitation preview and accept use a valid invitation token. Storage upload, list, info, download, delete, and avatars run as authenticated Start server routes under `/api/storage`. Mutating storage routes use `createCsrfMiddleware()`. The home page loads its public status through a Start server function. Public hosting stays parked.
 
 ## Stack at a glance
 
@@ -197,10 +197,10 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Settings save / password / delete account | Display-only |
 | Storage API | Implemented; no web UI. Start storage routes require a session |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
-| API authorization on business routes | Start server functions require an admin session. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
+| API authorization on business routes | Users, tenants, connections, and cache purge require an admin session. Invitation create and context require a signed-in admin or coordinator. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Tickets
 
 Tickets live only in [Jira project KH](https://wijandev.atlassian.net/projects/KH). The repo does not keep a local ticket file. [`../roadmap/unify-tanstack-start.md`](../roadmap/unify-tanstack-start.md) keeps the Start unification process record. Feature plans, independent reviews, and ticket evidence stay out of git.
 
-Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use authenticated server functions. Storage uses authenticated server routes.
+Use-case status is tracked in [`use-cases/README.md`](./use-cases/README.md). The repo is one local Start app. Shared schemas live under root `src/shared`. The server domain lives under root `src/server`. Better Auth runs as a same-origin server route. Users, tenants, connections, and cache purge use admin server functions. Invitation server functions enforce invite-only onboarding. Storage uses authenticated server routes.

@@ -26,7 +26,7 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 ## Behavior
 
 - Anonymous `/app/*` redirects to `/auth/signin`
-- Sidebar shows the signed-in user and four destinations for every role
+- Sidebar shows the signed-in user and five destinations for every role: dashboard, tenants, users, invitations, and settings
 - Mobile: overlay + toggle stored in Zustand
 - [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`
 
