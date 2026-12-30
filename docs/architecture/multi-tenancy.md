@@ -16,7 +16,7 @@ The schema already describes a **central control plane**:
 2. `user_tenants` — who belongs to which congregation tenant and with which role. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador». The global application administrator stays `admin`. `is_elder` is the minimal elder mark required to assign or replace the coordinator
 3. `tenant_connections` — leftover metadata for a possible per-tenant database
 4. R2 prefixes `tenants/{id}/...` for files
-5. A resolved current tenant for the active request
+5. A resolved current tenant for the active request, taken from the caller’s single congregation membership
 
 That control plane can host many congregations. Congregation records start on the same D1, scoped by `tenant_id`.
 
@@ -33,18 +33,19 @@ That control plane can host many congregations. Congregation records start on th
 | Tenant-scoped data layer | Not implemented |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
-| Membership checks | Invitation create, coordinator activation, and congregation waiting state consult membership. Other requests do not |
-| Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
+| Current tenant | Implemented. A signed-in member resolves their single congregation. A global admin resolves without membership |
+| Membership checks | Invitation create, coordinator activation, congregation waiting state, current-tenant resolution, and tenant files consult membership |
+| Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership of that congregation is required, unless the caller is a global admin |
 
 Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.
 
 ## Request context
 
-Tenant server functions take the tenant id from the function input. Storage routes take the tenant id from the path (`/api/storage/tenants/:tenantId/...`). Connection update/delete look up by `connectionId`; the tenant id is used for cache invalidation, not for an ownership check.
+Authenticated requests resolve the current tenant from the caller’s membership. Tenant server functions take the tenant id from the function input. Storage routes take the tenant id from the path (`/api/storage/tenants/:tenantId/...`) and reject a caller who is not a member of that congregation, unless the caller is a global admin. Connection update/delete look up by `connectionId`; the tenant id is used for cache invalidation, not for an ownership check. Global admin tenant CRUD stays on the admin session.
 
 ## Cache interaction
 
-Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller. Tenant detail and connection cache entries omit `connectionString`. There is no per-tenant authorization before those reads. Admin session is required.
+Tenant reads are cached globally (`tenants:all`, `tenant:{id}`), not per caller. Tenant detail and connection cache entries omit `connectionString`. Those admin reads still require a global admin session. Current-tenant resolution is per caller and is not cached.
 
 ## Implications for the congregation product
 
@@ -61,4 +62,4 @@ Before publisher or report modules can hold real data, the platform needs:
 
 A later hybrid can move each congregation’s records to its own database while central D1 stays the control plane. That move stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are already in place.
 
-Until then, “multi-tenant” means “tables exist”, not “tenants are isolated”. Real congregation personal data stays off. Local and development environments use fake data only.
+Current-tenant resolution and membership checks are in place for the current tenant and tenant files. Congregation tables and the tenant-scoped data layer are still missing. Until those exist, congregation records cannot hold real data. Real congregation personal data stays off. Local and development environments use fake data only.

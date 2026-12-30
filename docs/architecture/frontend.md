@@ -84,7 +84,7 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Several
 | --- | --- | --- |
 | Home / about | Home calls a public Start server function | Marketing copy; about page still lists Hono and the deleted project tree |
 | Auth | Full Better Auth flows | — |
-| Dashboard | Session name | Fake stats and inert actions |
+| Dashboard | Session name and resolved congregation | Fake stats and inert actions |
 | Users | List, delete, cache purge, invite link to `/app/invitations` | — |
 | Invitations | Invite form for admin and coordinator | — |
 | Tenants | List | Create, detail, connections |
@@ -92,4 +92,4 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Several
 
 ## What the frontend assumes about the server
 
-The UI behaves as if `/app` is private and users / tenants are admin tools. Start server functions enforce an admin session for users, tenants, connections, and cache purge. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership. See [auth.md](./auth.md) and [security.md](./security.md).
+The UI behaves as if `/app` is private and users / tenants are admin tools. Start server functions enforce an admin session for users, tenants, connections, and cache purge. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Current-tenant resolution requires a signed-in session. Start storage routes require a session and reject banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin. See [auth.md](./auth.md) and [security.md](./security.md).

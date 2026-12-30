@@ -1,8 +1,13 @@
+import { createD1CongregationClient } from '@/server/congregations/sql';
 import { getStorageUseCases } from '@/server/storage/storage-use-cases';
 import type { Env } from '@/server/env';
 import {
+  requireActiveTenantMembership,
+  requireTenantMutation,
+  resolveCurrentTenant,
+} from '@/server/tenancy/current-tenant';
+import {
   authErrorResponse,
-  requireAdminSessionUser,
   requireAvatarWrite,
   requireStorageSession,
   type StorageSession,
@@ -43,6 +48,35 @@ function jsonError(message: string, status: number): Response {
   return Response.json({ error: message }, { status });
 }
 
+async function authorizeTenantFiles(
+  env: Env,
+  session: StorageSession,
+  tenantId: string,
+  mutation: boolean,
+): Promise<Response | null> {
+  try {
+    const current = await resolveCurrentTenant(createD1CongregationClient(env.DB), {
+      id: session.user.id,
+      role: session.user.role ?? null,
+      banned: session.user.banned === true,
+    });
+    if (mutation) {
+      requireTenantMutation(current, tenantId);
+    } else {
+      requireActiveTenantMembership(current, tenantId);
+    }
+    return null;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.message === 'Unauthorized' || error.message.startsWith('Forbidden'))
+    ) {
+      return authErrorResponse(error);
+    }
+    return jsonError('Forbidden: membership required', 403);
+  }
+}
+
 async function readUploadFile(request: Request): Promise<File | Response> {
   const formData = await request.formData();
   const file = formData.get('file');
@@ -81,10 +115,9 @@ export async function uploadTenantFileHandler(
   if (resolved instanceof Response) {
     return resolved;
   }
-  try {
-    requireAdminSessionUser(resolved);
-  } catch (error) {
-    return authErrorResponse(error);
+  const denied = await authorizeTenantFiles(env, resolved, params.tenantId, true);
+  if (denied) {
+    return denied;
   }
 
   const file = await readUploadFile(request);
@@ -124,10 +157,9 @@ export async function listTenantFilesHandler(
   if (resolved instanceof Response) {
     return resolved;
   }
-  try {
-    requireAdminSessionUser(resolved);
-  } catch (error) {
-    return authErrorResponse(error);
+  const denied = await authorizeTenantFiles(env, resolved, params.tenantId, false);
+  if (denied) {
+    return denied;
   }
 
   try {
@@ -167,10 +199,9 @@ export async function getTenantFileInfoHandler(
   if (resolved instanceof Response) {
     return resolved;
   }
-  try {
-    requireAdminSessionUser(resolved);
-  } catch (error) {
-    return authErrorResponse(error);
+  const denied = await authorizeTenantFiles(env, resolved, params.tenantId, false);
+  if (denied) {
+    return denied;
   }
 
   const key = rejectUnsafeTenantKey(params.tenantId, params.key);
@@ -208,10 +239,9 @@ export async function downloadTenantFileHandler(
   if (resolved instanceof Response) {
     return resolved;
   }
-  try {
-    requireAdminSessionUser(resolved);
-  } catch (error) {
-    return authErrorResponse(error);
+  const denied = await authorizeTenantFiles(env, resolved, params.tenantId, false);
+  if (denied) {
+    return denied;
   }
 
   const key = rejectUnsafeTenantKey(params.tenantId, params.key);
@@ -240,10 +270,9 @@ export async function deleteTenantFileHandler(
   if (resolved instanceof Response) {
     return resolved;
   }
-  try {
-    requireAdminSessionUser(resolved);
-  } catch (error) {
-    return authErrorResponse(error);
+  const denied = await authorizeTenantFiles(env, resolved, params.tenantId, true);
+  if (denied) {
+    return denied;
   }
 
   const key = rejectUnsafeTenantKey(params.tenantId, params.key);

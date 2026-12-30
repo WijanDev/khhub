@@ -237,6 +237,7 @@
     "dashboard": {
       "title": "Panell",
       "welcome": "Benvingut, {{name}}! Això és el que està passant.",
+      "currentCongregation": "Congregació: {{name}}",
       "stats": {
         "totalUsers": "Total d'usuaris",
         "activeTenants": "Organitzacions actives",

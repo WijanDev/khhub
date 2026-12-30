@@ -13,7 +13,7 @@ Untrusted browser
             → email provider
 ```
 
-The Start app protects users, tenants, connections, cache purge, and congregation admin operations with an admin server-function check, protects congregation activation with coordinator or admin rules, protects invitation create with a signed-in admin or coordinator check, protects invitation context and congregation access with a signed-in, non-banned session, and protects storage with authenticated server routes. Invitation preview and accept use a valid invitation token. UI login is not a control.
+The Start app protects users, tenants, connections, cache purge, and congregation admin operations with an admin server-function check, protects congregation activation with coordinator or admin rules, protects invitation create with a signed-in admin or coordinator check, protects invitation context, congregation access, and current-tenant resolution with a signed-in, non-banned session, and protects storage with authenticated server routes. Tenant files also require membership of the named congregation, unless the caller is a global admin. Invitation preview and accept use a valid invitation token. UI login is not a control.
 
 ## Authentication
 
@@ -33,7 +33,7 @@ Weaknesses:
 
 ## Authorization
 
-Start server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session and reject banned users. Congregation activation requires the assigned coordinator or an admin, and only after a coordinator exists. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context and congregation access require a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Other requests still do not consult membership.
+Start server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session and reject banned users. Congregation activation requires the assigned coordinator or an admin, and only after a coordinator exists. Invitation create requires a signed-in admin or coordinator and consults coordinator membership. Invitation context, congregation access, and current-tenant resolution require a signed-in, non-banned session. Start storage routes require a session and reject banned users. Tenant files require membership of the named congregation, or a global admin. File mutations require the coordinator of that congregation, or a global admin. Avatar writes require the owner or an admin.
 
 The web app hides congregations and users from non-admin signed-in users. The server functions still reject those callers. The rejection is shown as an access-denied page in the app shell. Anonymous visitors are redirected to sign-in.
 
@@ -58,7 +58,7 @@ Connection strings are credentials. The Worker encrypts them at rest. Dashboard 
 
 ## Multi-tenant isolation
 
-Invitation create checks coordinator membership for the named congregation. Other requests still have no membership check and no current-tenant resolver. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start tenant files require the global `admin`. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant those global operations. See [multi-tenancy.md](./multi-tenancy.md).
+Authenticated requests resolve the current tenant from the caller’s single congregation membership. Tenant files check that membership. Invitation create checks coordinator membership for the named congregation. Congregation records start in central D1, scoped by `tenant_id`, through a tenant-scoped data layer that is not implemented yet. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant global admin operations. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 

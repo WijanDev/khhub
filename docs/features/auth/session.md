@@ -27,7 +27,7 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 - Auth loader forwards SSR cookies
 - Public layout uses `useSession` to swap Sign in for “Go to Dashboard”
 - Session cookies stay first-party on port 3000 (`HttpOnly`, `SameSite=Lax`; `Secure` in production)
-- Storage routes under `/api/storage` require that session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
+- Storage routes under `/api/storage` require that session and reject banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin
 
 ## Gaps
 

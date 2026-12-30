@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { createCsrfMiddleware } from '@tanstack/react-start';
-import {
-  storageAdminMiddleware,
-  storageSessionMiddleware,
-} from '@/functions/storage-middleware';
+import { storageSessionMiddleware } from '@/functions/storage-middleware';
 import {
   deleteTenantFileHandler,
   downloadTenantFileHandler,
@@ -28,7 +25,7 @@ function infoKey(splat: string): string | null {
 
 export const Route = createFileRoute('/api/storage/tenants/$tenantId/files/$')({
   server: {
-    middleware: [storageSessionMiddleware, storageAdminMiddleware],
+    middleware: [storageSessionMiddleware],
     handlers: ({ createHandlers }) =>
       createHandlers({
         GET: async ({ request, params, context }) => {

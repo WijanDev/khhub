@@ -1,6 +1,6 @@
 # Tenant files
 
-**Status:** Start server routes require an admin session; no web UI  
+**Status:** Start server routes require a session and congregation membership; no web UI  
 **Group:** storage
 
 ## Purpose
@@ -27,10 +27,9 @@ Upload, list, download, inspect, and delete files in R2 under a tenant prefix. T
 | Download | `GET /api/storage/tenants/:tenantId/files/*` |
 | Delete | `DELETE /api/storage/tenants/:tenantId/files/*` |
 
-Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Uploads sanitize the filename. Downloads use `Cache-Control: private`. Mutating tenant-file routes use `createCsrfMiddleware()` and reject a cross-origin upload or delete.
+Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Uploads sanitize the filename. Downloads use `Cache-Control: private`. Mutating tenant-file routes use `createCsrfMiddleware()` and reject a cross-origin upload or delete. Reads require membership of the named congregation, or a global admin. Uploads and deletes require the coordinator of that congregation, or a global admin. A member of an inactive congregation cannot read those files.
 
 ## Gaps
 
-- Tenant files require admin; membership is not consulted
 - MIME allowlist unused
 - No UI
