@@ -210,8 +210,14 @@ export async function acceptInvitation(
   }
 
   await client.execute({
-    sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-    args: [crypto.randomUUID(), userId, invitation.tenantId, invitation.membershipRole],
+    sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+    args: [
+      crypto.randomUUID(),
+      userId,
+      invitation.tenantId,
+      invitation.membershipRole,
+      invitation.membershipRole === 'coordinator' ? 1 : 0,
+    ],
   });
 
   await client.execute({

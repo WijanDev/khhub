@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Tell a signed-in congregation member whether registration is complete and whether the congregation is active. Let the coordinator activate an inactive congregation and replace the coordinator with another member of the same congregation.
+Tell a signed-in congregation member whether registration is complete and whether the congregation is active. Let the coordinator activate an inactive congregation and replace the coordinator with another elder of the same congregation.
 
 ## Code
 
@@ -22,6 +22,7 @@ Tell a signed-in congregation member whether registration is complete and whethe
 - A global admin who opens this page is directed to manage congregations from the congregations page
 - A publisher who belongs to an inactive congregation sees that registration is complete and that the congregation is not yet active
 - The assigned coordinator can activate that congregation
-- The assigned coordinator can list members of the same congregation and replace the coordinator
+- The assigned coordinator can list members of the same congregation and replace the coordinator with another elder
+- A non-elder member cannot become the coordinator
 - Activation fails while no coordinator is assigned
 - The server checks the session and the caller’s membership. A UI guard is not authorization

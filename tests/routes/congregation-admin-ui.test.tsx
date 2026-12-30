@@ -10,6 +10,7 @@ const activateCongregationFn = vi.fn();
 const assignCoordinatorFn = vi.fn();
 const replaceCoordinatorFn = vi.fn();
 const listCongregationMembersFn = vi.fn();
+const markCongregationElderFn = vi.fn();
 const getCongregationAccessFn = vi.fn();
 const invalidateQueries = vi.fn();
 
@@ -59,6 +60,7 @@ vi.mock('@/functions/congregations', () => ({
   replaceCoordinatorFn: (...args: unknown[]) => replaceCoordinatorFn(...args),
   listCongregationMembersFn: (...args: unknown[]) => listCongregationMembersFn(...args),
   listOwnCongregationMembersFn: (...args: unknown[]) => listCongregationMembersFn(...args),
+  markCongregationElderFn: (...args: unknown[]) => markCongregationElderFn(...args),
   getCongregationAccessFn: (...args: unknown[]) => getCongregationAccessFn(...args),
 }));
 
@@ -78,11 +80,12 @@ describe('congregation admin UI coverage', () => {
     activateCongregationFn.mockReset().mockResolvedValue({});
     assignCoordinatorFn.mockReset().mockResolvedValue({});
     replaceCoordinatorFn.mockReset().mockResolvedValue({});
+    markCongregationElderFn.mockReset().mockResolvedValue({});
     invalidateQueries.mockReset().mockResolvedValue(undefined);
     listCongregationMembersFn.mockReset().mockResolvedValue({
       members: [
-        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'member' },
-        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member' },
+        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'member', isElder: true },
+        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member', isElder: true },
       ],
     });
     getCongregationAccessFn.mockReset().mockResolvedValue({
@@ -118,8 +121,8 @@ describe('congregation admin UI coverage', () => {
 
     listCongregationMembersFn.mockResolvedValue({
       members: [
-        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator' },
-        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member' },
+        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator', isElder: true },
+        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member', isElder: true },
       ],
     });
     await user.click(screen.getByRole('button', { name: 'app.tenants.archive' }));
@@ -130,8 +133,8 @@ describe('congregation admin UI coverage', () => {
     const user = userEvent.setup();
     listCongregationMembersFn.mockResolvedValue({
       members: [
-        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator' },
-        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member' },
+        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator', isElder: true },
+        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member', isElder: true },
       ],
     });
     const { TenantsListPage } = await import('@/features/tenants/presentation/pages/tenants');
@@ -241,12 +244,30 @@ describe('congregation admin UI coverage', () => {
     });
     listCongregationMembersFn.mockResolvedValue({
       members: [
-        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator' },
-        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member' },
+        { userId: 'u1', name: 'Elder One', email: 'one@example.test', role: 'coordinator', isElder: true },
+        { userId: 'u2', name: 'Elder Two', email: 'two@example.test', role: 'member', isElder: true },
       ],
     });
     render(<CongregationAccessPage />);
     await user.click(await screen.findByRole('button', { name: 'app.congregation.replaceCoordinator' }));
     await waitFor(() => expect(replaceCoordinatorFn).toHaveBeenCalled());
+  });
+
+  it('lets the admin mark a member as elder before assigning the coordinator', async () => {
+    const user = userEvent.setup();
+    listCongregationMembersFn.mockResolvedValue({
+      members: [
+        { userId: 'u1', name: 'Publisher One', email: 'one@example.test', role: 'member', isElder: false },
+      ],
+    });
+    const { TenantsListPage } = await import('@/features/tenants/presentation/pages/tenants');
+    render(<TenantsListPage />);
+    await user.click(await screen.findByRole('button', { name: 'app.tenants.markElder' }));
+    await waitFor(() =>
+      expect(markCongregationElderFn).toHaveBeenCalledWith({
+        data: { tenantId: 't1', userId: 'u1' },
+      }),
+    );
+    expect(screen.queryByRole('button', { name: 'app.tenants.assignCoordinator' })).toBeNull();
   });
 });

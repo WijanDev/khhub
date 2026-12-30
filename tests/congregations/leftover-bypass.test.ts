@@ -108,12 +108,12 @@ describe('leftover tenant and membership bypasses', () => {
       { name: 'North Hall', slug: 'north-hall' },
     );
     await client.execute({
-      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-      args: ['m1', 'coord-1', created.id, 'member'],
+      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+      args: ['m1', 'coord-1', created.id, 'member', 1],
     });
     await client.execute({
-      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-      args: ['m2', 'elder-2', created.id, 'member'],
+      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+      args: ['m2', 'elder-2', created.id, 'member', 1],
     });
     return { client, created, env: createStartEnv(d1FromLibsql(client)), domain };
   }

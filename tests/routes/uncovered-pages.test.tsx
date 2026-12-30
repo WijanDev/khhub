@@ -102,6 +102,7 @@ vi.mock('@/functions/congregations', () => ({
   activateCongregationFn: vi.fn(),
   assignCoordinatorFn: vi.fn(),
   replaceCoordinatorFn: vi.fn(),
+  markCongregationElderFn: vi.fn(),
   listCongregationMembersFn: vi.fn(async () => ({ members: [] })),
   listOwnCongregationMembersFn: vi.fn(async () => ({ members: [] })),
   getCongregationAccessFn: vi.fn(async () => ({ kind: 'none' })),

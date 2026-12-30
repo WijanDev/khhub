@@ -47,11 +47,17 @@ async function insertUser(
 
 async function insertMembership(
   client: Client,
-  input: { userId: string; tenantId: string; role: string },
+  input: { userId: string; tenantId: string; role: string; isElder?: boolean },
 ): Promise<void> {
   await client.execute({
-    sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-    args: [crypto.randomUUID(), input.userId, input.tenantId, input.role],
+    sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+    args: [
+      crypto.randomUUID(),
+      input.userId,
+      input.tenantId,
+      input.role,
+      input.isElder ? 1 : 0,
+    ],
   });
 }
 
@@ -258,6 +264,7 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await assignCoordinator(client, adminActor(), {
       tenantId: created.id,
@@ -299,6 +306,7 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await assignCoordinator(client, adminActor(), {
       tenantId: created.id,
@@ -375,6 +383,7 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
 
     await assignCoordinator(client, adminActor(), {
@@ -427,11 +436,13 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await insertMembership(client, {
       userId: 'elder-2',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await assignCoordinator(client, adminActor(), {
       tenantId: created.id,
@@ -486,11 +497,13 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await insertMembership(client, {
       userId: 'elder-2',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await assignCoordinator(client, adminActor(), {
       tenantId: created.id,
@@ -538,11 +551,13 @@ describe('global admin congregation module', () => {
       userId: 'coord-1',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await insertMembership(client, {
       userId: 'elder-2',
       tenantId: created.id,
       role: 'member',
+      isElder: true,
     });
     await assignCoordinator(client, adminActor(), {
       tenantId: created.id,

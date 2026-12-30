@@ -14,12 +14,13 @@ import {
     assignCoordinatorFn,
     createCongregationFn,
     listCongregationMembersFn,
+    markCongregationElderFn,
     replaceCoordinatorFn,
     updateCongregationFn,
 } from '@/functions/congregations';
 import { roleLabelKey } from '@/shared/types/roles';
 
-type Member = { userId: string; name: string; email: string; role: string };
+type Member = { userId: string; name: string; email: string; role: string; isElder: boolean };
 
 export function TenantsListPage() {
     const { t } = useTranslation();
@@ -50,11 +51,12 @@ export function TenantsListPage() {
     const loadMembers = async (tenantId: string) => {
         const result = await listCongregationMembersFn({ data: { tenantId } });
         setMembersByTenant((current) => ({ ...current, [tenantId]: result.members }));
-        const coordinator = result.members.find((member) => member.role === 'coordinator');
-        const fallback = result.members.find((member) => member.role !== 'coordinator');
+        const fallback = result.members.find(
+            (member) => member.role !== 'coordinator' && member.isElder,
+        );
         setSelectedMember((current) => ({
             ...current,
-            [tenantId]: coordinator ? fallback?.userId ?? '' : result.members[0]?.userId ?? '',
+            [tenantId]: fallback?.userId ?? '',
         }));
     };
 
@@ -103,6 +105,18 @@ export function TenantsListPage() {
             await refresh();
         } catch (archiveError) {
             setError(archiveError instanceof Error ? archiveError.message : t('app.tenants.saveError'));
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const handleMarkElder = async (tenantId: string, userId: string) => {
+        setBusyId(tenantId);
+        try {
+            await markCongregationElderFn({ data: { tenantId, userId } });
+            await loadMembers(tenantId);
+        } catch (markError) {
+            setError(markError instanceof Error ? markError.message : t('app.tenants.saveError'));
         } finally {
             setBusyId(null);
         }
@@ -207,7 +221,9 @@ export function TenantsListPage() {
                     {tenants.map((tenant) => {
                         const members = membersByTenant[tenant.id] ?? [];
                         const coordinator = members.find((member) => member.role === 'coordinator');
-                        const candidates = members.filter((member) => member.role !== 'coordinator');
+                        const candidates = members.filter(
+                            (member) => member.role !== 'coordinator' && member.isElder,
+                        );
                         return (
                             <Card key={tenant.id} className="border-border/50 bg-card/50">
                                 <CardHeader className="flex flex-row items-center gap-4">
@@ -276,6 +292,31 @@ export function TenantsListPage() {
                                             <Link to="/app/invitations">{t('app.tenants.invite')}</Link>
                                         </Button>
                                     </div>
+                                    {tenant.status !== 'archived' && members.length > 0 ? (
+                                        <ul className="space-y-2">
+                                            {members.map((member) => (
+                                                <li
+                                                    key={member.userId}
+                                                    className="flex flex-wrap items-center justify-between gap-2 text-sm"
+                                                >
+                                                    <span>
+                                                        {member.name} ({t(roleLabelKey(member.role) ?? 'roles.member')})
+                                                        {member.isElder ? ` · ${t('app.tenants.elder')}` : ''}
+                                                    </span>
+                                                    {!member.isElder ? (
+                                                        <Button
+                                                            variant="outline"
+                                                            size="sm"
+                                                            onClick={() => handleMarkElder(tenant.id, member.userId)}
+                                                            disabled={busyId === tenant.id}
+                                                        >
+                                                            {t('app.tenants.markElder')}
+                                                        </Button>
+                                                    ) : null}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : null}
                                     {tenant.status !== 'archived' && candidates.length > 0 ? (
                                         <div className="flex flex-wrap items-end gap-2">
                                             <div className="space-y-2">

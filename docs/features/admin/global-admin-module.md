@@ -16,7 +16,7 @@ Give the global `admin` a reserved module to create, edit, and archive congregat
 | Congregation UI | [`src/features/tenants/presentation/pages/tenants.tsx`](../../../src/features/tenants/presentation/pages/tenants.tsx) |
 | Account UI | [`src/features/users/presentation/pages/users.tsx`](../../../src/features/users/presentation/pages/users.tsx) |
 | Waiting UI | [`src/features/congregations/presentation/pages/congregation-access.tsx`](../../../src/features/congregations/presentation/pages/congregation-access.tsx) |
-| Tests | [`tests/congregations/global-admin-module.test.ts`](../../../tests/congregations/global-admin-module.test.ts), [`tests/congregations/congregation-domain-coverage.test.ts`](../../../tests/congregations/congregation-domain-coverage.test.ts), [`tests/functions/congregation-authz.test.ts`](../../../tests/functions/congregation-authz.test.ts), [`tests/functions/congregations-coverage.test.ts`](../../../tests/functions/congregations-coverage.test.ts), [`tests/routes/congregation-pages.test.tsx`](../../../tests/routes/congregation-pages.test.tsx), [`tests/routes/congregation-admin-ui.test.tsx`](../../../tests/routes/congregation-admin-ui.test.tsx), [`tests/browser/global-admin.browser.test.ts`](../../../tests/browser/global-admin.browser.test.ts) |
+| Tests | [`tests/congregations/global-admin-module.test.ts`](../../../tests/congregations/global-admin-module.test.ts), [`tests/congregations/elder-coordinator.test.ts`](../../../tests/congregations/elder-coordinator.test.ts), [`tests/congregations/congregation-domain-coverage.test.ts`](../../../tests/congregations/congregation-domain-coverage.test.ts), [`tests/functions/congregation-authz.test.ts`](../../../tests/functions/congregation-authz.test.ts), [`tests/functions/congregations-coverage.test.ts`](../../../tests/functions/congregations-coverage.test.ts), [`tests/routes/congregation-pages.test.tsx`](../../../tests/routes/congregation-pages.test.tsx), [`tests/routes/congregation-admin-ui.test.tsx`](../../../tests/routes/congregation-admin-ui.test.tsx), [`tests/browser/global-admin.browser.test.ts`](../../../tests/browser/global-admin.browser.test.ts) |
 
 ## Behavior
 
@@ -26,13 +26,15 @@ Give the global `admin` a reserved module to create, edit, and archive congregat
 - The admin invites anyone through the existing invitation flow
 - A congregation cannot activate until it has a coordinator. The coordinator is the normal activator. The admin can activate if needed
 - Stored tenant management role is `coordinator`. Spanish UI shows «coordinador». Global admin stays `admin`
-- After a coordinator is assigned, a congregation has exactly one coordinator. Replacing the coordinator assigns another member of the same congregation in the same operation
+- After a coordinator is assigned, a congregation has exactly one coordinator. Replacing the coordinator assigns another elder of the same congregation in the same operation
 - Only the current coordinator or the admin can change the coordinator
+- Membership stores a minimal elder mark. The admin can mark a member as an elder. Assigning or replacing the coordinator requires that mark. A non-elder member is rejected
+- Accepting a coordinator invitation stores the elder mark on that membership
 - Leftover tenant update cannot change lifecycle status. Leftover membership add, role change, remove, and user delete cannot assign, demote, or remove the coordinator
 - Account management lists users, bans, deletes, and names another `admin`
-- Publisher, profile, and responsibility modules are not part of this module. Elder profile checks wait until those modules exist. Until then, the successor must already belong to the same congregation
+- Publisher, profile, and responsibility modules are not part of this module. The elder mark is only the membership flag needed to assign or replace the coordinator
 
 ## Gaps
 
 - Current-tenant resolution and membership enforcement on other requests remain a later change
-- Congregation publisher, profile, and responsibility records are not implemented
+- Congregation publisher, profile, and responsibility records are not implemented. The elder mark is not a full profile

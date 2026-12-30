@@ -269,6 +269,8 @@
       "invite": "Invite",
       "assignCoordinator": "Assign coordinator",
       "replaceCoordinator": "Change coordinator",
+      "markElder": "Mark as elder",
+      "elder": "elder",
       "coordinatorAssigned": "Coordinator: {{name}}",
       "coordinatorMissing": "No coordinator yet. The congregation cannot be activated.",
       "activateIfNeeded": "Activate if needed",

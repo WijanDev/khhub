@@ -13,6 +13,7 @@ const archiveCongregation = vi.fn();
 const activateCongregation = vi.fn();
 const assignCoordinator = vi.fn();
 const replaceCoordinator = vi.fn();
+const markCongregationElder = vi.fn();
 const getCongregationAccess = vi.fn();
 const listCongregationMembers = vi.fn();
 const listAdminCongregations = vi.fn();
@@ -26,6 +27,7 @@ vi.mock('../../src/server/congregations/congregations', () => ({
   activateCongregation: (...args: unknown[]) => activateCongregation(...args),
   assignCoordinator: (...args: unknown[]) => assignCoordinator(...args),
   replaceCoordinator: (...args: unknown[]) => replaceCoordinator(...args),
+  markCongregationElder: (...args: unknown[]) => markCongregationElder(...args),
   getCongregationAccess: (...args: unknown[]) => getCongregationAccess(...args),
   listCongregationMembers: (...args: unknown[]) => listCongregationMembers(...args),
   listAdminCongregations: (...args: unknown[]) => listAdminCongregations(...args),
@@ -79,6 +81,7 @@ describe('congregation server coverage', () => {
     activateCongregation.mockReset();
     assignCoordinator.mockReset();
     replaceCoordinator.mockReset();
+    markCongregationElder.mockReset();
     getCongregationAccess.mockReset();
     listCongregationMembers.mockReset();
     listAdminCongregations.mockReset();
@@ -95,6 +98,7 @@ describe('congregation server coverage', () => {
     activateCongregation.mockResolvedValue({ ...congregation, status: 'active' });
     assignCoordinator.mockResolvedValue({ userId: 'u1', role: 'coordinator' });
     replaceCoordinator.mockResolvedValue({ userId: 'u2', role: 'coordinator' });
+    markCongregationElder.mockResolvedValue({ userId: 'u1', isElder: true });
     getCongregationAccess.mockResolvedValue({ kind: 'waiting' });
     listCongregationMembers.mockResolvedValue([]);
 
@@ -111,6 +115,10 @@ describe('congregation server coverage', () => {
     });
     await handlers.archiveCongregationHandler(createStartEnv(), admin, { id: 't1' });
     await handlers.activateCongregationHandler(createStartEnv(), admin, { tenantId: 't1' });
+    await handlers.markCongregationElderHandler(createStartEnv(), admin, {
+      tenantId: 't1',
+      userId: 'u1',
+    });
     await handlers.assignCoordinatorHandler(createStartEnv(), admin, {
       tenantId: 't1',
       userId: 'u1',

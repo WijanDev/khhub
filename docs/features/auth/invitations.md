@@ -27,6 +27,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Invitation tokens are stored hashed. The email link is `/auth/invite?token=...` and expires after 7 days
 - If the invitation email fails to send, create fails and the pending invitation is revoked
 - Acceptance creates a verified `user` account when needed, or attaches membership to an existing account with that email and no congregation
+- Accepting a coordinator invitation stores the elder mark on that membership
 - A person who already belongs to a congregation cannot accept another invitation
 - Authorization is on the server. Anonymous, banned, and publisher callers cannot create invitations
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`

@@ -20,9 +20,9 @@ The global administrator creates, edits, and archives congregations, invites peo
 2. The congregation is stored inactive
 3. Admin invites people through `/app/invitations`
 4. Invited people accept and enter
-5. Admin assigns one coordinator from members of that congregation
+5. Admin marks an elder and assigns one coordinator from elders of that congregation
 6. Coordinator opens `/app/congregation` and activates it
-7. Coordinator or admin replaces the coordinator with another member of the same congregation
+7. Coordinator or admin replaces the coordinator with another elder of the same congregation
 8. Admin lists, bans, deletes, or names another admin on `/app/users`
 
 ## Failure flows
@@ -30,6 +30,7 @@ The global administrator creates, edits, and archives congregations, invites peo
 - Non-admin opens the admin module or calls an admin operation → server rejects
 - Activation without a coordinator → congregation stays inactive
 - Coordinator change by someone who is neither the current coordinator nor the admin → server rejects
+- Assigning or replacing the coordinator with a non-elder member → server rejects
 - Archive keeps the congregation row
 
 ## Authorization
@@ -49,3 +50,4 @@ The global administrator creates, edits, and archives congregations, invites peo
 - [x] Coordinator replacement and activation guards — `tests/congregations/congregation-domain-coverage.test.ts`
 - [x] Leftover tenant and membership bypasses — `tests/congregations/leftover-bypass.test.ts`
 - [x] Coordinator replace UI — `tests/routes/congregation-admin-ui.test.tsx`
+- [x] Elder mark required to assign or replace the coordinator — `tests/congregations/elder-coordinator.test.ts`

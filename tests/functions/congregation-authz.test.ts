@@ -83,6 +83,7 @@ describe('congregation server authorization', () => {
     expect(congregations.activateCongregationFn).toBeDefined();
     expect(congregations.assignCoordinatorFn).toBeDefined();
     expect(congregations.replaceCoordinatorFn).toBeDefined();
+    expect(congregations.markCongregationElderFn).toBeDefined();
     expect(congregations.getCongregationAccessFn).toBeDefined();
     expect(congregations.listCongregationMembersFn).toBeDefined();
     expect(users.updateUser).toBeDefined();

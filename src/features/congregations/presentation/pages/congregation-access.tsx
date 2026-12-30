@@ -19,7 +19,7 @@ type Access = {
     tenant: { id: string; name: string; status: string } | null;
 };
 
-type Member = { userId: string; name: string; email: string; role: string };
+type Member = { userId: string; name: string; email: string; role: string; isElder: boolean };
 
 export function CongregationAccessPage() {
     const { t } = useTranslation();
@@ -47,7 +47,9 @@ export function CongregationAccessPage() {
             .then((result) => {
                 const nextMembers = result.members as Member[];
                 setMembers(nextMembers);
-                const successor = nextMembers.find((member) => member.role !== 'coordinator');
+                const successor = nextMembers.find(
+                    (member) => member.role !== 'coordinator' && member.isElder,
+                );
                 setSuccessorUserId(successor?.userId ?? '');
             })
             .catch(() => setMembers([]));
@@ -97,7 +99,7 @@ export function CongregationAccessPage() {
         return <p className="text-muted-foreground">{t('common.loading')}</p>;
     }
 
-    const successors = members.filter((member) => member.role !== 'coordinator');
+    const successors = members.filter((member) => member.role !== 'coordinator' && member.isElder);
 
     return (
         <div className="space-y-8">

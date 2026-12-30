@@ -7,6 +7,7 @@ import {
   getCongregationAccess,
   listAdminCongregations,
   listCongregationMembers,
+  markCongregationElder,
   replaceCoordinator,
   updateCongregation,
   type CongregationActor,
@@ -68,6 +69,16 @@ export async function activateCongregationHandler(
   const congregation = await activateCongregation(createD1CongregationClient(env.DB), actor, data);
   await invalidateTenantCache(env, congregation);
   return toJsonSafe({ congregation });
+}
+
+export async function markCongregationElderHandler(
+  env: Env,
+  actor: CongregationActor,
+  data: { tenantId: string; userId: string },
+) {
+  const member = await markCongregationElder(createD1CongregationClient(env.DB), actor, data);
+  await invalidateTenantCache(env, { id: data.tenantId, slug: '' });
+  return toJsonSafe({ member });
 }
 
 export async function assignCoordinatorHandler(

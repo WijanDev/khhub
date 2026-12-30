@@ -74,7 +74,8 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Promote `role` to `admin` or ban | Users page | Admin session |
 | Congregation create, edit, archive, coordinator | `/app/tenants` | Admin session |
 | Congregation activation | `/app/congregation` | Assigned coordinator or admin; coordinator required |
-| Change coordinator | `/app/tenants` or `/app/congregation` | Current coordinator or admin; successor is another member of the same congregation |
+| Mark elder | `/app/tenants` | Admin session |
+| Change coordinator | `/app/tenants` or `/app/congregation` | Current coordinator or admin; successor is an elder of the same congregation |
 | Congregation waiting state | `/app/congregation` | Signed-in member of that congregation |
 | Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
 | Invitation context | `/app/invitations` | Signed-in, not banned |

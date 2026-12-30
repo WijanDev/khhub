@@ -107,12 +107,12 @@ describe('congregation domain coverage', () => {
       slug: 'north-hall',
     });
     await client.execute({
-      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-      args: ['m1', 'coord-1', created.id, 'member'],
+      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+      args: ['m1', 'coord-1', created.id, 'member', 1],
     });
     await client.execute({
-      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-      args: ['m2', 'pub-1', created.id, 'member'],
+      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+      args: ['m2', 'pub-1', created.id, 'member', 1],
     });
 
     await expect(
@@ -218,8 +218,8 @@ describe('congregation domain coverage', () => {
       ['w3', 'member-3'],
     ] as const) {
       await client.execute({
-        sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-        args: [id, userId, created.id, 'member'],
+        sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
+        args: [id, userId, created.id, 'member', userId === 'member-3' ? 0 : 1],
       });
     }
 

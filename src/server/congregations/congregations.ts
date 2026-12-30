@@ -21,6 +21,7 @@ export interface CongregationMember {
   name: string;
   email: string;
   role: string;
+  isElder: boolean;
 }
 
 export interface CongregationAccess {
@@ -107,12 +108,30 @@ export async function assignCoordinator(
   }
 
   const member = await loadMember(client, tenant.id, input.userId);
+  assertElder(member);
   await client.execute({
-    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
+    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
           WHERE tenant_id = ? AND user_id = ?`,
     args: [tenant.id, member.userId],
   });
-  return { ...member, role: 'coordinator' };
+  return { ...member, role: 'coordinator', isElder: true };
+}
+
+export async function markCongregationElder(
+  client: CongregationSqlClient,
+  actor: CongregationActor | null,
+  input: { tenantId: string; userId: string },
+): Promise<CongregationMember> {
+  requireAdmin(actor);
+  const tenant = await loadCongregation(client, input.tenantId);
+  assertNotArchived(tenant);
+  const member = await loadMember(client, tenant.id, input.userId);
+  await client.execute({
+    sql: `UPDATE user_tenants SET is_elder = 1, updated_at = datetime('now')
+          WHERE tenant_id = ? AND user_id = ?`,
+    args: [tenant.id, member.userId],
+  });
+  return { ...member, isElder: true };
 }
 
 export async function replaceCoordinator(
@@ -139,6 +158,7 @@ export async function replaceCoordinator(
   }
 
   const successor = await loadMember(client, tenant.id, input.successorUserId);
+  assertElder(successor);
   await replaceCoordinatorMembership(client, tenant.id, current.userId, successor.userId);
 
   const remaining = await client.execute({
@@ -149,7 +169,7 @@ export async function replaceCoordinator(
     throw new Error('A congregation has exactly one coordinator');
   }
 
-  return { ...successor, role: 'coordinator' };
+  return { ...successor, role: 'coordinator', isElder: true };
 }
 
 export async function activateCongregation(
@@ -262,7 +282,7 @@ export async function listCongregationMembers(
     }
   }
   const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, u.name, u.email
+    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
           FROM user_tenants ut
           JOIN user u ON u.id = ut.user_id
           WHERE ut.tenant_id = ?
@@ -274,6 +294,7 @@ export async function listCongregationMembers(
     name: String(row.name),
     email: String(row.email),
     role: String(row.role),
+    isElder: isElderMark(row.is_elder),
   }));
 }
 
@@ -356,12 +377,12 @@ async function replaceCoordinatorMembership(
     args: [tenantId, currentUserId],
   };
   const promote = {
-    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
+    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
           WHERE tenant_id = ? AND user_id = ?`,
     args: [tenantId, successorUserId],
   };
   const restore = {
-    sql: `UPDATE user_tenants SET role = 'coordinator', updated_at = datetime('now')
+    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
           WHERE tenant_id = ? AND user_id = ?`,
     args: [tenantId, currentUserId],
   };
@@ -413,6 +434,16 @@ function assertNotArchived(tenant: CongregationRecord): void {
   }
 }
 
+function assertElder(member: CongregationMember): void {
+  if (!member.isElder) {
+    throw new Error('Coordinator must be an elder');
+  }
+}
+
+function isElderMark(value: unknown): boolean {
+  return value === true || value === 1 || value === '1';
+}
+
 async function loadCongregation(
   client: CongregationSqlClient,
   id: string,
@@ -433,7 +464,7 @@ async function loadCoordinator(
   tenantId: string,
 ): Promise<CongregationMember | null> {
   const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, u.name, u.email
+    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
           FROM user_tenants ut
           JOIN user u ON u.id = ut.user_id
           WHERE ut.tenant_id = ? AND ut.role = 'coordinator'
@@ -449,6 +480,7 @@ async function loadCoordinator(
     name: String(row.name),
     email: String(row.email),
     role: String(row.role),
+    isElder: isElderMark(row.is_elder),
   };
 }
 
@@ -458,7 +490,7 @@ async function loadMember(
   userId: string,
 ): Promise<CongregationMember> {
   const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, u.name, u.email
+    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
           FROM user_tenants ut
           JOIN user u ON u.id = ut.user_id
           WHERE ut.tenant_id = ? AND ut.user_id = ?
@@ -474,6 +506,7 @@ async function loadMember(
     name: String(row.name),
     email: String(row.email),
     role: String(row.role),
+    isElder: isElderMark(row.is_elder),
   };
 }
 

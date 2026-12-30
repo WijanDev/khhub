@@ -11,6 +11,7 @@ import {
   getCongregationAccessHandler,
   listCongregationMembersHandler,
   listCongregationsHandler,
+  markCongregationElderHandler,
   replaceCoordinatorHandler,
   updateCongregationHandler,
 } from './congregations.server';
@@ -83,6 +84,21 @@ export const archiveCongregationFn = createServerFn({ method: 'POST' })
   .validator(IdSchema)
   .handler(async ({ data, context }) =>
     archiveCongregationHandler(
+      getWorkerEnv(),
+      {
+        id: context.session.user.id,
+        role: context.session.user.role ?? null,
+        banned: false,
+      },
+      data,
+    ),
+  );
+
+export const markCongregationElderFn = createServerFn({ method: 'POST' })
+  .middleware([adminMiddleware])
+  .validator(AssignCoordinatorSchema)
+  .handler(async ({ data, context }) =>
+    markCongregationElderHandler(
       getWorkerEnv(),
       {
         id: context.session.user.id,

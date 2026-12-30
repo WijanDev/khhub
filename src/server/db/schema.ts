@@ -149,6 +149,7 @@ export const userTenants = sqliteTable('user_tenants', {
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   tenantId: text('tenant_id').notNull().references(() => tenants.id, { onDelete: 'cascade' }),
   role: text('role', { enum: ['owner', 'coordinator', 'member', 'viewer'] }).notNull().default('member'),
+  isElder: integer('is_elder').notNull().default(0),
   createdAt: text('created_at').default(sql`(datetime('now'))`),
   updatedAt: text('updated_at').default(sql`(datetime('now'))`),
 }, (table) => [

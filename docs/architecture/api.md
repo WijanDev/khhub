@@ -73,8 +73,8 @@ Server functions in [`src/functions/congregations.ts`](../../src/functions/congr
 
 | Function | Auth |
 | --- | --- |
-| `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session |
-| `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain |
+| `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `markCongregationElderFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session. Assigning the coordinator requires the elder mark |
+| `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain. Replacement requires an elder successor |
 | `getCongregationAccessFn` | Signed-in, not banned |
 
 ### Storage
