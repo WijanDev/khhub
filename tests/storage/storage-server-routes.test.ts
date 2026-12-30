@@ -1,7 +1,8 @@
+import { createClient, type Client } from '@libsql/client';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { Env } from '../../src/server/env';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -33,9 +34,9 @@ function collectFiles(dir: string): string[] {
   return files;
 }
 
-function createStartEnv(): Env {
+function createStartEnv(db: Env['DB'] = {} as Env['DB']): Env {
   return {
-    DB: {} as Env['DB'],
+    DB: db,
     CACHE: {} as Env['CACHE'],
     STORAGE: {} as Env['STORAGE'],
     ENVIRONMENT: 'development',
@@ -43,6 +44,36 @@ function createStartEnv(): Env {
     AUTH_SECRET: 'start-worker-secret-at-least-32-chars',
     WEB_APP_URL: 'http://localhost:3000',
   };
+}
+
+async function createMigratedClient(): Promise<Client> {
+  const client = createClient({ url: ':memory:' });
+  const files = readdirSync(join(repoRoot, 'migrations'))
+    .filter((name) => name.endsWith('.sql'))
+    .sort();
+  for (const file of files) {
+    await client.executeMultiple(readFileSync(join(repoRoot, 'migrations', file), 'utf8'));
+  }
+  return client;
+}
+
+function d1FromLibsql(client: Client): Env['DB'] {
+  return {
+    prepare(sql: string) {
+      const statement = {
+        args: [] as unknown[],
+        bind(...args: unknown[]) {
+          statement.args = args;
+          return statement;
+        },
+        async all() {
+          const result = await client.execute({ sql, args: statement.args });
+          return { results: result.rows };
+        },
+      };
+      return statement;
+    },
+  } as unknown as Env['DB'];
 }
 
 const getSession = vi.fn();
@@ -174,9 +205,18 @@ describe('KH-027 storage session gate', () => {
 });
 
 describe('KH-027 storage route handlers', () => {
+  const membershipClients: Client[] = [];
+
   beforeEach(() => {
     vi.clearAllMocks();
     getSession.mockResolvedValue(adminSession);
+    storageUseCases.listTenantFiles.execute.mockResolvedValue({ files: [], truncated: false });
+  });
+
+  afterEach(() => {
+    while (membershipClients.length > 0) {
+      membershipClients.pop()?.close();
+    }
   });
 
   it('lets an admin upload, list, inspect, download, and delete a tenant file through getStorageUseCases', async () => {
@@ -303,10 +343,30 @@ describe('KH-027 storage route handlers', () => {
 
   it('rejects a signed-in non-admin on tenant file routes', async () => {
     const handlers = await import('../../src/functions/storage.server');
+    const client = await createMigratedClient();
+    membershipClients.push(client);
+    const now = Math.floor(Date.now() / 1000);
+    await client.execute({
+      sql: `INSERT INTO tenants (id, name, slug, status) VALUES
+            ('tenant-1', 'North Hall', 'north-hall', 'active'),
+            ('tenant-2', 'South Hall', 'south-hall', 'active')`,
+    });
+    await client.execute({
+      sql: `INSERT INTO user (id, name, email, email_verified, role, banned, created_at, updated_at)
+            VALUES
+            ('user-1', 'South Member', 'south@example.test', 1, 'user', 0, ?, ?),
+            ('member-1', 'North Member', 'north@example.test', 1, 'user', 0, ?, ?)`,
+      args: [now, now, now, now],
+    });
+    await client.execute({
+      sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES
+            ('m-south', 'user-1', 'tenant-2', 'member', 0),
+            ('m-north', 'member-1', 'tenant-1', 'member', 0)`,
+    });
     getSession.mockResolvedValue(userSession);
 
     const response = await handlers.listTenantFilesHandler(
-      createStartEnv(),
+      createStartEnv(d1FromLibsql(client)),
       jsonRequest('http://localhost:3000/api/storage/tenants/tenant-1/files'),
       { tenantId: 'tenant-1' },
       userSession,
@@ -314,6 +374,15 @@ describe('KH-027 storage route handlers', () => {
 
     expect(response.status).toBe(403);
     expect(storageUseCases.listTenantFiles.execute).not.toHaveBeenCalled();
+
+    const memberResponse = await handlers.listTenantFilesHandler(
+      createStartEnv(d1FromLibsql(client)),
+      jsonRequest('http://localhost:3000/api/storage/tenants/tenant-1/files'),
+      { tenantId: 'tenant-1' },
+      { user: { id: 'member-1', role: 'user', banned: false }, session: { id: 'session-member' } },
+    );
+    expect(memberResponse.status).toBe(200);
+    expect(storageUseCases.listTenantFiles.execute).toHaveBeenCalledWith('tenant-1', 50, undefined);
   });
 
   it('lets a non-admin write their own avatar and rejects another user avatar write', async () => {

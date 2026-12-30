@@ -100,6 +100,12 @@ describe('resolve current tenant and enforce membership', () => {
       slug: 'waiting-hall',
       status: 'inactive',
     });
+    await insertTenant(client, {
+      id: 'archived',
+      name: 'Archived Hall',
+      slug: 'archived-hall',
+      status: 'archived',
+    });
     await insertUser(client, {
       id: 'admin-1',
       email: 'admin@example.test',
@@ -137,6 +143,24 @@ describe('resolve current tenant and enforce membership', () => {
       role: 'user',
     });
     await insertUser(client, {
+      id: 'wait-coord-1',
+      email: 'wait-coord@example.test',
+      name: 'Waiting Coordinator',
+      role: 'user',
+    });
+    await insertUser(client, {
+      id: 'archived-coord-1',
+      email: 'archived-coord@example.test',
+      name: 'Archived Coordinator',
+      role: 'user',
+    });
+    await insertUser(client, {
+      id: 'archived-member-1',
+      email: 'archived-member@example.test',
+      name: 'Archived Member',
+      role: 'user',
+    });
+    await insertUser(client, {
       id: 'banned-1',
       email: 'banned@example.test',
       name: 'Banned',
@@ -152,6 +176,23 @@ describe('resolve current tenant and enforce membership', () => {
     await insertMembership(client, { userId: 'member-1', tenantId: 'north', role: 'member' });
     await insertMembership(client, { userId: 'south-1', tenantId: 'south', role: 'member' });
     await insertMembership(client, { userId: 'wait-1', tenantId: 'waiting', role: 'member' });
+    await insertMembership(client, {
+      userId: 'wait-coord-1',
+      tenantId: 'waiting',
+      role: 'coordinator',
+      isElder: true,
+    });
+    await insertMembership(client, {
+      userId: 'archived-coord-1',
+      tenantId: 'archived',
+      role: 'coordinator',
+      isElder: true,
+    });
+    await insertMembership(client, {
+      userId: 'archived-member-1',
+      tenantId: 'archived',
+      role: 'member',
+    });
     return { client, sql: createD1CongregationClient(d1FromLibsql(client)) };
   }
 
@@ -286,9 +327,9 @@ describe('resolve current tenant and enforce membership', () => {
     expect(() => requireTenantMutation(member, 'north')).toThrow(/Forbidden: coordinator required/);
   });
 
-  it('keeps an inactive congregation visible to its member and blocks tenant file access until activation', async () => {
+  it('keeps an inactive congregation visible to its publisher and blocks that publisher from tenant files', async () => {
     const { sql } = await setup();
-    const { requireActiveTenantMembership, resolveCurrentTenant } =
+    const { requireActiveTenantMembership, requireTenantMutation, resolveCurrentTenant } =
       await import('../../src/server/tenancy/current-tenant');
 
     const waiting = await resolveCurrentTenant(sql, {
@@ -300,5 +341,62 @@ describe('resolve current tenant and enforce membership', () => {
     expect(() => requireActiveTenantMembership(waiting, 'waiting')).toThrow(
       /Forbidden: congregation is not active/
     );
+    expect(() => requireTenantMutation(waiting, 'waiting')).toThrow(
+      /Forbidden: coordinator required/
+    );
+  });
+
+  it('lets the coordinator of an inactive congregation read and mutate tenant files before activation', async () => {
+    const { sql } = await setup();
+    const { requireActiveTenantMembership, requireTenantMutation, resolveCurrentTenant } =
+      await import('../../src/server/tenancy/current-tenant');
+
+    const coordinator = await resolveCurrentTenant(sql, {
+      id: 'wait-coord-1',
+      role: 'user',
+      banned: false,
+    });
+    expect(coordinator.tenant?.status).toBe('inactive');
+    expect(() => requireActiveTenantMembership(coordinator, 'waiting')).not.toThrow();
+    expect(() => requireTenantMutation(coordinator, 'waiting')).not.toThrow();
+  });
+
+  it('keeps archived congregation tenant files closed for the coordinator and other members', async () => {
+    const { sql } = await setup();
+    const { requireActiveTenantMembership, requireTenantMutation, resolveCurrentTenant } =
+      await import('../../src/server/tenancy/current-tenant');
+
+    const coordinator = await resolveCurrentTenant(sql, {
+      id: 'archived-coord-1',
+      role: 'user',
+      banned: false,
+    });
+    expect(coordinator.tenant?.status).toBe('archived');
+    expect(() => requireActiveTenantMembership(coordinator, 'archived')).toThrow(
+      /Forbidden: congregation is not active/
+    );
+    expect(() => requireTenantMutation(coordinator, 'archived')).toThrow(
+      /Forbidden: congregation is not active/
+    );
+
+    const member = await resolveCurrentTenant(sql, {
+      id: 'archived-member-1',
+      role: 'user',
+      banned: false,
+    });
+    expect(() => requireActiveTenantMembership(member, 'archived')).toThrow(
+      /Forbidden: congregation is not active/
+    );
+    expect(() => requireTenantMutation(member, 'archived')).toThrow(
+      /Forbidden: coordinator required/
+    );
+
+    const admin = await resolveCurrentTenant(sql, {
+      id: 'admin-1',
+      role: 'admin',
+      banned: false,
+    });
+    expect(() => requireActiveTenantMembership(admin, 'archived')).not.toThrow();
+    expect(() => requireTenantMutation(admin, 'archived')).not.toThrow();
   });
 });

@@ -23,8 +23,10 @@ Resolve the signed-in person’s congregation as the current tenant and enforce 
 - A global `admin` resolves with no required membership
 - Any other signed-in person resolves the single congregation on `user_tenants`
 - The stored tenant management role is `coordinator`. Spanish UI shows «coordinador»
-- Tenant file reads require membership of the named congregation, or a global admin. A member of an inactive congregation cannot read those files
-- Tenant file uploads and deletes require the coordinator of that congregation, or a global admin
+- Tenant file reads require membership of the named congregation, or a global admin. A publisher member of an inactive congregation cannot read those files
+- The coordinator of an inactive congregation can read and mutate that congregation’s files before activation
+- Tenant file uploads and deletes require the coordinator of that congregation, or a global admin, while the congregation is inactive or active
+- Archived congregation tenant files stay closed for every non-admin member, including the coordinator
 - The dashboard shows the resolved congregation name
 - A member of an inactive congregation still sees the waiting screen
 - There is no tenant switcher. One person belongs to one congregation

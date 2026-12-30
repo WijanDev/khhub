@@ -27,7 +27,7 @@ Upload, list, download, inspect, and delete files in R2 under a tenant prefix. T
 | Download | `GET /api/storage/tenants/:tenantId/files/*` |
 | Delete | `DELETE /api/storage/tenants/:tenantId/files/*` |
 
-Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Uploads sanitize the filename. Downloads use `Cache-Control: private`. Mutating tenant-file routes use `createCsrfMiddleware()` and reject a cross-origin upload or delete. Reads require membership of the named congregation, or a global admin. Uploads and deletes require the coordinator of that congregation, or a global admin. A member of an inactive congregation cannot read those files.
+Upload key: `tenants/{tenantId}/files/{timestamp}-{originalName}`. Max size 100 MB. List is prefix-scoped. Download, info, and delete require a key under `tenants/{tenantId}/files/` for the tenant in the path. Uploads sanitize the filename. Downloads use `Cache-Control: private`. Mutating tenant-file routes use `createCsrfMiddleware()` and reject a cross-origin upload or delete. Reads require membership of the named congregation, or a global admin. Uploads and deletes require the coordinator of that congregation, or a global admin. A publisher member of an inactive congregation cannot use those files. The coordinator of an inactive congregation can read and mutate those files before activation. Archived congregation tenant files stay closed for every non-admin member, including the coordinator.
 
 ## Gaps
 
