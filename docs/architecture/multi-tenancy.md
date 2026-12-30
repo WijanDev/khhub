@@ -24,7 +24,7 @@ That control plane can host many congregations. Congregation records start on th
 
 | Piece | Status |
 | --- | --- |
-| Tenant rows and CRUD | Implemented as admin server functions |
+| Tenant rows and CRUD | Implemented as admin server functions. New congregations start inactive. Archive keeps the row |
 | Connection metadata CRUD | Implemented as admin server functions |
 | Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
 | Invite-only onboarding | Implemented. Public signup is closed |
@@ -33,7 +33,7 @@ That control plane can host many congregations. Congregation records start on th
 | Tenant-scoped data layer | Not implemented |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
-| Membership checks | Invitation create consults coordinator membership. Other requests do not |
+| Membership checks | Invitation create, coordinator activation, and congregation waiting state consult membership. Other requests do not |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership is not consulted |
 
 Demo tenants from migration 0001 (`acme`, `stark`) are still the only seeded tenants. They are leftover generic organizations, not congregation records. Invitation acceptance writes one `user_tenants` row. Local and development environments use fake data only.

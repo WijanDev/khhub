@@ -125,6 +125,7 @@ describe('file route modules', () => {
       import('../../src/routes/app.users'),
       import('../../src/routes/app.invitations'),
       import('../../src/routes/app.tenants'),
+      import('../../src/routes/app.congregation'),
       import('../../src/routes/app.settings'),
       import('../../src/routes/api/auth/$'),
       import('../../src/routes/api/storage/tenants/$tenantId/files/$'),

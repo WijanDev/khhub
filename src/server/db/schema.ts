@@ -9,7 +9,7 @@ export const tenants = sqliteTable('tenants', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   name: text('name').notNull(),
   slug: text('slug').notNull().unique(),
-  status: text('status', { enum: ['active', 'inactive', 'suspended'] }).default('active'),
+  status: text('status', { enum: ['active', 'inactive', 'suspended', 'archived'] }).default('inactive'),
   createdAt: text('created_at').default(sql`(datetime('now'))`),
   updatedAt: text('updated_at').default(sql`(datetime('now'))`),
 });

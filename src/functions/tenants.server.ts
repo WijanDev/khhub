@@ -43,12 +43,8 @@ export async function updateTenantHandler(
   return toJsonSafe({ message: 'Tenant updated', tenant });
 }
 
-export async function deleteTenantHandler(env: Env, data: { id: string }) {
-  const tenant = await getTenantsUseCases(env).deleteTenant.execute(data.id);
-  if (!tenant) {
-    throw new Error('Tenant not found');
-  }
-  return toJsonSafe({ message: 'Tenant deleted', tenant });
+export async function deleteTenantHandler(_env: Env, _data: { id: string }) {
+  throw new Error('Congregations are archived, not deleted');
 }
 
 export async function listTenantConnectionsHandler(env: Env, data: { id: string }) {

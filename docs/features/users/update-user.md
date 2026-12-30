@@ -1,6 +1,6 @@
 # Update user
 
-**Status:** server function implemented; web UI missing  
+**Status:** implemented; users page can ban and name another admin  
 **Group:** users
 
 ## Purpose
@@ -28,5 +28,5 @@ Change a user’s name, image URL, global role, or ban flag.
 ## Gaps
 
 - Ban is stored and enforced on Start server functions and storage routes
-- No web editor for these fields
+- Users page can ban, unban, and name another `admin`
 - Settings profile form does not call this function

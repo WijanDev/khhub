@@ -228,9 +228,10 @@
   "app": {
     "sidebar": {
       "dashboard": "Dashboard",
-      "tenants": "Tenants",
+      "tenants": "Congregations",
       "users": "Users",
       "invitations": "Invitations",
+      "congregation": "Congregation",
       "settings": "Settings"
     },
     "dashboard": {
@@ -256,12 +257,52 @@
       "fromLastMonth": "from last month"
     },
     "tenants": {
-      "title": "Tenants",
-      "description": "Manage your organization tenants",
-      "create": "Create Tenant",
-      "empty": "No tenants found",
-      "createFirst": "Create your first tenant",
-      "createdAt": "Created {{date}}"
+      "title": "Congregations",
+      "description": "Create, edit, and archive congregations. A congregation stays inactive until it has a coordinator.",
+      "create": "Create congregation",
+      "createDescription": "The congregation is created inactive. It is archived, not deleted.",
+      "name": "Name",
+      "slug": "Slug",
+      "edit": "Edit",
+      "archive": "Archive",
+      "archiveConfirm": "Archive this congregation? It will not be deleted.",
+      "invite": "Invite",
+      "assignCoordinator": "Assign coordinator",
+      "replaceCoordinator": "Change coordinator",
+      "coordinatorAssigned": "Coordinator: {{name}}",
+      "coordinatorMissing": "No coordinator yet. The congregation cannot be activated.",
+      "activateIfNeeded": "Activate if needed",
+      "saveError": "The change could not be saved.",
+      "empty": "No congregations found",
+      "createFirst": "Create your first congregation",
+      "createdAt": "Created {{date}}",
+      "status": {
+        "active": "active",
+        "inactive": "inactive",
+        "suspended": "suspended",
+        "archived": "archived"
+      }
+    },
+    "congregation": {
+      "title": "Congregation",
+      "none": "No congregation assigned",
+      "noneDescription": "This account does not belong to a congregation yet.",
+      "waitingTitle": "Registration complete",
+      "waitingDescription": "Registration is complete and the congregation is not yet active.",
+      "registrationComplete": "Registration is complete.",
+      "notYetActive": "The congregation is not yet active.",
+      "waitForCoordinator": "The coordinator will activate the congregation.",
+      "activate": "Activate congregation",
+      "activating": "Activating...",
+      "activateError": "The congregation could not be activated.",
+      "activeTitle": "Congregation active",
+      "activeDescription": "This congregation is active.",
+      "archivedTitle": "Congregation archived",
+      "archivedDescription": "This congregation is archived.",
+      "loadError": "Congregation status could not be loaded.",
+      "open": "View congregation status",
+      "adminTitle": "Global admin",
+      "adminDescription": "Manage congregations from the congregations page."
     },
     "users": {
       "title": "Users",
@@ -281,7 +322,12 @@
       "purgeCache": "Purge users cache",
       "purgeCacheConfirm": "Are you sure you want to purge the users cache? This will force a fresh fetch from the database.",
       "purgeCacheSuccess": "Users cache purged successfully",
-      "purgeCacheError": "Failed to purge cache. Please try again."
+      "purgeCacheError": "Failed to purge cache. Please try again.",
+      "ban": "Ban",
+      "unban": "Unban",
+      "banError": "The ban could not be updated.",
+      "nameAdmin": "Name admin",
+      "adminError": "Another admin could not be named."
     },
     "invitations": {
       "title": "Invitations",

@@ -78,6 +78,7 @@ vi.mock('@/shared/infrastructure/lib/queries/users', () => ({
   useUsersSuspense: () => useUsersSuspense(),
   userKeys: { list: () => ['users'] },
   useDeleteUser: () => ({ mutateAsync }),
+  useUpdateUser: () => ({ mutateAsync }),
   prefetchUsers: vi.fn(),
 }));
 
@@ -92,6 +93,17 @@ vi.mock('@tanstack/react-query', () => ({
 
 vi.mock('@/functions/cache', () => ({
   purgeCache: (...args: unknown[]) => purgeCache(...args),
+}));
+
+vi.mock('@/functions/congregations', () => ({
+  createCongregationFn: vi.fn(),
+  updateCongregationFn: vi.fn(),
+  archiveCongregationFn: vi.fn(),
+  activateCongregationFn: vi.fn(),
+  assignCoordinatorFn: vi.fn(),
+  replaceCoordinatorFn: vi.fn(),
+  listCongregationMembersFn: vi.fn(async () => ({ members: [] })),
+  getCongregationAccessFn: vi.fn(async () => ({ kind: 'none' })),
 }));
 
 describe('uncovered auth and app pages', () => {
@@ -250,6 +262,11 @@ describe('uncovered auth and app pages', () => {
     expect(screen.getByText('roles.user')).toBeDefined();
     expect(screen.getByText('banned')).toBeDefined();
 
+    await user.click(screen.getByRole('button', { name: 'app.users.ban' }));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalled());
+    await user.click(screen.getByRole('button', { name: 'app.users.nameAdmin' }));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalled());
+
     await user.click(screen.getByTitle('app.users.refresh'));
     const deleteButtons = screen
       .getAllByRole('button')
@@ -304,7 +321,7 @@ describe('uncovered auth and app pages', () => {
     });
     render(<TenantsListPage />);
     expect(screen.getByText('Acme')).toBeDefined();
-    expect(screen.getByText('suspended')).toBeDefined();
+    expect(screen.getByText('app.tenants.status.suspended')).toBeDefined();
   });
 
   it('covers dashboard, settings, sign out, sidebar, and app layout', async () => {

@@ -6,7 +6,7 @@ import { TENANT_MEMBERSHIP_ROLES } from './roles';
  */
 
 // Status types
-export const TenantStatusSchema = z.enum(['active', 'inactive', 'suspended']);
+export const TenantStatusSchema = z.enum(['active', 'inactive', 'suspended', 'archived']);
 export type TenantStatus = z.infer<typeof TenantStatusSchema>;
 
 export const UserStatusSchema = z.enum(['active', 'inactive', 'suspended']);

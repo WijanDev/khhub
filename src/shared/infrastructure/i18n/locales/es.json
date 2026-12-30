@@ -228,9 +228,10 @@
   "app": {
     "sidebar": {
       "dashboard": "Panel",
-      "tenants": "Organizaciones",
+      "tenants": "Congregaciones",
       "users": "Usuarios",
       "invitations": "Invitaciones",
+      "congregation": "Congregación",
       "settings": "Configuración"
     },
     "dashboard": {
@@ -256,12 +257,52 @@
       "fromLastMonth": "desde el mes pasado"
     },
     "tenants": {
-      "title": "Organizaciones",
-      "description": "Gestiona las organizaciones",
-      "create": "Crear organización",
-      "empty": "No se encontraron organizaciones",
-      "createFirst": "Crea tu primera organización",
-      "createdAt": "Creado el {{date}}"
+      "title": "Congregaciones",
+      "description": "Crea, edita y archiva congregaciones. Una congregación permanece inactiva hasta que tiene coordinador.",
+      "create": "Crear congregación",
+      "createDescription": "La congregación se crea inactiva. No se borra; se archiva.",
+      "name": "Nombre",
+      "slug": "Identificador",
+      "edit": "Editar",
+      "archive": "Archivar",
+      "archiveConfirm": "¿Archivar esta congregación? No se borrará.",
+      "invite": "Invitar",
+      "assignCoordinator": "Asignar coordinador",
+      "replaceCoordinator": "Cambiar coordinador",
+      "coordinatorAssigned": "Coordinador: {{name}}",
+      "coordinatorMissing": "Aún no hay coordinador. La congregación no puede activarse.",
+      "activateIfNeeded": "Activar si hace falta",
+      "saveError": "No se pudo guardar el cambio.",
+      "empty": "No se encontraron congregaciones",
+      "createFirst": "Crea tu primera congregación",
+      "createdAt": "Creado el {{date}}",
+      "status": {
+        "active": "activa",
+        "inactive": "inactiva",
+        "suspended": "suspendida",
+        "archived": "archivada"
+      }
+    },
+    "congregation": {
+      "title": "Congregación",
+      "none": "Sin congregación asignada",
+      "noneDescription": "Esta cuenta todavía no pertenece a una congregación.",
+      "waitingTitle": "Registro completo",
+      "waitingDescription": "El registro está completo y la congregación aún no está activa.",
+      "registrationComplete": "El registro está completo.",
+      "notYetActive": "La congregación aún no está activa.",
+      "waitForCoordinator": "El coordinador activará la congregación.",
+      "activate": "Activar congregación",
+      "activating": "Activando...",
+      "activateError": "No se pudo activar la congregación.",
+      "activeTitle": "Congregación activa",
+      "activeDescription": "Esta congregación ya está activa.",
+      "archivedTitle": "Congregación archivada",
+      "archivedDescription": "Esta congregación está archivada.",
+      "loadError": "No se pudo cargar el estado de la congregación.",
+      "open": "Ver estado de la congregación",
+      "adminTitle": "Administración global",
+      "adminDescription": "Gestiona las congregaciones desde la página de congregaciones."
     },
     "users": {
       "title": "Usuarios",
@@ -281,7 +322,12 @@
       "purgeCache": "Purgar caché de usuarios",
       "purgeCacheConfirm": "¿Estás seguro de que quieres purgar la caché de usuarios? Esto forzará una nueva consulta desde la base de datos.",
       "purgeCacheSuccess": "Caché de usuarios purgada exitosamente",
-      "purgeCacheError": "Error al purgar la caché. Por favor, inténtalo de nuevo."
+      "purgeCacheError": "Error al purgar la caché. Por favor, inténtalo de nuevo.",
+      "ban": "Banear",
+      "unban": "Quitar baneo",
+      "banError": "No se pudo actualizar el baneo.",
+      "nameAdmin": "Nombrar admin",
+      "adminError": "No se pudo nombrar a otro admin."
     },
     "invitations": {
       "title": "Invitaciones",

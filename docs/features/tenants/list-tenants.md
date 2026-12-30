@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Show every tenant (organization) in the control plane.
+Show every congregation in the control plane to the global admin.
 
 ## Code
 
@@ -22,15 +22,14 @@ Show every tenant (organization) in the control plane.
 
 ## Behavior
 
-- The Start app serves `/app/tenants` and renders cards: name, slug, status, createdAt.
+- The Start app serves `/app/tenants` and renders congregation cards with create, edit, archive, invite, and coordinator controls
 - The list server function returns `{ tenants }` and caches `tenants:all` for 15 minutes
 - Refresh invalidates the query
 - Seed data still includes Acme Corp and Stark Industries
+- New congregations start inactive
 
 ## Gaps
 
 - No prefetch loader, despite suspense usage and a comment that data is prefetched
-- Create buttons have no handlers
-- Cards are not links
 - Start list requires admin. A signed-in non-admin sees the access-denied page; the server function still rejects the list. Anonymous visitors redirect to sign-in
-- No filter by membership: every caller sees every tenant
+- Publisher, profile, and responsibility records are not listed here

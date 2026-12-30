@@ -341,7 +341,9 @@ describe('KH-026 server-function handlers', () => {
 
     await handlers.createTenantHandler(createStartEnv(), { name: 'New Co', slug: 'new-co' });
     await handlers.updateTenantHandler(createStartEnv(), { id: 'tenant-2', name: 'Renamed' });
-    await handlers.deleteTenantHandler(createStartEnv(), { id: 'tenant-2' });
+    await expect(handlers.deleteTenantHandler(createStartEnv(), { id: 'tenant-2' })).rejects.toThrow(
+      /archived, not deleted/,
+    );
     const deleted = await handlers.deleteTenantConnectionHandler(createStartEnv(), {
       id: 'tenant-1',
       connectionId: 'conn-1',
@@ -349,7 +351,7 @@ describe('KH-026 server-function handlers', () => {
 
     expect(tenantsUseCases.createTenant.execute).toHaveBeenCalled();
     expect(tenantsUseCases.updateTenant.execute).toHaveBeenCalled();
-    expect(tenantsUseCases.deleteTenant.execute).toHaveBeenCalledWith('tenant-2');
+    expect(tenantsUseCases.deleteTenant.execute).not.toHaveBeenCalled();
     expect(JSON.stringify(deleted)).not.toContain('connectionString');
   });
 

@@ -75,14 +75,26 @@ export async function createInvitation(
   }
 
   const tenant = await client.execute({
-    sql: 'SELECT id FROM tenants WHERE id = ? LIMIT 1',
+    sql: 'SELECT id, status FROM tenants WHERE id = ? LIMIT 1',
     args: [tenantId],
   });
   if (!tenant.rows[0]?.id) {
     throw new Error('Tenant not found');
   }
+  if (String(tenant.rows[0]?.status) === 'archived') {
+    throw new Error('Archived congregations cannot receive invitations');
+  }
 
   const membershipRole = await resolveInviteRole(client, actor, tenantId, input.membershipRole);
+  if (membershipRole === 'coordinator') {
+    const existingCoordinator = await client.execute({
+      sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
+      args: [tenantId],
+    });
+    if (existingCoordinator.rows[0]?.id) {
+      throw new Error('A congregation has exactly one coordinator');
+    }
+  }
 
   await client.execute({
     sql: `UPDATE invitations SET status = 'revoked'
@@ -187,6 +199,16 @@ export async function acceptInvitation(
     userId = await createInvitedUser(client, invitation.email, name, password);
   }
 
+  if (invitation.membershipRole === 'coordinator') {
+    const existingCoordinator = await client.execute({
+      sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
+      args: [invitation.tenantId],
+    });
+    if (existingCoordinator.rows[0]?.id) {
+      throw new Error('A congregation has exactly one coordinator');
+    }
+  }
+
   await client.execute({
     sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
     args: [crypto.randomUUID(), userId, invitation.tenantId, invitation.membershipRole],
@@ -220,7 +242,9 @@ export async function getInvitationContext(
   }
 
   if (isGlobalAdminRole(actor.role)) {
-    const tenants = await client.execute('SELECT id, name, slug FROM tenants ORDER BY name');
+    const tenants = await client.execute(
+      `SELECT id, name, slug FROM tenants WHERE status != 'archived' ORDER BY name`,
+    );
     return {
       canInvite: true,
       canInviteAnyone: true,

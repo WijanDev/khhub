@@ -54,8 +54,9 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 
 - Public landing and about pages
 - Email/password authentication with verification, password reset, and invite-only onboarding
-- Authenticated app shell (dashboard, users, invitations, tenants, settings). A signed-in person without permission sees an access-denied page in that shell
-- Server functions for users, tenants, tenant database connections, cache purge, and invitations
+- Authenticated app shell (dashboard, users, invitations, congregations, congregation status, settings). A signed-in person without permission sees an access-denied page in that shell
+- Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming
+- Server functions for users, tenants, tenant database connections, cache purge, invitations, and congregation lifecycle
 - Authenticated storage server routes for tenant files and avatars
 - Email delivery through Cloudflare Email Sending
 - English, Spanish, and Catalan UI strings
@@ -143,6 +144,8 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 - [Tenant CRUD](./features/tenants/tenant-crud.md)
 - [Tenant connections](./features/tenants/tenant-connections.md)
 - [Tenant database manager](./features/tenants/tenant-db-manager.md)
+- [Global admin module](./features/admin/global-admin-module.md)
+- [Congregation access](./features/congregations/congregation-access.md)
 
 ### App shell
 
@@ -188,16 +191,17 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Surface | Status |
 | --- | --- |
 | Auth pages and Better Auth flows | Implemented. Public signup is closed |
-| Users list, delete, cache purge button | Implemented on the Start app through admin server functions |
-| Tenants list | Implemented on the Start app through an admin server function |
-| Dashboard metrics and quick actions | Placeholder UI |
-| Tenant create / detail / connections UI | Buttons and hooks exist; pages are incomplete |
-| User invite | Implemented as invite-only onboarding. Role edit and membership UI stay incomplete |
-| Role edit, membership UI | Not implemented |
+| Users list, ban, name admin, delete, cache purge button | Implemented on the Start app through admin server functions |
+| Congregations list, create, edit, archive, coordinator assignment | Implemented on the Start app through admin server functions |
+| Congregation activation and waiting state | Implemented. Coordinator activates; admin can activate if needed |
+| Dashboard metrics and quick actions | Placeholder UI. Waiting members see that registration is complete and the congregation is not yet active |
+| Tenant connections UI | Incomplete leftover platform UI |
+| User invite | Implemented as invite-only onboarding |
+| Role edit, membership UI | Coordinator assignment is on the congregation admin page |
 | Settings save / password / delete account | Display-only |
 | Storage API | Implemented; no web UI. Start storage routes require a session |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
-| API authorization on business routes | Users, tenants, connections, and cache purge require an admin session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
+| API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access requires a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session, with admin for tenant files and owner-or-admin for avatar writes |
 
 ## Tickets
 

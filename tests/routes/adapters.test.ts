@@ -31,6 +31,7 @@ describe('KH-024 thin route adapters', () => {
     expect(readRepoFile('src/routes/app.users.tsx')).toMatch(/UsersListPage/);
     expect(readRepoFile('src/routes/app.invitations.tsx')).toMatch(/InvitationsPage/);
     expect(readRepoFile('src/routes/app.tenants.tsx')).toMatch(/TenantsListPage/);
+    expect(readRepoFile('src/routes/app.congregation.tsx')).toMatch(/CongregationAccessPage/);
     expect(readRepoFile('src/routes/app.settings.tsx')).toMatch(/SettingsPage/);
   });
 

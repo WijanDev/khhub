@@ -228,9 +228,10 @@
   "app": {
     "sidebar": {
       "dashboard": "Panell",
-      "tenants": "Organitzacions",
+      "tenants": "Congregacions",
       "users": "Usuaris",
       "invitations": "Invitacions",
+      "congregation": "Congregació",
       "settings": "Configuració"
     },
     "dashboard": {
@@ -256,12 +257,52 @@
       "fromLastMonth": "des del mes passat"
     },
     "tenants": {
-      "title": "Organitzacions",
-      "description": "Gestiona les organitzacions",
-      "create": "Crear organització",
-      "empty": "No s'han trobat organitzacions",
-      "createFirst": "Crea la teva primera organització",
-      "createdAt": "Creat el {{date}}"
+      "title": "Congregacions",
+      "description": "Crea, edita i arxiva congregacions. Una congregació roman inactiva fins que té coordinador.",
+      "create": "Crear congregació",
+      "createDescription": "La congregació es crea inactiva. No s'esborra; s'arxiva.",
+      "name": "Nom",
+      "slug": "Identificador",
+      "edit": "Editar",
+      "archive": "Arxivar",
+      "archiveConfirm": "Vols arxivar aquesta congregació? No s'esborrarà.",
+      "invite": "Convidar",
+      "assignCoordinator": "Assignar coordinador",
+      "replaceCoordinator": "Canviar coordinador",
+      "coordinatorAssigned": "Coordinador: {{name}}",
+      "coordinatorMissing": "Encara no hi ha coordinador. La congregació no es pot activar.",
+      "activateIfNeeded": "Activar si cal",
+      "saveError": "No s'ha pogut desar el canvi.",
+      "empty": "No s'han trobat congregacions",
+      "createFirst": "Crea la teva primera congregació",
+      "createdAt": "Creat el {{date}}",
+      "status": {
+        "active": "activa",
+        "inactive": "inactiva",
+        "suspended": "suspesa",
+        "archived": "arxivada"
+      }
+    },
+    "congregation": {
+      "title": "Congregació",
+      "none": "Sense congregació assignada",
+      "noneDescription": "Aquest compte encara no pertany a una congregació.",
+      "waitingTitle": "Registre complet",
+      "waitingDescription": "El registre és complet i la congregació encara no és activa.",
+      "registrationComplete": "El registre és complet.",
+      "notYetActive": "La congregació encara no és activa.",
+      "waitForCoordinator": "El coordinador activarà la congregació.",
+      "activate": "Activar congregació",
+      "activating": "S'està activant...",
+      "activateError": "No s'ha pogut activar la congregació.",
+      "activeTitle": "Congregació activa",
+      "activeDescription": "Aquesta congregació ja és activa.",
+      "archivedTitle": "Congregació arxivada",
+      "archivedDescription": "Aquesta congregació és arxivada.",
+      "loadError": "No s'ha pogut carregar l'estat de la congregació.",
+      "open": "Veure l'estat de la congregació",
+      "adminTitle": "Administració global",
+      "adminDescription": "Gestiona les congregacions des de la pàgina de congregacions."
     },
     "users": {
       "title": "Usuaris",
@@ -281,7 +322,12 @@
       "purgeCache": "Purgar memòria cau d'usuaris",
       "purgeCacheConfirm": "Estàs segur que vols purgar la memòria cau d'usuaris? Això forçarà una nova consulta des de la base de dades.",
       "purgeCacheSuccess": "Memòria cau d'usuaris purgada correctament",
-      "purgeCacheError": "Error en purgar la memòria cau. Si us plau, torna-ho a intentar."
+      "purgeCacheError": "Error en purgar la memòria cau. Si us plau, torna-ho a intentar.",
+      "ban": "Bandejar",
+      "unban": "Treure el bandeig",
+      "banError": "No s'ha pogut actualitzar el bandeig.",
+      "nameAdmin": "Nomenar admin",
+      "adminError": "No s'ha pogut nomenar un altre admin."
     },
     "invitations": {
       "title": "Invitacions",

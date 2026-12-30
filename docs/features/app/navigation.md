@@ -1,12 +1,12 @@
 # App navigation
 
-**Status:** implemented shell; no role or tenant awareness  
+**Status:** implemented shell; admin destinations are hidden from non-admin users  
 **Group:** app  
 **Use case:** [UC-APP-001](../../use-cases/app/UC-APP-001-open-authenticated-app.md)
 
 ## Purpose
 
-Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, invitations, and settings.
+Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, congregations, users, invitations, congregation status, and settings.
 
 ## Code
 
@@ -26,11 +26,11 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, te
 ## Behavior
 
 - Anonymous `/app/*` redirects to `/auth/signin`
-- Sidebar shows the signed-in user and five destinations for every role: dashboard, tenants, users, invitations, and settings
+- Sidebar shows the signed-in user. Admin sees congregations and users. Other signed-in people see congregation status. Invitations and settings stay available. Server checks remain the authorization boundary
 - Mobile: overlay + toggle stored in Zustand
 - [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`
 
 ## Gaps
 
-- Users, Invitations, and Tenants are not hidden by role in the UI. Users and tenants server functions require an admin session. Invitation create requires an admin or coordinator. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
+- Invitation create requires an admin or coordinator. A rejected signed-in person stays in this shell and sees the access-denied page, with links home and to the dashboard
 - No tenant switcher

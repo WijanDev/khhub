@@ -33,6 +33,5 @@ Invite a person into one congregation and let that person accept the invitation 
 
 ## Gaps
 
-- Global admin congregation create/edit/archive UI is a later module
 - Current-tenant membership enforcement on other requests is a later change
 - Assistant coordinator invite rights are not implemented

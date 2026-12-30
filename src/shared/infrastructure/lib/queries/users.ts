@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery, useMutation, type UseQueryResult, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { deleteUser as deleteUserFn, getUser, listUsers } from '@/functions/users';
+import { deleteUser as deleteUserFn, getUser, listUsers, updateUser as updateUserFn } from '@/functions/users';
 
 export interface User {
   id: string;
@@ -103,6 +103,24 @@ export function useDeleteUser() {
     mutationFn: deleteUser,
     onSuccess: async () => {
       // Invalidate users list to refresh the data
+      await queryClient.invalidateQueries({ queryKey: userKeys.list() });
+    },
+  });
+}
+
+async function updateUser(input: {
+  id: string;
+  role?: 'user' | 'admin';
+  banned?: boolean;
+}): Promise<{ message: string; user: User }> {
+  return updateUserFn({ data: input }) as Promise<{ message: string; user: User }>;
+}
+
+export function useUpdateUser() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateUser,
+    onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: userKeys.list() });
     },
   });

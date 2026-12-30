@@ -3,7 +3,7 @@
 ## Style
 
 - The Start app is same-origin on port 3000
-- Home status, users, tenants, connections, cache purge, and invitations use `createServerFn`
+- Home status, users, tenants, connections, cache purge, invitations, and congregation lifecycle use `createServerFn`
 - Storage uses authenticated server routes under `/api/storage`
 - Better Auth owns `/api/auth/*`
 - The previous Hono client and second origin are gone
@@ -21,7 +21,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 | Concern | Implementation |
 | --- | --- |
 | Validation | Zod on server-function inputs and shared schemas |
-| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, and cache purge require an admin session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access requires a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Mutating storage routes use `createCsrfMiddleware()` |
 | CSRF | Mutating storage routes reject a cross-origin mutation |
 | UI guards | UX only. `beforeLoad` is not the data boundary |
 
@@ -65,7 +65,17 @@ Server functions in [`src/functions/users.ts`](../../src/functions/users.ts):
 
 ### Tenants
 
-Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, delete, and connection CRUD. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
+Server functions in [`src/functions/tenants.ts`](../../src/functions/tenants.ts): list, get, create, update, and connection CRUD. `deleteTenant` rejects deletion because congregations are archived, not deleted. Create/update bodies use snake_case (`db_type`, `connection_string`, `is_primary`). Responses omit `connectionString`. Stored strings are encrypted at rest.
+
+### Congregations
+
+Server functions in [`src/functions/congregations.ts`](../../src/functions/congregations.ts):
+
+| Function | Auth |
+| --- | --- |
+| `createCongregationFn`, `updateCongregationFn`, `archiveCongregationFn`, `assignCoordinatorFn`, `listCongregationMembersFn`, `listCongregationsFn` | Admin session |
+| `activateCongregationFn`, `replaceCoordinatorFn` | Signed-in session; coordinator or admin rules in the domain |
+| `getCongregationAccessFn` | Signed-in, not banned |
 
 ### Storage
 

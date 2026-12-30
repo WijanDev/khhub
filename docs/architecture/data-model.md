@@ -31,7 +31,7 @@ verification   (standalone tokens)
 | `id` | text PK | UUID default in Drizzle |
 | `name` | text | |
 | `slug` | text unique | Create-only; update schema cannot change slug |
-| `status` | text | `active` / `inactive` / `suspended` |
+| `status` | text | `active` / `inactive` / `suspended` / `archived`. New congregations default to `inactive` |
 | `created_at`, `updated_at` | text | SQL `datetime('now')` |
 
 ### `tenant_connections`
@@ -57,7 +57,7 @@ Standard Better Auth tables. `account.password` holds the credential hash for em
 
 ### `user_tenants`
 
-Membership of a user in a tenant with role `owner` / `coordinator` / `member` / `viewer`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». Global `user.role` stays `user` / `admin`. Timestamps are text. A unique index on `user_id` keeps one congregation membership per person.
+Membership of a user in a tenant with role `owner` / `coordinator` / `member` / `viewer`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». Global `user.role` stays `user` / `admin`. Timestamps are text. A unique index on `user_id` keeps one congregation membership per person. A partial unique index keeps at most one `coordinator` per congregation.
 
 ### `invitations`
 
@@ -74,6 +74,7 @@ Pending invite for one email and one congregation. `token_hash` stores a SHA-256
 | 0005 | Recreates `user_tenants` so membership `admin` becomes stored `coordinator`. Global `user.role` stays `user` / `admin` |
 | 0006 | Converts a leftover stored `coordinador` identifier to `coordinator` |
 | 0007 | Adds `invitations` and a unique congregation membership per user |
+| 0008 | Adds archived congregation status, defaults new congregations to inactive, and keeps at most one coordinator per congregation |
 
 After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 may contain earlier accounts. Create the first admin with `npm run bootstrap:admin`. New accounts come from invitations.
 

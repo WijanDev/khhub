@@ -63,7 +63,7 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
 | Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Invitation acceptance creates `role: user` |
-| Ban / impersonate | Schema and admin plugin exist; no UI. Server functions and storage routes reject banned users. Impersonate has no route |
+| Ban / impersonate | Users page can ban. Server functions and storage routes reject banned users. Impersonate has no route |
 
 ## Authorization matrix (today)
 
@@ -71,8 +71,10 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | --- | --- | --- |
 | Open `/app` | Session required | n/a |
 | List/update/delete users | Any signed-in UI user | Admin session |
-| Promote `role` to `admin` or ban | No UI | Admin session |
-| Tenant CRUD and connection strings | List UI for signed-in users | Admin; responses omit `connectionString` |
+| Promote `role` to `admin` or ban | Users page | Admin session |
+| Congregation create, edit, archive, coordinator | `/app/tenants` | Admin session |
+| Congregation activation | `/app/congregation` | Assigned coordinator or admin; coordinator required |
+| Congregation waiting state | `/app/congregation` | Signed-in member of that congregation |
 | Create invitation | `/app/invitations` | Signed-in admin or coordinator; banned users rejected |
 | Invitation context | `/app/invitations` | Signed-in, not banned |
 | Preview or accept invitation | `/auth/invite` | Valid invitation token |

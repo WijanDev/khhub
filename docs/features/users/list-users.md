@@ -29,6 +29,7 @@ Show every user account to an administrator.
 - UI shows avatar/initial, email verification, role, banned/active
 - The displayed global role uses `roles.*` labels. Spanish shows `admin` as «administrador». Stored `user.role` stays `user` or `admin`
 - Refresh invalidates the query; the users page calls the `purgeCache` server function
+- Admin can ban, unban, delete, and name another `admin` from this page
 - The list requires an admin session. Anonymous callers are redirected to sign-in. A signed-in non-admin or banned caller still fails the server function and sees the access-denied page in the app shell
 
 ## Gaps

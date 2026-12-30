@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
 import { Plus, RefreshCw, Users, Trash2, Trash } from 'lucide-react';
-import { useUsersSuspense, userKeys, useDeleteUser, prefetchUsers } from '@/shared/infrastructure/lib/queries/users';
+import { useUsersSuspense, userKeys, useDeleteUser, useUpdateUser, prefetchUsers } from '@/shared/infrastructure/lib/queries/users';
 import { Checkbox } from '@/shared/infrastructure/ui/checkbox';
 import { purgeCache } from '@/functions/cache';
 import { getQueryClientFromContext } from '@/shared/infrastructure/lib/router-utils';
@@ -24,7 +24,9 @@ export function UsersListPage() {
     const { t } = useTranslation();
     const queryClient = useQueryClient();
     const deleteUserMutation = useDeleteUser();
+    const updateUserMutation = useUpdateUser();
     const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
+    const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
     const [purgingCache, setPurgingCache] = useState(false);
     // Get data with suspense (uses prefetched data from loader)
     const { data } = useUsersSuspense();
@@ -43,6 +45,30 @@ export function UsersListPage() {
             alert('Failed to delete user. Please try again.');
         } finally {
             setDeletingUserId(null);
+        }
+    };
+
+    const handleBan = async (userId: string, banned: boolean) => {
+        setUpdatingUserId(userId);
+        try {
+            await updateUserMutation.mutateAsync({ id: userId, banned: !banned });
+        } catch (error) {
+            console.error('Failed to update ban:', error);
+            alert(t('app.users.banError'));
+        } finally {
+            setUpdatingUserId(null);
+        }
+    };
+
+    const handleNameAdmin = async (userId: string) => {
+        setUpdatingUserId(userId);
+        try {
+            await updateUserMutation.mutateAsync({ id: userId, role: 'admin' });
+        } catch (error) {
+            console.error('Failed to name admin:', error);
+            alert(t('app.users.adminError'));
+        } finally {
+            setUpdatingUserId(null);
         }
     };
 
@@ -173,6 +199,24 @@ export function UsersListPage() {
                                         >
                                             {user.banned === true ? 'banned' : 'active'}
                                         </span>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => handleBan(user.id, user.banned === true)}
+                                            disabled={updatingUserId === user.id}
+                                        >
+                                            {user.banned === true ? t('app.users.unban') : t('app.users.ban')}
+                                        </Button>
+                                        {user.role !== 'admin' ? (
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() => handleNameAdmin(user.id)}
+                                                disabled={updatingUserId === user.id}
+                                            >
+                                                {t('app.users.nameAdmin')}
+                                            </Button>
+                                        ) : null}
                                         <Button
                                             variant="ghost"
                                             size="icon"
