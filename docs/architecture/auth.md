@@ -55,11 +55,11 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 
 | Step | Implementation |
 | --- | --- |
-| Register | Public `/auth/signup` today. Product intent is invite-only; public signup is meant to go away |
+| Register | Invite-only. Public `/auth/signup` does not create an account. Acceptance is `/auth/invite?token=` |
 | Verify email | Token link → `/auth/verify-email` |
 | Sign in | Blocked until verified |
 | Reset password | Email link → `/auth/reset-password?token=` |
-| Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Signup still creates `role: user` |
+| Bootstrap admin | `npm run bootstrap:admin` creates the first verified admin on local D1. Invitation acceptance creates `role: user` |
 | Ban / impersonate | Schema and admin plugin exist; no UI. Server functions and storage routes reject banned users. Impersonate has no route |
 
 ## Authorization matrix (today)

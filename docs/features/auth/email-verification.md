@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Confirm ownership of the signup email before password sign-in is allowed.
+Confirm ownership of the account email before password sign-in is allowed. Invitation acceptance marks the invited email verified.
 
 ## Code
 
@@ -26,7 +26,7 @@ Confirm ownership of the signup email before password sign-in is allowed.
 - Email link targets `{WEB_APP_URL}/auth/verify-email?token=...`
 - Verification links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - The verify page reads `token` and optional `redirectTo` (default `/auth/signin`) and calls `verifyEmail` on mount
-- Users can request another verification email from the sign-in / sign-up success UI
+- Users can request another verification email from the sign-in UI when an existing unverified account signs in
 
 ## Gaps
 

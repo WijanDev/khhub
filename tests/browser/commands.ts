@@ -13,6 +13,7 @@ export type LocalAppRequest = {
   path: string;
   method?: string;
   headers?: Record<string, string>;
+  body?: string;
 };
 
 export type LocalAppResponse = {
@@ -34,6 +35,7 @@ export const requestLocalApp: BrowserCommand<[LocalAppRequest], LocalAppResponse
       ...request.headers,
     },
     redirect: 'manual',
+    body: request.body,
     signal: AbortSignal.timeout(20_000),
   });
 
@@ -51,7 +53,20 @@ export const openLocalApp: BrowserCommand<[string], LocalAppVisit> = async (ctx,
   const page = await ctx.context.newPage();
   try {
     const target = new URL(path, localAppOrigin).toString();
-    const response = await page.goto(target, { waitUntil: 'networkidle' });
+    const response = await page.goto(target, { waitUntil: 'load', timeout: 30_000 });
+    await page.waitForFunction(() => document.body.innerText.trim().length > 0, undefined, {
+      timeout: 15_000,
+    });
+    if (path.startsWith('/auth/invite')) {
+      await page.waitForFunction(
+        () =>
+          !/Comprobando esta invitación|Checking this invitation|Comprovant aquesta invitació/.test(
+            document.body.innerText,
+          ),
+        undefined,
+        { timeout: 15_000 },
+      );
+    }
     const screenshot = await page.screenshot({ encoding: 'base64', fullPage: true });
     return {
       url: page.url(),

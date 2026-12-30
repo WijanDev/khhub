@@ -44,7 +44,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 - First users are congregation officers only. Later, publishers may get access with permissions granted by those officers. That later access model is not designed yet.
 - The product includes publishers, families, groups, meetings, territories, field service reports, and assignments. The first congregation slice is publishers and groups.
 - Publishers are congregation records. A login may link to a publisher. Not every publisher has an account.
-- The product is invite-only. Public signup is current code and is meant to go away. The first admin comes from local `npm run bootstrap:admin`.
+- The product is invite-only. Public signup is closed. A global admin can invite anyone. A coordinator invites publishers to the assigned congregation. The first admin comes from local `npm run bootstrap:admin`.
 - Cloudflare stays. Public hosting stays parked. Real congregation personal data stays off until residency and the security bar are confirmed. Local and development environments use fake data only.
 - Congregation records start in the central D1 `khhub-start-db`, scoped by `tenant_id`, and are accessed through a tenant-scoped data layer. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
 
@@ -53,7 +53,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 The implemented domain is still the **generic multi-tenant admin platform** underneath that congregation product:
 
 - Public landing and about pages
-- Email/password authentication with verification, password reset, and public signup
+- Email/password authentication with verification, password reset, and invite-only onboarding
 - Authenticated app shell (dashboard, users, tenants, settings). A signed-in person without permission sees an access-denied page in that shell
 - Server functions for users, tenants, tenant database connections, and cache purge
 - Authenticated storage server routes for tenant files and avatars
@@ -120,6 +120,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 
 - [Sign in](./features/auth/sign-in.md)
 - [Sign up](./features/auth/sign-up.md)
+- [Invitations](./features/auth/invitations.md)
 - [Admin bootstrap](./features/auth/admin-bootstrap.md)
 - [Email verification](./features/auth/email-verification.md)
 - [Forgot password](./features/auth/forgot-password.md)
@@ -186,12 +187,13 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 
 | Surface | Status |
 | --- | --- |
-| Auth pages and Better Auth flows | Implemented |
+| Auth pages and Better Auth flows | Implemented. Public signup is closed |
 | Users list, delete, cache purge button | Implemented on the Start app through admin server functions |
 | Tenants list | Implemented on the Start app through an admin server function |
 | Dashboard metrics and quick actions | Placeholder UI |
 | Tenant create / detail / connections UI | Buttons and hooks exist; pages are incomplete |
-| User invite, role edit, membership UI | Not implemented |
+| User invite | Implemented as invite-only onboarding. Role edit and membership UI stay incomplete |
+| Role edit, membership UI | Not implemented |
 | Settings save / password / delete account | Display-only |
 | Storage API | Implemented; no web UI. Start storage routes require a session |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |

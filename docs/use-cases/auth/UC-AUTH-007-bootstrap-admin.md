@@ -10,8 +10,8 @@ A local operator creates the first admin so admin operations have a supported si
 
 ## Scope
 
-- In: one-time local CLI bootstrap; signup stays `role: user`; local notes for an admin session
-- Out: invite-only signup; public hosting; tenant membership
+- In: one-time local CLI bootstrap; invited accounts stay `role: user`; local notes for an admin session
+- Out: public hosting; tenant membership
 
 ## Preconditions
 
@@ -34,7 +34,7 @@ A local operator creates the first admin so admin operations have a supported si
 
 ## Authorization
 
-- Anonymous: public signup creates `role: user` and cannot self-promote
+- Anonymous: public signup is closed. Invitation acceptance creates `role: user` and cannot self-promote
 - Signed-in user: admin server functions stay forbidden
 - Admin: existing admins promote others through the admin server boundary
 - Tenant role: not consulted

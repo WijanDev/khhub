@@ -92,7 +92,7 @@
     "cta": {
       "title": "¿Listo para comenzar?",
       "description": "Únete a miles de equipos que ya usan KH Hub.",
-      "button": "Crear cuenta gratis"
+      "button": "Iniciar sesión"
     }
   },
   "about": {
@@ -117,11 +117,15 @@
       "submit": "Iniciar sesión",
       "submitting": "Iniciando sesión...",
       "noAccount": "¿No tienes cuenta?",
-      "createAccount": "Crear cuenta"
+      "createAccount": "Crear cuenta",
+      "inviteOnly": "KH Hub es solo por invitación. Usa el correo de invitación para entrar."
     },
     "signUp": {
       "title": "Crear cuenta",
       "description": "Ingresa tus datos para comenzar",
+      "inviteOnlyTitle": "Invitación necesaria",
+      "inviteOnlyDescription": "KH Hub es solo por invitación. El registro público está cerrado.",
+      "inviteOnlyHint": "Pide una invitación al coordinador de la congregación o al administrador global y abre el enlace de ese correo.",
       "name": "Nombre",
       "email": "Correo electrónico",
       "password": "Contraseña",
@@ -137,6 +141,18 @@
         "verifyDescription": "Haz clic en el enlace de verificación en el correo que enviamos para completar tu registro.",
         "signIn": "Ir a iniciar sesión"
       }
+    },
+    "invite": {
+      "title": "Aceptar invitación",
+      "description": "Crea tu cuenta para {{email}} y únete a {{congregation}}.",
+      "existingDescription": "Acepta la invitación de {{email}} para unirte a esta congregación.",
+      "loading": "Comprobando esta invitación...",
+      "invalid": "La invitación no es válida",
+      "accept": "Aceptar invitación",
+      "accepting": "Aceptando invitación...",
+      "acceptedTitle": "Invitación aceptada",
+      "acceptedDescription": "Ya puedes iniciar sesión.",
+      "acceptedHint": "Tu correo queda verificado con el enlace de invitación."
     },
     "forgotPassword": {
       "title": "¿Olvidaste tu contraseña?",
@@ -214,6 +230,7 @@
       "dashboard": "Panel",
       "tenants": "Organizaciones",
       "users": "Usuarios",
+      "invitations": "Invitaciones",
       "settings": "Configuración"
     },
     "dashboard": {
@@ -265,6 +282,21 @@
       "purgeCacheConfirm": "¿Estás seguro de que quieres purgar la caché de usuarios? Esto forzará una nueva consulta desde la base de datos.",
       "purgeCacheSuccess": "Caché de usuarios purgada exitosamente",
       "purgeCacheError": "Error al purgar la caché. Por favor, inténtalo de nuevo."
+    },
+    "invitations": {
+      "title": "Invitaciones",
+      "description": "Invita a personas a una congregación. El registro público está cerrado.",
+      "formTitle": "Enviar invitación",
+      "formDescription": "La persona invitada recibe un correo con un enlace para aceptar.",
+      "congregation": "Congregación",
+      "role": "Rol de congregación",
+      "publisher": "Publicador",
+      "publisherOnly": "El coordinador invita publicadores a la congregación asignada.",
+      "send": "Enviar invitación",
+      "sending": "Enviando invitación...",
+      "sent": "Invitación enviada a {{email}}.",
+      "sendError": "No se pudo enviar la invitación.",
+      "loadError": "No se pudo cargar el acceso a invitaciones."
     },
     "accessDenied": {
       "title": "No tienes permiso para ver esta página",

@@ -22,12 +22,14 @@ root
 ├── /auth
 │   ├── /auth/signin
 │   ├── /auth/signup
+│   ├── /auth/invite
 │   ├── /auth/forgot-password
 │   ├── /auth/reset-password
 │   └── /auth/verify-email
 └── /app                  session required
     ├── /app/dashboard
     ├── /app/users
+    ├── /app/invitations
     ├── /app/tenants
     └── /app/settings
 ```

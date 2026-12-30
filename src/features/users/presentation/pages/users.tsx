@@ -10,6 +10,7 @@ import { purgeCache } from '@/functions/cache';
 import { getQueryClientFromContext } from '@/shared/infrastructure/lib/router-utils';
 import type { MyRouterContext } from '@/shared/presentation/routing/root';
 import { roleLabelKey } from '@/shared/types/roles';
+import { Link } from '@tanstack/react-router';
 
 export async function usersLoader({ context }: { context: MyRouterContext }) {
     // Prefetch users data in the loader
@@ -94,9 +95,11 @@ export function UsersListPage() {
                             <Trash className="h-4 w-4" />
                         )}
                     </Button>
-                    <Button>
-                        <Plus className="mr-2 h-4 w-4" />
-                        {t('app.users.invite')}
+                    <Button asChild>
+                        <Link to="/app/invitations">
+                            <Plus className="mr-2 h-4 w-4" />
+                            {t('app.users.invite')}
+                        </Link>
                     </Button>
                 </div>
             </div>
@@ -107,9 +110,11 @@ export function UsersListPage() {
                     <CardContent className="p-8 text-center">
                         <Users className="mx-auto h-12 w-12 text-muted-foreground" />
                         <p className="mt-4 text-muted-foreground">{t('app.users.empty')}</p>
-                        <Button className="mt-4">
-                            <Plus className="mr-2 h-4 w-4" />
-                            {t('app.users.inviteFirst')}
+                        <Button className="mt-4" asChild>
+                            <Link to="/app/invitations">
+                                <Plus className="mr-2 h-4 w-4" />
+                                {t('app.users.inviteFirst')}
+                            </Link>
                         </Button>
                     </CardContent>
                 </Card>

@@ -23,11 +23,13 @@ describe('KH-024 thin route adapters', () => {
     expect(readRepoFile('src/routes/_public.about.tsx')).toMatch(/AboutPage/);
     expect(readRepoFile('src/routes/auth.signin.tsx')).toMatch(/SignInPage/);
     expect(readRepoFile('src/routes/auth.signup.tsx')).toMatch(/SignUpPage/);
+    expect(readRepoFile('src/routes/auth.invite.tsx')).toMatch(/InviteAcceptPage/);
     expect(readRepoFile('src/routes/auth.forgot-password.tsx')).toMatch(/ForgotPasswordPage/);
     expect(readRepoFile('src/routes/auth.reset-password.tsx')).toMatch(/ResetPasswordPage/);
     expect(readRepoFile('src/routes/auth.verify-email.tsx')).toMatch(/VerifyEmailPage/);
     expect(readRepoFile('src/routes/app.dashboard.tsx')).toMatch(/DashboardPage/);
     expect(readRepoFile('src/routes/app.users.tsx')).toMatch(/UsersListPage/);
+    expect(readRepoFile('src/routes/app.invitations.tsx')).toMatch(/InvitationsPage/);
     expect(readRepoFile('src/routes/app.tenants.tsx')).toMatch(/TenantsListPage/);
     expect(readRepoFile('src/routes/app.settings.tsx')).toMatch(/SettingsPage/);
   });

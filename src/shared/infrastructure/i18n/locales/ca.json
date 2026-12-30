@@ -92,7 +92,7 @@
     "cta": {
       "title": "Preparat per començar?",
       "description": "Uneix-te a milers d'equips que ja utilitzen KH Hub.",
-      "button": "Crear compte gratuït"
+      "button": "Iniciar sessió"
     }
   },
   "about": {
@@ -117,11 +117,15 @@
       "submit": "Iniciar sessió",
       "submitting": "Iniciant sessió...",
       "noAccount": "No tens compte?",
-      "createAccount": "Crear compte"
+      "createAccount": "Crear compte",
+      "inviteOnly": "KH Hub és només per invitació. Usa el correu d'invitació per entrar."
     },
     "signUp": {
       "title": "Crear compte",
       "description": "Introdueix les teves dades per començar",
+      "inviteOnlyTitle": "Cal una invitació",
+      "inviteOnlyDescription": "KH Hub és només per invitació. El registre públic està tancat.",
+      "inviteOnlyHint": "Demana una invitació al coordinador de la congregació o a l'administrador global i obre l'enllaç d'aquest correu.",
       "name": "Nom",
       "email": "Correu electrònic",
       "password": "Contrasenya",
@@ -137,6 +141,18 @@
         "verifyDescription": "Fes clic a l'enllaç de verificació al correu que hem enviat per completar el teu registre.",
         "signIn": "Anar a iniciar sessió"
       }
+    },
+    "invite": {
+      "title": "Acceptar invitació",
+      "description": "Crea el teu compte per a {{email}} i uneix-te a {{congregation}}.",
+      "existingDescription": "Accepta la invitació de {{email}} per unir-te a aquesta congregació.",
+      "loading": "S'està comprovant aquesta invitació...",
+      "invalid": "La invitació no és vàlida",
+      "accept": "Acceptar invitació",
+      "accepting": "S'està acceptant la invitació...",
+      "acceptedTitle": "Invitació acceptada",
+      "acceptedDescription": "Ja pots iniciar sessió.",
+      "acceptedHint": "El teu correu queda verificat amb l'enllaç d'invitació."
     },
     "forgotPassword": {
       "title": "Has oblidat la contrasenya?",
@@ -214,6 +230,7 @@
       "dashboard": "Panell",
       "tenants": "Organitzacions",
       "users": "Usuaris",
+      "invitations": "Invitacions",
       "settings": "Configuració"
     },
     "dashboard": {
@@ -265,6 +282,21 @@
       "purgeCacheConfirm": "Estàs segur que vols purgar la memòria cau d'usuaris? Això forçarà una nova consulta des de la base de dades.",
       "purgeCacheSuccess": "Memòria cau d'usuaris purgada correctament",
       "purgeCacheError": "Error en purgar la memòria cau. Si us plau, torna-ho a intentar."
+    },
+    "invitations": {
+      "title": "Invitacions",
+      "description": "Convida persones a una congregació. El registre públic està tancat.",
+      "formTitle": "Enviar invitació",
+      "formDescription": "La persona convidada rep un correu amb un enllaç per acceptar.",
+      "congregation": "Congregació",
+      "role": "Rol de congregació",
+      "publisher": "Publicador",
+      "publisherOnly": "El coordinador convida publicadors a la congregació assignada.",
+      "send": "Enviar invitació",
+      "sending": "S'està enviant la invitació...",
+      "sent": "Invitació enviada a {{email}}.",
+      "sendError": "No s'ha pogut enviar la invitació.",
+      "loadError": "No s'ha pogut carregar l'accés a invitacions."
     },
     "accessDenied": {
       "title": "No tens permís per veure aquesta pàgina",

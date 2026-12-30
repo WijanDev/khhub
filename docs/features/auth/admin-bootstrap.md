@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Create the first admin on a local database that has no admin. Public signup creates `role: user`. After migration `0003` there is no remaining admin seed.
+Create the first admin on a local database that has no admin. Invitation acceptance creates `role: user`. After migration `0003` there is no remaining admin seed.
 
 ## Code
 
@@ -25,7 +25,7 @@ Create the first admin on a local database that has no admin. Public signup crea
 - The first admin is email-verified and gets a Better Auth credential password hash
 - If that email already belongs to a signed-up user and no admin exists, the command promotes that user and sets the bootstrap password
 - If any admin already exists, the command refuses
-- Public signup still creates `role: user`. A new signup cannot become admin until an existing admin promotes them
+- Invitation acceptance creates `role: user`. A new invited account cannot become admin until an existing admin promotes them
 - Bootstrap credentials stay out of git. `.dev.vars.example` leaves the password empty
 
 ## Local admin session
@@ -39,4 +39,4 @@ Create the first admin on a local database that has no admin. Public signup crea
 ## Gaps
 
 - The CLI targets local D1. Public hosting stays parked
-- Invite-only signup is a separate change
+- Invite-only onboarding is implemented separately from this bootstrap command

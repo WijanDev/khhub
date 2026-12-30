@@ -53,7 +53,8 @@ npm run db:migrate
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
 | `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
 | `verification` | Better Auth | email verify / reset tokens |
-| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role` |
+| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role`. One membership per user |
+| `invitations` | App | hashed invite token, congregation, membership role, expiry |
 
 Details and drift vs migrations: [../architecture/data-model.md](../architecture/data-model.md).
 
@@ -64,7 +65,7 @@ From `0001` only:
 - Tenants `tenant-001` Acme Corp, `tenant-002` Stark Industries
 - Placeholder connection strings (`postgresql://user:pass@localhost:...`). These seed rows stay legacy plaintext until rewritten
 
-Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from real sign-ups. The first admin comes from `npm run bootstrap:admin`.
+Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB come from invitations or earlier sign-ups. The first admin comes from `npm run bootstrap:admin`.
 
 ## Congregation data and leftover connection metadata
 

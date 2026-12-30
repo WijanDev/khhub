@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vite-plus/test';
 
 const mockGetSession = vi.fn();
+const mockGetRequest = vi.fn(() => new Request('http://localhost:3000/auth/signin'));
 
 vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   authClient: {
@@ -10,6 +11,7 @@ vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
 
 vi.mock('@tanstack/react-start/server', () => ({
   getRequestHeaders: () => ({}),
+  getRequest: () => mockGetRequest(),
 }));
 
 vi.mock('@tanstack/react-router', async () => {
@@ -29,6 +31,7 @@ vi.mock('@tanstack/react-router', async () => {
 describe('KH-024 session UX guards', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetRequest.mockReturnValue(new Request('http://localhost:3000/auth/signin'));
   });
 
   it('redirects anonymous /app visitors to /auth/signin', async () => {
@@ -55,6 +58,14 @@ describe('KH-024 session UX guards', () => {
 
     await expect(authLoader()).rejects.toMatchObject({ to: '/app/dashboard' });
     expect(redirect).toHaveBeenCalledWith({ to: '/app/dashboard' });
+  });
+
+  it('lets a signed-in visitor stay on /auth/invite', async () => {
+    mockGetSession.mockResolvedValue({ data: { user: { id: '1' } } });
+    mockGetRequest.mockReturnValue(new Request('http://localhost:3000/auth/invite?token=abc'));
+    const { authLoader } = await import('@/features/auth/presentation/layout');
+
+    await expect(authLoader()).resolves.toBeUndefined();
   });
 
   it('lets an anonymous visitor stay on /auth', async () => {

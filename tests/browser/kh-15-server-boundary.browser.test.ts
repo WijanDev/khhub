@@ -21,6 +21,8 @@ const privateServerFunctions = [
   { modulePath: '/src/functions/tenants.ts', exportName: 'deleteTenantConnection', method: 'POST' },
   { modulePath: '/src/functions/cache.ts', exportName: 'purgeCache', method: 'POST' },
   { modulePath: '/src/functions/cache.ts', exportName: 'purgeCacheByType', method: 'POST' },
+  { modulePath: '/src/functions/invitations.ts', exportName: 'createInvitationFn', method: 'POST' },
+  { modulePath: '/src/functions/invitations.ts', exportName: 'getInvitationContextFn', method: 'GET' },
 ] as const;
 
 const privateStorageCalls = [

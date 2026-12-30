@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from '@tanstack/react-router';
 import { useSession } from '@/shared/infrastructure/lib/auth-client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
@@ -125,9 +126,11 @@ export function DashboardPage() {
                         <CardDescription>{t('app.dashboard.quickActions.description')}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3">
-                        <Button className="w-full justify-start" variant="outline">
-                            <Users className="mr-2 h-4 w-4" />
-                            {t('app.dashboard.quickActions.inviteTeam')}
+                        <Button className="w-full justify-start" variant="outline" asChild>
+                            <Link to="/app/invitations">
+                                <Users className="mr-2 h-4 w-4" />
+                                {t('app.dashboard.quickActions.inviteTeam')}
+                            </Link>
                         </Button>
                         <Button className="w-full justify-start" variant="outline">
                             <Building2 className="mr-2 h-4 w-4" />

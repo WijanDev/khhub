@@ -35,7 +35,18 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 
 ### Auth (Better Auth)
 
-`GET`/`POST /api/auth/$` — sign-up, sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints.
+`GET`/`POST /api/auth/$` — sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints. Email sign-up is disabled.
+
+### Invitations
+
+Server functions in [`src/functions/invitations.ts`](../../src/functions/invitations.ts):
+
+| Function | Auth |
+| --- | --- |
+| `createInvitationFn` | Signed-in admin or coordinator |
+| `getInvitationContextFn` | Signed-in session |
+| `previewInvitationFn` | Public, valid token |
+| `acceptInvitationFn` | Public, valid token |
 
 ### Users
 

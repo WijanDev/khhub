@@ -44,7 +44,8 @@ Official API: [Email Sending Workers API](https://developers.cloudflare.com/emai
 
 | Template | Used? |
 | --- | --- |
-| `emailVerification` | Yes, on signup |
+| `emailVerification` | Configured; public signup is closed |
+| `invitation` | Yes, on invitation send |
 | `passwordReset` | Yes, forgot-password |
 | `accountDeleted` | Yes, user delete |
 | `welcome` | Defined, never sent |

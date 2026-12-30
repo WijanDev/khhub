@@ -92,7 +92,7 @@
     "cta": {
       "title": "Ready to get started?",
       "description": "Join thousands of teams already using KH Hub.",
-      "button": "Create free account"
+      "button": "Sign in"
     }
   },
   "about": {
@@ -117,11 +117,15 @@
       "submit": "Sign in",
       "submitting": "Signing in...",
       "noAccount": "Don't have an account?",
-      "createAccount": "Create account"
+      "createAccount": "Create account",
+      "inviteOnly": "KH Hub is invite-only. Use the invitation email to enter."
     },
     "signUp": {
       "title": "Create an account",
       "description": "Enter your details to get started",
+      "inviteOnlyTitle": "Invitation required",
+      "inviteOnlyDescription": "KH Hub is invite-only. Public signup is closed.",
+      "inviteOnlyHint": "Ask a congregation coordinator or the global admin for an invitation, then open the link in that email.",
       "name": "Name",
       "email": "Email",
       "password": "Password",
@@ -137,6 +141,18 @@
         "verifyDescription": "Click the verification link in the email we sent to complete your registration.",
         "signIn": "Go to sign in"
       }
+    },
+    "invite": {
+      "title": "Accept invitation",
+      "description": "Create your account for {{email}} to join {{congregation}}.",
+      "existingDescription": "Accept the invitation for {{email}} to join this congregation.",
+      "loading": "Checking this invitation...",
+      "invalid": "Invitation is not valid",
+      "accept": "Accept invitation",
+      "accepting": "Accepting invitation...",
+      "acceptedTitle": "Invitation accepted",
+      "acceptedDescription": "You can now sign in.",
+      "acceptedHint": "Your email is verified from the invitation link."
     },
     "forgotPassword": {
       "title": "Forgot password?",
@@ -214,6 +230,7 @@
       "dashboard": "Dashboard",
       "tenants": "Tenants",
       "users": "Users",
+      "invitations": "Invitations",
       "settings": "Settings"
     },
     "dashboard": {
@@ -265,6 +282,21 @@
       "purgeCacheConfirm": "Are you sure you want to purge the users cache? This will force a fresh fetch from the database.",
       "purgeCacheSuccess": "Users cache purged successfully",
       "purgeCacheError": "Failed to purge cache. Please try again."
+    },
+    "invitations": {
+      "title": "Invitations",
+      "description": "Invite people to a congregation. Public signup is closed.",
+      "formTitle": "Send invitation",
+      "formDescription": "The invited person receives an email with an accept link.",
+      "congregation": "Congregation",
+      "role": "Congregation role",
+      "publisher": "Publisher",
+      "publisherOnly": "Coordinators invite publishers to their assigned congregation.",
+      "send": "Send invitation",
+      "sending": "Sending invitation...",
+      "sent": "Invitation sent to {{email}}.",
+      "sendError": "The invitation could not be sent.",
+      "loadError": "Invitation access could not be loaded."
     },
     "accessDenied": {
       "title": "You do not have permission to view this page",

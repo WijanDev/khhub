@@ -105,6 +105,27 @@ export const EmailTemplates = {
   },
 
   /**
+   * Invitation email HTML template. The invite URL is interpolated as provided.
+   */
+  invitation(inviteUrl: string): string {
+    const content = `
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+      You are invited to KH Hub
+    </h2>
+    <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
+      You have been invited to join a congregation on KH Hub. Click the button below to accept the invitation and enter.
+    </p>
+    <a href="${inviteUrl}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+      Accept invitation
+    </a>
+    <p style="margin: 24px 0 0; color: ${LAYOUT.secondaryMutedColor}; font-size: 13px; line-height: 1.6;">
+      If you were not expecting this invitation, you can ignore this email. The link expires in 7 days.
+    </p>
+    `;
+    return wrapTemplate('You are invited to KH Hub', content);
+  },
+
+  /**
    * Account deleted email HTML template
    */
   accountDeleted(name: string): string {

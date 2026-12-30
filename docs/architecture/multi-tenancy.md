@@ -26,7 +26,8 @@ That control plane can host many congregations. Congregation records start on th
 | --- | --- |
 | Tenant rows and CRUD | Implemented as admin server functions |
 | Connection metadata CRUD | Implemented as admin server functions |
-| Membership writes | Implemented as global admin server functions. Stored tenant management role is `coordinator` |
+| Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
+| Invite-only onboarding | Implemented. Public signup is closed |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
 | Congregation tables in central D1 | Not implemented |
 | Tenant-scoped data layer | Not implemented |

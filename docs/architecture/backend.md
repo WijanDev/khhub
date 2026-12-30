@@ -49,7 +49,7 @@ src/routes/api/storage/                       authenticated storage server route
 Server functions: [`src/functions/users.ts`](../../src/functions/users.ts).  
 Repository: [`user.repository.ts`](../../src/server/users/infrastructure/persistence/user.repository.ts).
 
-Use cases cover list, get-with-tenants, update, delete (plus deletion email), membership add/update/remove, and users cache purge. Users are created only through Better Auth signup.
+Use cases cover list, get-with-tenants, update, delete (plus deletion email), membership add/update/remove, and users cache purge. Users are created through invitation acceptance or local admin bootstrap. Public Better Auth signup is disabled.
 
 Reads go through KV. Writes invalidate `users:all` and `user:{id}`.
 

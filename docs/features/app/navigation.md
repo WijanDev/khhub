@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, and settings.
+Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, tenants, users, invitations, and settings.
 
 ## Code
 

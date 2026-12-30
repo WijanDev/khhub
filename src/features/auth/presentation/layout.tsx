@@ -17,7 +17,13 @@ export const authLoader = async () => {
         },
     });
     if (session) {
-        throw redirect({ to: '/app/dashboard' });
+        const pathname =
+            typeof window !== 'undefined'
+                ? window.location.pathname
+                : new URL((await import('@tanstack/react-start/server')).getRequest().url).pathname;
+        if (!pathname.startsWith('/auth/invite')) {
+            throw redirect({ to: '/app/dashboard' });
+        }
     }
 };
 

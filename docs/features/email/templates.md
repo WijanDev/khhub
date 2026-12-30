@@ -19,7 +19,8 @@ Render branded HTML for account emails.
 
 | Name | Trigger |
 | --- | --- |
-| `emailVerification` | Signup |
+| `emailVerification` | Unused while public signup is closed |
+| `invitation` | Invitation send |
 | `passwordReset` | Forgot password |
 | `accountDeleted` | User delete |
 | `welcome` | Never sent |

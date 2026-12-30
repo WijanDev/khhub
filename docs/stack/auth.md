@@ -54,6 +54,6 @@ The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Be
 
 - Start users, tenants, connections, and cache purge reject missing sessions, banned users, and non-admin roles
 - Start storage routes under `/api/storage` require a session and reject banned users. Tenant files require admin. Avatar writes require the owner or an admin. Membership is not consulted
-- Public signup is enabled; there is no invite-only bootstrap
+- Public signup is disabled (`disableSignUp: true`). New accounts come from invitation acceptance
 - No first-admin seed remains after migration `0003`. Local `npm run bootstrap:admin` creates the first admin
-- Public signup creates `role: user` and cannot self-promote
+- Invitation acceptance creates `role: user` and cannot self-promote to global admin

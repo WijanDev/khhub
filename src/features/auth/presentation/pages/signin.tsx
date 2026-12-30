@@ -91,10 +91,7 @@ export function SignInPage() {
                         submittingLabelKey="auth.signIn.submitting"
                     />
                     <p className="text-center text-sm text-muted-foreground">
-                        {t('auth.signIn.noAccount')}{' '}
-                        <Link to="/auth/signup" className="font-medium text-primary hover:underline">
-                            {t('auth.signIn.createAccount')}
-                        </Link>
+                        {t('auth.signIn.inviteOnly')}
                     </p>
                 </>
             }

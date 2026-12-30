@@ -71,10 +71,15 @@ describe('tenant coordinator membership migration', () => {
       }),
     ).rejects.toThrow();
 
+    await client.execute({
+      sql: `INSERT INTO user (id, name, email, email_verified, role, banned, created_at, updated_at)
+            VALUES (?, ?, ?, 1, 'user', 0, ?, ?)`,
+      args: ['user-coord-2', 'Second Coordinator', 'coord-2@example.test', now, now],
+    });
     await expect(
       client.execute({
         sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role) VALUES (?, ?, ?, ?)`,
-        args: ['ut-ok', 'user-coord', 'tenant-002', 'coordinator'],
+        args: ['ut-ok', 'user-coord-2', 'tenant-002', 'coordinator'],
       }),
     ).resolves.toBeDefined();
   });
