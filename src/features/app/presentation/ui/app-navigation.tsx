@@ -1,9 +1,11 @@
 import { Button } from "@/shared/infrastructure/ui/button";
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LayoutDashboard, Building2, Users, Settings, MailPlus, Landmark } from "lucide-react";
 import { useAppStore } from "@/shared/application/stores/app-store";
 import { useSession } from "@/shared/infrastructure/lib/auth-client";
+import { getCurrentTenantFn } from "@/functions/tenancy";
 import { isGlobalAdminRole } from "@/shared/types/roles";
 
 export function AppNavigation() {
@@ -11,6 +13,17 @@ export function AppNavigation() {
     const { t } = useTranslation();
     const { data: session } = useSession();
     const isAdmin = isGlobalAdminRole(session?.user?.role);
+    const [hasMembership, setHasMembership] = useState(false);
+
+    useEffect(() => {
+        if (!session?.user) {
+            setHasMembership(false);
+            return;
+        }
+        getCurrentTenantFn()
+            .then((current) => setHasMembership(Boolean(current.membership ?? current.tenant)))
+            .catch(() => setHasMembership(false));
+    }, [session]);
 
     const sidebarLinks = [
         { to: '/app/dashboard', label: t('app.sidebar.dashboard'), icon: LayoutDashboard },
@@ -18,6 +31,9 @@ export function AppNavigation() {
             ? [
                 { to: '/app/tenants' as const, label: t('app.sidebar.tenants'), icon: Building2 },
                 { to: '/app/users' as const, label: t('app.sidebar.users'), icon: Users },
+                ...(hasMembership
+                    ? [{ to: '/app/congregation' as const, label: t('app.sidebar.congregation'), icon: Landmark }]
+                    : []),
             ]
             : [{ to: '/app/congregation' as const, label: t('app.sidebar.congregation'), icon: Landmark }]),
         { to: '/app/invitations', label: t('app.sidebar.invitations'), icon: MailPlus },

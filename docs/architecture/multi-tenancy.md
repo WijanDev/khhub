@@ -33,7 +33,7 @@ That control plane can host many congregations. Congregation records start on th
 | Tenant-scoped data layer | Not implemented |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
-| Current tenant | Implemented. A signed-in member resolves their single congregation. A global admin resolves without membership |
+| Current tenant | Implemented. A signed-in person, including a global admin, resolves their single congregation when membership exists. A global admin without membership still resolves as admin |
 | Membership checks | Invitation create, coordinator activation, congregation waiting state, current-tenant resolution, and tenant files consult membership |
 | Storage isolation on download/delete | Start download, info, and delete stay inside the tenant prefix named in the path. Membership of that congregation is required, unless the caller is a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator |
 

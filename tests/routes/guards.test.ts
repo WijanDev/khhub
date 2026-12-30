@@ -8,6 +8,10 @@ vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   },
 }));
 
+vi.mock('@/functions/tenancy', () => ({
+  getCurrentTenantFn: vi.fn(async () => ({ tenant: null, membership: null, isAdmin: false })),
+}));
+
 vi.mock('@tanstack/react-start/server', () => ({
   getRequestHeaders: () => ({}),
 }));

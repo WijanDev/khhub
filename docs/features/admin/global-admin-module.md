@@ -29,6 +29,7 @@ Give the global `admin` a reserved module to create, edit, and archive congregat
 - After a coordinator is assigned, a congregation has exactly one coordinator. Replacing the coordinator assigns another elder of the same congregation in the same operation
 - Only the current coordinator or the admin can change the coordinator
 - Membership stores a minimal elder mark. The admin can mark a member as an elder. Assigning or replacing the coordinator requires that mark. A non-elder member is rejected
+- A global admin may belong to one congregation, keep this module, and enter that congregation as a member. The admin cannot appoint themselves. What this module shows about other congregations stays as it is until a later module-by-module change
 - Accepting a coordinator invitation stores the elder mark on that membership
 - Leftover tenant update cannot change lifecycle status. Leftover membership add, role change, remove, and user delete cannot assign, demote, or remove the coordinator
 - Account management lists users, bans, deletes, and names another `admin`

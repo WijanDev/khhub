@@ -20,6 +20,10 @@ vi.mock('@tanstack/react-router', async () => {
   };
 });
 
+vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
+  useSession: () => ({ data: { user: { id: 'admin-1', role: 'admin' } }, isPending: false }),
+}));
+
 vi.mock('@/shared/infrastructure/lib/queries/tenants', () => ({
   useTenantsSuspense: () => ({
     data: {

@@ -55,7 +55,7 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 - Public landing and about pages
 - Email/password authentication with verification, password reset, and invite-only onboarding
 - Authenticated app shell (dashboard, users, invitations, congregations, congregation status, settings). A signed-in person without permission sees an access-denied page in that shell
-- Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming
+- Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming. A global admin who belongs to a congregation keeps that module and also enters the congregation as a member
 - Server functions for users, tenants, tenant database connections, cache purge, invitations, congregation lifecycle, and current-tenant resolution
 - Authenticated storage server routes for tenant files and avatars. Tenant files require congregation membership, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator
 - Email delivery through Cloudflare Email Sending

@@ -26,7 +26,7 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, co
 ## Behavior
 
 - Anonymous `/app/*` redirects to `/auth/signin`
-- Sidebar shows the signed-in user. Admin sees congregations and users. Other signed-in people see congregation status. Invitations and settings stay available. Server checks remain the authorization boundary
+- Sidebar shows the signed-in user. Admin sees congregations and users. Other signed-in people see congregation status. An admin who belongs to a congregation also sees congregation status. Invitations and settings stay available. Server checks remain the authorization boundary
 - Mobile: overlay + toggle stored in Zustand
 - [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`
 

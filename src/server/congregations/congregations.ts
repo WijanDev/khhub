@@ -102,6 +102,7 @@ export async function assignCoordinator(
   requireAdmin(actor);
   const tenant = await loadCongregation(client, input.tenantId);
   assertNotArchived(tenant);
+  assertAdminDoesNotAppointSelf(actor, input.userId);
   const existing = await loadCoordinator(client, tenant.id);
   if (existing) {
     throw new Error('A congregation has exactly one coordinator');
@@ -125,6 +126,7 @@ export async function markCongregationElder(
   requireAdmin(actor);
   const tenant = await loadCongregation(client, input.tenantId);
   assertNotArchived(tenant);
+  assertAdminDoesNotAppointSelf(actor, input.userId);
   const member = await loadMember(client, tenant.id, input.userId);
   await client.execute({
     sql: `UPDATE user_tenants SET is_elder = 1, updated_at = datetime('now')
@@ -156,6 +158,7 @@ export async function replaceCoordinator(
   if (input.successorUserId === current.userId) {
     throw new Error('Choose another congregation member as coordinator');
   }
+  assertAdminDoesNotAppointSelf(signedIn, input.successorUserId);
 
   const successor = await loadMember(client, tenant.id, input.successorUserId);
   assertElder(successor);
@@ -209,15 +212,7 @@ export async function getCongregationAccess(
   actor: CongregationActor | null,
 ): Promise<CongregationAccess> {
   const signedIn = requireActor(actor);
-  if (isGlobalAdminRole(signedIn.role)) {
-    return {
-      kind: 'admin',
-      registrationComplete: true,
-      congregationActive: true,
-      isCoordinator: false,
-      tenant: null,
-    };
-  }
+  const isAdmin = isGlobalAdminRole(signedIn.role);
 
   const membership = await client.execute({
     sql: `SELECT ut.role, t.id, t.name, t.slug, t.status
@@ -229,6 +224,15 @@ export async function getCongregationAccess(
   });
   const row = membership.rows[0];
   if (!row) {
+    if (isAdmin) {
+      return {
+        kind: 'admin',
+        registrationComplete: true,
+        congregationActive: true,
+        isCoordinator: false,
+        tenant: null,
+      };
+    }
     return {
       kind: 'none',
       registrationComplete: false,
@@ -250,6 +254,15 @@ export async function getCongregationAccess(
     };
   }
   if (tenant.status !== 'active') {
+    if (isAdmin) {
+      return {
+        kind: 'active',
+        registrationComplete: true,
+        congregationActive: false,
+        isCoordinator,
+        tenant,
+      };
+    }
     return {
       kind: 'waiting',
       registrationComplete: true,
@@ -417,6 +430,15 @@ function requireAdmin(actor: CongregationActor | null): CongregationActor {
     throw new Error('Forbidden: admin required');
   }
   return signedIn;
+}
+
+function assertAdminDoesNotAppointSelf(
+  actor: CongregationActor | null,
+  targetUserId: string,
+): void {
+  if (actor && isGlobalAdminRole(actor.role) && actor.id === targetUserId) {
+    throw new Error('Admin cannot appoint themselves');
+  }
 }
 
 function assertCongregationData(name: string, slug: string): void {

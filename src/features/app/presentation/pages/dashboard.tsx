@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useSession } from '@/shared/infrastructure/lib/auth-client';
 import { getCongregationAccessFn } from '@/functions/congregations';
 import { getCurrentTenantFn } from '@/functions/tenancy';
-import { isGlobalAdminRole } from '@/shared/types/roles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/infrastructure/ui/card';
 import { Button } from '@/shared/infrastructure/ui/button';
 import {
@@ -23,7 +22,7 @@ export function DashboardPage() {
     const [congregationName, setCongregationName] = useState<string | null>(null);
 
     useEffect(() => {
-        if (!session?.user || isGlobalAdminRole(session.user.role)) {
+        if (!session?.user) {
             setWaiting(false);
             setCongregationName(null);
             return;

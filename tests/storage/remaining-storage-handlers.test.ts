@@ -26,9 +26,25 @@ vi.mock('../../src/server/auth/better-auth', () => ({
   })),
 }));
 
+function emptyMembershipDb(): Env['DB'] {
+  return {
+    prepare() {
+      const statement = {
+        bind() {
+          return statement;
+        },
+        async all() {
+          return { results: [] };
+        },
+      };
+      return statement;
+    },
+  } as unknown as Env['DB'];
+}
+
 function createStartEnv(): Env {
   return {
-    DB: {} as Env['DB'],
+    DB: emptyMembershipDb(),
     CACHE: {} as Env['CACHE'],
     STORAGE: {} as Env['STORAGE'],
     ENVIRONMENT: 'development',
