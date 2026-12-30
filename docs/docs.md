@@ -40,6 +40,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 
 - One tenant is one congregation.
 - The generic tenant and user admin stays as the platform underneath.
+- The global application administrator stays `admin`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». A coordinator manages only their own congregation.
 - First users are congregation officers only. Later, publishers may get access with permissions granted by those officers. That later access model is not designed yet.
 - The product includes publishers, families, groups, meetings, territories, field service reports, and assignments. The first congregation slice is publishers and groups.
 - Publishers are congregation records. A login may link to a publisher. Not every publisher has an account.

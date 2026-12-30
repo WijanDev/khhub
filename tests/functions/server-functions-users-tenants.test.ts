@@ -249,7 +249,7 @@ describe('KH-026 server-function handlers', () => {
     const handlers = await import('../../src/functions/users.server');
     usersUseCases.updateUser.execute.mockResolvedValue(sampleUser);
     usersUseCases.addUserToTenant.execute.mockResolvedValue({ id: 'membership-1' });
-    usersUseCases.updateUserRole.execute.mockResolvedValue({ id: 'membership-1', role: 'admin' });
+    usersUseCases.updateUserRole.execute.mockResolvedValue({ id: 'membership-1', role: 'coordinator' });
     usersUseCases.removeUserFromTenant.execute.mockResolvedValue({ id: 'membership-1' });
     usersUseCases.purgeUsersCache.execute.mockResolvedValue(3);
 
@@ -262,7 +262,7 @@ describe('KH-026 server-function handlers', () => {
     await handlers.updateUserRoleHandler(createStartEnv(), {
       id: 'user-1',
       tenantId: 'tenant-1',
-      role: 'admin',
+      role: 'coordinator',
     });
     await handlers.removeUserFromTenantHandler(createStartEnv(), {
       id: 'user-1',
@@ -273,7 +273,7 @@ describe('KH-026 server-function handlers', () => {
     expect(getUsersUseCases).toHaveBeenCalled();
     expect(usersUseCases.updateUser.execute).toHaveBeenCalled();
     expect(usersUseCases.addUserToTenant.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'member');
-    expect(usersUseCases.updateUserRole.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'admin');
+    expect(usersUseCases.updateUserRole.execute).toHaveBeenCalledWith('user-1', 'tenant-1', 'coordinator');
     expect(usersUseCases.removeUserFromTenant.execute).toHaveBeenCalledWith('user-1', 'tenant-1');
     expect(usersUseCases.purgeUsersCache.execute).toHaveBeenCalled();
   });

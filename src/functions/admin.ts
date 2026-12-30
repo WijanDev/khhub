@@ -1,5 +1,6 @@
 import { getStartAuth } from '@/server/auth/better-auth';
 import type { Env } from '@/server/env';
+import { isGlobalAdminRole } from '@/shared/types/roles';
 
 export async function requireAdminSession(env: Env, request: Request) {
   const session = await getStartAuth(env, request.url).api.getSession({
@@ -14,7 +15,7 @@ export async function requireAdminSession(env: Env, request: Request) {
     throw new Error('Forbidden: banned');
   }
 
-  if (session.user.role !== 'admin') {
+  if (!isGlobalAdminRole(session.user.role)) {
     throw new Error('Forbidden: admin required');
   }
 

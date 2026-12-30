@@ -23,7 +23,8 @@ Serve the web UI in Spanish, English, and Catalan.
 - Default language: Spanish
 - Detection: `localStorage` → navigator → `htmlTag`
 - Region codes are stripped (`es-ES` → `es`)
-- Single i18next namespace `translation` with keys `validation`, `common`, `nav`, `landing`, `about`, `auth`, `app`
+- Single i18next namespace `translation` with keys `validation`, `roles`, `common`, `nav`, `landing`, `about`, `auth`, `app`
+- Role labels live under `roles`. Stored `coordinator` displays as «coordinador» in Spanish and Catalan, and as «coordinator» in English. The users list translates the displayed global role with those labels
 - The access-denied page uses `app.accessDenied` in Spanish, English, and Catalan
 - Root sets `<html lang>`
 

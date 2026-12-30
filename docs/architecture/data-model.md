@@ -55,7 +55,7 @@ Standard Better Auth tables. `account.password` holds the credential hash for em
 
 ### `user_tenants`
 
-Membership of a user in a tenant with role `owner` / `admin` / `member` / `viewer`. Timestamps are text. Migrations `0002`/`0003` dropped the original unique `(user_id, tenant_id)` and did not restore it. Duplicate memberships are possible at the SQL level.
+Membership of a user in a tenant with role `owner` / `coordinator` / `member` / `viewer`. The stored tenant management identifier is `coordinator`. Spanish UI shows «coordinador»; English UI shows «coordinator». Global `user.role` stays `user` / `admin`. Timestamps are text. Migrations `0002`/`0003` dropped the original unique `(user_id, tenant_id)` and did not restore it. Duplicate memberships are possible at the SQL level.
 
 ## Migration history and leftover seed
 
@@ -65,6 +65,8 @@ Membership of a user in a tenant with role `owner` / `admin` / `member` / `viewe
 | 0002 | Drops old users/sessions; seeds `admin-001` / `admin@example.com` without a password account |
 | 0003 | Drops auth tables and memberships again; **admin seed is gone** |
 | 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation |
+| 0005 | Recreates `user_tenants` so membership `admin` becomes stored `coordinator`. Global `user.role` stays `user` / `admin` |
+| 0006 | Converts a leftover stored `coordinador` identifier to `coordinator` |
 
 After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 contain real signed-up users. Create the first admin with `npm run bootstrap:admin`.
 

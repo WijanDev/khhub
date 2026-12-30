@@ -81,7 +81,9 @@ describe('KH-022 flatten shared schemas', () => {
     expect(CreateTenantSchema.safeParse({ name: 'North Hall', slug: 'north-hall' }).success).toBe(true);
     expect(CreateTenantSchema.safeParse({ name: 'North Hall', slug: 'North Hall' }).success).toBe(false);
     expect(AddUserToTenantSchema.safeParse({ tenant_id: 'tenant-1' }).success).toBe(true);
-    expect(UpdateUserRoleSchema.safeParse({ role: 'admin' }).success).toBe(true);
+    expect(UpdateUserRoleSchema.safeParse({ role: 'coordinator' }).success).toBe(true);
+    expect(UpdateUserRoleSchema.safeParse({ role: 'admin' }).success).toBe(false);
+    expect(UpdateUserRoleSchema.safeParse({ role: 'coordinador' }).success).toBe(false);
     expect(SignInSchema.safeParse({ email: 'bad', password: 'password1' }).success).toBe(false);
   });
 

@@ -255,6 +255,8 @@ describe('uncovered auth and app pages', () => {
     purgeCache.mockResolvedValueOnce({});
     render(<UsersListPage />);
     expect(screen.getByText('Ada')).toBeDefined();
+    expect(screen.getByText('roles.admin')).toBeDefined();
+    expect(screen.getByText('roles.user')).toBeDefined();
     expect(screen.getByText('banned')).toBeDefined();
 
     await user.click(screen.getByTitle('app.users.refresh'));

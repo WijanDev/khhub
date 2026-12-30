@@ -32,6 +32,8 @@ Handwritten files, applied in order:
 | [`0002_better_auth.sql`](../../migrations/0002_better_auth.sql) | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account |
 | [`0003_auth_timestamps.sql`](../../migrations/0003_auth_timestamps.sql) | Recreates auth tables with integer timestamps; **does not re-seed** the admin user |
 | [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql) | Adds optional `account.id_token` required by Better Auth 1.7 schema validation |
+| [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator` |
+| [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator` |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -51,7 +53,7 @@ npm run db:migrate
 | `session` | Better Auth | token, expiry, ip, user agent, impersonation |
 | `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
 | `verification` | Better Auth | email verify / reset tokens |
-| `user_tenants` | App | membership role `owner`/`admin`/`member`/`viewer` |
+| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. Global `admin` stays on `user.role` |
 
 Details and drift vs migrations: [../architecture/data-model.md](../architecture/data-model.md).
 
