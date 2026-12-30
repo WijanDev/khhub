@@ -4,7 +4,33 @@ import { join } from 'node:path';
 
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isValidEmail(value: string): boolean {
+  const at = value.indexOf('@');
+  if (at <= 0 || value.indexOf('@', at + 1) !== -1) {
+    return false;
+  }
+  for (const char of value) {
+    if (char.trim() === '') {
+      return false;
+    }
+  }
+  const domain = value.slice(at + 1);
+  const dot = domain.lastIndexOf('.');
+  return dot > 0 && dot < domain.length - 1;
+}
+
+function sqlText(value: unknown, fallback = ''): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return String(value);
+  }
+  if (typeof value === 'bigint' || typeof value === 'boolean') {
+    return String(value);
+  }
+  return fallback;
+}
 
 export interface BootstrapSqlClient {
   execute: (
@@ -36,7 +62,7 @@ export function readBootstrapAdminInput(
   if (!email) {
     throw new Error('BOOTSTRAP_ADMIN_EMAIL is required');
   }
-  if (!EMAIL_PATTERN.test(email)) {
+  if (!isValidEmail(email)) {
     throw new Error('BOOTSTRAP_ADMIN_EMAIL must be a valid email');
   }
   if (!password) {
@@ -84,7 +110,7 @@ export async function bootstrapFirstAdmin(
   const name = input.name?.trim() || 'Admin';
   const password = input.password;
 
-  if (!EMAIL_PATTERN.test(email)) {
+  if (!isValidEmail(email)) {
     throw new Error('BOOTSTRAP_ADMIN_EMAIL must be a valid email');
   }
   assertPassword(password);
@@ -105,7 +131,7 @@ export async function bootstrapFirstAdmin(
   const passwordHash = await hashPassword(password);
 
   if (existingUser.rows[0]?.id) {
-    const userId = String(existingUser.rows[0].id);
+    const userId = sqlText(existingUser.rows[0].id);
     await client.execute({
       sql: `UPDATE user
             SET role = 'admin', email_verified = 1, name = ?, updated_at = ?
@@ -153,7 +179,7 @@ async function upsertCredentialAccount(
   if (existing.rows[0]?.id) {
     await client.execute({
       sql: `UPDATE account SET password = ?, account_id = ?, updated_at = ? WHERE id = ?`,
-      args: [passwordHash, userId, now, String(existing.rows[0].id)],
+      args: [passwordHash, userId, now, sqlText(existing.rows[0].id)],
     });
     return;
   }

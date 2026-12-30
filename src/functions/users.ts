@@ -37,7 +37,7 @@ export const getUser = createServerFn({ method: 'GET' })
   .handler(async ({ data }) => getUserHandler(getWorkerEnv(), data));
 
 export const updateUser = createServerFn({ method: 'POST' })
-  .validator(IdSchema.merge(UpdateUserSchema))
+  .validator(IdSchema.extend(UpdateUserSchema.shape))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateUserHandler(getWorkerEnv(), data));
 
@@ -47,12 +47,12 @@ export const deleteUser = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => deleteUserHandler(getWorkerEnv(), data));
 
 export const addUserToTenant = createServerFn({ method: 'POST' })
-  .validator(IdSchema.merge(AddUserToTenantSchema))
+  .validator(IdSchema.extend(AddUserToTenantSchema.shape))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => addUserToTenantHandler(getWorkerEnv(), data));
 
 export const updateUserRole = createServerFn({ method: 'POST' })
-  .validator(UserTenantSchema.merge(UpdateUserRoleSchema))
+  .validator(UserTenantSchema.extend(UpdateUserRoleSchema.shape))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateUserRoleHandler(getWorkerEnv(), data));
 

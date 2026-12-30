@@ -44,7 +44,7 @@ export const createTenant = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => createTenantHandler(getWorkerEnv(), data));
 
 export const updateTenant = createServerFn({ method: 'POST' })
-  .validator(IdSchema.merge(UpdateTenantSchema))
+  .validator(z.strictObject({ ...IdSchema.shape, ...UpdateTenantSchema.shape }))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateTenantHandler(getWorkerEnv(), data));
 
@@ -59,12 +59,12 @@ export const listTenantConnections = createServerFn({ method: 'GET' })
   .handler(async ({ data }) => listTenantConnectionsHandler(getWorkerEnv(), data));
 
 export const createTenantConnection = createServerFn({ method: 'POST' })
-  .validator(IdSchema.merge(CreateConnectionSchema))
+  .validator(IdSchema.extend(CreateConnectionSchema.shape))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => createTenantConnectionHandler(getWorkerEnv(), data));
 
 export const updateTenantConnection = createServerFn({ method: 'POST' })
-  .validator(ConnectionIdSchema.merge(UpdateConnectionSchema))
+  .validator(ConnectionIdSchema.extend(UpdateConnectionSchema.shape))
   .middleware([adminMiddleware])
   .handler(async ({ data }) => updateTenantConnectionHandler(getWorkerEnv(), data));
 

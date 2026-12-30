@@ -10,20 +10,20 @@ import { createEmailServiceFromEnv } from '../email/service';
 import { EmailTemplates } from '../email/application/templates';
 import { requireStrongAuthSecret } from './auth-secret';
 
-export async function keepPublicSignupAsUser<TUser extends Record<string, unknown>>(
+export function keepPublicSignupAsUser<TUser extends Record<string, unknown>>(
     user: TUser,
     context: { path?: string } | null,
 ): Promise<{ data: TUser & { role: 'user' } } | void> {
     if (context?.path === '/admin/create-user') {
-        return;
+        return Promise.resolve();
     }
 
-    return {
+    return Promise.resolve({
         data: {
             ...user,
             role: 'user',
         },
-    };
+    });
 }
 
 interface AuthOptions {
@@ -93,7 +93,7 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
         databaseHooks: {
             user: {
                 create: {
-                    before: async (user, context) => keepPublicSignupAsUser(user, context),
+                    before: (user, context) => keepPublicSignupAsUser(user, context),
                 },
             },
         },

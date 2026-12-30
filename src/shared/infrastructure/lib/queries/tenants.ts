@@ -90,10 +90,12 @@ export function useTenantConnections(
 
 // Prefetch tenants (for use in loaders)
 export async function prefetchTenants(queryClient: QueryClient) {
-  return queryClient.prefetchQuery({
-    queryKey: tenantKeys.list(),
-    queryFn: fetchTenants,
-  });
+  return queryClient
+    .query({
+      queryKey: tenantKeys.list(),
+      queryFn: fetchTenants,
+    })
+    .catch(() => undefined);
 }
 
 // Hook to get tenants with suspense (for use after prefetching)
@@ -106,10 +108,12 @@ export function useTenantsSuspense() {
 
 // Prefetch tenant by ID (for use in loaders)
 export async function prefetchTenant(queryClient: QueryClient, id: string) {
-  return queryClient.prefetchQuery({
-    queryKey: tenantKeys.detail(id),
-    queryFn: () => fetchTenant(id),
-  });
+  return queryClient
+    .query({
+      queryKey: tenantKeys.detail(id),
+      queryFn: () => fetchTenant(id),
+    })
+    .catch(() => undefined);
 }
 
 // Hook to get tenant with suspense (for use after prefetching)
@@ -122,10 +126,12 @@ export function useTenantSuspense(id: string) {
 
 // Prefetch tenant connections (for use in loaders)
 export async function prefetchTenantConnections(queryClient: QueryClient, id: string) {
-  return queryClient.prefetchQuery({
-    queryKey: tenantKeys.connections(id),
-    queryFn: () => fetchTenantConnections(id),
-  });
+  return queryClient
+    .query({
+      queryKey: tenantKeys.connections(id),
+      queryFn: () => fetchTenantConnections(id),
+    })
+    .catch(() => undefined);
 }
 
 // Hook to get tenant connections with suspense (for use after prefetching)

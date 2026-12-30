@@ -61,10 +61,12 @@ export function useUser(id: string): UseQueryResult<UserResponse, Error> {
 
 // Prefetch users (for use in loaders)
 export async function prefetchUsers(queryClient: QueryClient) {
-  return queryClient.prefetchQuery({
-    queryKey: userKeys.list(),
-    queryFn: fetchUsers,
-  });
+  return queryClient
+    .query({
+      queryKey: userKeys.list(),
+      queryFn: fetchUsers,
+    })
+    .catch(() => undefined);
 }
 
 // Hook to get users with suspense (for use after prefetching)
@@ -77,10 +79,12 @@ export function useUsersSuspense() {
 
 // Prefetch user by ID (for use in loaders)
 export async function prefetchUser(queryClient: QueryClient, id: string) {
-  return queryClient.prefetchQuery({
-    queryKey: userKeys.detail(id),
-    queryFn: () => fetchUser(id),
-  });
+  return queryClient
+    .query({
+      queryKey: userKeys.detail(id),
+      queryFn: () => fetchUser(id),
+    })
+    .catch(() => undefined);
 }
 
 // Hook to get user with suspense (for use after prefetching)
