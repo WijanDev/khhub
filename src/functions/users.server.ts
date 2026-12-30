@@ -56,7 +56,7 @@ export async function addUserToTenantHandler(
   env: Env,
   data: { id: string } & AddUserToTenantInput,
 ) {
-  await assertLeftoverMembershipAdd({
+  assertLeftoverMembershipAdd({
     role: data.role ?? 'member',
   });
   const membership = await getUsersUseCases(env).addUserToTenant.execute(
