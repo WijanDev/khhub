@@ -9,7 +9,7 @@ vi.mock('cloudflare:workers', () => ({
   env: workerEnv,
 }));
 
-import { loadSocialAuthConfig, socialAuthConfigFromEnv } from '../../src/functions/social-auth';
+import { socialAuthConfigFromEnv } from '../../src/functions/social-auth-config';
 
 describe('social auth config', () => {
   beforeEach(() => {
@@ -35,10 +35,11 @@ describe('social auth config', () => {
     ).toEqual({ google: true });
   });
 
-  it('reads Google availability from Worker secrets', () => {
-    expect(loadSocialAuthConfig()).toEqual({ google: false });
+  it('reads Google availability from Worker secrets', async () => {
+    const { getWorkerEnv } = await import('../../src/functions/worker-env');
+    expect(socialAuthConfigFromEnv(getWorkerEnv())).toEqual({ google: false });
     workerEnv.GOOGLE_CLIENT_ID = 'google-client-id';
     workerEnv.GOOGLE_CLIENT_SECRET = 'google-client-secret';
-    expect(loadSocialAuthConfig()).toEqual({ google: true });
+    expect(socialAuthConfigFromEnv(getWorkerEnv())).toEqual({ google: true });
   });
 });
