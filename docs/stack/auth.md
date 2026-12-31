@@ -25,7 +25,7 @@ Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts)
 - Session lifetime 7 days, refresh daily
 - Admin plugin enabled (`role`, ban fields on `user`)
 - `disableOriginCheck` when `ENVIRONMENT !== 'production'`
-- Better Auth `baseURL` and `trustedOrigins` are the Start origin (`WEB_APP_URL`, local `http://localhost:3000`)
+- Better Auth `baseURL` is the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). `trustedOrigins` includes that Start origin. When Apple is configured, `trustedOrigins` also includes `https://appleid.apple.com`
 - Session cookies are first-party: `HttpOnly`, `SameSite=Lax`, path `/`, and `Secure` in production. Cross-subdomain cookies stay off
 - Verification and reset emails go through the email feature; links use `WEB_APP_URL`
 
@@ -52,7 +52,7 @@ Route guards:
 
 Better Auth stores sessions in D1 (`session.token`) and identifies the browser with a cookie. The Start app never stores JWTs and uses first-party cookies on the same origin.
 
-The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Better Auth `trustedOrigins` currently lists the Start origin. Parked production hosts `khhub.app` and `www.khhub.app` are not configured as a live deploy path. See [../architecture/auth.md](../architecture/auth.md).
+The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Better Auth `trustedOrigins` lists the Start origin. When Apple is configured, it also lists `https://appleid.apple.com`. Parked production hosts `khhub.app` and `www.khhub.app` are not configured as a live deploy path. See [../architecture/auth.md](../architecture/auth.md).
 
 ## What auth does not do yet
 

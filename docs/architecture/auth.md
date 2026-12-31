@@ -53,7 +53,7 @@ Invitation create consults coordinator membership. Current-tenant resolution and
 
 ## Origins and cookies
 
-The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth `baseURL` and `trustedOrigins` use the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). Session cookies stay first-party on that origin: `HttpOnly`, `SameSite=Lax`, and `Secure` when `ENVIRONMENT` is `production`. `getStartAuth()` refuses a missing, short, or placeholder `AUTH_SECRET`. Parked production hosts are not a live deploy path.
+The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth `baseURL` uses the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). `trustedOrigins` includes that Start origin. When Apple is configured, `trustedOrigins` also includes `https://appleid.apple.com` so the Apple `form_post` callback is accepted. Session cookies stay first-party on the Start origin: `HttpOnly`, `SameSite=Lax`, and `Secure` when `ENVIRONMENT` is `production`. `getStartAuth()` refuses a missing, short, or placeholder `AUTH_SECRET`. Parked production hosts are not a live deploy path.
 
 ## Account lifecycle
 
