@@ -9,6 +9,12 @@ This skill is the **reviewer**. The reviewer is never the implementer and never 
 
 Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a local ticket. Read the confirmed plan, the diff, the tests, and the evidence on the pull request linked to the Jira ticket. If that pull request does not exist yet, read the evidence in the handoff. Do not edit application code. Do not fix findings. Do not commit a review file to git.
 
+When CI on the pull request head has already passed, the independent reviewer does not rerun the full test suite or the build. The reviewer checks the diff, the ticket, and that CI and the Sonar quality gate passed. If CI is red, the pull request is not accepted.
+
+A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
+
+The reviewer reviews nothing until CI has passed, Sonar has 0 issues, and coverage is at least 80%.
+
 ## Checklist
 
 - The change matches the confirmed plan and the confirmed Jira acceptance criteria
