@@ -65,7 +65,12 @@ vi.mock('@tanstack/react-router', async () => {
 vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   useSession: () => useSession(),
   authClient: { getSession: vi.fn() },
-  signIn: { email: (...args: unknown[]) => signInEmail(...args) },
+  signIn: {
+    email: (...args: unknown[]) => signInEmail(...args),
+    social: vi.fn(),
+  },
+  linkSocial: vi.fn(),
+  listAccounts: vi.fn(async () => ({ data: [] })),
   signUp: { email: (...args: unknown[]) => signUpEmail(...args) },
   signOut: (...args: unknown[]) => signOut(...args),
   verifyEmail: (...args: unknown[]) => verifyEmail(...args),
@@ -92,6 +97,10 @@ vi.mock('@/shared/infrastructure/lib/queries/tenants', () => ({
 
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
+}));
+
+vi.mock('@/functions/social-auth', () => ({
+  getSocialAuthConfigFn: vi.fn(async () => ({ google: false })),
 }));
 
 vi.mock('@/functions/cache', () => ({

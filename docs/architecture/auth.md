@@ -2,7 +2,7 @@
 
 ## Intended model
 
-- Browser users authenticate with email and password
+- Browser users authenticate with email and password. After invitation acceptance and sign-in, they can link Google or Apple and later sign in with that linked provider
 - Better Auth issues a same-origin session cookie
 - Email must be verified before password sign-in succeeds
 - Global role is `user` or `admin` (Better Auth admin plugin). The global application administrator stays `admin`
@@ -53,7 +53,7 @@ Invitation create consults coordinator membership. Current-tenant resolution and
 
 ## Origins and cookies
 
-The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth `baseURL` and `trustedOrigins` use the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). Session cookies stay first-party on that origin: `HttpOnly`, `SameSite=Lax`, and `Secure` when `ENVIRONMENT` is `production`. `getStartAuth()` refuses a missing, short, or placeholder `AUTH_SECRET`. Parked production hosts are not a live deploy path.
+The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS allowlist. Better Auth `baseURL` uses the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). `trustedOrigins` includes that Start origin. When Apple is configured, `trustedOrigins` also includes `https://appleid.apple.com` so the Apple `form_post` callback is accepted. Session cookies stay first-party on the Start origin: `HttpOnly`, `SameSite=Lax`, and `Secure` when `ENVIRONMENT` is `production`. `getStartAuth()` refuses a missing, short, or placeholder `AUTH_SECRET`. Parked production hosts are not a live deploy path.
 
 ## Account lifecycle
 
@@ -61,7 +61,8 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | --- | --- |
 | Register | Invite-only. Public `/auth/signup` does not create an account. Acceptance is `/auth/invite?token=` |
 | Verify email | Token link → `/auth/verify-email` |
-| Sign in | Blocked until verified |
+| Sign in | Blocked until verified. Google or Apple sign-in works only for an already linked account |
+| Link Google or Apple | Settings, signed-in Better Auth `linkSocial`. Explicit, same session, verified social email, provider account not linked to another user. The Google and Apple icons sit side by side. A provider's icon is hidden when that provider's secrets are missing |
 | Reset password | Email link → `/auth/reset-password?token=` |
 | Change password | Settings, signed-in Better Auth `changePassword` |
 | Update profile name | Settings, signed-in Better Auth `updateUser` |

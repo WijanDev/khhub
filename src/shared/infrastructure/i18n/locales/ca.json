@@ -118,7 +118,10 @@
       "submitting": "Iniciant sessió...",
       "noAccount": "No tens compte?",
       "createAccount": "Crear compte",
-      "inviteOnly": "KH Hub és només per invitació. Usa el correu d'invitació per entrar."
+      "inviteOnly": "KH Hub és només per invitació. Usa el correu d'invitació per entrar.",
+      "google": "Continua amb Google",
+      "apple": "Continua amb Apple",
+      "socialHint": "L'accés social només funciona després d'acceptar una invitació i vincular aquest proveïdor a Configuració."
     },
     "signUp": {
       "title": "Crear compte",
@@ -194,7 +197,9 @@
       "passwordTooShort": "La contrasenya ha de tenir almenys 8 caràcters",
       "genericError": "S'ha produït un error inesperat",
       "emailNotVerified": "La teva adreça de correu electrònic no ha estat verificada. Si us plau, revisa la teva safata d'entrada per trobar el correu de verificació.",
-      "emailVerificationRequired": "Verificació de correu electrònic requerida"
+      "emailVerificationRequired": "Verificació de correu electrònic requerida",
+      "socialNotLinked": "Aquest compte social no està vinculat. Entra amb correu i contrasenya i vincula el proveïdor a Configuració.",
+      "socialSignupDisabled": "L'accés social no pot crear un compte. KH Hub és només per invitació."
     },
     "emailVerification": {
       "title": "Verifica el teu correu electrònic",
@@ -378,6 +383,17 @@
         "deleteAccountDescription": "Eliminar permanentment el teu compte i totes les dades associades.",
         "confirmDelete": "Confirmar l'eliminació del compte",
         "deleteError": "No s'ha pogut eliminar el compte."
+      },
+      "social": {
+        "title": "Accés social",
+        "description": "Vincula Google o Apple a aquest compte convidat després d'iniciar sessió. Es permet un correu social diferent quan la vinculació és explícita i el proveïdor ha verificat aquest correu.",
+        "linkGoogle": "Vincula Google",
+        "linkApple": "Vincula Apple",
+        "linked": "Google està vinculat a aquest compte.",
+        "notLinked": "Google encara no està vinculat.",
+        "appleLinked": "Apple està vinculat a aquest compte.",
+        "appleNotLinked": "Apple encara no està vinculat.",
+        "linkError": "No s'ha pogut vincular el proveïdor social."
       }
     }
   }

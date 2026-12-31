@@ -53,6 +53,61 @@ interface AuthOptions {
     environment?: string;
     basePath?: string;
     trustedOrigins?: string[];
+    googleClientId?: string;
+    googleClientSecret?: string;
+    appleClientId?: string;
+    appleClientSecret?: string;
+}
+
+export function isGoogleSocialConfigured(options: {
+    googleClientId?: string;
+    googleClientSecret?: string;
+}): boolean {
+    return Boolean(options.googleClientId?.trim() && options.googleClientSecret?.trim());
+}
+
+export function isAppleSocialConfigured(options: {
+    appleClientId?: string;
+    appleClientSecret?: string;
+}): boolean {
+    return Boolean(options.appleClientId?.trim() && options.appleClientSecret?.trim());
+}
+
+function socialProviders(options: AuthOptions) {
+    const providers: {
+        google?: {
+            clientId: string;
+            clientSecret: string;
+            disableSignUp: true;
+            requireEmailVerification: true;
+        };
+        apple?: {
+            clientId: string;
+            clientSecret: string;
+            disableSignUp: true;
+            requireEmailVerification: true;
+        };
+    } = {};
+
+    if (isGoogleSocialConfigured(options)) {
+        providers.google = {
+            clientId: options.googleClientId!.trim(),
+            clientSecret: options.googleClientSecret!.trim(),
+            disableSignUp: true,
+            requireEmailVerification: true,
+        };
+    }
+
+    if (isAppleSocialConfigured(options)) {
+        providers.apple = {
+            clientId: options.appleClientId!.trim(),
+            clientSecret: options.appleClientSecret!.trim(),
+            disableSignUp: true,
+            requireEmailVerification: true,
+        };
+    }
+
+    return Object.keys(providers).length > 0 ? providers : undefined;
 }
 
 export function createAuth(d1: D1Database, options: AuthOptions) {
@@ -80,6 +135,14 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
                 sameSite: 'lax',
                 secure: isProduction,
                 path: '/',
+            },
+        },
+        socialProviders: socialProviders(options),
+        account: {
+            accountLinking: {
+                enabled: true,
+                disableImplicitLinking: true,
+                allowDifferentEmails: true,
             },
         },
         emailAndPassword: {
@@ -131,7 +194,10 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
             expiresIn: 60 * 60 * 24 * 7, // 7 days
             updateAge: 60 * 60 * 24, // 1 day
         },
-        trustedOrigins: options.trustedOrigins ?? [options.baseURL],
+        trustedOrigins: [
+            ...(options.trustedOrigins ?? [options.baseURL]),
+            ...(isAppleSocialConfigured(options) ? ['https://appleid.apple.com'] : []),
+        ],
     });
 }
 
@@ -154,6 +220,10 @@ export function getStartAuth(env: Env, requestUrl: string): Auth {
         environment: env.ENVIRONMENT,
         basePath: '/api/auth',
         trustedOrigins: [startOrigin],
+        googleClientId: env.GOOGLE_CLIENT_ID,
+        googleClientSecret: env.GOOGLE_CLIENT_SECRET,
+        appleClientId: env.APPLE_CLIENT_ID,
+        appleClientSecret: env.APPLE_CLIENT_SECRET,
     });
 }
 

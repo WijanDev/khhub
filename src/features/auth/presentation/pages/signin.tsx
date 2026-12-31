@@ -1,14 +1,30 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm } from '@tanstack/react-form';
 import { signIn } from '@shared/infrastructure/lib/auth-client';
 import { SignInSchema } from '@shared/types/auth';
 import { zodValidator, zodFieldValidator } from '@shared/infrastructure/lib/form-utils';
 import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
+import { Button } from '@shared/infrastructure/ui/button';
 import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';
 import { BaseAuthForm } from '@auth/presentation/ui/base-auth-form';
 import { BaseAuthField } from '@auth/presentation/ui/base-auth-field';
+import { getSocialAuthConfigFn } from '@/functions/social-auth';
+
+function socialErrorKey(error: string | null): string | null {
+    if (!error) {
+        return null;
+    }
+    const normalized = error.toLowerCase();
+    if (normalized.includes('account_not_linked') || normalized.includes('account not linked')) {
+        return 'auth.errors.socialNotLinked';
+    }
+    if (normalized.includes('signup_disabled') || normalized.includes('signup disabled')) {
+        return 'auth.errors.socialSignupDisabled';
+    }
+    return 'auth.errors.genericError';
+}
 
 export function SignInPage() {
     const { t } = useTranslation();
@@ -16,6 +32,25 @@ export function SignInPage() {
     const [serverError, setServerError] = useState('');
     const [emailNotVerified, setEmailNotVerified] = useState(false);
     const [userEmail, setUserEmail] = useState('');
+    const [googleEnabled, setGoogleEnabled] = useState(false);
+    const [appleEnabled, setAppleEnabled] = useState(false);
+
+    useEffect(() => {
+        const error = new URLSearchParams(window.location.search).get('error');
+        const key = socialErrorKey(error);
+        if (key) {
+            setServerError(t(key));
+        }
+        getSocialAuthConfigFn()
+            .then((config) => {
+                setGoogleEnabled(Boolean(config.google));
+                setAppleEnabled(Boolean(config.apple));
+            })
+            .catch(() => {
+                setGoogleEnabled(false);
+                setAppleEnabled(false);
+            });
+    }, [t]);
 
     const form = useForm({
         defaultValues: {
@@ -90,9 +125,46 @@ export function SignInPage() {
                         labelKey="auth.signIn.submit"
                         submittingLabelKey="auth.signIn.submitting"
                     />
+                    {googleEnabled ? (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="w-full"
+                            onClick={() =>
+                                void signIn.social({
+                                    provider: 'google',
+                                    callbackURL: '/app/dashboard',
+                                    errorCallbackURL: '/auth/signin',
+                                })
+                            }
+                        >
+                            {t('auth.signIn.google')}
+                        </Button>
+                    ) : null}
+                    {appleEnabled ? (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="w-full"
+                            onClick={() =>
+                                void signIn.social({
+                                    provider: 'apple',
+                                    callbackURL: '/app/dashboard',
+                                    errorCallbackURL: '/auth/signin',
+                                })
+                            }
+                        >
+                            {t('auth.signIn.apple')}
+                        </Button>
+                    ) : null}
                     <p className="text-center text-sm text-muted-foreground">
                         {t('auth.signIn.inviteOnly')}
                     </p>
+                    {googleEnabled || appleEnabled ? (
+                        <p className="text-center text-sm text-muted-foreground">
+                            {t('auth.signIn.socialHint')}
+                        </p>
+                    ) : null}
                 </>
             }
         >

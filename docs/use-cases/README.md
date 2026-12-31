@@ -23,6 +23,7 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | [UC-AUTH-001](auth/UC-AUTH-001-sign-in.md) | Sign in with email and password | partial | [sign-in](../features/auth/sign-in.md) |
 | [UC-AUTH-002](auth/UC-AUTH-002-sign-up.md) | Register a new account | deprecated | [sign-up](../features/auth/sign-up.md) |
 | [UC-AUTH-008](auth/UC-AUTH-008-invite-only-onboarding.md) | Invite a person and accept the invitation | tested | [invitations](../features/auth/invitations.md) |
+| [UC-AUTH-009](auth/UC-AUTH-009-link-social-account.md) | Link Google or Apple to an invited account | tested | [social linking](../features/auth/social-linking.md) |
 | [UC-AUTH-003](auth/UC-AUTH-003-verify-email.md) | Verify email before sign-in | implemented | [email-verification](../features/auth/email-verification.md) |
 | [UC-AUTH-004](auth/UC-AUTH-004-reset-password.md) | Reset a forgotten password | implemented | [reset-password](../features/auth/reset-password.md) |
 | [UC-AUTH-005](auth/UC-AUTH-005-session.md) | Keep a signed-in session | partial | [session](../features/auth/session.md) |
