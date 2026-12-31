@@ -48,6 +48,12 @@ vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   changePassword: (...args: unknown[]) => changePassword(...args),
   deleteUser: (...args: unknown[]) => deleteUser(...args),
   signOut: (...args: unknown[]) => signOut(...args),
+  linkSocial: vi.fn(),
+  listAccounts: vi.fn(async () => ({ data: [] })),
+}));
+
+vi.mock('@/functions/social-auth', () => ({
+  getSocialAuthConfigFn: vi.fn(async () => ({ google: false })),
 }));
 
 vi.mock('@/functions/tenancy', () => ({

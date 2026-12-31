@@ -45,10 +45,14 @@ vi.mock('@tanstack/react-router', async () => {
   };
 });
 
+vi.mock('@/functions/social-auth', () => ({
+  getSocialAuthConfigFn: vi.fn(async () => ({ google: false })),
+}));
+
 vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   useSession: () => ({ data: null, isPending: false }),
   authClient: { getSession: vi.fn() },
-  signIn: vi.fn(),
+  signIn: { email: vi.fn(), social: vi.fn() },
   signUp: vi.fn(),
   signOut: vi.fn(),
   verifyEmail: vi.fn(),

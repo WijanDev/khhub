@@ -53,6 +53,30 @@ interface AuthOptions {
     environment?: string;
     basePath?: string;
     trustedOrigins?: string[];
+    googleClientId?: string;
+    googleClientSecret?: string;
+}
+
+export function isGoogleSocialConfigured(options: {
+    googleClientId?: string;
+    googleClientSecret?: string;
+}): boolean {
+    return Boolean(options.googleClientId?.trim() && options.googleClientSecret?.trim());
+}
+
+function googleSocialProviders(options: AuthOptions) {
+    if (!isGoogleSocialConfigured(options)) {
+        return undefined;
+    }
+
+    return {
+        google: {
+            clientId: options.googleClientId!.trim(),
+            clientSecret: options.googleClientSecret!.trim(),
+            disableSignUp: true,
+            requireEmailVerification: true,
+        },
+    };
 }
 
 export function createAuth(d1: D1Database, options: AuthOptions) {
@@ -80,6 +104,14 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
                 sameSite: 'lax',
                 secure: isProduction,
                 path: '/',
+            },
+        },
+        socialProviders: googleSocialProviders(options),
+        account: {
+            accountLinking: {
+                enabled: true,
+                disableImplicitLinking: true,
+                allowDifferentEmails: true,
             },
         },
         emailAndPassword: {
@@ -154,6 +186,8 @@ export function getStartAuth(env: Env, requestUrl: string): Auth {
         environment: env.ENVIRONMENT,
         basePath: '/api/auth',
         trustedOrigins: [startOrigin],
+        googleClientId: env.GOOGLE_CLIENT_ID,
+        googleClientSecret: env.GOOGLE_CLIENT_SECRET,
     });
 }
 

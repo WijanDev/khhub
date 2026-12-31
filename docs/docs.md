@@ -53,7 +53,7 @@ KH Hub is an internal congregation manager. Confirmed product decisions:
 The implemented domain is still the **generic multi-tenant admin platform** underneath that congregation product:
 
 - Public landing and about pages
-- Email/password authentication with verification, password reset, and invite-only onboarding
+- Email/password authentication with verification, password reset, invite-only onboarding, and explicit Google linking after sign-in
 - Authenticated app shell (dashboard, users, invitations, congregations, congregation status, settings). A signed-in person without permission sees an access-denied page in that shell
 - Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming. A global admin who belongs to a congregation keeps that module and also enters the congregation as a member
 - Server functions for users, tenants, tenant database connections, cache purge, invitations, congregation lifecycle, and current-tenant resolution
@@ -121,6 +121,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 
 - [Sign in](./features/auth/sign-in.md)
 - [Sign up](./features/auth/sign-up.md)
+- [Social linking](./features/auth/social-linking.md)
 - [Invitations](./features/auth/invitations.md)
 - [Admin bootstrap](./features/auth/admin-bootstrap.md)
 - [Email verification](./features/auth/email-verification.md)
@@ -192,7 +193,7 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 
 | Surface | Status |
 | --- | --- |
-| Auth pages and Better Auth flows | Implemented. Public signup is closed |
+| Auth pages and Better Auth flows | Implemented. Public signup is closed. Google linking is explicit after sign-in |
 | Users list, ban, name admin, delete, cache purge button | Implemented on the Start app through admin server functions |
 | Congregations list, create, edit, archive, coordinator assignment | Implemented on the Start app through admin server functions |
 | Congregation activation and waiting state | Implemented. Coordinator activates; admin can activate if needed |

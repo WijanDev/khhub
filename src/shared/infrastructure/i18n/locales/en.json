@@ -118,7 +118,9 @@
       "submitting": "Signing in...",
       "noAccount": "Don't have an account?",
       "createAccount": "Create account",
-      "inviteOnly": "KH Hub is invite-only. Use the invitation email to enter."
+      "inviteOnly": "KH Hub is invite-only. Use the invitation email to enter.",
+      "google": "Continue with Google",
+      "socialHint": "Google sign-in works only after you accept an invitation and link Google in Settings."
     },
     "signUp": {
       "title": "Create an account",
@@ -194,7 +196,9 @@
       "passwordTooShort": "Password must be at least 8 characters",
       "genericError": "An unexpected error occurred",
       "emailNotVerified": "Your email address has not been verified. Please check your inbox for a verification email.",
-      "emailVerificationRequired": "Email verification required"
+      "emailVerificationRequired": "Email verification required",
+      "socialNotLinked": "This Google account is not linked. Sign in with email and password, then link Google in Settings.",
+      "socialSignupDisabled": "Google cannot create an account. KH Hub is invite-only."
     },
     "emailVerification": {
       "title": "Verify your email",
@@ -378,6 +382,14 @@
         "deleteAccountDescription": "Permanently delete your account and all associated data.",
         "confirmDelete": "Confirm delete account",
         "deleteError": "The account could not be deleted."
+      },
+      "social": {
+        "title": "Social sign-in",
+        "description": "Link Google to this invited account after you sign in. A different Google email is allowed when the link is explicit and the provider verified that email.",
+        "linkGoogle": "Link Google",
+        "linked": "Google is linked to this account.",
+        "notLinked": "Google is not linked yet.",
+        "linkError": "Google could not be linked."
       }
     }
   }

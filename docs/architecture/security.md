@@ -30,6 +30,7 @@ Weaknesses:
 
 - Better Auth trusted origins omit parked production apex hosts
 - Public signup is closed. Onboarding is invite-only. The first admin comes from local `npm run bootstrap:admin`
+- Google signup is closed separately from email `disableSignUp`. Social accounts link only after an explicit signed-in request, and a social session does not replace congregation membership
 
 ## Authorization
 

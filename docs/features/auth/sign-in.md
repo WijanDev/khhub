@@ -19,7 +19,7 @@ Authenticate an existing user with email and password, then send them to the app
 | Start server route | [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignInSchema`) |
 | Server config | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx) |
 
 ## Behavior
 
@@ -28,6 +28,8 @@ Authenticate an existing user with email and password, then send them to the app
 - Submit calls `signIn.email`
 - Unverified email shows [`EmailVerificationCard`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)
 - Success navigates to `/app/dashboard`
+- When Google is configured, the page also offers Google sign-in for an account that was already linked
+- Google sign-in does not create an account and does not auto-link a matching email
 - Already signed-in visitors hitting `/auth/*` are redirected to the dashboard, except `/auth/invite`
 - Sign-in talks to `/api/auth` on port 3000
 

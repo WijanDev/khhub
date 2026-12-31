@@ -10,6 +10,8 @@ export default defineConfig({
       ENVIRONMENT: bindings.text('development'),
       WEB_APP_URL: bindings.text('http://localhost:3000'),
       AUTH_SECRET: bindings.secret(),
+      GOOGLE_CLIENT_ID: bindings.secret(),
+      GOOGLE_CLIENT_SECRET: bindings.secret(),
       EMAIL: bindings.sendEmail({ dev: { remote: true } }),
       DB: bindings.d1({
         name: 'khhub-start-db',

@@ -1,0 +1,39 @@
+# Social linking
+
+**Status:** implemented  
+**Group:** auth  
+**Use case:** [UC-AUTH-009](../../use-cases/auth/UC-AUTH-009-link-social-account.md)
+
+## Purpose
+
+Let a person who already accepted an invitation link Google to that existing account after they sign in. Social sign-in does not create accounts. Linking is explicit. A different social email is allowed only when the safe-link checks pass.
+
+## Code
+
+| Layer | Path |
+| --- | --- |
+| Better Auth | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
+| Provider config | [`src/functions/social-auth.ts`](../../../src/functions/social-auth.ts) |
+| Sign-in UI | [`src/features/auth/presentation/pages/signin.tsx`](../../../src/features/auth/presentation/pages/signin.tsx) |
+| Settings UI | [`src/features/settings/presentation/pages/settings.tsx`](../../../src/features/settings/presentation/pages/settings.tsx) |
+| Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) |
+| Tests | [`tests/auth/social-account-linking.test.ts`](../../../tests/auth/social-account-linking.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx), [`tests/browser/social-auth.browser.test.ts`](../../../tests/browser/social-auth.browser.test.ts) |
+
+## Behavior
+
+- Google is enabled only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set
+- Email `disableSignUp` does not close social signup. Google also sets `disableSignUp: true`
+- Social sign-in for a person with no linked account does not create a user
+- Accounts are not linked automatically, even when the social email matches
+- After password sign-in, Settings can start `linkSocial` for Google
+- Linking requires the same signed-in session when Google returns
+- Linking requires a provider-verified social email
+- Linking is refused when that Google account is already linked to another user
+- A different social email is allowed on that explicit flow. The invited account email stays unchanged
+- After a successful link, Google sign-in opens the existing account
+- A social session still needs congregation membership for tenant-scoped access. Authorization stays on the server
+- Local redirect URI: `http://localhost:3000/api/auth/callback/google`
+
+## Gaps
+
+- Unlinking a social provider is not offered

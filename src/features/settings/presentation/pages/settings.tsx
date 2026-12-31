@@ -4,10 +4,13 @@ import { useTranslation } from 'react-i18next';
 import {
     changePassword,
     deleteUser,
+    linkSocial,
+    listAccounts,
     signOut,
     updateUser,
     useSession,
 } from '@shared/infrastructure/lib/auth-client';
+import { getSocialAuthConfigFn } from '@/functions/social-auth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@shared/infrastructure/ui/card';
 import { Button } from '@shared/infrastructure/ui/button';
 import { Input } from '@shared/infrastructure/ui/input';
@@ -32,10 +35,26 @@ export function SettingsPage() {
     const [savingProfile, setSavingProfile] = useState(false);
     const [savingPassword, setSavingPassword] = useState(false);
     const [deleting, setDeleting] = useState(false);
+    const [googleEnabled, setGoogleEnabled] = useState(false);
+    const [googleLinked, setGoogleLinked] = useState(false);
+    const [linkingGoogle, setLinkingGoogle] = useState(false);
+    const [socialMessage, setSocialMessage] = useState('');
 
     useEffect(() => {
         setName(session?.user?.name || '');
     }, [session?.user?.name]);
+
+    useEffect(() => {
+        getSocialAuthConfigFn()
+            .then((config) => setGoogleEnabled(Boolean(config.google)))
+            .catch(() => setGoogleEnabled(false));
+        listAccounts()
+            .then((result) => {
+                const accounts = Array.isArray(result.data) ? result.data : [];
+                setGoogleLinked(accounts.some((account) => account.providerId === 'google'));
+            })
+            .catch(() => setGoogleLinked(false));
+    }, []);
 
     const handleProfileSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -91,6 +110,25 @@ export function SettingsPage() {
             setPasswordMessage(t('app.settings.security.updateError'));
         } finally {
             setSavingPassword(false);
+        }
+    };
+
+    const handleLinkGoogle = async () => {
+        setSocialMessage('');
+        setLinkingGoogle(true);
+        try {
+            const response = await linkSocial({
+                provider: 'google',
+                callbackURL: '/app/settings',
+                errorCallbackURL: '/app/settings',
+            });
+            if (response.error) {
+                setSocialMessage(response.error.message || t('app.settings.social.linkError'));
+            }
+        } catch {
+            setSocialMessage(t('app.settings.social.linkError'));
+        } finally {
+            setLinkingGoogle(false);
         }
     };
 
@@ -159,6 +197,32 @@ export function SettingsPage() {
                     </form>
                 </CardContent>
             </Card>
+
+            {googleEnabled ? (
+                <Card className="border-border/50 bg-card/50">
+                    <CardHeader>
+                        <CardTitle>{t('app.settings.social.title')}</CardTitle>
+                        <CardDescription>{t('app.settings.social.description')}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <p className="text-sm text-muted-foreground">
+                            {googleLinked
+                                ? t('app.settings.social.linked')
+                                : t('app.settings.social.notLinked')}
+                        </p>
+                        {googleLinked ? null : (
+                            <Button
+                                type="button"
+                                disabled={linkingGoogle}
+                                onClick={() => void handleLinkGoogle()}
+                            >
+                                {t('app.settings.social.linkGoogle')}
+                            </Button>
+                        )}
+                        {socialMessage ? <p className="text-sm">{socialMessage}</p> : null}
+                    </CardContent>
+                </Card>
+            ) : null}
 
             <Card className="border-border/50 bg-card/50">
                 <CardHeader>

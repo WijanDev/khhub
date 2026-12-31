@@ -35,7 +35,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 
 ### Auth (Better Auth)
 
-`GET`/`POST /api/auth/$` — sign-in, sign-out, session, forget/reset password, verify email, and related Better Auth endpoints. Email sign-up is disabled.
+`GET`/`POST /api/auth/$` — sign-in, sign-out, session, forget/reset password, verify email, Google sign-in, Google account linking, and related Better Auth endpoints. Email sign-up and Google sign-up are disabled.
 
 ### Invitations
 

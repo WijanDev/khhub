@@ -2,7 +2,7 @@
 
 ## Intended model
 
-- Browser users authenticate with email and password
+- Browser users authenticate with email and password. After invitation acceptance and sign-in, they can link Google and later sign in with that linked Google account
 - Better Auth issues a same-origin session cookie
 - Email must be verified before password sign-in succeeds
 - Global role is `user` or `admin` (Better Auth admin plugin). The global application administrator stays `admin`
@@ -61,7 +61,8 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | --- | --- |
 | Register | Invite-only. Public `/auth/signup` does not create an account. Acceptance is `/auth/invite?token=` |
 | Verify email | Token link → `/auth/verify-email` |
-| Sign in | Blocked until verified |
+| Sign in | Blocked until verified. Google sign-in works only for an already linked account |
+| Link Google | Settings, signed-in Better Auth `linkSocial`. Explicit, same session, verified social email, provider account not linked to another user |
 | Reset password | Email link → `/auth/reset-password?token=` |
 | Change password | Settings, signed-in Better Auth `changePassword` |
 | Update profile name | Settings, signed-in Better Auth `updateUser` |

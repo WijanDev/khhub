@@ -30,6 +30,8 @@ export const {
   updateUser,
   changePassword,
   deleteUser,
+  linkSocial,
+  listAccounts,
 } = authClient;
 
 // Type exports
