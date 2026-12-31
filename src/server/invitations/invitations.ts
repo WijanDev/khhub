@@ -4,6 +4,7 @@ import { EmailTemplates } from '../email/application/templates';
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
 import type { InvitationSqlClient } from './sql';
 import { isValidEmail, sqlText } from '../sql-text';
+import { createTenantScopedData } from '../tenancy/tenant-data';
 
 const INVITE_TTL_DAYS = 7;
 const MIN_PASSWORD_LENGTH = 8;
@@ -96,7 +97,7 @@ export async function createInvitation(
     }
   }
   if (membershipRole === 'coordinator') {
-    const existingCoordinator = await client.execute({
+    const existingCoordinator = await createTenantScopedData(client, tenantId).execute({
       sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
       args: [tenantId],
     });
@@ -105,7 +106,7 @@ export async function createInvitation(
     }
   }
 
-  await client.execute({
+  await createTenantScopedData(client, tenantId).execute({
     sql: `UPDATE invitations SET status = 'revoked'
           WHERE email = ? AND tenant_id = ? AND status = 'pending'`,
     args: [email, tenantId],
@@ -115,7 +116,7 @@ export async function createInvitation(
   const tokenHash = await hashInviteToken(token);
   const id = crypto.randomUUID();
 
-  await client.execute({
+  await createTenantScopedData(client, tenantId).execute({
     sql: `INSERT INTO invitations (
             id, email, tenant_id, membership_role, token_hash, invited_by, status, expires_at
           ) VALUES (?, ?, ?, ?, ?, ?, 'pending', datetime('now', ?))`,
@@ -133,9 +134,9 @@ export async function createInvitation(
       throw new Error(sendResult.error || 'Invitation email was not sent');
     }
   } catch {
-    await client.execute({
-      sql: `UPDATE invitations SET status = 'revoked' WHERE id = ?`,
-      args: [id],
+    await createTenantScopedData(client, tenantId).execute({
+      sql: `UPDATE invitations SET status = 'revoked' WHERE id = ? AND tenant_id = ?`,
+      args: [id, tenantId],
     });
     throw new Error('Invitation email was not sent');
   }
@@ -209,7 +210,7 @@ export async function acceptInvitation(
   }
 
   if (invitation.membershipRole === 'coordinator') {
-    const existingCoordinator = await client.execute({
+    const existingCoordinator = await createTenantScopedData(client, invitation.tenantId).execute({
       sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
       args: [invitation.tenantId],
     });
@@ -218,7 +219,7 @@ export async function acceptInvitation(
     }
   }
 
-  await client.execute({
+  await createTenantScopedData(client, invitation.tenantId).execute({
     sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
     args: [
       crypto.randomUUID(),
@@ -229,11 +230,11 @@ export async function acceptInvitation(
     ],
   });
 
-  await client.execute({
+  await createTenantScopedData(client, invitation.tenantId).execute({
     sql: `UPDATE invitations
           SET status = 'accepted', accepted_at = datetime('now')
-          WHERE id = ?`,
-    args: [invitation.id],
+          WHERE id = ? AND tenant_id = ?`,
+    args: [invitation.id, invitation.tenantId],
   });
 
   return {
@@ -315,7 +316,7 @@ async function resolveInviteRole(
     return requestedRole === 'coordinator' ? 'coordinator' : 'member';
   }
 
-  const membership = await client.execute({
+  const membership = await createTenantScopedData(client, tenantId).execute({
     sql: 'SELECT role FROM user_tenants WHERE user_id = ? AND tenant_id = ? LIMIT 1',
     args: [actor.id, tenantId],
   });

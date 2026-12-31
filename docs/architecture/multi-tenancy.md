@@ -4,7 +4,7 @@
 
 Product scope: **one tenant is one congregation**. The generic tenant and user admin is the platform underneath.
 
-Congregation records **start in the central D1** `khhub-start-db`. Each congregation row is scoped by `tenant_id` and is read and written through a **tenant-scoped data layer**. Auth, tenants, memberships, and connection metadata stay on that same D1 control plane.
+Congregation records **start in the central D1** `khhub-start-db`. Each congregation row is scoped by `tenant_id` and is read and written through the **tenant-scoped data layer** in [`src/server/tenancy/tenant-data.ts`](../../src/server/tenancy/tenant-data.ts). Auth, tenants, memberships, and connection metadata stay on that same D1 control plane. Each congregation module adds the tables that module needs; those tables are not created ahead of the module.
 
 A **later hybrid** keeps that central D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the tenant-scoped access layer, and tenant-bound R2 keys (`tenants/{id}/...`) are kept from the start.
 
@@ -29,8 +29,8 @@ That control plane can host many congregations. Congregation records start on th
 | Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
 | Invite-only onboarding | Implemented. Public signup is closed |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
-| Congregation tables in central D1 | Not implemented |
-| Tenant-scoped data layer | Not implemented |
+| Congregation tables in central D1 | Not implemented. Each module will add its own tables |
+| Tenant-scoped data layer | Implemented. Congregation reads and writes bind `tenant_id` and reject a missing tenant filter |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
 | Current tenant | Implemented. A signed-in person, including a global admin, resolves their single congregation when membership exists. A global admin without membership still resolves as admin |
@@ -56,10 +56,10 @@ Before publisher or report modules can hold real data, the platform needs:
 1. Authenticated requests
 2. A resolved current tenant, where that tenant is one congregation
 3. Membership + tenant-role checks, using stored `coordinator` as the tenant management role. A coordinator manages only their own congregation
-4. Congregation tables in central D1 `khhub-start-db`, scoped by `tenant_id`, through the tenant-scoped data layer
+4. Congregation tables in central D1 `khhub-start-db`, scoped by `tenant_id`, through the tenant-scoped data layer. Each module adds its own tables
 5. File keys that can only be read by members of that tenant, kept under tenant-bound R2 prefixes
 6. Invite-only onboarding, confirmed data residency, and the rest of the security bar. Local first-admin bootstrap is available
 
 A later hybrid can move each congregation’s records to its own database while central D1 stays the control plane. That move stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are already in place.
 
-Current-tenant resolution and membership checks are in place for the current tenant and tenant files. Congregation tables and the tenant-scoped data layer are still missing. Until those exist, congregation records cannot hold real data. Real congregation personal data stays off. Local and development environments use fake data only.
+Current-tenant resolution, membership checks, and the tenant-scoped data layer are in place. Congregation module tables are still missing. Until those tables exist, congregation records cannot hold real data. Real congregation personal data stays off. Local and development environments use fake data only.

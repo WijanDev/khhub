@@ -22,7 +22,7 @@ Use cases receive the Worker `Env` and construct a `StorageManager` around `env.
 | User files (defined) | `users/{userId}/files/{filename}` |
 | Public / temp | `public/`, `temp/` |
 
-Tenant uploads store `${Date.now()}-${file.name}` under the tenant files prefix.
+Tenant uploads store `${Date.now()}-${file.name}` under the tenant files prefix. Upload and list build that prefix through the tenant-scoped data layer.
 
 ## Limits
 

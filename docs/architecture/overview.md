@@ -67,7 +67,7 @@ Auth, storage, and cache skip some of those layers. The UI is feature-sliced at 
 | Caching | KV cache-aside for user/tenant reads |
 | Files | R2 keys namespaced by tenant or user. Start storage routes require a session |
 | i18n | Client i18next, default Spanish |
-| Multi-tenancy | One tenant is one congregation. Congregation records start in central D1 `khhub-start-db`, scoped by `tenant_id`, through a tenant-scoped data layer. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start. Current code keeps tenants, memberships, and connection metadata in central D1. Tenant databases are not opened |
+| Multi-tenancy | One tenant is one congregation. Congregation reads and writes go through the tenant-scoped data layer on central D1 `khhub-start-db`, bound by `tenant_id`. Each congregation module adds its own tables. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start. Current code keeps tenants, memberships, and connection metadata in central D1. Tenant databases are not opened |
 
 ## Related docs
 

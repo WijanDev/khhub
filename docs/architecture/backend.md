@@ -61,6 +61,12 @@ Server function: [`src/functions/tenancy.ts`](../../src/functions/tenancy.ts) `g
 
 A signed-in member resolves their single congregation. A global admin with membership also resolves that congregation and keeps the admin flag. A global admin without membership still resolves as admin with no current tenant. Tenant file handlers use that context to reject callers who are not members of the named congregation.
 
+## Tenant-scoped data
+
+Layer: [`src/server/tenancy/tenant-data.ts`](../../src/server/tenancy/tenant-data.ts).
+
+Congregation reads and writes on central D1 go through `createTenantScopedData`, which requires a tenant id, a `tenant_id` filter or insert column, and a bound value for that tenant. Congregation file keys are built as `tenants/{tenantId}/files/{filename}`. Control-plane tenant CRUD stays on the unscoped client.
+
 ## Tenants
 
 Server functions: [`src/functions/tenants.ts`](../../src/functions/tenants.ts).  
