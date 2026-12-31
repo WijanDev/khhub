@@ -144,8 +144,31 @@ describe('social sign-in and linking UI', () => {
     const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
     render(<SettingsPage />);
 
-    expect(await screen.findByText('app.settings.social.title')).toBeDefined();
+    expect(await screen.findByText('app.settings.social.linked')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeNull();
+  });
+
+  it('shows Apple as linked and hides the Apple icon control', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: true, apple: true });
+    listAccounts.mockResolvedValue({ data: [{ providerId: 'apple' }] });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByText('app.settings.social.appleLinked')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkApple' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeDefined();
+  });
+
+  it('keeps linked indications when every configured provider is already linked', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: true, apple: true });
+    listAccounts.mockResolvedValue({ data: [{ providerId: 'google' }, { providerId: 'apple' }] });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByText('app.settings.social.linked')).toBeDefined();
+    expect(screen.getByText('app.settings.social.appleLinked')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkApple' })).toBeNull();
   });
 
   it('treats a missing accounts list as unlinked Google', async () => {

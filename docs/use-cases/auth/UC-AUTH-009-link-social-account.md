@@ -29,6 +29,7 @@ A person who already accepted an invitation links Google or Apple to that existi
 - Missing session, expired linking session, unverified social email, or provider account already linked to another user → server refuses the link
 - Social session without congregation membership → tenant-scoped access stays closed
 - Provider secrets missing → that provider stays off and its Settings icon does not appear
+- Provider already linked → Settings shows that provider as linked and hides its icon control
 
 ## Authorization
 
@@ -46,6 +47,7 @@ A person who already accepted an invitation links Google or Apple to that existi
 - [x] Unverified email, stolen provider account, missing session, and expired linking session are refused
 - [x] Social session without membership cannot use tenant-scoped access
 - [x] A provider's Settings icon is hidden when that provider's secrets are missing
+- [x] A linked provider is shown as linked in Settings
 
 ## Code references
 

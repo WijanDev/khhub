@@ -29,6 +29,7 @@ Let the signed-in user manage profile name, language, password, Google or Apple 
 - When Google is configured, Settings can start explicit Google linking from the Google icon
 - When Apple is configured, Settings can start explicit Apple linking from the Apple icon
 - The Google and Apple icons sit side by side. Each icon keeps an accessible name for screen readers
+- When a configured provider is already linked, Settings shows that provider as linked and hides its icon control
 - When a provider's secrets are missing, that provider's icon does not appear
 - Linking is refused unless the person started it while signed in, the provider returns in that same session, the social email is verified, and that provider account is not already linked to another user
 - Account deletion asks for confirmation, then calls Better Auth `deleteUser` for the signed-in account

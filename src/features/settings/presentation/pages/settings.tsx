@@ -255,29 +255,37 @@ export function SettingsPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="flex flex-row items-center gap-3">
-                            {googleEnabled && !googleLinked ? (
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="icon"
-                                    aria-label={t('app.settings.social.linkGoogle')}
-                                    disabled={linkingGoogle}
-                                    onClick={() => void handleLinkSocial('google')}
-                                >
-                                    <GoogleIcon />
-                                </Button>
+                            {googleEnabled ? (
+                                googleLinked ? (
+                                    <p className="text-sm text-muted-foreground">{t('app.settings.social.linked')}</p>
+                                ) : (
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="icon"
+                                        aria-label={t('app.settings.social.linkGoogle')}
+                                        disabled={linkingGoogle}
+                                        onClick={() => void handleLinkSocial('google')}
+                                    >
+                                        <GoogleIcon />
+                                    </Button>
+                                )
                             ) : null}
-                            {appleEnabled && !appleLinked ? (
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="icon"
-                                    aria-label={t('app.settings.social.linkApple')}
-                                    disabled={linkingApple}
-                                    onClick={() => void handleLinkSocial('apple')}
-                                >
-                                    <AppleIcon />
-                                </Button>
+                            {appleEnabled ? (
+                                appleLinked ? (
+                                    <p className="text-sm text-muted-foreground">{t('app.settings.social.appleLinked')}</p>
+                                ) : (
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="icon"
+                                        aria-label={t('app.settings.social.linkApple')}
+                                        disabled={linkingApple}
+                                        onClick={() => void handleLinkSocial('apple')}
+                                    >
+                                        <AppleIcon />
+                                    </Button>
+                                )
                             ) : null}
                         </div>
                         {socialMessage ? <p className="text-sm">{socialMessage}</p> : null}
