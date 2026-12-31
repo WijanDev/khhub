@@ -20,10 +20,10 @@ The Start app purges through admin server functions in [`src/functions/cache.ts`
 | --- | --- |
 | `get` / `set` / `delete` | Single key |
 | `getOrSet` | Return cached value or fetch, store, return |
-| `deleteByPrefix` | `kv.list({ prefix })` once, then delete — **no cursor pagination** |
+| `deleteByPrefix` | Follow `kv.list({ prefix, cursor })` until `list_complete`, then delete |
 | `invalidateTenant` / `invalidateUser` | Targeted key deletes |
-| `purgeAll` | List prefix `khhub:` once and delete |
-| `purgeByType` | Prefix `users:`, `tenants:`, or `session:` |
+| `purgeAll` | List prefix `khhub:` through every cursor page and delete |
+| `purgeByType` | `users` deletes `users:` and `user:`; `tenants` deletes `tenants:` and `tenant:`; `sessions` deletes `session:` |
 
 ## Keys and TTLs
 
@@ -41,8 +41,8 @@ The Start app purges through admin server functions in [`src/functions/cache.ts`
 
 TTL presets: 60 / 300 / 900 / 3600 / 86400 / 604800 seconds.
 
-## Known limitation
+## Purge coverage
 
-User detail keys are `user:{id}` (singular). `purgeByType('users')` deletes prefix `users:`, so it clears `users:all` and **leaves** `user:{id}` entries. `invalidateUser` is the path that deletes the singular keys.
+`purgeByType('users')` deletes `users:all` and `user:{id}`. `purgeByType('tenants')` deletes `tenants:all`, `tenant:{id}`, and `tenant:{id}:connections`. `deleteByPrefix` and `purgeAll` follow the KV list cursor so a large keyspace is fully purged. `invalidateUser` still deletes one user's keys.
 
 See [../features/cache/read-through.md](../features/cache/read-through.md) and [../features/cache/purge.md](../features/cache/purge.md).

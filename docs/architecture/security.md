@@ -85,7 +85,7 @@ Authenticated requests resolve the current tenant from the caller’s single con
 4. Keep a strong `AUTH_SECRET` with no weak local placeholder
 5. Keep invite-only onboarding and the first-admin bootstrap
 6. Escape email HTML
-7. Fix the cache purge prefix bug
+7. Keep cache purge deleting every written users and tenants key, including detail keys, and following KV list pagination
 8. Confirm data residency for congregation personal data
 9. Keep local and development environments on fake data only until that bar and residency are confirmed
 

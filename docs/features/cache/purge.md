@@ -15,21 +15,23 @@ Manually drop KV entries after admin changes or debugging.
 | Users-only purge | [`purge-users-cache.use-case.ts`](../../../src/server/users/application/use-cases/purge-users-cache.use-case.ts) |
 | Users page caller | [`src/features/users/presentation/pages/users.tsx`](../../../src/features/users/presentation/pages/users.tsx) calls `purgeCache` |
 | Start server functions | [`src/functions/cache.ts`](../../../src/functions/cache.ts) |
-| Tests | [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts) |
+| Tests | [`tests/server/cache/kv-cache.test.ts`](../../../tests/server/cache/kv-cache.test.ts), [`tests/functions/server-functions-users-tenants.test.ts`](../../../tests/functions/server-functions-users-tenants.test.ts) |
 
 ## Behavior
 
 | Function | Effect |
 | --- | --- |
-| `purgeCache` | Delete listed keys under `khhub:` (single list page) |
+| `purgeCache` | Delete every key under `khhub:`, following KV list pagination |
 | `purgeCacheByType` | `users`, `tenants`, or `sessions`; invalid type fails |
 | `purgeUsersCache` | Same as type `users` |
 
+`users` purge deletes `khhub:users:all` and `khhub:user:{id}`. `tenants` purge deletes `khhub:tenants:all`, `khhub:tenant:{id}`, and `khhub:tenant:{id}:connections`. Prefix deletes and the global purge follow the KV list cursor until `list_complete` is true.
+
 Users page purge button hits the global purge, then refreshes the users query.
+
+Start purge functions require an admin session and reject banned users.
 
 ## Gaps
 
-- Start functions require admin
-- `users` type does not delete `user:{id}` keys
-- Large keyspaces may be only partially purged
-- Sessions type is mostly irrelevant while Better Auth owns sessions
+- Sessions type is unused while Better Auth owns sessions
+- Users page calls global `purgeCache`

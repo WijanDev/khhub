@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vite-plus/test';
 import { CacheManager, createCacheManager, CacheKeys, CacheTTL } from '../../../src/server/cache/infrastructure/kv-cache';
+import { PurgeUsersCacheUseCase } from '../../../src/server/users/application/use-cases/purge-users-cache.use-case';
 import { createMockKV } from '../test-utils/setup';
 
 describe('CacheManager', () => {
@@ -90,6 +91,49 @@ describe('CacheManager', () => {
       expect(await cache.get('user:2:data')).toBeNull();
       expect(await cache.get('other:data')).not.toBeNull();
     });
+
+    it('follows KV list pagination until every matching key is deleted', async () => {
+      mockKV = createMockKV({ listLimit: 1 });
+      cache = new CacheManager(mockKV, 'khhub');
+      await cache.set('user:1', { id: '1' });
+      await cache.set('user:2', { id: '2' });
+      await cache.set('user:3', { id: '3' });
+      await cache.set('other:data', { id: 'other' });
+
+      const deletedCount = await cache.deleteByPrefix('user:');
+
+      expect(deletedCount).toBe(3);
+      expect(await cache.get('user:1')).toBeNull();
+      expect(await cache.get('user:2')).toBeNull();
+      expect(await cache.get('user:3')).toBeNull();
+      expect(await cache.get('other:data')).not.toBeNull();
+    });
+
+    it('keeps listing when a page is empty and list_complete is false', async () => {
+      await cache.set('user:1', { id: '1' });
+      await cache.set('user:2', { id: '2' });
+      const originalList = mockKV.list.bind(mockKV);
+      let calls = 0;
+      mockKV.list = vi.fn(async (options) => {
+        calls += 1;
+        if (calls === 1) {
+          return {
+            keys: [],
+            list_complete: false,
+            cursor: 'after-empty',
+            cacheStatus: null,
+          };
+        }
+        return originalList({ ...options, cursor: undefined });
+      }) as KVNamespace['list'];
+
+      const deletedCount = await cache.deleteByPrefix('user:');
+
+      expect(deletedCount).toBe(2);
+      expect(await cache.get('user:1')).toBeNull();
+      expect(await cache.get('user:2')).toBeNull();
+      expect(calls).toBeGreaterThan(1);
+    });
   });
 
   describe('getOrSet', () => {
@@ -162,6 +206,21 @@ describe('CacheManager', () => {
       expect(await cache.get('key2')).toBeNull();
       expect(await cache.get('key3')).toBeNull();
     });
+
+    it('follows KV list pagination until every prefixed key is deleted', async () => {
+      mockKV = createMockKV({ listLimit: 1 });
+      cache = new CacheManager(mockKV, 'khhub');
+      await cache.set('key1', { id: '1' });
+      await cache.set('key2', { id: '2' });
+      await cache.set('key3', { id: '3' });
+
+      const deletedCount = await cache.purgeAll();
+
+      expect(deletedCount).toBe(3);
+      expect(await cache.get('key1')).toBeNull();
+      expect(await cache.get('key2')).toBeNull();
+      expect(await cache.get('key3')).toBeNull();
+    });
   });
 
   describe('purgeByType', () => {
@@ -178,6 +237,32 @@ describe('CacheManager', () => {
       expect(await cache.get('tenants:1')).not.toBeNull();
     });
 
+    it('deletes users:all and user:{id} and leaves unrelated tenant keys', async () => {
+      await cache.set(CacheKeys.allUsers(), [{ id: 'user-1' }]);
+      await cache.set(CacheKeys.user('user-1'), { id: 'user-1' });
+      await cache.set(CacheKeys.allTenants(), [{ id: 'tenant-1' }]);
+
+      const deletedCount = await cache.purgeByType('users');
+
+      expect(deletedCount).toBe(2);
+      expect(await cache.get(CacheKeys.allUsers())).toBeNull();
+      expect(await cache.get(CacheKeys.user('user-1'))).toBeNull();
+      expect(await cache.get(CacheKeys.allTenants())).not.toBeNull();
+    });
+
+    it('lets users cache purge delete users:all and user:{id}', async () => {
+      await cache.set(CacheKeys.allUsers(), [{ id: 'user-1' }]);
+      await cache.set(CacheKeys.user('user-1'), { id: 'user-1' });
+      await cache.set(CacheKeys.allTenants(), [{ id: 'tenant-1' }]);
+
+      const deletedCount = await new PurgeUsersCacheUseCase(cache).execute();
+
+      expect(deletedCount).toBe(2);
+      expect(await cache.get(CacheKeys.allUsers())).toBeNull();
+      expect(await cache.get(CacheKeys.user('user-1'))).toBeNull();
+      expect(await cache.get(CacheKeys.allTenants())).not.toBeNull();
+    });
+
     it('should purge tenants cache', async () => {
       await cache.set('tenants:1', { id: '1' });
       await cache.set('tenants:2', { id: '2' });
@@ -189,6 +274,23 @@ describe('CacheManager', () => {
       expect(await cache.get('tenants:1')).toBeNull();
       expect(await cache.get('tenants:2')).toBeNull();
       expect(await cache.get('users:1')).not.toBeNull();
+    });
+
+    it('deletes tenants:all, tenant:{id}, and tenant:{id}:connections and leaves users keys', async () => {
+      await cache.set(CacheKeys.allTenants(), [{ id: 'tenant-1' }]);
+      await cache.set(CacheKeys.tenant('tenant-1'), { id: 'tenant-1' });
+      await cache.set(CacheKeys.tenantConnections('tenant-1'), [{ id: 'conn-1' }]);
+      await cache.set(CacheKeys.allUsers(), [{ id: 'user-1' }]);
+      await cache.set(CacheKeys.user('user-1'), { id: 'user-1' });
+
+      const deletedCount = await cache.purgeByType('tenants');
+
+      expect(deletedCount).toBe(3);
+      expect(await cache.get(CacheKeys.allTenants())).toBeNull();
+      expect(await cache.get(CacheKeys.tenant('tenant-1'))).toBeNull();
+      expect(await cache.get(CacheKeys.tenantConnections('tenant-1'))).toBeNull();
+      expect(await cache.get(CacheKeys.allUsers())).not.toBeNull();
+      expect(await cache.get(CacheKeys.user('user-1'))).not.toBeNull();
     });
 
     it('should purge sessions cache', async () => {

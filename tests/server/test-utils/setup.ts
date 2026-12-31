@@ -1,7 +1,8 @@
 import { vi } from 'vite-plus/test';
 
-export function createMockKV(): KVNamespace {
+export function createMockKV(options?: { listLimit?: number }): KVNamespace {
   const store = new Map<string, { value: string; expiration?: number }>();
+  const defaultListLimit = options?.listLimit ?? 1000;
 
   return {
     get: vi.fn(async (key: string, type?: 'text' | 'json' | 'arrayBuffer' | 'stream') => {
@@ -35,20 +36,34 @@ export function createMockKV(): KVNamespace {
       store.delete(key);
     }),
 
-    list: vi.fn(async (options?: { prefix?: string; limit?: number; cursor?: string }) => {
-      const prefix = options?.prefix || '';
+    list: vi.fn(async (listOptions?: { prefix?: string; limit?: number; cursor?: string }) => {
+      const prefix = listOptions?.prefix || '';
       const matchingKeys = Array.from(store.keys())
         .filter((key) => key.startsWith(prefix))
-        .slice(0, options?.limit || 1000);
+        .sort();
+      const start = listOptions?.cursor ? Number(listOptions.cursor) : 0;
+      const limit = listOptions?.limit ?? defaultListLimit;
+      const pageKeys = matchingKeys.slice(start, start + limit);
+      const nextIndex = start + pageKeys.length;
+      const keys = pageKeys.map((name) => ({
+        name,
+        expiration: store.get(name)?.expiration,
+        metadata: {},
+      }));
+
+      if (nextIndex >= matchingKeys.length) {
+        return {
+          keys,
+          list_complete: true,
+          cacheStatus: null,
+        };
+      }
 
       return {
-        keys: matchingKeys.map((name) => ({
-          name,
-          expiration: store.get(name)?.expiration,
-          metadata: {},
-        })),
-        listComplete: true,
-        cursor: '',
+        keys,
+        list_complete: false,
+        cursor: String(nextIndex),
+        cacheStatus: null,
       };
     }),
   } as unknown as KVNamespace;

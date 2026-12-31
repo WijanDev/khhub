@@ -30,4 +30,4 @@ Avoid repeat D1 reads for user and tenant lists/details.
 - Tenant and connection cache entries omit `connectionString`
 - Start reads use the same cache through server functions and the local KV binding
 - Some declared keys are never written (`tenantBySlug`, `userTenants`, `tenantUsers`, `userSession`)
-- `deleteByPrefix` does not paginate KV list results
+- `deleteByPrefix` follows KV list pagination until every matching key is deleted

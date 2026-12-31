@@ -53,14 +53,39 @@ export class CacheManager {
     }
 
     /**
+     * List every key for a prefix, following the KV list cursor.
+     * Cloudflare may return an empty page while list_complete is still false.
+     */
+    private async listAllKeyNames(prefix: string): Promise<string[]> {
+        const names: string[] = [];
+        let cursor: string | undefined;
+
+        while (true) {
+            const list = await this.kv.list(cursor ? { prefix, cursor } : { prefix });
+            names.push(...list.keys.map((key) => key.name));
+            if (list.list_complete) {
+                break;
+            }
+            cursor = list.cursor;
+        }
+
+        return names;
+    }
+
+    /**
+     * Delete every key under a fully prefixed KV name.
+     */
+    private async deleteKeysWithPrefix(prefix: string): Promise<number> {
+        const names = await this.listAllKeyNames(prefix);
+        await Promise.all(names.map((name) => this.kv.delete(name)));
+        return names.length;
+    }
+
+    /**
      * Delete multiple keys by pattern (prefix match)
      */
     async deleteByPrefix(keyPrefix: string): Promise<number> {
-        const fullPrefix = this.key(keyPrefix);
-        const list = await this.kv.list({ prefix: fullPrefix });
-
-        await Promise.all(list.keys.map((k) => this.kv.delete(k.name)));
-        return list.keys.length;
+        return this.deleteKeysWithPrefix(this.key(keyPrefix));
     }
 
     /**
@@ -99,22 +124,26 @@ export class CacheManager {
      * Purge all cache entries
      */
     async purgeAll(): Promise<number> {
-        const list = await this.kv.list({ prefix: `${this.prefix}:` });
-
-        await Promise.all(list.keys.map((k) => this.kv.delete(k.name)));
-        return list.keys.length;
+        return this.deleteKeysWithPrefix(`${this.prefix}:`);
     }
 
     /**
      * Purge cache by type (users, tenants, etc.)
      */
     async purgeByType(type: 'users' | 'tenants' | 'sessions'): Promise<number> {
-        const prefixMap = {
-            users: 'users:',
-            tenants: 'tenants:',
-            sessions: 'session:',
-        };
-        return this.deleteByPrefix(prefixMap[type]);
+        if (type === 'users') {
+            const listCount = await this.deleteByPrefix('users:');
+            const detailCount = await this.deleteByPrefix('user:');
+            return listCount + detailCount;
+        }
+
+        if (type === 'tenants') {
+            const listCount = await this.deleteByPrefix('tenants:');
+            const detailCount = await this.deleteByPrefix('tenant:');
+            return listCount + detailCount;
+        }
+
+        return this.deleteByPrefix('session:');
     }
 }
 
