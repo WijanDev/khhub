@@ -13,6 +13,8 @@ When CI on the pull request head has already passed, the independent reviewer do
 
 A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
 
+The reviewer reviews nothing until CI has passed, Sonar has 0 issues, and coverage is at least 80%.
+
 ## Checklist
 
 - The change matches the confirmed plan and the confirmed Jira acceptance criteria

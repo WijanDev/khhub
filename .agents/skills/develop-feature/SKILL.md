@@ -11,6 +11,8 @@ Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, doc
 
 A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
 
+If CI fails, or Sonar has any issue, or coverage is under 80%, the implementer keeps iterating.
+
 ## Steps
 
 1. Load the confirmed plan from the orchestrator handoff. If that plan is missing, stop and return the gap to the orchestrator. Do not look for a plan file in git.

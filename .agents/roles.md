@@ -13,11 +13,15 @@ KH Hub uses four agents. One agent never wears two of these hats on the same tic
 
 A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
 
+If CI fails, or Sonar has any issue, or coverage is under 80%, the implementer keeps iterating.
+
 ## Reviewer
 
 When CI on the pull request head has already passed, the independent reviewer does not rerun the full test suite or the build. The reviewer checks the diff, the ticket, and that CI and the Sonar quality gate passed. If CI is red, the pull request is not accepted.
 
 A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
+
+The reviewer reviews nothing until CI has passed, Sonar has 0 issues, and coverage is at least 80%.
 
 ## Orchestrator model
 
