@@ -26,9 +26,10 @@ Let the signed-in user manage profile name, language, password, Google or Apple 
 - Language switcher works. The language label is translated
 - Saving the profile updates the signed-in person's name through Better Auth `updateUser`
 - Password change requires the current password, a new password, and confirmation, then calls Better Auth `changePassword`
-- When Google is configured, Settings can start explicit Google linking for the signed-in account
-- When Apple is configured, Settings can start explicit Apple linking for the signed-in account
-- When a provider's secrets are missing, that provider's link button does not appear
+- When Google is configured, Settings can start explicit Google linking from the Google icon
+- When Apple is configured, Settings can start explicit Apple linking from the Apple icon
+- The Google and Apple icons sit side by side. Each icon keeps an accessible name for screen readers
+- When a provider's secrets are missing, that provider's icon does not appear
 - Linking is refused unless the person started it while signed in, the provider returns in that same session, the social email is verified, and that provider account is not already linked to another user
 - Account deletion asks for confirmation, then calls Better Auth `deleteUser` for the signed-in account
 - Self-delete is blocked for the current coordinator until a successor exists, and for the last global admin

@@ -90,7 +90,10 @@ describe('social sign-in and linking UI', () => {
     render(<SettingsPage />);
 
     expect(await screen.findByText('app.settings.social.title')).toBeDefined();
-    await user.click(screen.getByRole('button', { name: 'app.settings.social.linkGoogle' }));
+    const googleButton = screen.getByRole('button', { name: 'app.settings.social.linkGoogle' });
+    expect(googleButton.textContent).not.toMatch(/Link Google|Vincular Google|Vincula Google/);
+    expect(googleButton.querySelector('svg')).not.toBeNull();
+    await user.click(googleButton);
     expect(linkSocial).toHaveBeenCalledWith(
       expect.objectContaining({
         provider: 'google',
@@ -141,7 +144,7 @@ describe('social sign-in and linking UI', () => {
     const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
     render(<SettingsPage />);
 
-    expect(await screen.findByText('app.settings.social.linked')).toBeDefined();
+    expect(await screen.findByText('app.settings.social.title')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeNull();
   });
 
@@ -150,7 +153,7 @@ describe('social sign-in and linking UI', () => {
     const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
     render(<SettingsPage />);
 
-    expect(await screen.findByText('app.settings.social.notLinked')).toBeDefined();
+    expect(await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeDefined();
   });
 
   it('hides Google linking when social config or accounts cannot be loaded', async () => {
@@ -207,12 +210,29 @@ describe('social sign-in and linking UI', () => {
     const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
     render(<SettingsPage />);
 
-    await user.click(await screen.findByRole('button', { name: 'app.settings.social.linkApple' }));
+    const appleButton = await screen.findByRole('button', { name: 'app.settings.social.linkApple' });
+    expect(appleButton.textContent).not.toMatch(/Link Apple|Vincular Apple|Vincula Apple/);
+    expect(appleButton.querySelector('svg')).not.toBeNull();
+    await user.click(appleButton);
     expect(linkSocial).toHaveBeenCalledWith(
       expect.objectContaining({
         provider: 'apple',
       })
     );
+  });
+
+  it('places Google and Apple icon controls side by side', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: true, apple: true });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    const googleButton = await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' });
+    const appleButton = screen.getByRole('button', { name: 'app.settings.social.linkApple' });
+    const row = googleButton.parentElement;
+    expect(row).toBe(appleButton.parentElement);
+    expect(row?.className).toMatch(/flex-row/);
+    expect(screen.queryByText('app.settings.social.linkGoogle')).toBeNull();
+    expect(screen.queryByText('app.settings.social.linkApple')).toBeNull();
   });
 
   it('offers Apple sign-in when Apple is configured', async () => {

@@ -28,7 +28,7 @@ A person who already accepted an invitation links Google or Apple to that existi
 - Social sign-in without an explicit earlier link → accounts stay unlinked
 - Missing session, expired linking session, unverified social email, or provider account already linked to another user → server refuses the link
 - Social session without congregation membership → tenant-scoped access stays closed
-- Provider secrets missing → that provider stays off and its Settings link button does not appear
+- Provider secrets missing → that provider stays off and its Settings icon does not appear
 
 ## Authorization
 
@@ -45,7 +45,7 @@ A person who already accepted an invitation links Google or Apple to that existi
 - [x] Explicit linking succeeds for matching and different verified social emails
 - [x] Unverified email, stolen provider account, missing session, and expired linking session are refused
 - [x] Social session without membership cannot use tenant-scoped access
-- [x] A provider's Settings link button is hidden when that provider's secrets are missing
+- [x] A provider's Settings icon is hidden when that provider's secrets are missing
 
 ## Code references
 

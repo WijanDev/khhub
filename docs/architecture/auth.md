@@ -62,7 +62,7 @@ The Start Worker is same-origin on port 3000. Hono is gone, so there is no CORS 
 | Register | Invite-only. Public `/auth/signup` does not create an account. Acceptance is `/auth/invite?token=` |
 | Verify email | Token link → `/auth/verify-email` |
 | Sign in | Blocked until verified. Google or Apple sign-in works only for an already linked account |
-| Link Google or Apple | Settings, signed-in Better Auth `linkSocial`. Explicit, same session, verified social email, provider account not linked to another user. A provider's link button is hidden when that provider's secrets are missing |
+| Link Google or Apple | Settings, signed-in Better Auth `linkSocial`. Explicit, same session, verified social email, provider account not linked to another user. The Google and Apple icons sit side by side. A provider's icon is hidden when that provider's secrets are missing |
 | Reset password | Email link → `/auth/reset-password?token=` |
 | Change password | Settings, signed-in Better Auth `changePassword` |
 | Update profile name | Settings, signed-in Better Auth `updateUser` |
