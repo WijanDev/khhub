@@ -1,11 +1,11 @@
 # Purge users cache
 
-**Status:** implemented; incomplete key coverage; Start purge uses an admin server function  
+**Status:** implemented; Start purge uses an admin server function  
 **Group:** users
 
 ## Purpose
 
-Drop cached user list data from KV.
+Drop cached user list and detail data from KV.
 
 ## Code
 
@@ -18,11 +18,11 @@ Drop cached user list data from KV.
 
 ## Behavior
 
-- Calls `purgeByType('users')`, which deletes keys with prefix `khhub:users:`
-- That matches `users:all` and **misses** `user:{id}` detail keys
+- Calls `purgeByType('users')`, which deletes keys with prefixes `khhub:users:` and `khhub:user:`
+- That covers `users:all` and `user:{id}` detail keys
+- Prefix deletes follow KV list pagination
 - The function requires an admin session
 
 ## Gaps
 
-- Prefix mismatch leaves user detail cache in place
 - Users page does not call this specific function
