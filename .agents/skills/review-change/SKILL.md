@@ -11,6 +11,8 @@ Load the Jira work item by key. If Jira cannot be read, stop. Do not invent a lo
 
 When CI on the pull request head has already passed, the independent reviewer does not rerun the full test suite or the build. The reviewer checks the diff, the ticket, and that CI and the Sonar quality gate passed. If CI is red, the pull request is not accepted.
 
+A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
+
 ## Checklist
 
 - The change matches the confirmed plan and the confirmed Jira acceptance criteria

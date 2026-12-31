@@ -9,9 +9,15 @@ KH Hub uses four agents. One agent never wears two of these hats on the same tic
 | Reviewer | A new `generalPurpose` agent per review attempt | Any model that stays faithful to the confirmed plan, Jira contract, and context | `review-change`: plan, diff, acceptance, evidence. Return the result to the implementer, then record it on the pull request once that pull request exists | Fix the code, implement, reuse a previous reviewer identity, commit a review file |
 | Synchronizer | A `generalPurpose` agent after a clean review | Any model that stays faithful to the confirmed plan, Jira contract, and context | `synchronize`: commit if needed, push, PR, CI, wait for merge to `main`. Do not mark Finalizado | Merge, implement, rewrite the Jira contract, mark the Jira issue Finalizado |
 
+## Implementer
+
+A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
+
 ## Reviewer
 
 When CI on the pull request head has already passed, the independent reviewer does not rerun the full test suite or the build. The reviewer checks the diff, the ticket, and that CI and the Sonar quality gate passed. If CI is red, the pull request is not accepted.
+
+A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
 
 ## Orchestrator model
 

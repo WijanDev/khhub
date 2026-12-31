@@ -9,6 +9,8 @@ This skill is the **implementer** loop. The orchestrator starts at [plan-feature
 
 Read [`.agents/roles.md`](../../roles.md). Implementation means tests, code, documentation, and evidence. It does not mean rewriting scope or creating a local ticket file.
 
+A green Sonar quality gate is not enough. The change must have 0 Sonar issues and at least 80% code coverage.
+
 ## Steps
 
 1. Load the confirmed plan from the orchestrator handoff. If that plan is missing, stop and return the gap to the orchestrator. Do not look for a plan file in git.
