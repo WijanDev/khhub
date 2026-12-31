@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 import { createD1CongregationClient } from '../../src/server/congregations/sql';
+import { sqlText } from '../../src/server/sql-text';
 import {
   createTenantCongregationFileKey,
   createTenantScopedData,
@@ -187,7 +188,7 @@ describe('tenant-scoped data layer', () => {
     const tables = await client.execute(
       `SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name`,
     );
-    const names = tables.rows.map((row) => String(row.name));
+    const names = tables.rows.map((row) => sqlText(row.name));
     expect(names).not.toContain('publishers');
     expect(names).not.toContain('groups');
     expect(names).not.toContain('congregation_records');
