@@ -65,7 +65,7 @@ A signed-in member resolves their single congregation. A global admin with membe
 
 Layer: [`src/server/tenancy/tenant-data.ts`](../../src/server/tenancy/tenant-data.ts).
 
-Congregation reads and writes on central D1 go through `createTenantScopedData`, which requires a tenant id, a `tenant_id = ?` filter or insert column bound to that tenant, and rejects `OR` or `UNION` that could widen past that tenant. Congregation file keys are built as `tenants/{tenantId}/files/{filename}`. Control-plane tenant CRUD stays on the unscoped client.
+Congregation reads and writes on central D1 go through `createTenantScopedData`, which requires a tenant id, a `WHERE tenant_id = ?` filter or insert column bound to that tenant, and rejects widened predicates, negated tenant filters, subqueries, and writes that reassign `tenant_id`. Congregation file keys are built as `tenants/{tenantId}/files/{filename}`. Control-plane tenant CRUD stays on the unscoped client.
 
 ## Tenants
 

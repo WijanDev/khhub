@@ -218,6 +218,72 @@ describe('tenant-scoped data layer', () => {
     ]);
   });
 
+  it('rejects remaining statements that can still read or change another congregation', async () => {
+    const client = await createMigratedClient();
+    clients.push(client);
+    await insertTenant(client, { id: 'north', name: 'North Hall', slug: 'north-hall' });
+    await insertTenant(client, { id: 'south', name: 'South Hall', slug: 'south-hall' });
+    await insertUser(client, { id: 'n1', email: 'north@example.test', name: 'North Member' });
+    await insertUser(client, { id: 's1', email: 'south@example.test', name: 'South Member' });
+    await insertMembership(client, { id: 'mn', userId: 'n1', tenantId: 'north', role: 'member' });
+    await insertMembership(client, { id: 'ms', userId: 's1', tenantId: 'south', role: 'member' });
+
+    const sql = createD1CongregationClient(d1FromLibsql(client));
+    const north = createTenantScopedData(sql, 'north');
+
+    await expect(
+      north.execute({
+        sql: 'SELECT user_id, tenant_id, tenant_id = ? AS scoped FROM user_tenants',
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE NOT tenant_id = ?',
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: 'DELETE FROM user_tenants WHERE NOT tenant_id = ?',
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `UPDATE user_tenants SET role = CASE WHEN tenant_id = ? THEN role ELSE 'viewer' END`,
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `UPDATE user_tenants SET tenant_id = 'south' WHERE tenant_id = ?`,
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `SELECT user_id, tenant_id FROM user_tenants WHERE role != '?' AND tenant_id = ?`,
+        args: ['south', 'north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `SELECT user_id, tenant_id, (SELECT tenant_id FROM user_tenants WHERE user_id = 's1') AS leaked
+              FROM user_tenants WHERE tenant_id = ?`,
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+
+    const remaining = await client.execute({
+      sql: 'SELECT user_id, role, tenant_id FROM user_tenants ORDER BY tenant_id',
+    });
+    expect(remaining.rows).toEqual([
+      expect.objectContaining({ user_id: 'n1', role: 'member', tenant_id: 'north' }),
+      expect.objectContaining({ user_id: 's1', role: 'member', tenant_id: 'south' }),
+    ]);
+  });
+
   it('keeps congregation file keys under the tenant-bound R2 prefix', () => {
     expect(createTenantCongregationFileKey('north', 'report.pdf')).toBe(
       'tenants/north/files/report.pdf',

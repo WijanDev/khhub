@@ -14,7 +14,7 @@ export interface TenantScopedData extends TenantSqlClient {
 }
 
 const TENANT_ID_FILTER = /\b(?:\w+\.)?tenant_id\s*=\s*\?/gi;
-const WIDENING_SQL = /\b(?:or|union)\b|--|\/\*/i;
+const FORBIDDEN_SQL = /\b(?:or|union|not|case)\b|--|\/\*|\(\s*select\b/i;
 
 export function requireTenantId(tenantId: string): string {
   const scoped = tenantId.trim();
@@ -34,7 +34,9 @@ export function createTenantScopedData(
     tenantId: scopedTenantId,
     async execute(statement) {
       assertTenantScopedStatement(statement, scopedTenantId);
-      return client.execute(statement);
+      const result = await client.execute(statement);
+      assertRowsStayOnTenant(result.rows, scopedTenantId);
+      return result;
     },
   };
 
@@ -78,17 +80,22 @@ function assertTenantScopedStatement(statement: TenantSqlStatement, tenantId: st
   const sql = typeof statement === 'string' ? statement : statement.sql;
   const args = typeof statement === 'string' ? [] : (statement.args ?? []);
   const normalized = sql.replace(/\s+/g, ' ').trim();
+  const analyzed = stripSqlLiterals(normalized);
 
-  if (!normalized || normalized.includes(';') || WIDENING_SQL.test(normalized)) {
+  if (!normalized || analyzed.includes(';') || FORBIDDEN_SQL.test(analyzed)) {
     throw new Error('Congregation query must stay on one tenant-scoped statement');
   }
 
-  if (/^insert\b/i.test(normalized)) {
+  if (/^insert\b/i.test(analyzed)) {
     assertInsertBindsScopedTenant(normalized, args, tenantId);
     return;
   }
 
-  assertFilterBindsScopedTenant(normalized, args, tenantId);
+  if (/^update\b/i.test(analyzed) && updateAssignsTenantId(analyzed)) {
+    throw new Error('Congregation query must bind the scoped tenant');
+  }
+
+  assertFilterBindsScopedTenant(analyzed, args, tenantId);
 }
 
 function assertFilterBindsScopedTenant(
@@ -96,13 +103,20 @@ function assertFilterBindsScopedTenant(
   args: unknown[],
   tenantId: string,
 ): void {
-  const matches = [...sql.matchAll(TENANT_ID_FILTER)];
+  const whereIndex = sql.search(/\bwhere\b/i);
+  if (whereIndex < 0) {
+    throw new Error('Congregation query must filter by tenant_id');
+  }
+
+  const whereSql = sql.slice(whereIndex);
+  const matches = [...whereSql.matchAll(TENANT_ID_FILTER)];
   if (matches.length === 0) {
     throw new Error('Congregation query must filter by tenant_id');
   }
 
   for (const match of matches) {
-    const placeholderIndex = countPlaceholders(sql.slice(0, match.index + match[0].length)) - 1;
+    const absoluteIndex = whereIndex + (match.index ?? 0) + match[0].length;
+    const placeholderIndex = countPlaceholders(sql.slice(0, absoluteIndex)) - 1;
     if (sqlText(args[placeholderIndex]) !== tenantId) {
       throw new Error('Congregation query must bind the scoped tenant');
     }
@@ -132,7 +146,7 @@ function assertInsertBindsScopedTenant(
   if (tenantValue === '?') {
     const placeholderIndex = values
       .slice(0, tenantColumn + 1)
-      .reduce((count, value) => count + countPlaceholders(value), 0) - 1;
+      .reduce((count, value) => count + countPlaceholders(stripSqlLiterals(value)), 0) - 1;
     if (sqlText(args[placeholderIndex]) !== tenantId) {
       throw new Error('Congregation query must bind the scoped tenant');
     }
@@ -145,8 +159,45 @@ function assertInsertBindsScopedTenant(
   }
 }
 
+function updateAssignsTenantId(sql: string): boolean {
+  const setMatch = sql.match(/\bset\b([\s\S]*?)\bwhere\b/i);
+  return Boolean(setMatch && /\btenant_id\s*=/i.test(setMatch[1]));
+}
+
+function assertRowsStayOnTenant(
+  rows: Array<Record<string, unknown>>,
+  tenantId: string,
+): void {
+  for (const row of rows) {
+    if ('tenant_id' in row && sqlText(row.tenant_id) !== tenantId) {
+      throw new Error('Congregation query must bind the scoped tenant');
+    }
+  }
+}
+
+function stripSqlLiterals(sql: string): string {
+  let result = '';
+  let quote: string | null = null;
+  for (const char of sql) {
+    if (quote) {
+      if (char === quote) {
+        quote = null;
+      }
+      result += ' ';
+      continue;
+    }
+    if (char === "'" || char === '"') {
+      quote = char;
+      result += ' ';
+      continue;
+    }
+    result += char;
+  }
+  return result;
+}
+
 function countPlaceholders(sql: string): number {
-  return (sql.match(/\?/g) ?? []).length;
+  return (stripSqlLiterals(sql).match(/\?/g) ?? []).length;
 }
 
 function splitSqlList(list: string): string[] {
