@@ -72,6 +72,6 @@ Auth users are **not** seeded after `0003`. Accounts in a long-lived local DB co
 
 ## Congregation data and leftover connection metadata
 
-Congregation records start in `khhub-start-db`, scoped by `tenant_id`, through a tenant-scoped data layer. A later hybrid keeps this D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
+Congregation reads and writes go through the tenant-scoped data layer in [`src/server/tenancy/tenant-data.ts`](../../src/server/tenancy/tenant-data.ts) on `khhub-start-db`, bound by `tenant_id`. Each congregation module will add the tables that module needs. A later hybrid keeps this D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
 
-`tenant_connections` stores leftover connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live app only CRUDs those rows. [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open tenant databases. Congregation tables are not in the schema yet.
+`tenant_connections` stores leftover connection metadata for PostgreSQL, MySQL, SQLite, or D1. The live app only CRUDs those rows. [`tenant-repo.ts`](../../src/server/tenants/infrastructure/persistence/tenant-repo.ts) (`TenantDbManager`) can list connections but does not open tenant databases. Congregation module tables are not in the schema yet.

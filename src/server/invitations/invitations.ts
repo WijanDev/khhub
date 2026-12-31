@@ -4,6 +4,7 @@ import { EmailTemplates } from '../email/application/templates';
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
 import type { InvitationSqlClient } from './sql';
 import { isValidEmail, sqlText } from '../sql-text';
+import { createTenantScopedData } from '../tenancy/tenant-data';
 
 const INVITE_TTL_DAYS = 7;
 const MIN_PASSWORD_LENGTH = 8;
@@ -96,30 +97,38 @@ export async function createInvitation(
     }
   }
   if (membershipRole === 'coordinator') {
-    const existingCoordinator = await client.execute({
-      sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
-      args: [tenantId],
+    const existingCoordinator = await createTenantScopedData(client, tenantId).select({
+      table: 'user_tenants',
+      columns: ['id'],
+      where: { role: 'coordinator' },
+      limit: 1,
     });
     if (existingCoordinator.rows[0]?.id) {
       throw new Error('A congregation has exactly one coordinator');
     }
   }
 
-  await client.execute({
-    sql: `UPDATE invitations SET status = 'revoked'
-          WHERE email = ? AND tenant_id = ? AND status = 'pending'`,
-    args: [email, tenantId],
+  await createTenantScopedData(client, tenantId).update({
+    table: 'invitations',
+    set: { status: 'revoked' },
+    where: { email, status: 'pending' },
   });
 
   const token = createInviteToken();
   const tokenHash = await hashInviteToken(token);
   const id = crypto.randomUUID();
 
-  await client.execute({
-    sql: `INSERT INTO invitations (
-            id, email, tenant_id, membership_role, token_hash, invited_by, status, expires_at
-          ) VALUES (?, ?, ?, ?, ?, ?, 'pending', datetime('now', ?))`,
-    args: [id, email, tenantId, membershipRole, tokenHash, actor.id, `+${INVITE_TTL_DAYS} days`],
+  await createTenantScopedData(client, tenantId).insert({
+    table: 'invitations',
+    values: {
+      id,
+      email,
+      membership_role: membershipRole,
+      token_hash: tokenHash,
+      invited_by: actor.id,
+      status: 'pending',
+      expires_at: { nowPlus: `+${INVITE_TTL_DAYS} days` },
+    },
   });
 
   const inviteUrl = `${input.webAppUrl.replace(/\/$/, '')}/auth/invite?token=${token}`;
@@ -133,9 +142,10 @@ export async function createInvitation(
       throw new Error(sendResult.error || 'Invitation email was not sent');
     }
   } catch {
-    await client.execute({
-      sql: `UPDATE invitations SET status = 'revoked' WHERE id = ?`,
-      args: [id],
+    await createTenantScopedData(client, tenantId).update({
+      table: 'invitations',
+      set: { status: 'revoked' },
+      where: { id },
     });
     throw new Error('Invitation email was not sent');
   }
@@ -209,31 +219,31 @@ export async function acceptInvitation(
   }
 
   if (invitation.membershipRole === 'coordinator') {
-    const existingCoordinator = await client.execute({
-      sql: `SELECT id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator' LIMIT 1`,
-      args: [invitation.tenantId],
+    const existingCoordinator = await createTenantScopedData(client, invitation.tenantId).select({
+      table: 'user_tenants',
+      columns: ['id'],
+      where: { role: 'coordinator' },
+      limit: 1,
     });
     if (existingCoordinator.rows[0]?.id) {
       throw new Error('A congregation has exactly one coordinator');
     }
   }
 
-  await client.execute({
-    sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, ?, ?)`,
-    args: [
-      crypto.randomUUID(),
-      userId,
-      invitation.tenantId,
-      invitation.membershipRole,
-      invitation.membershipRole === 'coordinator' ? 1 : 0,
-    ],
+  await createTenantScopedData(client, invitation.tenantId).insert({
+    table: 'user_tenants',
+    values: {
+      id: crypto.randomUUID(),
+      user_id: userId,
+      role: invitation.membershipRole,
+      is_elder: invitation.membershipRole === 'coordinator' ? 1 : 0,
+    },
   });
 
-  await client.execute({
-    sql: `UPDATE invitations
-          SET status = 'accepted', accepted_at = datetime('now')
-          WHERE id = ?`,
-    args: [invitation.id],
+  await createTenantScopedData(client, invitation.tenantId).update({
+    table: 'invitations',
+    set: { status: 'accepted', accepted_at: { now: true } },
+    where: { id: invitation.id },
   });
 
   return {
@@ -315,9 +325,11 @@ async function resolveInviteRole(
     return requestedRole === 'coordinator' ? 'coordinator' : 'member';
   }
 
-  const membership = await client.execute({
-    sql: 'SELECT role FROM user_tenants WHERE user_id = ? AND tenant_id = ? LIMIT 1',
-    args: [actor.id, tenantId],
+  const membership = await createTenantScopedData(client, tenantId).select({
+    table: 'user_tenants',
+    columns: ['role'],
+    where: { user_id: actor.id },
+    limit: 1,
   });
   if (!isTenantCoordinatorRole(sqlText(membership.rows[0]?.role))) {
     throw new Error('Forbidden: invitation not allowed');

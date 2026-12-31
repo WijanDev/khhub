@@ -36,5 +36,5 @@ Resolve the signed-in person’s congregation as the current tenant and enforce 
 
 ## Gaps
 
-- Congregation records in central D1 still need a tenant-scoped data layer
+- Congregation module tables are still missing. Existing congregation reads and writes use the tenant-scoped data layer
 - Leftover membership roles `owner` and `viewer` remain on the table and are not the product model

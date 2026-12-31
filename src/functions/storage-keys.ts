@@ -1,3 +1,5 @@
+import { assertTenantCongregationFileKey } from '@/server/tenancy/tenant-data';
+
 const CONSERVATIVE_FILENAME = /[^A-Za-z0-9._-]/g;
 
 export function sanitizeFilename(originalName: string): string | null {
@@ -31,12 +33,7 @@ export function assertTenantFileKey(tenantId: string, key: string): boolean {
   if (!tenantId || !key) {
     return false;
   }
-  if (key.includes('..') || key.startsWith('/')) {
-    return false;
-  }
-
-  const prefix = `tenants/${tenantId}/files/`;
-  return key.startsWith(prefix) && key.length > prefix.length;
+  return assertTenantCongregationFileKey(tenantId, key);
 }
 
 export function assertAvatarUserId(userId: string): boolean {

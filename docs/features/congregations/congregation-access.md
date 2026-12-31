@@ -30,3 +30,4 @@ Tell a signed-in congregation member whether registration is complete and whethe
 - The admin cannot mark themselves as elder or appoint themselves as coordinator. Another coordinator or another admin appointment still follows the existing elder rule
 - Activation fails while no coordinator is assigned
 - The server checks the session and the caller’s membership. A UI guard is not authorization
+- Member lists and coordinator membership writes for one congregation go through the tenant-scoped data layer

@@ -30,6 +30,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Accepting a coordinator invitation stores the elder mark on that membership
 - A person who already belongs to a congregation cannot accept another invitation
 - Authorization is on the server. Anonymous, banned, and publisher callers cannot create invitations
+- Invitation writes for one congregation, and the membership insert on accept, go through the tenant-scoped data layer
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`
 
 ## Gaps

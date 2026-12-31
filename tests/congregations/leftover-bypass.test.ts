@@ -217,7 +217,11 @@ describe('leftover tenant and membership bypasses', () => {
       execute: async (statement: string | { sql: string; args?: unknown[] }) => {
         const sql = typeof statement === 'string' ? statement : statement.sql;
         const args = typeof statement === 'string' ? [] : (statement.args ?? []);
-        if (sql.includes("SET role = 'coordinator'") && args.includes('elder-2')) {
+        if (
+          sql.includes('UPDATE user_tenants') &&
+          args.includes('coordinator') &&
+          args.includes('elder-2')
+        ) {
           throw new Error('successor write failed');
         }
         return client.execute(statement);

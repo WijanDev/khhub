@@ -1,5 +1,6 @@
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
 import { sqlText } from '../sql-text';
+import { createTenantScopedData } from '../tenancy/tenant-data';
 import type { CongregationSqlClient } from './sql';
 
 export type CongregationStatus = 'active' | 'inactive' | 'suspended' | 'archived';
@@ -111,10 +112,10 @@ export async function assignCoordinator(
 
   const member = await loadMember(client, tenant.id, input.userId);
   assertElder(member);
-  await client.execute({
-    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenant.id, member.userId],
+  await createTenantScopedData(client, tenant.id).update({
+    table: 'user_tenants',
+    set: { role: 'coordinator', is_elder: 1, updated_at: { now: true } },
+    where: { user_id: member.userId },
   });
   return { ...member, role: 'coordinator', isElder: true };
 }
@@ -129,10 +130,10 @@ export async function markCongregationElder(
   assertNotArchived(tenant);
   assertAdminDoesNotAppointSelf(actor, input.userId);
   const member = await loadMember(client, tenant.id, input.userId);
-  await client.execute({
-    sql: `UPDATE user_tenants SET is_elder = 1, updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenant.id, member.userId],
+  await createTenantScopedData(client, tenant.id).update({
+    table: 'user_tenants',
+    set: { is_elder: 1, updated_at: { now: true } },
+    where: { user_id: member.userId },
   });
   return { ...member, isElder: true };
 }
@@ -165,9 +166,10 @@ export async function replaceCoordinator(
   assertElder(successor);
   await replaceCoordinatorMembership(client, tenant.id, current.userId, successor.userId);
 
-  const remaining = await client.execute({
-    sql: `SELECT user_id FROM user_tenants WHERE tenant_id = ? AND role = 'coordinator'`,
-    args: [tenant.id],
+  const remaining = await createTenantScopedData(client, tenant.id).select({
+    table: 'user_tenants',
+    columns: ['user_id'],
+    where: { role: 'coordinator' },
   });
   if (remaining.rows.length !== 1) {
     throw new Error('A congregation has exactly one coordinator');
@@ -295,13 +297,11 @@ export async function listCongregationMembers(
       throw new Error('Forbidden: coordinator member list not allowed');
     }
   }
-  const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
-          FROM user_tenants ut
-          JOIN user u ON u.id = ut.user_id
-          WHERE ut.tenant_id = ?
-          ORDER BY u.name`,
-    args: [input.tenantId],
+  const result = await createTenantScopedData(client, input.tenantId).select({
+    table: 'user_tenants',
+    columns: ['user_id', 'role', 'is_elder', 'tenant_id'],
+    joinUser: true,
+    orderByUserName: true,
   });
   return result.rows.map((row) => ({
     userId: String(row.user_id),
@@ -385,33 +385,29 @@ async function replaceCoordinatorMembership(
   currentUserId: string,
   successorUserId: string,
 ): Promise<void> {
-  const demote = {
-    sql: `UPDATE user_tenants SET role = 'member', updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenantId, currentUserId],
-  };
-  const promote = {
-    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenantId, successorUserId],
-  };
+  const scoped = createTenantScopedData(client, tenantId);
   const restore = {
-    sql: `UPDATE user_tenants SET role = 'coordinator', is_elder = 1, updated_at = datetime('now')
-          WHERE tenant_id = ? AND user_id = ?`,
-    args: [tenantId, currentUserId],
+    table: 'user_tenants',
+    set: { role: 'coordinator', is_elder: 1, updated_at: { now: true as const } },
+    where: { user_id: currentUserId },
   };
-
   try {
-    if (client.batch) {
-      await client.batch([demote, promote]);
-    } else {
-      await client.execute(demote);
-      await client.execute(promote);
-    }
+    await scoped.batchUpdate([
+      {
+        table: 'user_tenants',
+        set: { role: 'member', updated_at: { now: true } },
+        where: { user_id: currentUserId },
+      },
+      {
+        table: 'user_tenants',
+        set: { role: 'coordinator', is_elder: 1, updated_at: { now: true } },
+        where: { user_id: successorUserId },
+      },
+    ]);
   } catch (error) {
     const remaining = await loadCoordinator(client, tenantId);
     if (!remaining) {
-      await client.execute(restore);
+      await scoped.update(restore);
     }
     throw error;
   }
@@ -419,7 +415,7 @@ async function replaceCoordinatorMembership(
   const remaining = await loadCoordinator(client, tenantId);
   if (remaining?.userId !== successorUserId) {
     if (!remaining) {
-      await client.execute(restore);
+      await scoped.update(restore);
     }
     throw new Error('A congregation has exactly one coordinator');
   }
@@ -486,13 +482,12 @@ async function loadCoordinator(
   client: CongregationSqlClient,
   tenantId: string,
 ): Promise<CongregationMember | null> {
-  const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
-          FROM user_tenants ut
-          JOIN user u ON u.id = ut.user_id
-          WHERE ut.tenant_id = ? AND ut.role = 'coordinator'
-          LIMIT 1`,
-    args: [tenantId],
+  const result = await createTenantScopedData(client, tenantId).select({
+    table: 'user_tenants',
+    columns: ['user_id', 'role', 'is_elder', 'tenant_id'],
+    where: { role: 'coordinator' },
+    joinUser: true,
+    limit: 1,
   });
   const row = result.rows[0];
   if (!row) {
@@ -512,13 +507,12 @@ async function loadMember(
   tenantId: string,
   userId: string,
 ): Promise<CongregationMember> {
-  const result = await client.execute({
-    sql: `SELECT ut.user_id, ut.role, ut.is_elder, u.name, u.email
-          FROM user_tenants ut
-          JOIN user u ON u.id = ut.user_id
-          WHERE ut.tenant_id = ? AND ut.user_id = ?
-          LIMIT 1`,
-    args: [tenantId, userId],
+  const result = await createTenantScopedData(client, tenantId).select({
+    table: 'user_tenants',
+    columns: ['user_id', 'role', 'is_elder', 'tenant_id'],
+    where: { user_id: userId },
+    joinUser: true,
+    limit: 1,
   });
   const row = result.rows[0];
   if (!row) {

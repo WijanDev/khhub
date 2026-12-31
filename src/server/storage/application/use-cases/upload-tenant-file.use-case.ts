@@ -1,4 +1,5 @@
-import { createStorageManager, StoragePaths, MaxFileSizes } from '../../infrastructure/r2-storage';
+import { createStorageManager, MaxFileSizes } from '../../infrastructure/r2-storage';
+import { createTenantCongregationFileKey } from '../../../tenancy/tenant-data';
 import type { Env } from '../../../env';
 
 export class UploadTenantFileUseCase {
@@ -11,7 +12,7 @@ export class UploadTenantFileUseCase {
 
         const storageManager = createStorageManager(this.env.STORAGE);
         const filename = `${Date.now()}-${file.name}`;
-        const path = StoragePaths.tenantFile(tenantId, filename);
+        const path = createTenantCongregationFileKey(tenantId, filename);
 
         return storageManager.upload(path, file, {
             contentType: file.type,
