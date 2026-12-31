@@ -4,7 +4,7 @@
 
 | Side | Library | How it is used |
 | --- | --- | --- |
-| API | `better-auth` `^1.7.32` | Email/password, email verification, password reset, sessions, admin plugin, Google social linking |
+| API | `better-auth` `^1.7.32` | Email/password, email verification, password reset, sessions, admin plugin, Google and Apple social linking |
 | API | `better-auth/adapters/drizzle` | Persists to D1 via Drizzle tables `user`, `session`, `account`, `verification` |
 | Web | `better-auth/react` | `createAuthClient`, `useSession`, sign-in/up helpers |
 | Web | `better-auth/client/plugins` `adminClient` | Registered; no admin UI calls it yet |
@@ -17,7 +17,8 @@ Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts)
 - The Start Worker uses `basePath: '/api/auth'`
 - Email + password enabled
 - Google social provider enabled when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set
-- Google `disableSignUp: true` and `requireEmailVerification: true`
+- Apple social provider enabled when `APPLE_CLIENT_ID` and `APPLE_CLIENT_SECRET` are set
+- Google and Apple `disableSignUp: true` and `requireEmailVerification: true`
 - Account linking enabled, implicit linking disabled, different emails allowed on explicit link
 - `requireEmailVerification: true`
 - Password length 8–128
@@ -59,7 +60,7 @@ The Start Worker is same-origin. Hono is gone, so there is no CORS allowlist. Be
 - Invitation create requires a signed-in, non-banned admin or coordinator. Invitation context requires a signed-in, non-banned session. Preview and accept use a valid invitation token
 - Start storage routes under `/api/storage` require a session and reject banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin. Current-tenant resolution consults membership
 - Public signup is disabled (`disableSignUp: true`). New accounts come from invitation acceptance
-- Google signup is disabled separately. Social sign-in does not create accounts and does not auto-link
+- Google and Apple signup are disabled separately. Social sign-in does not create accounts and does not auto-link
 - No first-admin seed remains after migration `0003`. Local `npm run bootstrap:admin` creates the first admin
 - Invitation acceptance creates `role: user` and cannot self-promote to global admin
 - Signed-in settings can update the profile name, change the password, and delete the current account through Better Auth. Self-delete is blocked for the current coordinator and the last global admin

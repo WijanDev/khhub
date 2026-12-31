@@ -26,6 +26,23 @@ describe('invite-only social sign-in', () => {
       } else {
         expect(social.status).toBeGreaterThanOrEqual(400);
       }
+
+      const apple = await commands.requestLocalApp({
+        path: '/api/auth/sign-in/social',
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          provider: 'apple',
+          callbackURL: 'http://localhost:3000/app/dashboard',
+          disableRedirect: true,
+        }),
+      });
+
+      if (apple.status < 400) {
+        expect(apple.bodyText).toMatch(/appleid\.apple\.com/);
+      } else {
+        expect(apple.status).toBeGreaterThanOrEqual(400);
+      }
     }
   );
 });

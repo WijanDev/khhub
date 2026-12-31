@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Let the signed-in user manage profile name, language, password, Google linking, and account deletion.
+Let the signed-in user manage profile name, language, password, Google or Apple linking, and account deletion.
 
 ## Code
 
@@ -27,7 +27,9 @@ Let the signed-in user manage profile name, language, password, Google linking, 
 - Saving the profile updates the signed-in person's name through Better Auth `updateUser`
 - Password change requires the current password, a new password, and confirmation, then calls Better Auth `changePassword`
 - When Google is configured, Settings can start explicit Google linking for the signed-in account
-- Linking is refused unless the person started it while signed in, Google returns in that same session, the Google email is verified, and that Google account is not already linked to another user
+- When Apple is configured, Settings can start explicit Apple linking for the signed-in account
+- When a provider's secrets are missing, that provider's link button does not appear
+- Linking is refused unless the person started it while signed in, the provider returns in that same session, the social email is verified, and that provider account is not already linked to another user
 - Account deletion asks for confirmation, then calls Better Auth `deleteUser` for the signed-in account
 - Self-delete is blocked for the current coordinator until a successor exists, and for the last global admin
 - After a successful delete, the session ends and the person is sent to sign-in

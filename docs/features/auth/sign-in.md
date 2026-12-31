@@ -29,7 +29,8 @@ Authenticate an existing user with email and password, then send them to the app
 - Unverified email shows [`EmailVerificationCard`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)
 - Success navigates to `/app/dashboard`
 - When Google is configured, the page also offers Google sign-in for an account that was already linked
-- Google sign-in does not create an account and does not auto-link a matching email
+- When Apple is configured, the page also offers Apple sign-in for an account that was already linked
+- Social sign-in does not create an account and does not auto-link a matching email
 - Already signed-in visitors hitting `/auth/*` are redirected to the dashboard, except `/auth/invite`
 - Sign-in talks to `/api/auth` on port 3000
 

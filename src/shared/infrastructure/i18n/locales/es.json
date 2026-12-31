@@ -120,7 +120,8 @@
       "createAccount": "Crear cuenta",
       "inviteOnly": "KH Hub es solo por invitación. Usa el correo de invitación para entrar.",
       "google": "Continuar con Google",
-      "socialHint": "El acceso con Google solo funciona después de aceptar una invitación y vincular Google en Configuración."
+      "apple": "Continuar con Apple",
+      "socialHint": "El acceso social solo funciona después de aceptar una invitación y vincular ese proveedor en Configuración."
     },
     "signUp": {
       "title": "Crear cuenta",
@@ -197,8 +198,8 @@
       "genericError": "Ocurrió un error inesperado",
       "emailNotVerified": "Tu dirección de correo electrónico no ha sido verificada. Por favor, revisa tu bandeja de entrada para encontrar el correo de verificación.",
       "emailVerificationRequired": "Verificación de correo electrónico requerida",
-      "socialNotLinked": "Esta cuenta de Google no está vinculada. Entra con correo y contraseña y vincula Google en Configuración.",
-      "socialSignupDisabled": "Google no puede crear una cuenta. KH Hub es solo por invitación."
+      "socialNotLinked": "Esta cuenta social no está vinculada. Entra con correo y contraseña y vincula el proveedor en Configuración.",
+      "socialSignupDisabled": "El acceso social no puede crear una cuenta. KH Hub es solo por invitación."
     },
     "emailVerification": {
       "title": "Verifica tu correo electrónico",
@@ -385,11 +386,14 @@
       },
       "social": {
         "title": "Acceso social",
-        "description": "Vincula Google a esta cuenta invitada después de iniciar sesión. Se permite un correo de Google distinto cuando la vinculación es explícita y el proveedor verificó ese correo.",
+        "description": "Vincula Google o Apple a esta cuenta invitada después de iniciar sesión. Se permite un correo social distinto cuando la vinculación es explícita y el proveedor verificó ese correo.",
         "linkGoogle": "Vincular Google",
+        "linkApple": "Vincular Apple",
         "linked": "Google está vinculado a esta cuenta.",
         "notLinked": "Google aún no está vinculado.",
-        "linkError": "No se pudo vincular Google."
+        "appleLinked": "Apple está vinculado a esta cuenta.",
+        "appleNotLinked": "Apple aún no está vinculado.",
+        "linkError": "No se pudo vincular el proveedor social."
       }
     }
   }

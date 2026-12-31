@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Let a person who already accepted an invitation link Google to that existing account after they sign in. Social sign-in does not create accounts. Linking is explicit. A different social email is allowed only when the safe-link checks pass.
+Let a person who already accepted an invitation link Google or Apple to that existing account after they sign in. Social sign-in does not create accounts. Linking is explicit. A different social email is allowed only when the safe-link checks pass.
 
 ## Code
 
@@ -22,17 +22,20 @@ Let a person who already accepted an invitation link Google to that existing acc
 ## Behavior
 
 - Google is enabled only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set
-- Email `disableSignUp` does not close social signup. Google also sets `disableSignUp: true`
+- Apple is enabled only when `APPLE_CLIENT_ID` and `APPLE_CLIENT_SECRET` are set
+- When a provider's secrets are missing, that provider's link button does not appear in Settings
+- Email `disableSignUp` does not close social signup. Google and Apple also set `disableSignUp: true`
 - Social sign-in for a person with no linked account does not create a user
 - Accounts are not linked automatically, even when the social email matches
-- After password sign-in, Settings can start `linkSocial` for Google
-- Linking requires the same signed-in session when Google returns
+- After password sign-in, Settings can start `linkSocial` for each configured provider
+- Linking requires the same signed-in session when the provider returns
 - Linking requires a provider-verified social email
-- Linking is refused when that Google account is already linked to another user
+- Linking is refused when that provider account is already linked to another user
 - A different social email is allowed on that explicit flow. The invited account email stays unchanged
-- After a successful link, Google sign-in opens the existing account
+- After a successful link, that provider's sign-in opens the existing account
 - A social session still needs congregation membership for tenant-scoped access. Authorization stays on the server
-- Local redirect URI: `http://localhost:3000/api/auth/callback/google`
+- Local Google redirect URI: `http://localhost:3000/api/auth/callback/google`
+- Apple return URLs require HTTPS. Apple does not accept `http://localhost` as a return URL
 
 ## Gaps
 

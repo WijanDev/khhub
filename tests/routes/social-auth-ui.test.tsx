@@ -59,7 +59,7 @@ describe('social sign-in and linking UI', () => {
     linkSocial.mockReset();
     listAccounts.mockReset();
     getSocialAuthConfigFn.mockReset();
-    getSocialAuthConfigFn.mockResolvedValue({ google: true });
+    getSocialAuthConfigFn.mockResolvedValue({ google: true, apple: false });
     listAccounts.mockResolvedValue({ data: [{ providerId: 'credential' }] });
   });
 
@@ -181,5 +181,52 @@ describe('social sign-in and linking UI', () => {
 
     await user.click(await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' }));
     expect(await screen.findByText('app.settings.social.linkError')).toBeDefined();
+  });
+
+  it('hides the Apple link button when Apple secrets are not configured', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: true, apple: false });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkApple' })).toBeNull();
+  });
+
+  it('hides the Google link button when Google secrets are not configured', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: false, apple: true });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByRole('button', { name: 'app.settings.social.linkApple' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeNull();
+  });
+
+  it('lets a signed-in person start explicit Apple linking from settings', async () => {
+    const user = userEvent.setup();
+    getSocialAuthConfigFn.mockResolvedValue({ google: false, apple: true });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'app.settings.social.linkApple' }));
+    expect(linkSocial).toHaveBeenCalledWith(
+      expect.objectContaining({
+        provider: 'apple',
+      })
+    );
+  });
+
+  it('offers Apple sign-in when Apple is configured', async () => {
+    getSocialAuthConfigFn.mockResolvedValue({ google: false, apple: true });
+    const user = userEvent.setup();
+    const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
+    render(<SignInPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'auth.signIn.apple' }));
+    expect(signInSocial).toHaveBeenCalledWith(
+      expect.objectContaining({
+        provider: 'apple',
+      })
+    );
+    expect(screen.queryByRole('button', { name: 'auth.signIn.google' })).toBeNull();
   });
 });

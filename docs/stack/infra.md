@@ -39,6 +39,7 @@ Required for a working local auth loop:
 - `EMAIL` send_email binding (no third-party mail API key)
 - `WEB_APP_URL` (local `http://localhost:3000`)
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` when Google linking is enabled. Local redirect URI `http://localhost:3000/api/auth/callback/google`
+- `APPLE_CLIENT_ID` and `APPLE_CLIENT_SECRET` when Apple linking is enabled. Apple return URLs require HTTPS and do not accept `http://localhost`
 - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` in gitignored `.dev.vars` when creating the first local admin
 
 Real local delivery also needs `cf auth login` or `CLOUDFLARE_API_TOKEN`, and the onboarded `khhub.app` sending domain. Remote is enabled only on `EMAIL`. D1, KV, R2, and the cache stay local. Remote EMAIL sends real mail. `npm test` and CI disable remote bindings.

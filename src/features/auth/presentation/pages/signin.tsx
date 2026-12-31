@@ -33,6 +33,7 @@ export function SignInPage() {
     const [emailNotVerified, setEmailNotVerified] = useState(false);
     const [userEmail, setUserEmail] = useState('');
     const [googleEnabled, setGoogleEnabled] = useState(false);
+    const [appleEnabled, setAppleEnabled] = useState(false);
 
     useEffect(() => {
         const error = new URLSearchParams(window.location.search).get('error');
@@ -41,8 +42,14 @@ export function SignInPage() {
             setServerError(t(key));
         }
         getSocialAuthConfigFn()
-            .then((config) => setGoogleEnabled(Boolean(config.google)))
-            .catch(() => setGoogleEnabled(false));
+            .then((config) => {
+                setGoogleEnabled(Boolean(config.google));
+                setAppleEnabled(Boolean(config.apple));
+            })
+            .catch(() => {
+                setGoogleEnabled(false);
+                setAppleEnabled(false);
+            });
     }, [t]);
 
     const form = useForm({
@@ -134,10 +141,26 @@ export function SignInPage() {
                             {t('auth.signIn.google')}
                         </Button>
                     ) : null}
+                    {appleEnabled ? (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="w-full"
+                            onClick={() =>
+                                void signIn.social({
+                                    provider: 'apple',
+                                    callbackURL: '/app/dashboard',
+                                    errorCallbackURL: '/auth/signin',
+                                })
+                            }
+                        >
+                            {t('auth.signIn.apple')}
+                        </Button>
+                    ) : null}
                     <p className="text-center text-sm text-muted-foreground">
                         {t('auth.signIn.inviteOnly')}
                     </p>
-                    {googleEnabled ? (
+                    {googleEnabled || appleEnabled ? (
                         <p className="text-center text-sm text-muted-foreground">
                             {t('auth.signIn.socialHint')}
                         </p>

@@ -26,6 +26,13 @@ WEB_APP_URL=http://localhost:3000
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 
+# Apple social linking and sign-in. Leave empty to keep Apple off.
+# APPLE_CLIENT_ID is the Apple Services ID. APPLE_CLIENT_SECRET is the Apple client-secret JWT.
+# Apple return URLs require HTTPS. Local HTTP localhost is not a valid Apple return URL.
+# Put real values only in gitignored .dev.vars. Do not commit secrets.
+APPLE_CLIENT_ID=
+APPLE_CLIENT_SECRET=
+
 # First-admin bootstrap (local CLI only; not a Worker secret)
 # Used by npm run bootstrap:admin after npm run db:migrate.
 # Leave the password empty here. Put real local values only in gitignored .dev.vars.

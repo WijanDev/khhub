@@ -1,4 +1,4 @@
-# UC-AUTH-009 — Link Google to an invited account
+# UC-AUTH-009 — Link Google or Apple to an invited account
 
 - **Status:** tested
 - **Area:** auth
@@ -6,28 +6,29 @@
 
 ## Actor and goal
 
-A person who already accepted an invitation links Google to that existing account after sign-in, then can enter with Google. Social sign-in does not open registration.
+A person who already accepted an invitation links Google or Apple to that existing account after sign-in, then can enter with that provider. Social sign-in does not open registration.
 
 ## Preconditions
 
 - Public signup stays closed
 - The person has accepted an invitation and can sign in
-- Google credentials are configured
+- The chosen provider's credentials are configured
 
 ## Main flow
 
 1. The invited person signs in with email and password
-2. The person starts Google linking from Settings
-3. Google sign-in completes in that same session
-4. The Google account is linked, even if the Google email differs, when the provider verified that email and the Google account is not linked to another user
-5. Later Google sign-in opens the same invited account
+2. The person starts Google or Apple linking from Settings
+3. That provider's sign-in completes in the same session
+4. The provider account is linked, even if the social email differs, when the provider verified that email and the provider account is not linked to another user
+5. Later sign-in with that linked provider opens the same invited account
 
 ## Failure flows
 
 - Social sign-in before invitation acceptance → no account is created
 - Social sign-in without an explicit earlier link → accounts stay unlinked
-- Missing session, expired linking session, unverified social email, or Google account already linked to another user → server refuses the link
+- Missing session, expired linking session, unverified social email, or provider account already linked to another user → server refuses the link
 - Social session without congregation membership → tenant-scoped access stays closed
+- Provider secrets missing → that provider stays off and its Settings link button does not appear
 
 ## Authorization
 
@@ -44,6 +45,7 @@ A person who already accepted an invitation links Google to that existing accoun
 - [x] Explicit linking succeeds for matching and different verified social emails
 - [x] Unverified email, stolen provider account, missing session, and expired linking session are refused
 - [x] Social session without membership cannot use tenant-scoped access
+- [x] A provider's Settings link button is hidden when that provider's secrets are missing
 
 ## Code references
 

@@ -36,8 +36,11 @@ export function SettingsPage() {
     const [savingPassword, setSavingPassword] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [googleEnabled, setGoogleEnabled] = useState(false);
+    const [appleEnabled, setAppleEnabled] = useState(false);
     const [googleLinked, setGoogleLinked] = useState(false);
+    const [appleLinked, setAppleLinked] = useState(false);
     const [linkingGoogle, setLinkingGoogle] = useState(false);
+    const [linkingApple, setLinkingApple] = useState(false);
     const [socialMessage, setSocialMessage] = useState('');
 
     useEffect(() => {
@@ -46,14 +49,24 @@ export function SettingsPage() {
 
     useEffect(() => {
         getSocialAuthConfigFn()
-            .then((config) => setGoogleEnabled(Boolean(config.google)))
-            .catch(() => setGoogleEnabled(false));
+            .then((config) => {
+                setGoogleEnabled(Boolean(config.google));
+                setAppleEnabled(Boolean(config.apple));
+            })
+            .catch(() => {
+                setGoogleEnabled(false);
+                setAppleEnabled(false);
+            });
         listAccounts()
             .then((result) => {
                 const accounts = Array.isArray(result.data) ? result.data : [];
                 setGoogleLinked(accounts.some((account) => account.providerId === 'google'));
+                setAppleLinked(accounts.some((account) => account.providerId === 'apple'));
             })
-            .catch(() => setGoogleLinked(false));
+            .catch(() => {
+                setGoogleLinked(false);
+                setAppleLinked(false);
+            });
     }, []);
 
     const handleProfileSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -113,12 +126,16 @@ export function SettingsPage() {
         }
     };
 
-    const handleLinkGoogle = async () => {
+    const handleLinkSocial = async (provider: 'google' | 'apple') => {
         setSocialMessage('');
-        setLinkingGoogle(true);
+        if (provider === 'google') {
+            setLinkingGoogle(true);
+        } else {
+            setLinkingApple(true);
+        }
         try {
             const response = await linkSocial({
-                provider: 'google',
+                provider,
                 callbackURL: '/app/settings',
                 errorCallbackURL: '/app/settings',
             });
@@ -129,6 +146,7 @@ export function SettingsPage() {
             setSocialMessage(t('app.settings.social.linkError'));
         } finally {
             setLinkingGoogle(false);
+            setLinkingApple(false);
         }
     };
 
@@ -198,27 +216,49 @@ export function SettingsPage() {
                 </CardContent>
             </Card>
 
-            {googleEnabled ? (
+            {googleEnabled || appleEnabled ? (
                 <Card className="border-border/50 bg-card/50">
                     <CardHeader>
                         <CardTitle>{t('app.settings.social.title')}</CardTitle>
                         <CardDescription>{t('app.settings.social.description')}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        <p className="text-sm text-muted-foreground">
-                            {googleLinked
-                                ? t('app.settings.social.linked')
-                                : t('app.settings.social.notLinked')}
-                        </p>
-                        {googleLinked ? null : (
-                            <Button
-                                type="button"
-                                disabled={linkingGoogle}
-                                onClick={() => void handleLinkGoogle()}
-                            >
-                                {t('app.settings.social.linkGoogle')}
-                            </Button>
-                        )}
+                        {googleEnabled ? (
+                            <div className="space-y-2">
+                                <p className="text-sm text-muted-foreground">
+                                    {googleLinked
+                                        ? t('app.settings.social.linked')
+                                        : t('app.settings.social.notLinked')}
+                                </p>
+                                {googleLinked ? null : (
+                                    <Button
+                                        type="button"
+                                        disabled={linkingGoogle}
+                                        onClick={() => void handleLinkSocial('google')}
+                                    >
+                                        {t('app.settings.social.linkGoogle')}
+                                    </Button>
+                                )}
+                            </div>
+                        ) : null}
+                        {appleEnabled ? (
+                            <div className="space-y-2">
+                                <p className="text-sm text-muted-foreground">
+                                    {appleLinked
+                                        ? t('app.settings.social.appleLinked')
+                                        : t('app.settings.social.appleNotLinked')}
+                                </p>
+                                {appleLinked ? null : (
+                                    <Button
+                                        type="button"
+                                        disabled={linkingApple}
+                                        onClick={() => void handleLinkSocial('apple')}
+                                    >
+                                        {t('app.settings.social.linkApple')}
+                                    </Button>
+                                )}
+                            </div>
+                        ) : null}
                         {socialMessage ? <p className="text-sm">{socialMessage}</p> : null}
                     </CardContent>
                 </Card>

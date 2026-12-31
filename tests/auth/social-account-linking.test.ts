@@ -50,6 +50,26 @@ function fakeGoogleIdToken(profile: {
   return `${header}.${payload}.sig`;
 }
 
+function fakeAppleIdToken(profile: {
+  sub: string;
+  email: string;
+  email_verified: boolean | 'true' | 'false';
+  name?: string;
+}): string {
+  const header = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({
+      iss: 'https://appleid.apple.com',
+      aud: 'apple-client-id',
+      sub: profile.sub,
+      email: profile.email,
+      email_verified: profile.email_verified,
+      name: profile.name ?? 'Social Person',
+    })
+  ).toString('base64url');
+  return `${header}.${payload}.sig`;
+}
+
 function cookieHeader(response: Response): string {
   const cookies =
     typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [];
@@ -104,6 +124,8 @@ describe('invite-only social linking', () => {
       basePath: '/api/auth',
       googleClientId: 'google-client-id',
       googleClientSecret: 'google-client-secret',
+      appleClientId: 'apple-client-id',
+      appleClientSecret: 'apple-client-secret',
     });
     return { client, d1, auth };
   }
@@ -175,10 +197,33 @@ describe('invite-only social linking', () => {
     }) as typeof fetch;
   }
 
+  function mockAppleToken(profile: {
+    sub: string;
+    email: string;
+    email_verified: boolean | 'true' | 'false';
+  }) {
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith('https://appleid.apple.com/auth/token')) {
+        return new Response(
+          JSON.stringify({
+            access_token: 'apple-access-token',
+            token_type: 'Bearer',
+            expires_in: 3600,
+            id_token: fakeAppleIdToken(profile),
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      return originalFetch(input);
+    }) as typeof fetch;
+  }
+
   async function startOAuth(
     auth: ReturnType<typeof createAuth>,
     path: '/api/auth/sign-in/social' | '/api/auth/link-social',
-    cookie?: string
+    cookie?: string,
+    provider: 'google' | 'apple' = 'google'
   ) {
     const response = await auth.handler(
       new Request(`${BASE_URL}${path}`, {
@@ -189,7 +234,7 @@ describe('invite-only social linking', () => {
           ...(cookie ? { cookie } : {}),
         },
         body: JSON.stringify({
-          provider: 'google',
+          provider,
           callbackURL: `${BASE_URL}/app/settings`,
           errorCallbackURL: `${BASE_URL}/auth/signin`,
           disableRedirect: true,
@@ -201,12 +246,17 @@ describe('invite-only social linking', () => {
     expect(body.url).toBeTruthy();
     const state = new URL(body.url!).searchParams.get('state');
     expect(state).toBeTruthy();
-    return { state: state!, cookies: mergeCookies(cookie, cookieHeader(response)) };
+    return { state: state!, cookies: mergeCookies(cookie, cookieHeader(response)), url: body.url! };
   }
 
-  async function finishOAuth(auth: ReturnType<typeof createAuth>, state: string, cookie?: string) {
+  async function finishOAuth(
+    auth: ReturnType<typeof createAuth>,
+    state: string,
+    cookie?: string,
+    provider: 'google' | 'apple' = 'google'
+  ) {
     return auth.handler(
-      new Request(`${BASE_URL}/api/auth/callback/google?code=google-code&state=${state}`, {
+      new Request(`${BASE_URL}/api/auth/callback/${provider}?code=${provider}-code&state=${state}`, {
         method: 'GET',
         headers: {
           origin: BASE_URL,
@@ -221,6 +271,7 @@ describe('invite-only social linking', () => {
     const source = readRepoFile('src/server/auth/better-auth.ts');
     expect(source).toMatch(/emailAndPassword:[\s\S]*disableSignUp:\s*true/);
     expect(source).toMatch(/socialProviders:[\s\S]*disableSignUp:\s*true/);
+    expect(source).toMatch(/providers\.apple[\s\S]*disableSignUp:\s*true/);
     expect(source).toMatch(/disableImplicitLinking:\s*true/);
     expect(source).toMatch(/allowDifferentEmails:\s*true/);
   });
@@ -472,6 +523,190 @@ describe('invite-only social linking', () => {
     );
     const session = (await sessionResponse.json()) as { user?: { id: string; role?: string } };
     expect(session.user?.id).toBe('user-no-member');
+
+    const current = await resolveCurrentTenant(createD1CongregationClient(d1), {
+      id: session.user!.id,
+      role: session.user!.role ?? 'user',
+      banned: false,
+    });
+    expect(current.membership).toBeNull();
+    expect(() => requireTenantMembership(current, 'any-tenant')).toThrow(/membership required/);
+  });
+
+  it('keeps Apple off when Apple secrets are missing', async () => {
+    const client = createClient({ url: ':memory:' });
+    clients.push(client);
+    await applyMigrations(client);
+    const auth = createAuth(createD1FromLibsql(client), {
+      baseURL: BASE_URL,
+      secret: AUTH_SECRET,
+      emailService: { sendEmail: vi.fn(async () => undefined) },
+      webAppUrl: BASE_URL,
+      environment: 'development',
+      basePath: '/api/auth',
+      googleClientId: 'google-client-id',
+      googleClientSecret: 'google-client-secret',
+    });
+
+    const response = await auth.handler(
+      new Request(`${BASE_URL}/api/auth/sign-in/social`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: BASE_URL },
+        body: JSON.stringify({
+          provider: 'apple',
+          callbackURL: `${BASE_URL}/app/settings`,
+          disableRedirect: true,
+        }),
+      })
+    );
+    expect(response.status).toBeGreaterThanOrEqual(400);
+  });
+
+  it('refuses Apple sign-in for a person who never accepted an invitation and creates no account', async () => {
+    const { client, auth } = await setup();
+    mockAppleToken({
+      sub: 'apple-uninvited',
+      email: 'uninvited.apple@example.test',
+      email_verified: true,
+    });
+
+    const started = await startOAuth(auth, '/api/auth/sign-in/social', undefined, 'apple');
+    expect(started.url).toMatch(/appleid\.apple\.com/);
+    const callback = await finishOAuth(auth, started.state, started.cookies, 'apple');
+    expect(callback.status).toBeGreaterThanOrEqual(300);
+    expect(errorFromRedirect(callback)).toMatch(/signup_disabled|signup disabled/i);
+
+    const users = await client.execute(
+      `SELECT id FROM user WHERE email = 'uninvited.apple@example.test'`
+    );
+    expect(users.rows).toHaveLength(0);
+  });
+
+  it('does not auto-link a matching Apple email on Apple sign-in', async () => {
+    const { client, auth } = await setup();
+    await insertInvitedUser(client, {
+      id: 'user-apple-same-email',
+      email: 'invited@example.test',
+      password: 'password1',
+    });
+    mockAppleToken({
+      sub: 'apple-same-email',
+      email: 'invited@example.test',
+      email_verified: true,
+    });
+
+    const started = await startOAuth(auth, '/api/auth/sign-in/social', undefined, 'apple');
+    const callback = await finishOAuth(auth, started.state, started.cookies, 'apple');
+    expect(errorFromRedirect(callback)).toMatch(/account_not_linked|account not linked/i);
+
+    const linked = await client.execute(
+      `SELECT id FROM account WHERE user_id = 'user-apple-same-email' AND provider_id = 'apple'`
+    );
+    expect(linked.rows).toHaveLength(0);
+  });
+
+  it('links a different verified Apple email after an explicit signed-in link', async () => {
+    const { client, auth } = await setup();
+    await insertInvitedUser(client, {
+      id: 'user-apple-diff-email',
+      email: 'invited@example.test',
+      password: 'password1',
+    });
+    const cookie = await signInWithPassword(auth, 'invited@example.test', 'password1');
+    mockAppleToken({
+      sub: 'apple-diff-email',
+      email: 'social.apple@example.test',
+      email_verified: true,
+    });
+
+    const started = await startOAuth(auth, '/api/auth/link-social', cookie, 'apple');
+    const callback = await finishOAuth(auth, started.state, started.cookies, 'apple');
+    expect(callback.status).toBeGreaterThanOrEqual(300);
+    expect(errorFromRedirect(callback)).toBe('');
+
+    const linked = await client.execute(
+      `SELECT account_id FROM account WHERE user_id = 'user-apple-diff-email' AND provider_id = 'apple'`
+    );
+    expect(linked.rows[0]?.account_id).toBe('apple-diff-email');
+    const users = await client.execute(`SELECT email FROM user WHERE id = 'user-apple-diff-email'`);
+    expect(users.rows[0]?.email).toBe('invited@example.test');
+  });
+
+  it('links a matching verified Apple email after an explicit signed-in link', async () => {
+    const { client, auth } = await setup();
+    await insertInvitedUser(client, {
+      id: 'user-apple-match-email',
+      email: 'invited@example.test',
+      password: 'password1',
+    });
+    const cookie = await signInWithPassword(auth, 'invited@example.test', 'password1');
+    mockAppleToken({
+      sub: 'apple-match-email',
+      email: 'invited@example.test',
+      email_verified: true,
+    });
+
+    const started = await startOAuth(auth, '/api/auth/link-social', cookie, 'apple');
+    const callback = await finishOAuth(auth, started.state, started.cookies, 'apple');
+    expect(errorFromRedirect(callback)).toBe('');
+
+    const linked = await client.execute(
+      `SELECT account_id FROM account WHERE user_id = 'user-apple-match-email' AND provider_id = 'apple'`
+    );
+    expect(linked.rows[0]?.account_id).toBe('apple-match-email');
+  });
+
+  it('refuses Apple linking when the Apple email is not verified by the provider', async () => {
+    const { client, auth } = await setup();
+    await insertInvitedUser(client, {
+      id: 'user-apple-unverified',
+      email: 'invited@example.test',
+      password: 'password1',
+    });
+    const cookie = await signInWithPassword(auth, 'invited@example.test', 'password1');
+    mockAppleToken({
+      sub: 'apple-unverified',
+      email: 'social.apple@example.test',
+      email_verified: false,
+    });
+
+    const started = await startOAuth(auth, '/api/auth/link-social', cookie, 'apple');
+    const callback = await finishOAuth(auth, started.state, started.cookies, 'apple');
+    expect(errorFromRedirect(callback)).toMatch(/unable_to_link_account|unable to link account/i);
+
+    const linked = await client.execute(
+      `SELECT id FROM account WHERE user_id = 'user-apple-unverified' AND provider_id = 'apple'`
+    );
+    expect(linked.rows).toHaveLength(0);
+  });
+
+  it('does not grant congregation access to an Apple session without membership', async () => {
+    const { client, d1, auth } = await setup();
+    await insertInvitedUser(client, {
+      id: 'user-apple-no-member',
+      email: 'nomember.apple@example.test',
+      password: 'password1',
+      membership: false,
+    });
+    const cookie = await signInWithPassword(auth, 'nomember.apple@example.test', 'password1');
+    mockAppleToken({
+      sub: 'apple-no-member',
+      email: 'social.nomember.apple@example.test',
+      email_verified: true,
+    });
+    const started = await startOAuth(auth, '/api/auth/link-social', cookie, 'apple');
+    await finishOAuth(auth, started.state, started.cookies, 'apple');
+
+    const signInStart = await startOAuth(auth, '/api/auth/sign-in/social', undefined, 'apple');
+    const callback = await finishOAuth(auth, signInStart.state, signInStart.cookies, 'apple');
+    const socialCookie = cookieHeader(callback);
+    const sessionResponse = await auth.handler(
+      new Request(`${BASE_URL}/api/auth/get-session`, {
+        headers: { cookie: socialCookie },
+      })
+    );
+    const session = (await sessionResponse.json()) as { user?: { id: string; role?: string } };
+    expect(session.user?.id).toBe('user-apple-no-member');
 
     const current = await resolveCurrentTenant(createD1CongregationClient(d1), {
       id: session.user!.id,
