@@ -98,28 +98,14 @@ describe('tenant-scoped data layer', () => {
     expect(() => createTenantScopedData(sql, '   ')).toThrow(/tenant/i);
   });
 
-  it('rejects a congregation query that omits the tenant_id filter', async () => {
+  it('does not accept caller SQL, so a missing tenant filter cannot run', async () => {
     const client = await createMigratedClient();
     clients.push(client);
-    await insertTenant(client, { id: 'north', name: 'North Hall', slug: 'north-hall' });
-    await insertTenant(client, { id: 'south', name: 'South Hall', slug: 'south-hall' });
-    await insertUser(client, { id: 'n1', email: 'north@example.test', name: 'North Member' });
-    await insertUser(client, { id: 's1', email: 'south@example.test', name: 'South Member' });
-    await insertMembership(client, { id: 'mn', userId: 'n1', tenantId: 'north', role: 'member' });
-    await insertMembership(client, { id: 'ms', userId: 's1', tenantId: 'south', role: 'member' });
-
     const sql = createD1CongregationClient(d1FromLibsql(client));
     const north = createTenantScopedData(sql, 'north');
 
-    await expect(north.execute('SELECT user_id, tenant_id FROM user_tenants')).rejects.toThrow(
-      /tenant_id/,
-    );
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id FROM user_tenants WHERE user_id = ?',
-        args: ['s1'],
-      }),
-    ).rejects.toThrow(/tenant_id/);
+    expect(north).not.toHaveProperty('execute');
+    expect(north).not.toHaveProperty('batch');
   });
 
   it('reads and writes only the bound congregation when two fake congregations exist', async () => {
@@ -136,152 +122,51 @@ describe('tenant-scoped data layer', () => {
     const north = createTenantScopedData(sql, 'north');
     const south = createTenantScopedData(sql, 'south');
 
-    const northRows = await north.execute({
-      sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE tenant_id = ?',
-      args: ['north'],
+    const northRows = await north.select({
+      table: 'user_tenants',
+      columns: ['user_id', 'tenant_id'],
     });
     expect(northRows.rows.map((row) => row.user_id)).toEqual(['n1']);
     expect(northRows.rows.every((row) => row.tenant_id === 'north')).toBe(true);
 
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id FROM user_tenants WHERE tenant_id = ?',
-        args: ['south'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-
-    await north.execute({
-      sql: `UPDATE user_tenants SET role = 'viewer', updated_at = datetime('now') WHERE tenant_id = ?`,
-      args: ['north'],
+    await north.update({
+      table: 'user_tenants',
+      set: { role: 'viewer' },
     });
 
-    const southAfterWrite = await south.execute({
-      sql: 'SELECT user_id, role, tenant_id FROM user_tenants WHERE tenant_id = ?',
-      args: ['south'],
+    const southAfterWrite = await south.select({
+      table: 'user_tenants',
+      columns: ['user_id', 'role', 'tenant_id'],
     });
     expect(southAfterWrite.rows).toEqual([
       expect.objectContaining({ user_id: 's1', role: 'member', tenant_id: 'south' }),
     ]);
 
     await expect(
-      north.execute({
-        sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, 'member', 0)`,
-        args: ['cross', 's1', 'south'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-  });
-
-  it('rejects a scoped query that can still return or change another congregation', async () => {
-    const client = await createMigratedClient();
-    clients.push(client);
-    await insertTenant(client, { id: 'north', name: 'North Hall', slug: 'north-hall' });
-    await insertTenant(client, { id: 'south', name: 'South Hall', slug: 'south-hall' });
-    await insertUser(client, { id: 'n1', email: 'north@example.test', name: 'North Member' });
-    await insertUser(client, { id: 's1', email: 'south@example.test', name: 'South Member' });
-    await insertMembership(client, { id: 'mn', userId: 'n1', tenantId: 'north', role: 'member' });
-    await insertMembership(client, { id: 'ms', userId: 's1', tenantId: 'south', role: 'member' });
-
-    const sql = createD1CongregationClient(d1FromLibsql(client));
-    const north = createTenantScopedData(sql, 'north');
-
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE tenant_id = ? OR user_id = ?',
-        args: ['south', 'north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE tenant_id = ? OR 1=1',
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `UPDATE user_tenants SET role = 'viewer' WHERE tenant_id = ? OR user_id = ?`,
-        args: ['south', 'north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, 'member', 0)`,
-        args: ['north', 's2', 'south'],
+      north.insert({
+        table: 'user_tenants',
+        values: { id: 'cross', user_id: 's1', tenant_id: 'south', role: 'member', is_elder: 0 },
       }),
     ).rejects.toThrow(/tenant/i);
 
-    const southMembership = await client.execute({
-      sql: 'SELECT user_id, role, tenant_id FROM user_tenants WHERE tenant_id = ?',
-      args: ['south'],
+    await expect(
+      north.update({
+        table: 'user_tenants',
+        set: { tenant_id: 'south' },
+      }),
+    ).rejects.toThrow(/tenant/i);
+
+    await insertUser(client, { id: 'n2', email: 'north2@example.test', name: 'North Two' });
+    await north.insert({
+      table: 'user_tenants',
+      values: { id: 'mn2', user_id: 'n2', role: 'member', is_elder: 0 },
     });
-    expect(southMembership.rows).toEqual([
-      expect.objectContaining({ user_id: 's1', role: 'member', tenant_id: 'south' }),
-    ]);
-  });
-
-  it('rejects remaining statements that can still read or change another congregation', async () => {
-    const client = await createMigratedClient();
-    clients.push(client);
-    await insertTenant(client, { id: 'north', name: 'North Hall', slug: 'north-hall' });
-    await insertTenant(client, { id: 'south', name: 'South Hall', slug: 'south-hall' });
-    await insertUser(client, { id: 'n1', email: 'north@example.test', name: 'North Member' });
-    await insertUser(client, { id: 's1', email: 'south@example.test', name: 'South Member' });
-    await insertMembership(client, { id: 'mn', userId: 'n1', tenantId: 'north', role: 'member' });
-    await insertMembership(client, { id: 'ms', userId: 's1', tenantId: 'south', role: 'member' });
-
-    const sql = createD1CongregationClient(d1FromLibsql(client));
-    const north = createTenantScopedData(sql, 'north');
-
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id, tenant_id, tenant_id = ? AS scoped FROM user_tenants',
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE NOT tenant_id = ?',
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: 'DELETE FROM user_tenants WHERE NOT tenant_id = ?',
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `UPDATE user_tenants SET role = CASE WHEN tenant_id = ? THEN role ELSE 'viewer' END`,
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `UPDATE user_tenants SET tenant_id = 'south' WHERE tenant_id = ?`,
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `SELECT user_id, tenant_id FROM user_tenants WHERE role != '?' AND tenant_id = ?`,
-        args: ['south', 'north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-    await expect(
-      north.execute({
-        sql: `SELECT user_id, tenant_id, (SELECT tenant_id FROM user_tenants WHERE user_id = 's1') AS leaked
-              FROM user_tenants WHERE tenant_id = ?`,
-        args: ['north'],
-      }),
-    ).rejects.toThrow(/tenant/i);
-
-    const remaining = await client.execute({
-      sql: 'SELECT user_id, role, tenant_id FROM user_tenants ORDER BY tenant_id',
+    const northAfterInsert = await north.select({
+      table: 'user_tenants',
+      columns: ['user_id', 'tenant_id'],
     });
-    expect(remaining.rows).toEqual([
-      expect.objectContaining({ user_id: 'n1', role: 'member', tenant_id: 'north' }),
-      expect.objectContaining({ user_id: 's1', role: 'member', tenant_id: 'south' }),
-    ]);
+    expect(northAfterInsert.rows.map((row) => sqlText(row.user_id)).sort((left, right) => left.localeCompare(right))).toEqual(['n1', 'n2']);
+    expect(northAfterInsert.rows.every((row) => row.tenant_id === 'north')).toBe(true);
   });
 
   it('keeps congregation file keys under the tenant-bound R2 prefix', () => {

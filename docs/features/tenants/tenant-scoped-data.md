@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Keep congregation reads and writes on central D1 `khhub-start-db`, bound to one tenant. A missing `tenant_id` filter cannot return or change another congregation’s rows. Congregation file keys stay under `tenants/{id}/files/`.
+Keep congregation reads and writes on central D1 `khhub-start-db`, bound to one tenant. Callers do not pass SQL. The layer builds each statement and injects the scoped `tenant_id`. Congregation file keys stay under `tenants/{id}/files/`.
 
 Each congregation module will add the tables that module needs. This layer does not create publishers, groups, or any other congregation record tables.
 
@@ -21,13 +21,14 @@ Each congregation module will add the tables that module needs. This layer does 
 
 ## Behavior
 
-- `createTenantScopedData(client, tenantId)` binds every congregation statement to that tenant
-- A congregation `SELECT`, `UPDATE`, or `DELETE` must have a `WHERE` clause whose `tenant_id = ?` placeholder binds the scoped tenant
-- A congregation `INSERT` must set `tenant_id` to the scoped tenant
-- `OR`, `UNION`, `NOT`, `CASE`, subqueries, SQL comments, a second statement, a `tenant_id = ?` match outside `WHERE`, and an `UPDATE` that reassigns `tenant_id` are rejected
-- After a read, any returned row whose `tenant_id` is not the scoped tenant is rejected
+- `createTenantScopedData(client, tenantId)` binds every congregation read and write to that tenant
+- `select`, `insert`, `update`, and `batchUpdate` build the SQL. Callers pass table, columns, and bound values only
+- Every `select` and `update` adds `WHERE tenant_id = ?` with the scoped tenant
+- Every `insert` writes the scoped `tenant_id`. A caller `tenant_id` for another congregation is rejected
+- An `update` cannot reassign `tenant_id`
+- Table and column names must be simple identifiers
+- The only join is `user_tenants` to `user` for member names and emails
 - An empty tenant id is rejected
-- A query that omits the `tenant_id` filter is rejected and does not run
 - Congregation member lists, coordinator assignment, invitation writes for one congregation, and invitation membership inserts go through this layer
 - Control-plane lookups that resolve the caller by `user_id`, or that load a tenant row by `tenants.id`, stay on the unscoped client
 - Tenant file upload and list use `tenants/{tenantId}/files`. Download, info, and delete still reject a key outside that prefix

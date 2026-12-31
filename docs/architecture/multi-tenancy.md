@@ -30,7 +30,7 @@ That control plane can host many congregations. Congregation records start on th
 | Invite-only onboarding | Implemented. Public signup is closed |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
 | Congregation tables in central D1 | Not implemented. Each module will add its own tables |
-| Tenant-scoped data layer | Implemented. Congregation reads and writes bind `WHERE tenant_id` to the scoped tenant and reject a missing, widened, or negated tenant filter |
+| Tenant-scoped data layer | Implemented. Callers do not pass SQL. The layer injects the scoped `tenant_id` on every congregation read and write |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
 | Current tenant | Implemented. A signed-in person, including a global admin, resolves their single congregation when membership exists. A global admin without membership still resolves as admin |
