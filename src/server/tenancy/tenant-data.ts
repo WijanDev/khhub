@@ -1,3 +1,5 @@
+import { sqlText } from '../sql-text';
+
 export type TenantSqlStatement = string | { sql: string; args?: unknown[] };
 
 export interface TenantSqlClient {
@@ -11,8 +13,8 @@ export interface TenantScopedData extends TenantSqlClient {
   tenantId: string;
 }
 
-const TENANT_ID_FILTER = /\b(?:\w+\.)?tenant_id\s*=\s*\?/i;
-const TENANT_ID_COLUMN = /\btenant_id\b/i;
+const TENANT_ID_FILTER = /\b(?:\w+\.)?tenant_id\s*=\s*\?/gi;
+const WIDENING_SQL = /\b(?:or|union)\b|--|\/\*/i;
 
 export function requireTenantId(tenantId: string): string {
   const scoped = tenantId.trim();
@@ -77,18 +79,115 @@ function assertTenantScopedStatement(statement: TenantSqlStatement, tenantId: st
   const args = typeof statement === 'string' ? [] : (statement.args ?? []);
   const normalized = sql.replace(/\s+/g, ' ').trim();
 
-  if (!normalized || normalized.includes(';')) {
+  if (!normalized || normalized.includes(';') || WIDENING_SQL.test(normalized)) {
     throw new Error('Congregation query must stay on one tenant-scoped statement');
   }
+
   if (/^insert\b/i.test(normalized)) {
-    if (!TENANT_ID_COLUMN.test(normalized)) {
-      throw new Error('Congregation query must filter by tenant_id');
-    }
-  } else if (!TENANT_ID_FILTER.test(normalized)) {
+    assertInsertBindsScopedTenant(normalized, args, tenantId);
+    return;
+  }
+
+  assertFilterBindsScopedTenant(normalized, args, tenantId);
+}
+
+function assertFilterBindsScopedTenant(
+  sql: string,
+  args: unknown[],
+  tenantId: string,
+): void {
+  const matches = [...sql.matchAll(TENANT_ID_FILTER)];
+  if (matches.length === 0) {
     throw new Error('Congregation query must filter by tenant_id');
   }
 
-  if (!args.map((value) => String(value)).includes(tenantId)) {
+  for (const match of matches) {
+    const placeholderIndex = countPlaceholders(sql.slice(0, match.index + match[0].length)) - 1;
+    if (sqlText(args[placeholderIndex]) !== tenantId) {
+      throw new Error('Congregation query must bind the scoped tenant');
+    }
+  }
+}
+
+function assertInsertBindsScopedTenant(
+  sql: string,
+  args: unknown[],
+  tenantId: string,
+): void {
+  const parsed = sql.match(
+    /^insert\s+into\s+\w+\s*\(([^)]+)\)\s*values\s*\((.+)\)$/i,
+  );
+  if (!parsed) {
+    throw new Error('Congregation query must filter by tenant_id');
+  }
+
+  const columns = parsed[1].split(',').map((column) => column.trim().toLowerCase());
+  const values = splitSqlList(parsed[2]);
+  const tenantColumn = columns.indexOf('tenant_id');
+  if (tenantColumn < 0 || tenantColumn >= values.length) {
+    throw new Error('Congregation query must filter by tenant_id');
+  }
+
+  const tenantValue = values[tenantColumn].trim();
+  if (tenantValue === '?') {
+    const placeholderIndex = values
+      .slice(0, tenantColumn + 1)
+      .reduce((count, value) => count + countPlaceholders(value), 0) - 1;
+    if (sqlText(args[placeholderIndex]) !== tenantId) {
+      throw new Error('Congregation query must bind the scoped tenant');
+    }
+    return;
+  }
+
+  const literal = tenantValue.replace(/^'|'$/g, '');
+  if (literal !== tenantId) {
     throw new Error('Congregation query must bind the scoped tenant');
   }
+}
+
+function countPlaceholders(sql: string): number {
+  return (sql.match(/\?/g) ?? []).length;
+}
+
+function splitSqlList(list: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let depth = 0;
+  let quote: string | null = null;
+
+  for (const char of list) {
+    if (quote) {
+      current += char;
+      if (char === quote) {
+        quote = null;
+      }
+      continue;
+    }
+    if (char === "'" || char === '"') {
+      quote = char;
+      current += char;
+      continue;
+    }
+    if (char === '(') {
+      depth += 1;
+      current += char;
+      continue;
+    }
+    if (char === ')') {
+      depth -= 1;
+      current += char;
+      continue;
+    }
+    if (char === ',' && depth === 0) {
+      parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+
+  if (current.trim()) {
+    parts.push(current.trim());
+  }
+  return parts;
 }

@@ -171,6 +171,53 @@ describe('tenant-scoped data layer', () => {
     ).rejects.toThrow(/tenant/i);
   });
 
+  it('rejects a scoped query that can still return or change another congregation', async () => {
+    const client = await createMigratedClient();
+    clients.push(client);
+    await insertTenant(client, { id: 'north', name: 'North Hall', slug: 'north-hall' });
+    await insertTenant(client, { id: 'south', name: 'South Hall', slug: 'south-hall' });
+    await insertUser(client, { id: 'n1', email: 'north@example.test', name: 'North Member' });
+    await insertUser(client, { id: 's1', email: 'south@example.test', name: 'South Member' });
+    await insertMembership(client, { id: 'mn', userId: 'n1', tenantId: 'north', role: 'member' });
+    await insertMembership(client, { id: 'ms', userId: 's1', tenantId: 'south', role: 'member' });
+
+    const sql = createD1CongregationClient(d1FromLibsql(client));
+    const north = createTenantScopedData(sql, 'north');
+
+    await expect(
+      north.execute({
+        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE tenant_id = ? OR user_id = ?',
+        args: ['south', 'north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: 'SELECT user_id, tenant_id FROM user_tenants WHERE tenant_id = ? OR 1=1',
+        args: ['north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `UPDATE user_tenants SET role = 'viewer' WHERE tenant_id = ? OR user_id = ?`,
+        args: ['south', 'north'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+    await expect(
+      north.execute({
+        sql: `INSERT INTO user_tenants (id, user_id, tenant_id, role, is_elder) VALUES (?, ?, ?, 'member', 0)`,
+        args: ['north', 's2', 'south'],
+      }),
+    ).rejects.toThrow(/tenant/i);
+
+    const southMembership = await client.execute({
+      sql: 'SELECT user_id, role, tenant_id FROM user_tenants WHERE tenant_id = ?',
+      args: ['south'],
+    });
+    expect(southMembership.rows).toEqual([
+      expect.objectContaining({ user_id: 's1', role: 'member', tenant_id: 'south' }),
+    ]);
+  });
+
   it('keeps congregation file keys under the tenant-bound R2 prefix', () => {
     expect(createTenantCongregationFileKey('north', 'report.pdf')).toBe(
       'tenants/north/files/report.pdf',

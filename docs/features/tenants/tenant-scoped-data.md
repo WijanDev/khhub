@@ -22,8 +22,9 @@ Each congregation module will add the tables that module needs. This layer does 
 ## Behavior
 
 - `createTenantScopedData(client, tenantId)` binds every congregation statement to that tenant
-- A congregation `SELECT`, `UPDATE`, or `DELETE` must filter by `tenant_id = ?` and bind the scoped tenant
-- A congregation `INSERT` must set `tenant_id` and bind the scoped tenant
+- A congregation `SELECT`, `UPDATE`, or `DELETE` must filter by `tenant_id = ?`, and that placeholder must bind the scoped tenant
+- A congregation `INSERT` must set `tenant_id` to the scoped tenant
+- `OR`, `UNION`, SQL comments, and a second statement are rejected, so a present `tenant_id` filter cannot widen to another congregation
 - An empty tenant id is rejected
 - A query that omits the `tenant_id` filter is rejected and does not run
 - Congregation member lists, coordinator assignment, invitation writes for one congregation, and invitation membership inserts go through this layer

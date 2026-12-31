@@ -58,7 +58,7 @@ Connection strings are credentials. The Worker encrypts them at rest. Dashboard 
 
 ## Multi-tenant isolation
 
-Authenticated requests resolve the current tenant from the caller’s single congregation membership. Tenant files check that membership. Invitation create checks coordinator membership for the named congregation. Congregation records start in central D1, scoped by `tenant_id`, through the tenant-scoped data layer. A missing `tenant_id` filter is rejected. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant global admin operations. See [multi-tenancy.md](./multi-tenancy.md).
+Authenticated requests resolve the current tenant from the caller’s single congregation membership. Tenant files check that membership. Invitation create checks coordinator membership for the named congregation. Congregation records start in central D1, scoped by `tenant_id`, through the tenant-scoped data layer. A missing `tenant_id` filter, a bind to another tenant, or a widened predicate is rejected. Tenant-bound R2 keys (`tenants/{id}/...`) stay required so a later hybrid can move each congregation to its own database without rewriting file identity. Start avatar writes require the owner or a global `admin`. The stored tenant management role is `coordinator` and does not grant global admin operations. See [multi-tenancy.md](./multi-tenancy.md).
 
 ## Transport and browser
 

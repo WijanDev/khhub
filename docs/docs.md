@@ -145,6 +145,7 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 - [Tenant connections](./features/tenants/tenant-connections.md)
 - [Tenant database manager](./features/tenants/tenant-db-manager.md)
 - [Current tenant](./features/tenants/current-tenant.md)
+- [Tenant-scoped data](./features/tenants/tenant-scoped-data.md)
 - [Global admin module](./features/admin/global-admin-module.md)
 - [Congregation access](./features/congregations/congregation-access.md)
 
