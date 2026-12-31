@@ -195,11 +195,11 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Users list, ban, name admin, delete, cache purge button | Implemented on the Start app through admin server functions |
 | Congregations list, create, edit, archive, coordinator assignment | Implemented on the Start app through admin server functions |
 | Congregation activation and waiting state | Implemented. Coordinator activates; admin can activate if needed |
-| Dashboard metrics and quick actions | Placeholder UI. The dashboard shows the resolved congregation. Waiting members see that registration is complete and the congregation is not yet active |
+| Dashboard | Implemented home screen. Greets the signed-in person, shows the resolved congregation, waiting state, and links to existing screens. Invite is shown for a global admin or coordinator |
 | Tenant connections UI | Incomplete leftover platform UI |
 | User invite | Implemented as invite-only onboarding |
 | Role edit, membership UI | Coordinator assignment is on the congregation admin page |
-| Settings save / password / delete account | Display-only |
+| Settings save / password / delete account | Implemented. Profile name, language, password change, and self-delete use Better Auth. Self-delete is blocked for the current coordinator and the last global admin |
 | Storage API | Implemented; no web UI. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. Inactive coordinator access is allowed. Archived files stay closed for non-admin members |
 | Congregation domain | Not started. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
 | API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator. Avatar writes require the owner or an admin |

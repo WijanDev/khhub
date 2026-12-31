@@ -236,26 +236,15 @@
     },
     "dashboard": {
       "title": "Dashboard",
-      "welcome": "Welcome back, {{name}}! Here's what's happening.",
+      "welcome": "Welcome back, {{name}}!",
       "currentCongregation": "Congregation: {{name}}",
-      "stats": {
-        "totalUsers": "Total Users",
-        "activeTenants": "Active Tenants",
-        "totalSessions": "Total Sessions",
-        "growthRate": "Growth Rate"
-      },
-      "recentActivity": {
-        "title": "Recent Activity",
-        "description": "Latest actions in your workspace"
+      "links": {
+        "title": "Go to",
+        "description": "Open the screens available for your account"
       },
       "quickActions": {
-        "title": "Quick Actions",
-        "description": "Common tasks and shortcuts",
-        "inviteTeam": "Invite team member",
-        "createTenant": "Create new tenant",
-        "viewAnalytics": "View analytics"
-      },
-      "fromLastMonth": "from last month"
+        "inviteTeam": "Invite team member"
+      }
     },
     "tenants": {
       "title": "Congregations",
@@ -367,7 +356,10 @@
         "name": "Name",
         "email": "Email",
         "emailHint": "Email cannot be changed. Contact support if needed.",
-        "save": "Save changes"
+        "language": "Language",
+        "save": "Save changes",
+        "saved": "Profile saved.",
+        "saveError": "The profile could not be saved."
       },
       "security": {
         "title": "Security",
@@ -375,13 +367,17 @@
         "currentPassword": "Current Password",
         "newPassword": "New Password",
         "confirmPassword": "Confirm New Password",
-        "update": "Update password"
+        "update": "Update password",
+        "updated": "Password updated.",
+        "updateError": "The password could not be updated."
       },
       "danger": {
         "title": "Danger Zone",
         "description": "Irreversible and destructive actions",
         "deleteAccount": "Delete Account",
-        "deleteAccountDescription": "Permanently delete your account and all associated data."
+        "deleteAccountDescription": "Permanently delete your account and all associated data.",
+        "confirmDelete": "Confirm delete account",
+        "deleteError": "The account could not be deleted."
       }
     }
   }

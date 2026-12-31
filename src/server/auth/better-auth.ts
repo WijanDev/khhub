@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth';
+import { APIError } from 'better-auth/api';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { admin } from 'better-auth/plugins';
 import type { D1Database } from '@cloudflare/workers-types';
@@ -8,7 +9,25 @@ import * as schema from '../db/schema';
 import { type EmailService } from '../email/domain/types';
 import { createEmailServiceFromEnv } from '../email/service';
 import { EmailTemplates } from '../email/application/templates';
+import { createD1CongregationClient, type CongregationSqlClient } from '../congregations/sql';
 import { requireStrongAuthSecret } from './auth-secret';
+import { assertSelfAccountDelete } from './self-account-delete';
+
+export async function rejectDisallowedSelfAccountDelete(
+    client: CongregationSqlClient,
+    user: { id: string },
+): Promise<void> {
+    try {
+        await assertSelfAccountDelete(client, { id: user.id });
+    } catch (error) {
+        throw new APIError('BAD_REQUEST', {
+            message:
+                error instanceof Error
+                    ? error.message
+                    : 'Account deletion is not allowed',
+        });
+    }
+}
 
 export function keepPublicSignupAsUser<TUser extends Record<string, unknown>>(
     user: TUser,
@@ -88,6 +107,14 @@ export function createAuth(d1: D1Database, options: AuthOptions) {
                     subject: 'Verify your email - KH Hub',
                     html: EmailTemplates.emailVerification(user.name, verificationUrl),
                 });
+            },
+        },
+        user: {
+            deleteUser: {
+                enabled: true,
+                beforeDelete: async (user) => {
+                    await rejectDisallowedSelfAccountDelete(createD1CongregationClient(d1), user);
+                },
             },
         },
         databaseHooks: {

@@ -76,7 +76,7 @@ Auth pages use TanStack Form + Zod. Shared helper: [`form-utils.ts`](../../src/s
 
 ## i18n and UI kit
 
-See [../stack/front.md](../stack/front.md). Default language is Spanish. Several admin strings remain English-only (delete confirm, settings “Language”).
+See [../stack/front.md](../stack/front.md). Default language is Spanish. Several admin strings remain English-only (delete confirm).
 
 ## Feature completeness on the client
 
@@ -84,11 +84,11 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Several
 | --- | --- | --- |
 | Home / about | Home calls a public Start server function | Marketing copy; about page still lists Hono and the deleted project tree |
 | Auth | Full Better Auth flows | — |
-| Dashboard | Session name and resolved congregation | Fake stats and inert actions |
+| Dashboard | Session name, resolved congregation, waiting state, and role-appropriate links | Congregation activity modules are not started |
 | Users | List, delete, cache purge, invite link to `/app/invitations` | — |
 | Invitations | Invite form for admin and coordinator | — |
 | Tenants | List | Create, detail, connections |
-| Settings | Session profile, language | Save, password, delete account |
+| Settings | Profile name, language, password change, self-delete | Avatar upload |
 
 ## What the frontend assumes about the server
 

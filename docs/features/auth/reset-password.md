@@ -28,4 +28,4 @@ Set a new password from a reset token delivered by email.
 ## Gaps
 
 - Shared reset schemas are unused
-- Settings “change password” is a separate unfinished UI ([`settings.md`](../app/settings.md))
+- Settings “change password” is a separate signed-in flow ([`settings.md`](../app/settings.md))

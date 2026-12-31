@@ -32,7 +32,7 @@ Serve the web UI in Spanish, English, and Catalan.
 
 - Two persistence keys can drift
 - SSR cannot read `localStorage`, so first paint may not match the saved language
-- Hardcoded English remains on users delete confirm, settings “Language”, and parts of about/home
+- Hardcoded English remains on users delete confirm and parts of about/home
 - Footer copyright still says the product is built with Hono + TanStack Start. That leftover UI stays out of this docs rewrite
 - Email templates are English-only
 - Server error strings are English

@@ -113,8 +113,8 @@ describe('admin congregation member surfaces', () => {
     await waitFor(() =>
       expect(screen.getByText('app.dashboard.currentCongregation:North Hall')).toBeDefined()
     );
-    expect(screen.getByText('app.sidebar.tenants')).toBeDefined();
-    expect(screen.getByText('app.sidebar.users')).toBeDefined();
+    expect(screen.getAllByText('app.sidebar.tenants').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('app.sidebar.users').length).toBeGreaterThan(0);
     expect(screen.getByText('app.sidebar.congregation')).toBeDefined();
   });
 

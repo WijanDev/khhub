@@ -72,6 +72,9 @@ vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   resetPassword: (...args: unknown[]) => resetPassword(...args),
   requestPasswordReset: (...args: unknown[]) => requestPasswordReset(...args),
   sendVerificationEmail: (...args: unknown[]) => sendVerificationEmail(...args),
+  updateUser: vi.fn(),
+  changePassword: vi.fn(),
+  deleteUser: vi.fn(),
 }));
 
 vi.mock('@/shared/infrastructure/lib/queries/users', () => ({
@@ -349,7 +352,7 @@ describe('uncovered auth and app pages', () => {
     expect(screen.getByText('app.dashboard.title')).toBeDefined();
 
     render(<SettingsPage />);
-    expect(screen.getByText('app.settings.title')).toBeDefined();
+    expect(screen.getAllByText('app.settings.title').length).toBeGreaterThan(0);
 
     signOut.mockResolvedValueOnce(undefined);
     navigate.mockResolvedValueOnce(undefined);
