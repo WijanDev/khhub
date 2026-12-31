@@ -42,13 +42,13 @@ The web app hides congregations and users from non-admin signed-in users. The se
 
 | Secret / field | Handling |
 | --- | --- |
-| Email API keys, `AUTH_SECRET` | Root `.dev.vars` locally; production uses a Cloudflare Worker secret from the dashboard or Wrangler. Hosting stays parked |
+| Email API keys, `AUTH_SECRET`, optional `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` | Root `.dev.vars` locally; production uses a Cloudflare Worker secret from the dashboard or Wrangler. Hosting stays parked. Google linking stays off unless both Google secrets are set |
 | Tenant `connection_string` | Encrypted in D1 with a key derived from `AUTH_SECRET`. KV cache entries and Start function responses omit `connectionString` |
 | Session tokens | D1 `session.token` |
 | Seed connections | `0001` inserts localhost URLs with `user:pass`. Those rows stay legacy plaintext until updated |
 | R2 objects | Server-only `STORAGE` binding. No R2 access keys in git or the client |
 
-Connection strings are credentials. The Worker encrypts them at rest. Dashboard and Wrangler still configure D1, KV, and R2 bindings and the `AUTH_SECRET` Worker secret. Those values stay out of git.
+Connection strings are credentials. The Worker encrypts them at rest. Dashboard and Wrangler still configure D1, KV, and R2 bindings, the required `AUTH_SECRET` Worker secret, and the optional Google Worker secrets. Those values stay out of git.
 
 ## Input and content risks
 
@@ -70,7 +70,7 @@ Authenticated requests resolve the current tenant from the caller’s single con
 ## Operational security
 
 - `.dev.vars` and `.dev.vars.*` are gitignored; `.dev.vars.example` stays committed
-- Wrangler `vars` hold non-secret values only. `AUTH_SECRET` is a required Worker secret
+- Wrangler `vars` hold non-secret values only. `AUTH_SECRET` is a required Worker secret. `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are optional Worker secrets
 - CI does not scan for secrets as a dedicated job
 - Dependabot reports dependency vulnerabilities. [`.github/dependabot.yml`](../../.github/dependabot.yml) configures weekly grouped version updates for npm and GitHub Actions. Dependabot alerts and Dependabot security updates are repository admin settings. CI does not run `npm audit`, and a vulnerability finding does not fail CI or block merge
 - After the Node 26 and lockfile update, leftover dependency findings can remain for nested packages such as Miniflare, drizzle-kit, and esbuild. Dependabot reports those findings. Compatible upgrades that need `--force` stay out of an automatic fix

@@ -97,4 +97,89 @@ describe('social sign-in and linking UI', () => {
       })
     );
   });
+
+  it('shows social sign-in errors from the sign-in query string', async () => {
+    const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
+
+    window.history.replaceState({}, '', '/auth/signin?error=account_not_linked');
+    const notLinked = render(<SignInPage />);
+    expect(await screen.findByText('auth.errors.socialNotLinked')).toBeDefined();
+    notLinked.unmount();
+
+    window.history.replaceState({}, '', '/auth/signin?error=account%20not%20linked');
+    const notLinkedText = render(<SignInPage />);
+    expect(await screen.findByText('auth.errors.socialNotLinked')).toBeDefined();
+    notLinkedText.unmount();
+
+    window.history.replaceState({}, '', '/auth/signin?error=signup_disabled');
+    const signupDisabled = render(<SignInPage />);
+    expect(await screen.findByText('auth.errors.socialSignupDisabled')).toBeDefined();
+    signupDisabled.unmount();
+
+    window.history.replaceState({}, '', '/auth/signin?error=signup%20disabled');
+    const signupDisabledText = render(<SignInPage />);
+    expect(await screen.findByText('auth.errors.socialSignupDisabled')).toBeDefined();
+    signupDisabledText.unmount();
+
+    window.history.replaceState({}, '', '/auth/signin?error=access_denied');
+    render(<SignInPage />);
+    expect(await screen.findByText('auth.errors.genericError')).toBeDefined();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('hides Google sign-in when social config cannot be loaded', async () => {
+    getSocialAuthConfigFn.mockRejectedValue(new Error('config unavailable'));
+    const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
+    render(<SignInPage />);
+
+    expect(await screen.findByText('auth.signIn.inviteOnly')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'auth.signIn.google' })).toBeNull();
+  });
+
+  it('shows Google as linked and hides the link button', async () => {
+    listAccounts.mockResolvedValue({ data: [{ providerId: 'google' }] });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByText('app.settings.social.linked')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'app.settings.social.linkGoogle' })).toBeNull();
+  });
+
+  it('treats a missing accounts list as unlinked Google', async () => {
+    listAccounts.mockResolvedValue({ data: null });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByText('app.settings.social.notLinked')).toBeDefined();
+  });
+
+  it('hides Google linking when social config or accounts cannot be loaded', async () => {
+    getSocialAuthConfigFn.mockRejectedValue(new Error('config unavailable'));
+    listAccounts.mockRejectedValue(new Error('accounts unavailable'));
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    expect(await screen.findByText('app.settings.profile.title')).toBeDefined();
+    expect(screen.queryByText('app.settings.social.title')).toBeNull();
+  });
+
+  it('shows the Google linking error returned by the server', async () => {
+    const user = userEvent.setup();
+    linkSocial.mockResolvedValue({ error: { message: 'unable to link' } });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' }));
+    expect(await screen.findByText('unable to link')).toBeDefined();
+  });
+
+  it('shows the fallback Google linking error when the server omits a message', async () => {
+    const user = userEvent.setup();
+    linkSocial.mockResolvedValue({ error: {} });
+    const { SettingsPage } = await import('@/features/settings/presentation/pages/settings');
+    render(<SettingsPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'app.settings.social.linkGoogle' }));
+    expect(await screen.findByText('app.settings.social.linkError')).toBeDefined();
+  });
 });

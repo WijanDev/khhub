@@ -17,7 +17,7 @@ Let a person who already accepted an invitation link Google to that existing acc
 | Sign-in UI | [`src/features/auth/presentation/pages/signin.tsx`](../../../src/features/auth/presentation/pages/signin.tsx) |
 | Settings UI | [`src/features/settings/presentation/pages/settings.tsx`](../../../src/features/settings/presentation/pages/settings.tsx) |
 | Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) |
-| Tests | [`tests/auth/social-account-linking.test.ts`](../../../tests/auth/social-account-linking.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx), [`tests/browser/social-auth.browser.test.ts`](../../../tests/browser/social-auth.browser.test.ts) |
+| Tests | [`tests/auth/social-account-linking.test.ts`](../../../tests/auth/social-account-linking.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx), [`tests/functions/social-auth-config.test.ts`](../../../tests/functions/social-auth-config.test.ts), [`tests/browser/social-auth.browser.test.ts`](../../../tests/browser/social-auth.browser.test.ts) |
 
 ## Behavior
 

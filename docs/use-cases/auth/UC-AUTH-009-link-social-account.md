@@ -55,4 +55,5 @@ A person who already accepted an invitation links Google to that existing accoun
 
 - [`tests/auth/social-account-linking.test.ts`](../../../tests/auth/social-account-linking.test.ts)
 - [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx)
+- [`tests/functions/social-auth-config.test.ts`](../../../tests/functions/social-auth-config.test.ts)
 - [`tests/browser/social-auth.browser.test.ts`](../../../tests/browser/social-auth.browser.test.ts)
