@@ -57,7 +57,7 @@ routeTree.gen.ts
 .dev.vars.*
 !.dev.vars.example
 
-# Ticket tracking artifacts live on the pull request linked to the Jira ticket
+# Ticket tracking artifacts live on the pull request linked to the Linear issue
 evidence/
 roadmap/plans/KH-*.md
 roadmap/reviews/KH-*/

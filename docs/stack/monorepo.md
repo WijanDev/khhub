@@ -67,13 +67,13 @@ Root `package.json` lists React, Vite+ (`vite-plus` and the Vite core alias), Ta
 | [`sonar-project.properties`](../../sonar-project.properties) | SonarCloud project `WijanDev_khhub`; sources `src`, tests `tests` |
 | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Tests + coverage + Sonar, typecheck, and the Cloudflare Worker bundle build (`vp build` through `npm run build`, then `cf deploy --dry-run`) on `main` and PRs |
 | [`.github/dependabot.yml`](../../.github/dependabot.yml) | Weekly grouped Dependabot version updates for npm and GitHub Actions |
-| [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]` |
+| [`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) | Fails a pull request when the title or a commit message has no unpadded Linear key, unless the author is `dependabot[bot]` |
 | [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) | Generates GitHub Release notes from a pull request that merges to `main` |
 | [`.github/workflows/auto-merge.yml`](../../.github/workflows/auto-merge.yml) | Queues auto-merge for low and medium risk pull requests with `AUTO_MERGE_TOKEN` |
 | [`.github/release.yml`](../../.github/release.yml) | Configures GitHub generated release notes from merged pull requests |
 | [`README.md`](../../README.md) | Points at `docs/docs.md`, `AGENTS.md`, and the roadmap |
 | [`AGENTS.md`](../../AGENTS.md) | Always-on agent contract |
-| [`.github/pull_request_template.md`](../../.github/pull_request_template.md) | Pull request body template. Asks for the Jira ticket and how to test |
+| [`.github/pull_request_template.md`](../../.github/pull_request_template.md) | Pull request body template. Asks for the Linear issue and how to test |
 | [`.agents/`](../../.agents/README.md) | Workflow, practices, skills, and templates |
 
 CI still does not run lint. Stylelint stays unwired.

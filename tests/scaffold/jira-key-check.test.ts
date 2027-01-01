@@ -13,19 +13,19 @@ function readRepoFile(relativePath: string): string {
   return readFileSync(join(repoRoot, relativePath), 'utf8');
 }
 
-describe('KH-50 Jira key check', () => {
+describe('KH-50 Linear key check', () => {
   it('accepts an unpadded KH-N key and rejects a missing or padded key', () => {
-    expect(hasUnpaddedJiraKey('KH-50 — Require the Jira key')).toBe(true);
-    expect(hasUnpaddedJiraKey('Require the Jira key')).toBe(false);
+    expect(hasUnpaddedJiraKey('KH-50 — Require the Linear key')).toBe(true);
+    expect(hasUnpaddedJiraKey('Require the Linear key')).toBe(false);
     expect(hasUnpaddedJiraKey('KH-021 — padded id')).toBe(false);
     expect(hasUnpaddedJiraKey('kh-50 — lowercase')).toBe(false);
   });
 
-  it('passes when the pull request title and every non-merge commit have a Jira key', () => {
+  it('passes when the pull request title and every non-merge commit have a Linear key', () => {
     const result = checkJiraKey({
-      title: 'KH-50 — Require the Jira key in the PR title and commit message',
+      title: 'KH-50 — Require the Linear key in the PR title and commit message',
       commits: [
-        { message: 'KH-50 — Add the Jira key check', parents: ['aaa'] },
+        { message: 'KH-50 — Add the Linear key check', parents: ['aaa'] },
         { message: 'KH-50 — Cover the missing-key failure', parents: ['bbb'] },
       ],
     });
@@ -33,22 +33,22 @@ describe('KH-50 Jira key check', () => {
     expect(result.ok).toBe(true);
   });
 
-  it('fails when the pull request title has no Jira key', () => {
+  it('fails when the pull request title has no Linear key', () => {
     const result = checkJiraKey({
-      title: 'Require the Jira key in the PR title and commit message',
-      commits: [{ message: 'KH-50 — Add the Jira key check', parents: ['aaa'] }],
+      title: 'Require the Linear key in the PR title and commit message',
+      commits: [{ message: 'KH-50 — Add the Linear key check', parents: ['aaa'] }],
     });
 
     expect(result.ok).toBe(false);
     expect(result.errors.join('\n')).toMatch(/pull request title/i);
   });
 
-  it('fails when a commit message has no Jira key', () => {
+  it('fails when a commit message has no Linear key', () => {
     const result = checkJiraKey({
-      title: 'KH-50 — Require the Jira key in the PR title and commit message',
+      title: 'KH-50 — Require the Linear key in the PR title and commit message',
       commits: [
-        { message: 'KH-50 — Add the Jira key check', parents: ['aaa'] },
-        { message: 'Add the Jira key check', parents: ['bbb'] },
+        { message: 'KH-50 — Add the Linear key check', parents: ['aaa'] },
+        { message: 'Add the Linear key check', parents: ['bbb'] },
       ],
     });
 
@@ -62,9 +62,9 @@ describe('KH-50 Jira key check', () => {
       commits: [{ message: 'KH-021 — padded commit', parents: ['aaa'] }],
     });
     const mergeOnlyGap = checkJiraKey({
-      title: 'KH-50 — Require the Jira key',
+      title: 'KH-50 — Require the Linear key',
       commits: [
-        { message: 'KH-50 — Add the Jira key check', parents: ['aaa'] },
+        { message: 'KH-50 — Add the Linear key check', parents: ['aaa'] },
         { message: 'Merge branch main into the ticket branch', parents: ['aaa', 'bbb'] },
       ],
     });
@@ -73,7 +73,7 @@ describe('KH-50 Jira key check', () => {
     expect(mergeOnlyGap.ok).toBe(true);
   });
 
-  it('passes a Dependabot pull request that has no Jira key', () => {
+  it('passes a Dependabot pull request that has no Linear key', () => {
     const result = checkJiraKey({
       title: 'Bump the github-actions group across 1 directory with 3 updates',
       author: 'dependabot[bot]',
@@ -89,7 +89,7 @@ describe('KH-50 Jira key check', () => {
     expect(result.errors).toEqual([]);
   });
 
-  it('still fails a human or other bot pull request that has no Jira key', () => {
+  it('still fails a human or other bot pull request that has no Linear key', () => {
     const human = checkJiraKey({
       title: 'Bump a dependency',
       author: 'WijanDev',
@@ -113,7 +113,8 @@ describe('KH-50 Jira key check', () => {
   it('adds a pull request check that re-runs when the title is edited', () => {
     const workflow = readRepoFile('.github/workflows/jira-key.yml');
 
-    expect(workflow).toMatch(/name: Jira key/);
+    expect(workflow).toMatch(/name: Linear key/);
+    expect(workflow).not.toMatch(/name: Jira key/);
     expect(workflow).toMatch(/pull_request:/);
     expect(workflow).toMatch(/edited/);
     expect(workflow).toMatch(/check-jira-key\.mjs/);
@@ -129,23 +130,24 @@ describe('KH-50 Jira key check', () => {
     const mergePolicy = readRepoFile('scripts/merge-policy.mjs');
     const ci = readRepoFile('.github/workflows/ci.yml');
 
-    expect(ruleset).not.toMatch(/Jira key/);
-    expect(mergePolicy).not.toMatch(/Jira key/);
+    expect(ruleset).not.toMatch(/Jira key|Linear key/);
+    expect(mergePolicy).not.toMatch(/Jira key|Linear key/);
     expect(ci).not.toMatch(/eslint/);
     expect(existsSync(join(repoRoot, 'eslint.config.js'))).toBe(false);
     expect(existsSync(join(repoRoot, '.github/workflows/jira-ci-comment.yml'))).toBe(false);
+    expect(existsSync(join(repoRoot, '.github/workflows/linear-ci-comment.yml'))).toBe(false);
   });
 
   it('documents the failing check and that GitHub Free does not autolink', () => {
-    const docs = readRepoFile('docs/features/jira-status-automation.md');
+    const docs = readRepoFile('docs/features/linear-status-automation.md');
     const testing = readRepoFile('docs/stack/testing.md');
 
     expect(docs).toMatch(/GitHub Free does not autolink/);
-    expect(docs).toMatch(/Jira key/);
-    expect(docs).toMatch(/fails when the pull request title or (a |the )?commit message has no Jira key/i);
+    expect(docs).toMatch(/Linear key/);
+    expect(docs).toMatch(/fails when the pull request title or (a |the )?commit message has no Linear key/i);
     expect(docs).toMatch(/dependabot\[bot\]/);
     expect(docs).not.toMatch(/KH-50 is the later failing check/);
-    expect(testing).toMatch(/Jira key/);
+    expect(testing).toMatch(/Linear key/);
     expect(testing).toMatch(/check-jira-key\.mjs|jira-key\.yml/);
     expect(testing).toMatch(/dependabot\[bot\]/);
   });

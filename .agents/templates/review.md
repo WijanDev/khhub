@@ -1,6 +1,6 @@
-# Review — <jira-key> attempt N
+# Review — <linear-key> attempt N
 
-- **Jira:** <jira-key>
+- **Linear:** <linear-key>
 - **Plan:** confirmed orchestrator handoff
 - **Reviewer:** new agent for this attempt
 - **Result:** pass | fail
@@ -8,11 +8,11 @@
 
 ## Checked
 
-- Plan and confirmed Jira acceptance criteria
+- Plan and confirmed Linear acceptance criteria
 - Diff vs ticket scope
 - Acceptance criteria
 - Tests
-- Evidence on the pull request linked to the Jira ticket
+- Evidence on the pull request linked to the Linear issue
 - Docs match the code
 - No local ticket file was added
 

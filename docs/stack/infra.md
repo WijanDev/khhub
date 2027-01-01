@@ -48,7 +48,7 @@ Real local delivery also needs `cf auth login` or `CLOUDFLARE_API_TOKEN`, and th
 
 - Production D1, KV, and R2 ids are not configured
 - No deploy scripts or GitHub deploy job. CI builds the Worker bundle with `npm run build` (`vp build`) and validates it with `cf deploy --dry-run`; that check does not deploy
-- Live git flow is [`.agents/git-flow.md`](../../.agents/git-flow.md): PRs target `main`. Public hosting and deploy stay parked in [KH-25](https://wijandev.atlassian.net/browse/KH-25) until the local app is stable and secure
+- Live git flow is [`.agents/git-flow.md`](../../.agents/git-flow.md): PRs target `main`. Public hosting and deploy stay parked in [KH-25](https://linear.app/kingdom-hall-hub/issue/KH-25) until the local app is stable and secure
 - Better Auth trusted origins omit `khhub.app` / `www.khhub.app`
 
 ## Observability

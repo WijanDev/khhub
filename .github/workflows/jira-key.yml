@@ -1,4 +1,4 @@
-name: Jira key
+name: Linear key
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   jira-key:
-    name: Jira key
+    name: Linear key
     runs-on: ubuntu-latest
 
     steps:
@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 26
 
-      - name: Fail when the pull request title or a commit message has no Jira key
+      - name: Fail when the pull request title or a commit message has no Linear key
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}

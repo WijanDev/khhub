@@ -21,7 +21,7 @@ export function checkJiraKey({ title, commits, author }) {
   const errors = [];
 
   if (!hasUnpaddedJiraKey(title)) {
-    errors.push('The pull request title has no unpadded Jira key (KH-N).');
+    errors.push('The pull request title has no unpadded Linear key (KH-N).');
   }
 
   for (const commit of commits ?? []) {
@@ -31,7 +31,7 @@ export function checkJiraKey({ title, commits, author }) {
     }
     if (!hasUnpaddedJiraKey(commit.message)) {
       errors.push(
-        `A commit message has no unpadded Jira key (KH-N): ${firstLine(commit.message)}`,
+        `A commit message has no unpadded Linear key (KH-N): ${firstLine(commit.message)}`,
       );
     }
   }
@@ -98,9 +98,9 @@ if (isDirectRun()) {
     }
 
     if (author === DEPENDABOT_AUTHOR) {
-      console.log('Dependabot pull requests are exempt from the Jira key check.');
+      console.log('Dependabot pull requests are exempt from the Linear key check.');
     } else {
-      console.log('The pull request title and commit messages include an unpadded Jira key.');
+      console.log('The pull request title and commit messages include an unpadded Linear key.');
     }
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

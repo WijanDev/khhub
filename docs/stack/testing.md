@@ -10,8 +10,8 @@
 | `@vitest/ui` | Optional UI |
 | Testing Library + jsdom | Route and page tests, through file-level `@vitest-environment jsdom` comments |
 | Oxlint / Oxfmt | `lint` and `fmt` blocks in [`vite.config.ts`](../../vite.config.ts) |
-| Vitest browser mode | [`tests/browser/`](../../tests/browser/); Playwright is the provider, not a second runner ([KH-32](https://wijandev.atlassian.net/browse/KH-32)) |
-| Ticket evidence | Put on the pull request linked to the Jira ticket |
+| Vitest browser mode | [`tests/browser/`](../../tests/browser/); Playwright is the provider, not a second runner ([KH-32](https://linear.app/kingdom-hall-hub/issue/KH-32)) |
+| Ticket evidence | Put on the pull request linked to the Linear issue |
 | GitHub Actions | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) |
 | SonarCloud | [`sonar-project.properties`](../../sonar-project.properties) |
 
@@ -27,9 +27,9 @@ Root Vite+ runs `tests/`. Shared and server unit tests live in `tests/`. Test im
 | Root file routes | Node inventory + jsdom pages | `tests/routes/**` |
 | Auth, functions, storage | Node | `tests/auth/**`, `tests/functions/**`, `tests/storage/**` |
 | Browser E2E | Vitest browser mode | `tests/browser/**`; Playwright provider against `http://localhost:3000` |
-| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | Pull request linked to the Jira ticket |
+| Ticket evidence | Tests, HTTP transcripts, screenshots, CLI output | Pull request linked to the Linear issue |
 
-Test definitions and evidence stay separate: specs live in the test tree; proving artifacts go on the pull request linked to the Jira ticket. Prefer more proof, and prefer E2E proof. Do not commit evidence to git.
+Test definitions and evidence stay separate: specs live in the test tree; proving artifacts go on the pull request linked to the Linear issue. Prefer more proof, and prefer E2E proof. Do not commit evidence to git.
 
 Server setup mocks D1/KV: [`tests/server/test-utils/setup.ts`](../../tests/server/test-utils/setup.ts).  
 Route setup: [`tests/routes/test-utils/setup.ts`](../../tests/routes/test-utils/setup.ts).
@@ -58,7 +58,7 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 [`.github/workflows/review-gate.yml`](../../.github/workflows/review-gate.yml) runs on pull requests and pull request reviews. Its check `No failing reviews` fails while a reviewer's newest approval-bearing review is `CHANGES_REQUESTED`. A later comment does not clear that request. A later `APPROVED` or `DISMISSED` review does.
 
-[`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. Its check `Jira key` runs `node scripts/check-jira-key.mjs` and fails when the pull request title or a non-merge commit message has no unpadded Jira key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink Jira keys. This is a check, not an autolink.
+[`.github/workflows/jira-key.yml`](../../.github/workflows/jira-key.yml) runs on pull requests, including title edits. Its check `Linear key` runs `node scripts/check-jira-key.mjs` and fails when the pull request title or a non-merge commit message has no unpadded Linear key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink Linear keys. This is a check, not an autolink.
 
 [`.github/workflows/release-notes.yml`](../../.github/workflows/release-notes.yml) runs when a pull request closes against `main`. If that pull request merged, the job publishes a GitHub Release whose notes GitHub generates from merged pull requests. See [release notes](../features/release-notes.md).
 
@@ -66,7 +66,7 @@ Dependency vulnerabilities are reported by Dependabot. [`.github/dependabot.yml`
 
 CI does **not** run lint. Node version in CI is 26; `.nvmrc` is 26. Coverage is collected for SonarCloud. Coverage is evaluated in the Sonar quality gate. `main` must pass that gate. CI does not add a coverage gate.
 
-Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Jira key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Jira key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not a required status check. Ticket proof stays on the pull request linked to the Jira ticket. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
+Those four checks are required on `main`: `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`. `Worker bundle` runs on every pull request and fails that pull request when the bundle build fails. It is not a required status check until a later admin change adds it. `Linear key` also runs on every pull request and fails that pull request when the title or a commit message has no unpadded Linear key, unless the author is `dependabot[bot]`. It is not a required status check until a later admin change adds it. An evidence-presence check is not a required status check. Ticket proof stays on the pull request linked to the Linear issue. The ruleset has no bypass actors. Low and medium risk pull requests auto-merge after the checks are green. Sensitive paths, listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS), still need a human merge. See [`.agents/git-flow.md`](../../.agents/git-flow.md).
 
 ## Coverage of the product
 

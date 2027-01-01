@@ -38,12 +38,12 @@ export function fillPullRequestBody({
 
   return source
     .replace(
-      /## Jira ticket\s*\n+<!--[\s\S]*?-->/,
-      `## Jira ticket\n\n${ticketText}`,
+      /## Linear issue\s*\n+<!--[\s\S]*?-->/,
+      `## Linear issue\n\n${ticketText}`,
     )
     .replace(
       /## Summary\s*\n+<!--[\s\S]*?-->/,
-      `## Summary\n\n${summaryText || 'See the Jira ticket.'}`,
+      `## Summary\n\n${summaryText || 'See the Linear issue.'}`,
     )
     .replace(
       /## How to test\s*\n+<!--[\s\S]*?-->/,
@@ -53,11 +53,11 @@ export function fillPullRequestBody({
 
 export function checkPullRequestBody(body) {
   const errors = [];
-  const ticketSection = sectionBody(body, 'Jira ticket');
+  const ticketSection = sectionBody(body, 'Linear issue');
   const howToTestSection = sectionBody(body, 'How to test');
 
   if (!isFilledSection(ticketSection) || !UNPADDED_JIRA_KEY.test(ticketSection)) {
-    errors.push('The pull request body has no filled Jira ticket.');
+    errors.push('The pull request body has no filled Linear issue.');
   }
 
   if (!isFilledSection(howToTestSection)) {
@@ -72,7 +72,7 @@ function isDirectRun() {
 }
 
 if (isDirectRun()) {
-  const ticket = process.env.JIRA_TICKET;
+  const ticket = process.env.LINEAR_TICKET ?? process.env.JIRA_TICKET;
   const howToTest = process.env.HOW_TO_TEST;
   const summary = process.env.PR_SUMMARY ?? '';
   const body = process.env.PR_BODY;
@@ -86,10 +86,10 @@ if (isDirectRun()) {
         }
         process.exit(1);
       }
-      console.log('The pull request body includes the Jira ticket and how to test.');
+      console.log('The pull request body includes the Linear issue and how to test.');
     } else {
       if (!ticket || !howToTest) {
-        console.error('JIRA_TICKET and HOW_TO_TEST are required to fill the body');
+        console.error('LINEAR_TICKET and HOW_TO_TEST are required to fill the body');
         process.exit(1);
       }
       process.stdout.write(

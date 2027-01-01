@@ -1,6 +1,6 @@
 # Release notes
 
-KH-53 generates release notes from pull requests that merge to `main`. Merged pull requests are the record of what shipped. KH-44 already treats that merge as the moment a ticket is Finalizado, so the same merge is the source for these notes.
+KH-53 generates release notes from pull requests that merge to `main`. Merged pull requests are the record of what shipped. KH-44 already treats that merge as the moment a ticket is Done, so the same merge is the source for these notes.
 
 Nothing wrote release notes from those pull requests before this change. GitHub automatically generated release notes list merged pull requests. This repository uses that generator.
 

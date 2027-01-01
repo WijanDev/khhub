@@ -89,4 +89,4 @@ Authenticated requests resolve the current tenant from the caller’s single con
 8. Confirm data residency for congregation personal data
 9. Keep local and development environments on fake data only until that bar and residency are confirmed
 
-Track these in [Jira project KH](https://wijandev.atlassian.net/projects/KH).
+Track these in [Linear team KH Hub](https://linear.app/kingdom-hall-hub/team/KH/overview).

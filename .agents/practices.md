@@ -8,13 +8,13 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 | --- | --- |
 | [AGENTS.md](https://agents.md/) | Root [`AGENTS.md`](../AGENTS.md) is the always-on agent contract |
 | [Agent Skills](https://agentskills.io/) | Procedures live in [`.agents/skills/`](skills/) |
-| Use-case driven delivery | The live ticket contract is the Jira work item. [`docs/use-cases/`](../docs/use-cases/README.md) stays product documentation, named by use-case name |
+| Use-case driven delivery | The live ticket contract is the Linear issue. [`docs/use-cases/`](../docs/use-cases/README.md) stays product documentation, named by use-case name |
 | Test the use case, not only the unit | Each new behavior contract has acceptance tests for success and key failures |
-| Ticket evidence | Proof of resolution is on the pull request linked to the Jira ticket; prefer more proof and E2E proof. Do not commit evidence to git |
+| Ticket evidence | Proof of resolution is on the pull request linked to the Linear issue; prefer more proof and E2E proof. Do not commit evidence to git |
 | Independent review | A new reviewer records the result on the pull request; the implementer fixes findings |
 | Pull request as the handoff | The synchronizer opens a PR and checks CI. GitHub auto-merge completes low and medium risk pull requests after the required checks are green and no review requests changes. Sensitive paths wait for a human merge. Nobody can bypass the required checks |
 | Docs as code | `docs/` changes in the same ticket as the behavior |
-| Work tracking in Jira | Jira project KH is the only ticket store. If Jira cannot be read, stop. Do not invent a local ticket file. Writing rules live in [`skills/write-jira-ticket/SKILL.md`](skills/write-jira-ticket/SKILL.md) |
+| Work tracking in Linear | Linear team KH Hub is the only ticket store. If Linear cannot be read, stop. Do not invent a local ticket file. Writing rules live in [`skills/write-linear-ticket/SKILL.md`](skills/write-linear-ticket/SKILL.md) |
 | Least privilege | Private server functions/routes check session, ban, and role |
 | Defense in depth | UI guards are UX; server checks are mandatory |
 | Secrets hygiene | No secrets in git, docs, or tickets |
@@ -31,11 +31,11 @@ Review this list at the start of each ticket. Then read the matching `docs/` pag
 - UI: TanStack Start, Query, Form, Tailwind, existing `shared` UI kit
 - Languages: `es` default, plus `en` and `ca`
 - Tests: Vite+ Vitest; the suite lives in `tests/` and runs with `npm test`. Server tests use Node. Route and page tests use jsdom through file-level comments
-- Ticket evidence: put it on the pull request linked to the Jira ticket. Do not commit evidence to git
-- Jira writing: look up current Jira Cloud field, work-type, and MCP field names at write time; do not rely on memory
+- Ticket evidence: put it on the pull request linked to the Linear issue. Do not commit evidence to git
+- Linear writing: look up current Linear MCP field names at write time; do not rely on memory
 - Documentation path: [`docs/docs.md`](../docs/docs.md), [`docs/features/`](../docs/features/), [`docs/use-cases/`](../docs/use-cases/README.md), named by feature or use-case name
-- Current toolchain: Vite+ ([KH-33](https://wijandev.atlassian.net/browse/KH-33)), including Oxlint and Oxfmt
-- Browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://wijandev.atlassian.net/browse/KH-32)). Specs live in `tests/browser/` and run with `npm test` against `http://localhost:3000`
+- Current toolchain: Vite+ ([KH-33](https://linear.app/kingdom-hall-hub/issue/KH-33)), including Oxlint and Oxfmt
+- Browser runner: Vitest browser mode with the Playwright provider ([KH-32](https://linear.app/kingdom-hall-hub/issue/KH-32)). Specs live in `tests/browser/` and run with `npm test` against `http://localhost:3000`
 
 ## Library lookup
 
@@ -66,7 +66,7 @@ Do not rely on memory for framework APIs.
 - [ ] Unauthorized / forbidden path for private use cases
 - [ ] Validation or not-found path
 - [ ] Existing tests for touched modules still pass
-- [ ] Evidence on the pull request linked to the Jira ticket
+- [ ] Evidence on the pull request linked to the Linear issue
 
 ## Documentation checklist
 

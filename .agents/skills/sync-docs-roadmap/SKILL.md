@@ -1,11 +1,11 @@
 ---
 name: sync-docs-roadmap
-description: Updates KH Hub documentation during implementation. Does not write a local ticket file. Moving Jira status is not this skill.
+description: Updates KH Hub documentation during implementation. Does not write a local ticket file. Moving Linear status is not this skill.
 ---
 
 # Sync docs
 
-The implementer updates docs while work is in progress. Ticket state lives in Jira. This skill does not create a local ticket file and does not mark the Jira issue Finalizado.
+The implementer updates docs while work is in progress. Ticket state lives in Linear. This skill does not create a local ticket file and does not mark Done.
 
 ## Docs
 
@@ -20,13 +20,13 @@ Write docs in English. Describe the code after the change.
 
 ## Plans
 
-1. Keep the feature plan on the Jira work item and in the orchestrator handoff. Do not commit it to git.
+1. Keep the feature plan on the Linear issue and in the orchestrator handoff. Do not commit it to git.
 2. Do not create, move, or edit a local ticket file.
-3. Create follow-up Jira issues for deferred work. Do not silently expand scope.
+3. Create follow-up Linear issues for deferred work. Do not silently expand scope.
 
 ## Done check
 
 - Use case status matches tests (`tested` only if acceptance tests exist)
 - No local ticket file was added
 - No evidence, plan, or review file was committed to git
-- Jira status is unchanged by this skill
+- Linear status is unchanged by this skill
