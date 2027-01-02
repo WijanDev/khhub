@@ -32,6 +32,7 @@ root
     ├── /app/invitations
     ├── /app/tenants
     ├── /app/congregation
+    ├── /app/publishers
     └── /app/settings
 ```
 
@@ -87,6 +88,7 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Users d
 | Dashboard    | Session name, resolved congregation, waiting state, and role-appropriate links | Congregation activity modules are not started |
 | Users        | List, delete, cache purge, invite link to `/app/invitations`                   | —                                             |
 | Invitations  | Invite form for admin and coordinator                                          | —                                             |
+| Publishers   | List, create, edit, mark inactive, link and unlink a same-congregation login   | —                                             |
 | Tenants      | List                                                                           | Create, detail, connections                   |
 | Settings     | Profile name, language, password change, self-delete                           | Avatar upload                                 |
 

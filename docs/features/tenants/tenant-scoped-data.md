@@ -7,7 +7,7 @@
 
 Keep congregation reads and writes on central D1 `khhub-start-db`, bound to one tenant. Callers do not pass SQL. The layer builds each statement and injects the scoped `tenant_id`. Congregation file keys stay under `tenants/{id}/files/`.
 
-Each congregation module will add the tables that module needs. This layer does not create publishers, groups, or any other congregation record tables.
+Each congregation module adds the tables that module needs. Publishers reads and writes go through this layer. This layer does not create the tables.
 
 ## Code
 
@@ -38,4 +38,4 @@ Each congregation module will add the tables that module needs. This layer does 
 
 ## Gaps
 
-- Congregation module tables are not in the schema yet. Each module will add its own tables and must read and write them through this layer
+- Families, groups, meetings, territories, field service reports, and assignments tables are not in the schema yet. Each module will add its own tables and must read and write them through this layer

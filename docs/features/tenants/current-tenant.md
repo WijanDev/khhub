@@ -36,5 +36,5 @@ Resolve the signed-in person’s congregation as the current tenant and enforce 
 
 ## Gaps
 
-- Congregation module tables are still missing. Existing congregation reads and writes use the tenant-scoped data layer
+- Publishers use the current congregation. Other congregation module tables are still missing
 - Leftover membership roles `owner` and `viewer` remain on the table and are not the product model

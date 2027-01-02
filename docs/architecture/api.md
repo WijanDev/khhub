@@ -21,7 +21,7 @@ There is no `/health` route, no cross-origin allowlist, and no second-origin API
 | Concern | Implementation |
 | --- | --- |
 | Validation | Zod on server-function inputs and shared schemas |
-| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Storage routes require a session. Tenant files require membership of the named congregation, or a global admin. The coordinator of an inactive congregation may read and mutate those files before activation. Publisher members of an inactive congregation cannot use tenant files. Archived congregation tenant files stay closed for every non-admin member, including the coordinator. Mutating storage routes use `createCsrfMiddleware()` |
+| Authn/z | Better Auth at `/api/auth`. Server functions for users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Publishers server functions require a signed-in, non-banned coordinator of that congregation, or a global admin. Storage routes require a session. Tenant files require membership of the named congregation, or a global admin. The coordinator of an inactive congregation may read and mutate those files before activation. Publisher members of an inactive congregation cannot use tenant files. Archived congregation tenant files stay closed for every non-admin member, including the coordinator. Mutating storage routes use `createCsrfMiddleware()` |
 | CSRF | Mutating storage routes reject a cross-origin mutation |
 | UI guards | UX only. `beforeLoad` is not the data boundary |
 
@@ -77,6 +77,14 @@ Server functions in [`src/functions/congregations.ts`](../../src/functions/congr
 | `activateCongregationFn`, `replaceCoordinatorFn`, `listOwnCongregationMembersFn` | Signed-in session; coordinator or admin rules in the domain. Replacement requires an elder successor |
 | `getCongregationAccessFn` | Signed-in, not banned |
 | `getCurrentTenantFn` | Signed-in, not banned. Returns the caller’s current congregation |
+
+### Publishers
+
+Server functions in [`src/functions/publishers.ts`](../../src/functions/publishers.ts):
+
+| Function | Auth |
+| --- | --- |
+| `listPublishersFn`, `createPublisherFn`, `updatePublisherFn`, `markPublisherInactiveFn`, `linkPublisherLoginFn`, `unlinkPublisherLoginFn`, `listPublisherLoginsFn` | Signed-in, not banned. Domain allows the coordinator of that congregation, or a global admin. A `member` is rejected. Inactive congregation: coordinator allowed. Archived congregation: closed for every non-admin member, including the coordinator |
 
 ### Storage
 

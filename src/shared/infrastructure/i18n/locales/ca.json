@@ -278,7 +278,8 @@
       "users": "Usuaris",
       "invitations": "Invitacions",
       "congregation": "Congregació",
-      "settings": "Configuració"
+      "settings": "Configuració",
+      "publishers": "Publicadors"
     },
     "dashboard": {
       "title": "Panell",
@@ -438,6 +439,35 @@
         "appleNotLinked": "Apple encara no està vinculat.",
         "linkError": "No s'ha pogut vincular el proveïdor social."
       }
+    },
+    "publishers": {
+      "title": "Publicadors",
+      "description": "Mantén els registres de publicadors d'aquesta congregació, inclosos els qui no tenen accés.",
+      "congregation": "Congregació",
+      "createTitle": "Afegeix publicador",
+      "editTitle": "Edita publicador",
+      "formDescription": "El nom visible és obligatori. El correu, el telèfon i les notes són opcionals. Només dades fictícies.",
+      "displayName": "Nom visible",
+      "email": "Correu",
+      "phone": "Telèfon",
+      "notes": "Notes",
+      "create": "Afegeix publicador",
+      "save": "Desa publicador",
+      "listTitle": "Publicadors de la congregació",
+      "listDescription": "Els registres actius i inactius romanen en aquesta congregació. No s'ofereix l'esborrat definitiu.",
+      "empty": "Encara no hi ha publicadors.",
+      "active": "Actiu",
+      "inactive": "Inactiu",
+      "linked": "Accés vinculat",
+      "noLogin": "Sense accés",
+      "edit": "Edita",
+      "markInactive": "Marca inactiu",
+      "linkLogin": "Vincula accés",
+      "chooseLogin": "Tria un accés",
+      "link": "Vincula",
+      "unlink": "Desvincula",
+      "loadError": "No s'han pogut carregar els publicadors.",
+      "saveError": "No s'ha pogut desar el canvi del publicador."
     }
   }
 }

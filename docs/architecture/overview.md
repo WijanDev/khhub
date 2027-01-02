@@ -36,8 +36,8 @@ It serves the current product URLs as file routes on port 3000 and Better Auth a
 src/
   router.tsx                    generated file-route tree, Query wrap
   routes/                       thin file-route adapters, including `/api/auth/$` and `/api/storage`
-  features/                     public, auth, app, users, invitations, tenants, settings UI
-  functions/                    server functions for users, tenants, connections, cache purge, and invitations
+  features/                     public, auth, app, users, invitations, tenants, publishers, settings UI
+  functions/                    server functions for users, tenants, connections, cache purge, invitations, and publishers
   shared/                       Zod schemas, UI kit, i18n, auth clients
   server/                       Drizzle, use cases, email, KV, R2, Better Auth config
 migrations/                     handwritten D1 SQL

@@ -40,6 +40,13 @@ Feature implementation notes stay in [`docs/features/`](../features/). This cata
 | [UC-TENANT-002](tenants/UC-TENANT-002-resolve-current-tenant.md) | Resolve the current tenant and enforce membership | tested | [current tenant](../features/tenants/current-tenant.md) |
 | [UC-ADMIN-001](admin/UC-ADMIN-001-global-admin-module.md) | Manage congregations and global accounts | tested | [global admin module](../features/admin/global-admin-module.md) |
 
+### Publishers
+
+| ID | Use case | Status | Feature doc |
+| --- | --- | --- | --- |
+| [UC-PUBLISHER-001](publishers/UC-PUBLISHER-001-list-and-maintain-publishers.md) | List and maintain publishers | tested | [publishers](../features/publishers/publishers.md) |
+| [UC-PUBLISHER-002](publishers/UC-PUBLISHER-002-link-a-login-to-a-publisher.md) | Link a login to a publisher | tested | [publishers](../features/publishers/publishers.md) |
+
 ### App and platform
 
 | ID | Use case | Status | Feature doc |

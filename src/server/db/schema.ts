@@ -270,6 +270,49 @@ export const invitationsRelations = relations(invitations, ({ one }) => ({
 }));
 
 // ============================================================================
+// PUBLISHERS
+// ============================================================================
+
+export const publishers = sqliteTable(
+  'publishers',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    tenantId: text('tenant_id')
+      .notNull()
+      .references(() => tenants.id, { onDelete: 'cascade' }),
+    displayName: text('display_name').notNull(),
+    email: text('email'),
+    phone: text('phone'),
+    notes: text('notes'),
+    linkedUserId: text('linked_user_id').references(() => users.id, { onDelete: 'set null' }),
+    status: text('status', { enum: ['active', 'inactive'] })
+      .notNull()
+      .default('active'),
+    createdAt: text('created_at').default(sql`(datetime('now'))`),
+    updatedAt: text('updated_at').default(sql`(datetime('now'))`),
+  },
+  (table) => [
+    index('idx_publishers_tenant').on(table.tenantId),
+    uniqueIndex('idx_publishers_linked_user')
+      .on(table.linkedUserId)
+      .where(sql`${table.linkedUserId} IS NOT NULL`),
+  ]
+);
+
+export const publishersRelations = relations(publishers, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [publishers.tenantId],
+    references: [tenants.id],
+  }),
+  linkedUser: one(users, {
+    fields: [publishers.linkedUserId],
+    references: [users.id],
+  }),
+}));
+
+// ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
@@ -296,3 +339,6 @@ export type NewUserTenant = typeof userTenants.$inferInsert;
 
 export type Invitation = typeof invitations.$inferSelect;
 export type NewInvitation = typeof invitations.$inferInsert;
+
+export type Publisher = typeof publishers.$inferSelect;
+export type NewPublisher = typeof publishers.$inferInsert;
