@@ -26,9 +26,9 @@ Let a user request a password-reset email.
 - Better Auth sends a reset link to `{WEB_APP_URL}/auth/reset-password?token=...`
 - Reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - UI shows a success state after the request (it does not reveal whether the email exists)
+- Reset mail uses the recipient's saved language, with Spanish when none is saved
 
 ## Gaps
 
 - Page does not reuse `ForgotPasswordSchema` from `src/shared`
 - Reset email copy says the link expires in 1 hour; actual expiry is Better Auth’s default unless configured otherwise
-- Reset mail uses the recipient's saved language, with Spanish when none is saved
