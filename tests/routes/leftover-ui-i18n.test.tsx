@@ -102,7 +102,7 @@ describe('leftover UI translations and Hono rewrite', () => {
 
       const deleteButton = screen
         .getAllByRole('button')
-        .find((button) => button.className.includes('text-red-500'));
+        .find((button) => button.className.includes('text-[#7a2e2e]'));
       await user.click(deleteButton!);
 
       expect(confirmSpy).toHaveBeenCalledWith(copy[language].deleteConfirm);

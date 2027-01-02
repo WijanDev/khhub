@@ -239,6 +239,30 @@ describe('EmailTemplates', () => {
     });
   });
 
+  describe('light visual layout', () => {
+    const templates = [
+      EmailTemplates.passwordReset('Ada', 'https://example.com/reset', 'en'),
+      EmailTemplates.welcome('Ada', 'https://example.com/login', 'en'),
+      EmailTemplates.emailVerification('Ada', 'https://example.com/verify', 'en'),
+      EmailTemplates.invitation('https://example.com/invite', 'en'),
+      EmailTemplates.accountDeleted('Ada', 'en'),
+    ];
+
+    it('renders every account email on the locked light paper layout', () => {
+      for (const html of templates) {
+        expect(html).toContain('#f6f1e8');
+        expect(html).toContain('#2c2a28');
+        expect(html).toContain('#2c4460');
+        expect(html).toContain('#fbf8f3');
+        expect(html).not.toContain('#0a0a0f');
+        expect(html).not.toContain('linear-gradient');
+        expect(html).not.toContain('-webkit-background-clip: text');
+        expect(html).not.toContain('#00d4ff');
+        expect(html).not.toContain('#a855f7');
+      }
+    });
+  });
+
   describe('template structure', () => {
     it('should include proper HTML structure in all templates', () => {
       const templates = [

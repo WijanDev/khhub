@@ -49,7 +49,7 @@ export function VerifyEmailPage() {
 
     if (status === 'loading') {
         return (
-            <Card className="w-full max-w-md border-border/50 bg-card/50 backdrop-blur-sm">
+            <Card className="w-full max-w-md border-border bg-card">
                 <CardHeader className="space-y-1 text-center">
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                         <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -63,10 +63,10 @@ export function VerifyEmailPage() {
 
     if (status === 'error') {
         return (
-            <Card className="w-full max-w-md border-border/50 bg-card/50 backdrop-blur-sm">
+            <Card className="w-full max-w-md border-border bg-card">
                 <CardHeader className="space-y-1 text-center">
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10">
-                        <XCircle className="h-6 w-6 text-red-500" />
+                        <XCircle className="h-6 w-6 text-[#7a2e2e]" />
                     </div>
                     <CardTitle className="text-2xl font-bold">{t('auth.verifyEmail.error.title')}</CardTitle>
                     <CardDescription>{errorMessage || t('auth.verifyEmail.error.description')}</CardDescription>
@@ -81,10 +81,10 @@ export function VerifyEmailPage() {
     }
 
     return (
-        <Card className="w-full max-w-md border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="w-full max-w-md border-border bg-card">
             <CardHeader className="space-y-1 text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
-                    <CheckCircle className="h-6 w-6 text-green-500" />
+                    <CheckCircle className="h-6 w-6 text-[#1f4d38]" />
                 </div>
                 <CardTitle className="text-2xl font-bold">{t('auth.verifyEmail.success.title')}</CardTitle>
                 <CardDescription>{t('auth.verifyEmail.success.description')}</CardDescription>

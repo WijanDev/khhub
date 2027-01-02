@@ -22,6 +22,7 @@ Let a user request a password-reset email.
 ## Behavior
 
 - Route: `/auth/forgot-password`
+- The page uses the shared light paper auth card
 - User submits an email
 - Better Auth sends a reset link to `{WEB_APP_URL}/auth/reset-password?token=...`
 - Reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)

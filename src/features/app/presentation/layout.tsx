@@ -60,7 +60,7 @@ export function AppLayout() {
             {settings.sidebarOpen && (
                 <div
                     aria-hidden="true"
-                    className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"
+                    className="fixed inset-0 z-40 bg-foreground/30 lg:hidden"
                     onClick={() => setSidebarOpen(false)}
                 />
             )}

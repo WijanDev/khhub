@@ -247,7 +247,7 @@ export function CongregationAccessPage() {
                 <h1 className="text-3xl font-bold tracking-tight">{t('app.congregation.title')}</h1>
                 <p className="text-muted-foreground">{accessHeading(access, t)}</p>
             </div>
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{accessTitle(access, t)}</CardTitle>
                     <CardDescription>{accessDescription(access, t)}</CardDescription>

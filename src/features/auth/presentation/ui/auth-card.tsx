@@ -10,7 +10,7 @@ interface AuthCardProps {
 
 export function AuthCard({ title, description, children, footer, className }: Readonly<AuthCardProps>) {
     return (
-        <Card className={`w-full max-w-md border-border/50 bg-card/50 backdrop-blur-sm ${className || ''}`}>
+        <Card className={`w-full max-w-md border-border bg-card ${className || ''}`}>
             <CardHeader className="space-y-1 text-center">
                 <CardTitle className="text-2xl font-bold">{title}</CardTitle>
                 {description && <CardDescription>{description}</CardDescription>}

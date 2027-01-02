@@ -90,7 +90,7 @@ export function ResetPasswordPage() {
             >
                 <div className="flex justify-center py-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
-                        <CheckCircle className="h-6 w-6 text-green-500" />
+                        <CheckCircle className="h-6 w-6 text-[#1f4d38]" />
                     </div>
                 </div>
             </AuthCard>

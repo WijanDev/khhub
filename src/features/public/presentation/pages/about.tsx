@@ -30,7 +30,7 @@ export function AboutPage() {
         <p className="mb-6 text-muted-foreground">{t('about.techStack.description')}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {techKeys.map((key) => (
-            <Card key={key} className="border-border/50 bg-card/50 backdrop-blur">
+            <Card key={key} className="border-border bg-card">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-base">
@@ -50,7 +50,7 @@ export function AboutPage() {
       <Separator />
 
       {/* Mission */}
-      <section className="rounded-2xl border border-border/50 bg-gradient-to-br from-card via-card to-primary/5 p-8">
+      <section className="rounded-xl border border-border bg-card p-8">
         <h2 className="mb-3 text-2xl font-semibold tracking-tight">{t('about.mission.title')}</h2>
         <p className="text-lg text-muted-foreground">{t('about.mission.description')}</p>
       </section>
@@ -62,7 +62,7 @@ export function AboutPage() {
         <h2 className="mb-6 text-2xl font-semibold tracking-tight">
           {t('about.projectStructure.title')}
         </h2>
-        <Card className="border-border/50 bg-card/50 backdrop-blur">
+        <Card className="border-border bg-card">
           <CardContent className="pt-6">
             <pre className="overflow-x-auto rounded-lg bg-background/80 p-4 font-mono text-sm leading-relaxed text-muted-foreground">
               <code>{t('about.projectStructure.tree')}</code>

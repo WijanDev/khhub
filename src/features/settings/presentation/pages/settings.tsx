@@ -213,7 +213,7 @@ export function SettingsPage() {
                 <p className="text-muted-foreground">{t('app.settings.description')}</p>
             </div>
 
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{t('app.settings.profile.title')}</CardTitle>
                     <CardDescription>{t('app.settings.profile.description')}</CardDescription>
@@ -248,7 +248,7 @@ export function SettingsPage() {
             </Card>
 
             {googleEnabled || appleEnabled ? (
-                <Card className="border-border/50 bg-card/50">
+                <Card className="border-border bg-card">
                     <CardHeader>
                         <CardTitle>{t('app.settings.social.title')}</CardTitle>
                         <CardDescription>{t('app.settings.social.description')}</CardDescription>
@@ -293,7 +293,7 @@ export function SettingsPage() {
                 </Card>
             ) : null}
 
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{t('app.settings.security.title')}</CardTitle>
                     <CardDescription>{t('app.settings.security.description')}</CardDescription>
@@ -335,7 +335,7 @@ export function SettingsPage() {
                 </CardContent>
             </Card>
 
-            <Card className="border-destructive/50 bg-card/50">
+            <Card className="border-destructive/50 bg-card">
                 <CardHeader>
                     <CardTitle className="text-destructive">{t('app.settings.danger.title')}</CardTitle>
                     <CardDescription>{t('app.settings.danger.description')}</CardDescription>

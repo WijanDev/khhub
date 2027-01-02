@@ -14,7 +14,7 @@ export function SignOut() {
     };
 
     return (
-        <div className="border-t border-border/40 p-4">
+        <div className="border-t border-border p-4">
             <Button
                 variant="ghost"
                 className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground"

@@ -34,7 +34,7 @@ export const EmailVerificationCard = ({ userEmail }: { userEmail: string }) => {
         }
     };
     return (
-        <Card className="w-full max-w-md border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="w-full max-w-md border-border bg-card">
             <CardHeader className="space-y-1 text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                     <Mail className="h-6 w-6 text-primary" />
@@ -43,13 +43,13 @@ export const EmailVerificationCard = ({ userEmail }: { userEmail: string }) => {
                 <CardDescription>{t('auth.signUp.success.description', { email: userEmail })}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="rounded-md border border-yellow-500/50 bg-yellow-500/10 p-4 space-y-3">
-                    <div className="text-sm text-yellow-600 dark:text-yellow-400">
+                <div className="rounded-md border border-border bg-secondary p-4 space-y-3">
+                    <div className="text-sm text-foreground">
                         <p className="font-medium mb-2">{t('auth.signUp.success.verifyTitle')}</p>
                         <p>{t('auth.signUp.success.verifyDescription')}</p>
                     </div>
                     {resendSuccess ? (
-                        <div className="text-sm text-green-600 dark:text-green-400">
+                        <div className="text-sm text-[#1f4d38]">
                             {t('auth.emailVerification.resendSuccess')}
                         </div>
                     ) : (

@@ -144,7 +144,7 @@ export function UsersListPage() {
 
       {/* Empty State */}
       {users.length === 0 && (
-        <Card className="border-border/50 bg-card/50">
+        <Card className="border-border bg-card">
           <CardContent className="p-8 text-center">
             <Users className="mx-auto h-12 w-12 text-muted-foreground" />
             <p className="mt-4 text-muted-foreground">{t('app.users.empty')}</p>
@@ -160,7 +160,7 @@ export function UsersListPage() {
 
       {/* Users Table */}
       {users.length > 0 && (
-        <Card className="border-border/50 bg-card/50">
+        <Card className="border-border bg-card">
           <CardHeader>
             <CardTitle>{t('app.users.all')}</CardTitle>
             <CardDescription>
@@ -174,7 +174,7 @@ export function UsersListPage() {
                 return (
                   <div
                     key={user.id}
-                    className="flex items-center justify-between rounded-lg border border-border/40 p-4"
+                    className="flex items-center justify-between rounded-lg border border-border p-4"
                   >
                     <div className="flex items-center gap-4">
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -215,8 +215,8 @@ export function UsersListPage() {
                       <span
                         className={`rounded-full px-2 py-1 text-xs font-medium ${
                           user.banned === true
-                            ? 'bg-red-500/10 text-red-500'
-                            : 'bg-green-500/10 text-green-500'
+                            ? 'bg-red-500/10 text-[#7a2e2e]'
+                            : 'bg-green-500/10 text-[#1f4d38]'
                         }`}
                       >
                         {user.banned === true ? 'banned' : 'active'}
@@ -244,7 +244,7 @@ export function UsersListPage() {
                         size="icon"
                         onClick={() => handleDelete(user.id, user.name)}
                         disabled={deletingUserId === user.id}
-                        className="text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                        className="text-[#7a2e2e] hover:text-[#7a2e2e] hover:bg-red-500/10"
                       >
                         {deletingUserId === user.id ? (
                           <RefreshCw className="h-4 w-4 animate-spin" />

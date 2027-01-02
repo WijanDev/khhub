@@ -20,6 +20,7 @@ Explain the product mission and technology choices.
 
 - Route: `/about`
 - Renders mission text and tech-stack cards for the current TanStack Start app
+- Cards and the mission panel use solid paper surfaces in the shared light style
 - Project structure prints the current root layout (`src/`, `migrations/`, Worker config)
 - About copy, tech descriptions, project-structure title, and footer copyright appear in Spanish, English, and Catalan
 - Footer copyright names TanStack Start

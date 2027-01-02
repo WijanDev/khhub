@@ -26,6 +26,7 @@ Confirm ownership of the account email before password sign-in is allowed. Invit
 - Email link targets `{WEB_APP_URL}/auth/verify-email?token=...`
 - Verification links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - The verify page reads `token` and optional `redirectTo` (default `/auth/signin`) and calls `verifyEmail` on mount
+- Verify and resend cards use the shared light paper style
 - Users can request another verification email from the sign-in UI when an existing unverified account signs in
 - Verification mail uses the recipient's saved language, with Spanish when none is saved
 

@@ -24,11 +24,11 @@ function PublicHeader({ isAuthRoute }: Readonly<{ isAuthRoute: boolean }>) {
     const { data: session, isPending } = useSession();
 
     return (
-        <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-50 border-b border-border bg-background">
             <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
                 <Link
                     to="/"
-                    className="bg-gradient-to-r from-primary via-chart-3 to-chart-2 bg-clip-text text-xl font-bold tracking-tight text-transparent"
+                    className="text-xl font-semibold tracking-tight text-primary"
                 >
                     KH Hub
                 </Link>
@@ -86,7 +86,7 @@ function Footer() {
     const { t } = useTranslation();
 
     return (
-        <footer className="border-t border-border/40 py-6 text-center text-sm text-muted-foreground">
+        <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
             <p>{t('common.copyright', { year: new Date().getFullYear() })}</p>
         </footer>
     );

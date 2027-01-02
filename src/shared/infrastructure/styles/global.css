@@ -3,44 +3,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ===== shadcn/ui CSS Variables - Dark Cyberpunk Theme ===== */
+/* ===== shadcn/ui CSS Variables - Light paper theme ===== */
 :root {
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
 
-  /* shadcn/ui variables - Dark theme as default */
-  --radius: 0.625rem;
-  --background: oklch(0.06 0.01 270);
-  --foreground: oklch(0.93 0.01 270);
-  --card: oklch(0.1 0.015 270);
-  --card-foreground: oklch(0.93 0.01 270);
-  --popover: oklch(0.1 0.015 270);
-  --popover-foreground: oklch(0.93 0.01 270);
-  --primary: oklch(0.75 0.18 200);
-  --primary-foreground: oklch(0.1 0.01 270);
-  --secondary: oklch(0.15 0.02 270);
-  --secondary-foreground: oklch(0.93 0.01 270);
-  --muted: oklch(0.2 0.02 270);
-  --muted-foreground: oklch(0.6 0.02 270);
-  --accent: oklch(0.75 0.18 200);
-  --accent-foreground: oklch(0.1 0.01 270);
-  --destructive: oklch(0.65 0.25 15);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.75 0.18 200);
-  --chart-1: oklch(0.75 0.18 200);
-  --chart-2: oklch(0.65 0.25 330);
-  --chart-3: oklch(0.7 0.2 280);
-  --chart-4: oklch(0.8 0.15 150);
-  --chart-5: oklch(0.75 0.2 60);
-  --sidebar: oklch(0.08 0.015 270);
-  --sidebar-foreground: oklch(0.93 0.01 270);
-  --sidebar-primary: oklch(0.75 0.18 200);
-  --sidebar-primary-foreground: oklch(0.1 0.01 270);
-  --sidebar-accent: oklch(0.15 0.02 270);
-  --sidebar-accent-foreground: oklch(0.93 0.01 270);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.75 0.18 200);
+  --radius: 0.5rem;
+  --background: #f6f1e8;
+  --foreground: #2c2a28;
+  --card: #fbf8f3;
+  --card-foreground: #2c2a28;
+  --popover: #fbf8f3;
+  --popover-foreground: #2c2a28;
+  --primary: #2c4460;
+  --primary-foreground: #fbf8f3;
+  --secondary: #ebe4d8;
+  --secondary-foreground: #2c2a28;
+  --muted: #ebe4d8;
+  --muted-foreground: #5a564f;
+  --accent: #e4ebf1;
+  --accent-foreground: #2c2a28;
+  --destructive: #7a2e2e;
+  --border: #c4bbb0;
+  --input: #b7aea3;
+  --ring: #2c4460;
+  --chart-1: #2c4460;
+  --chart-2: #5a564f;
+  --chart-3: #3d4f63;
+  --chart-4: #6b4f1d;
+  --chart-5: #1f4d38;
+  --sidebar: #f3eee4;
+  --sidebar-foreground: #2c2a28;
+  --sidebar-primary: #2c4460;
+  --sidebar-primary-foreground: #fbf8f3;
+  --sidebar-accent: #e4ebf1;
+  --sidebar-accent-foreground: #2c2a28;
+  --sidebar-border: #c4bbb0;
+  --sidebar-ring: #2c4460;
 }
 
 /* ===== shadcn/ui Theme Config ===== */

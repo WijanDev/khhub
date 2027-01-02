@@ -51,7 +51,7 @@ export function HomePage() {
                 <Badge variant="secondary" className="mb-6">
                     {t('landing.hero.badge')}
                 </Badge>
-                <h1 className="mb-4 bg-gradient-to-r from-primary via-chart-3 to-chart-2 bg-clip-text text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
+                <h1 className="mb-4 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                     {t('landing.hero.title')}
                 </h1>
                 <p className="mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl">
@@ -69,10 +69,9 @@ export function HomePage() {
                 </div>
 
                 {/* API Status */}
-                <Card className="mt-12 border-primary/20 bg-card/50 backdrop-blur">
+                <Card className="mt-12 border-border bg-card">
                     <CardContent className="flex items-center gap-3 py-4">
                         <span className="relative flex h-3 w-3">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
                             <span className="relative inline-flex h-3 w-3 rounded-full bg-primary"></span>
                         </span>
                         <code className="font-mono text-sm text-foreground">
@@ -90,7 +89,7 @@ export function HomePage() {
                         return (
                             <Card
                                 key={feature.titleKey}
-                                className="group border-border/50 bg-card/50 backdrop-blur transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+                                className="border-border bg-card"
                             >
                                 <CardHeader>
                                     <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -106,7 +105,7 @@ export function HomePage() {
             </section>
 
             {/* CTA Section */}
-            <section className="rounded-2xl border border-border/50 bg-gradient-to-br from-card via-card to-primary/5 p-10 text-center">
+            <section className="rounded-xl border border-border bg-card p-10 text-center">
                 <h2 className="mb-3 text-2xl font-bold">{t('landing.cta.title')}</h2>
                 <p className="mb-6 text-muted-foreground">
                     {t('landing.cta.description')}

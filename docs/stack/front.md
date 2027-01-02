@@ -54,6 +54,11 @@ Query helpers in [`src/shared/infrastructure/lib/queries/users.ts`](../../src/sh
 ### UI and CSS
 
 - Global styles: [`src/shared/infrastructure/styles/global.css`](../../src/shared/infrastructure/styles/global.css)
+- Light theme only. Surfaces are warm off-white paper (`#f6f1e8` background, `#fbf8f3` cards). Text is charcoal (`#2c2a28`). The single accent is muted navy (`#2c4460`)
+- Tailwind CSS 4 keeps the `:root` palette and maps utility-driving tokens through `@theme inline`
+- UI type is DM Sans. Code uses system monospace. JetBrains Mono is not a brand face
+- Keyboard focus uses a visible navy ring. Normal text meets WCAG 2.2 AA 4.5:1 against the paper surfaces
+- Favicon: [`public/kh-hub.svg`](../../public/kh-hub.svg), a plain KH Hub mark in the same palette
 - Implemented primitives: button, card, input, label, badge, separator, checkbox, form helpers, language switcher, flag, email verification card
 - Missing common pieces: dialog, dropdown, table, toast, select, sheet
 

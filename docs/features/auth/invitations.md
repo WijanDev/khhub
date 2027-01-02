@@ -33,6 +33,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Invitation writes for one congregation, and the membership insert on accept, go through the tenant-scoped data layer
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`
 - Invitation mail uses the recipient's saved language when a user row exists, otherwise Spanish
+- `/auth/invite` and the invitation email use the shared light paper style
 
 ## Gaps
 

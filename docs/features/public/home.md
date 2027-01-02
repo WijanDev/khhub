@@ -24,6 +24,7 @@ Public landing page for KH Hub, with a live status check.
 - Loader calls the public Start hello server function and shows the status card
 - The hello function is public and needs no session
 - Hero, feature cards, and CTA use i18n
+- The page uses the light paper style: charcoal hero title, solid cards, muted navy status, and no gradient wordmark, glow, glass blur, or pulsing light
 - Public CTA and header actions send visitors to sign-in. Public signup is closed
 - GitHub button points at `https://github.com` (not the project repo)
 - Signed-in users see a path into the dashboard from the public header

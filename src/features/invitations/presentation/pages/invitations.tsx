@@ -66,7 +66,7 @@ export function InvitationsPage() {
                 <h1 className="text-3xl font-bold tracking-tight">{t('app.invitations.title')}</h1>
                 <p className="text-muted-foreground">{t('app.invitations.description')}</p>
             </div>
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{t('app.invitations.formTitle')}</CardTitle>
                     <CardDescription>{t('app.invitations.formDescription')}</CardDescription>

@@ -18,11 +18,11 @@ export const rootHead = () => ({
         { title: 'KH Hub' },
     ],
     links: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/vite.svg' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/kh-hub.svg' },
         { rel: 'stylesheet', href: stylesUrl },
         {
             rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
+            href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap',
         },
     ],
 });
@@ -43,12 +43,6 @@ export function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
                 className="min-h-screen bg-background font-sans antialiased"
                 suppressHydrationWarning
             >
-                {/* Background gradient effect */}
-                <div className="pointer-events-none fixed inset-0 -z-10">
-                    <div className="absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]" />
-                    <div className="absolute bottom-0 right-1/4 h-[400px] w-[400px] rounded-full bg-chart-2/10 blur-[100px]" />
-                </div>
-
                 <div className="flex min-h-screen flex-col">
                     {/* App Header - Show when in /app */}
                     {isAppRoute && <AppHeader />}
@@ -72,11 +66,11 @@ function AppHeader() {
     const { t } = useTranslation();
 
     return (
-        <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-50 border-b border-border bg-background">
             <nav className="flex items-center justify-between px-6 py-4">
                 <Link
                     to="/"
-                    className="bg-gradient-to-r from-primary via-chart-3 to-chart-2 bg-clip-text text-xl font-bold tracking-tight text-transparent"
+                    className="text-xl font-semibold tracking-tight text-primary"
                 >
                     KH Hub
                 </Link>

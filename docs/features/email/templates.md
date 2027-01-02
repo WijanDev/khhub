@@ -27,7 +27,7 @@ Render branded HTML for account emails.
 | `accountDeleted`    | User delete                          |
 | `welcome`           | Never sent                           |
 
-Layout is a dark branded HTML email. Subjects and bodies use the recipient's saved language (`es`, `en`, or `ca`). Missing or unknown language uses Spanish. An invitation address with no user row uses Spanish.
+Layout is a light paper HTML email: warm off-white background, slightly lighter card, charcoal text, and a muted navy wordmark and action button. Subjects and bodies use the recipient's saved language (`es`, `en`, or `ca`). Missing or unknown language uses Spanish. An invitation address with no user row uses Spanish.
 
 User-controlled `name` values, interpolated `href` URLs, and template titles are HTML-escaped before they enter the message. A normal name remains readable text.
 

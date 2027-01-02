@@ -74,7 +74,7 @@ export function DashboardPage() {
             </div>
 
             {waiting ? (
-                <Card className="border-border/50 bg-card/50">
+                <Card className="border-border bg-card">
                     <CardHeader>
                         <CardTitle>{t('app.congregation.waitingTitle')}</CardTitle>
                         <CardDescription>{t('app.congregation.waitingDescription')}</CardDescription>
@@ -89,7 +89,7 @@ export function DashboardPage() {
                 </Card>
             ) : null}
 
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{t('app.dashboard.links.title')}</CardTitle>
                     <CardDescription>{t('app.dashboard.links.description')}</CardDescription>

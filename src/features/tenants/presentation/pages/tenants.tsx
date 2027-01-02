@@ -40,11 +40,11 @@ export function TenantsListPage() {
     const [busyId, setBusyId] = useState<string | null>(null);
 
     const tenantColorMap = new Map<string | null, string>([
-        ['active', 'bg-green-500/10 text-green-500'],
-        ['suspended', 'bg-red-500/10 text-red-500'],
-        ['inactive', 'bg-yellow-500/10 text-yellow-500'],
-        ['archived', 'bg-gray-500/10 text-gray-500'],
-        [null, 'bg-gray-500/10 text-gray-500'],
+        ['active', 'bg-green-500/10 text-[#1f4d38]'],
+        ['suspended', 'bg-red-500/10 text-[#7a2e2e]'],
+        ['inactive', 'bg-yellow-500/10 text-[#6b4f1d]'],
+        ['archived', 'bg-gray-500/10 text-[#4b5563]'],
+        [null, 'bg-gray-500/10 text-[#4b5563]'],
     ]);
 
     const refresh = async () => {
@@ -174,7 +174,7 @@ export function TenantsListPage() {
                 </Button>
             </div>
 
-            <Card className="border-border/50 bg-card/50">
+            <Card className="border-border bg-card">
                 <CardHeader>
                     <CardTitle>{t('app.tenants.create')}</CardTitle>
                     <CardDescription>{t('app.tenants.createDescription')}</CardDescription>
@@ -211,7 +211,7 @@ export function TenantsListPage() {
             </Card>
 
             {tenants.length === 0 && (
-                <Card className="border-border/50 bg-card/50">
+                <Card className="border-border bg-card">
                     <CardContent className="p-8 text-center">
                         <Building2 className="mx-auto h-12 w-12 text-muted-foreground" />
                         <p className="mt-4 text-muted-foreground">{t('app.tenants.empty')}</p>
@@ -231,7 +231,7 @@ export function TenantsListPage() {
                                 member.userId !== selfId,
                         );
                         return (
-                            <Card key={tenant.id} className="border-border/50 bg-card/50">
+                            <Card key={tenant.id} className="border-border bg-card">
                                 <CardHeader className="flex flex-row items-center gap-4">
                                     <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                                         <Building2 className="h-6 w-6 text-primary" />
@@ -241,7 +241,7 @@ export function TenantsListPage() {
                                         <CardDescription>/{tenant.slug}</CardDescription>
                                     </div>
                                     <span
-                                        className={`rounded-full px-2 py-1 text-xs font-medium ${tenantColorMap.get(tenant.status) || 'bg-green-500/10 text-green-500'}`}
+                                        className={`rounded-full px-2 py-1 text-xs font-medium ${tenantColorMap.get(tenant.status) || 'bg-green-500/10 text-[#1f4d38]'}`}
                                     >
                                         {t(`app.tenants.status.${tenant.status || 'inactive'}`)}
                                     </span>

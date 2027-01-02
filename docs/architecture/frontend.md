@@ -37,7 +37,7 @@ root
 
 [`src/routes/app.index.tsx`](../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`. List URLs have no trailing slash.
 
-Root chrome lives in [`src/shared/presentation/routing/root.tsx`](../../src/shared/presentation/routing/root.tsx) and is rendered by [`src/routes/__root.tsx`](../../src/routes/__root.tsx). It renders the document, i18n `lang`, and the app header only when the path starts with `/app`.
+Root chrome lives in [`src/shared/presentation/routing/root.tsx`](../../src/shared/presentation/routing/root.tsx) and is rendered by [`src/routes/__root.tsx`](../../src/routes/__root.tsx). It renders the document, i18n `lang`, the KH Hub favicon, and the app header only when the path starts with `/app`. Public, auth, and signed-in layouts share the light paper surfaces, charcoal text, and muted navy accent from the global Tailwind tokens. Headers and cards are solid paper, without glass blur or gradient wordmarks.
 
 ## Layouts and guards
 
