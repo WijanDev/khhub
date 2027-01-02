@@ -1,6 +1,7 @@
 import { Outlet, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { authClient, useSession } from '@/shared/infrastructure/lib/auth-client';
+import { getSessionFn } from '@/functions/session';
+import { useSession } from '@/shared/infrastructure/lib/auth-client';
 import { Button } from '@/shared/infrastructure/ui/button';
 import {
     Menu,
@@ -9,20 +10,7 @@ import {
 import { AppSidebar } from '@app/presentation/ui/app-sidebar';
 
 export const appLoader = async () => {
-    let headers: HeadersInit | undefined;
-
-    // Only fetch headers on the server
-    if (import.meta.env.SSR) {
-        const { getRequestHeaders } = await import('@tanstack/react-start/server');
-        headers = getRequestHeaders();
-    }
-
-    // Check if user is authenticated
-    const { data: session } = await authClient.getSession({
-        fetchOptions: {
-            headers,
-        },
-    });
+    const session = await getSessionFn();
     if (!session) {
         throw redirect({ to: '/auth/signin' });
     }

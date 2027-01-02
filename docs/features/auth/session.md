@@ -17,14 +17,16 @@ Keep the signed-in user identified across requests with a cookie-backed Better A
 | Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`useSession`) |
 | App guard | [`src/features/app/presentation/layout.tsx`](../../../src/features/app/presentation/layout.tsx) |
 | Auth guard | [`src/features/auth/presentation/layout.tsx`](../../../src/features/auth/presentation/layout.tsx) |
+| Server session helper | [`src/functions/session.ts`](../../../src/functions/session.ts), [`src/functions/session.server.ts`](../../../src/functions/session.server.ts) |
 | Public header | [`src/features/public/presentation/ui/public-layout.tsx`](../../../src/features/public/presentation/ui/public-layout.tsx) |
 | Session type | [`src/server/env.ts`](../../../src/server/env.ts), [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) |
 
 ## Behavior
 
-- The Start app reads `GET /api/auth/get-session` on the same origin
-- App loader forwards SSR request headers so the cookie is visible on the server
-- Auth loader forwards SSR cookies
+- The Start app reads the Better Auth session on the server through `getSessionFn`
+- `getSessionFn` reads request headers with `getRequestHeaders()`, loads Worker env, and calls `getStartAuth().api.getSession({ headers })`
+- App loader uses that helper. A missing session still redirects to `/auth/signin`
+- Auth loader uses the same helper. A present session redirects every listed auth page to `/app/dashboard`
 - Public layout uses `useSession` to swap Sign in for “Go to Dashboard”
 - Session cookies stay first-party on port 3000 (`HttpOnly`, `SameSite=Lax`; `Secure` in production)
 - Storage routes under `/api/storage` require that session and reject banned users. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin

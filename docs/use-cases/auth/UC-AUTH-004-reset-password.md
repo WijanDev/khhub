@@ -31,6 +31,7 @@ A user who forgot the password sets a new one from an email link.
 
 - Anonymous: can request a reset
 - Token holder: can set the new password
+- A signed-in visitor who opens `/auth/forgot-password` or `/auth/reset-password` is redirected to `/app/dashboard`
 
 ## Acceptance tests
 

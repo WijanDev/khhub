@@ -30,6 +30,7 @@ The account owner confirms the email address so password sign-in can succeed.
 ## Authorization
 
 - Anyone with a valid token can complete verification
+- A signed-in visitor who opens `/auth/verify-email` is redirected to `/app/dashboard`
 
 ## Acceptance tests
 

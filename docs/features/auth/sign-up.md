@@ -25,6 +25,7 @@ Public registration is closed. `/auth/signup` tells a visitor that KH Hub is inv
 - Better Auth email sign-up is disabled, so `POST /api/auth/sign-up/email` does not create an account
 - Google and Apple sign-up are also disabled. Email `disableSignUp` does not close social registration by itself
 - Public home and header links send visitors to sign-in
+- A signed-in visitor who opens `/auth/signup` is redirected to `/app/dashboard`
 - First admin comes from [admin bootstrap](./admin-bootstrap.md)
 
 ## Gaps

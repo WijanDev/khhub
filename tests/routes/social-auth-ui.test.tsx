@@ -67,8 +67,16 @@ describe('social sign-in and linking UI', () => {
     const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
     render(<SignInPage />);
 
-    expect(await screen.findByRole('button', { name: 'auth.signIn.google' })).toBeDefined();
+    const googleButton = await screen.findByRole('button', { name: 'auth.signIn.google' });
+    expect(googleButton.getAttribute('data-size')).toBe('icon');
+    expect(googleButton.getAttribute('data-variant')).toBe('outline');
+    expect(googleButton.querySelector('svg')).not.toBeNull();
+    expect(googleButton.textContent).not.toMatch(
+      /auth\.signIn\.google|Continue with Google|Continuar con Google|Continua amb Google/
+    );
+    expect(screen.queryByText('auth.signIn.google')).toBeNull();
     expect(screen.getByText('auth.signIn.inviteOnly')).toBeDefined();
+    expect(screen.getByText('auth.signIn.socialHint')).toBeDefined();
   });
 
   it('starts Google sign-in without creating an account from the sign-in page', async () => {
@@ -76,10 +84,14 @@ describe('social sign-in and linking UI', () => {
     const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
     render(<SignInPage />);
 
-    await user.click(await screen.findByRole('button', { name: 'auth.signIn.google' }));
+    const googleButton = await screen.findByRole('button', { name: 'auth.signIn.google' });
+    expect(googleButton.querySelector('svg')).not.toBeNull();
+    await user.click(googleButton);
     expect(signInSocial).toHaveBeenCalledWith(
       expect.objectContaining({
         provider: 'google',
+        callbackURL: '/app/dashboard',
+        errorCallbackURL: '/auth/signin',
       })
     );
   });
@@ -264,7 +276,10 @@ describe('social sign-in and linking UI', () => {
     const { SignInPage } = await import('@/features/auth/presentation/pages/signin');
     render(<SignInPage />);
 
-    await user.click(await screen.findByRole('button', { name: 'auth.signIn.apple' }));
+    const appleButton = await screen.findByRole('button', { name: 'auth.signIn.apple' });
+    expect(appleButton.textContent).toMatch(/auth\.signIn\.apple/);
+    expect(appleButton.getAttribute('data-size')).not.toBe('icon');
+    await user.click(appleButton);
     expect(signInSocial).toHaveBeenCalledWith(
       expect.objectContaining({
         provider: 'apple',

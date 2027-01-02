@@ -30,6 +30,7 @@ A person who already accepted an invitation links Google or Apple to that existi
 - Social session without congregation membership → tenant-scoped access stays closed
 - Provider secrets missing → that provider stays off and its Settings icon does not appear
 - Provider already linked → Settings shows that provider as linked and hides its icon control
+- Sign-in Google control is icon-only and matches the Settings Google control. Linking itself stays on Settings
 
 ## Authorization
 

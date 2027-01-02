@@ -44,8 +44,8 @@ Root chrome lives in [`src/shared/presentation/routing/root.tsx`](../../src/shar
 | Area   | Layout                                                                                         | Guard                                                                                   |
 | ------ | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Public | [`PublicLayout`](../../src/features/public/presentation/ui/public-layout.tsx)                  | None                                                                                    |
-| Auth   | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard, except `/auth/invite`. The loader forwards SSR cookies |
-| App    | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx)   | Missing session → `/auth/signin`. SSR forwards request headers                          |
+| Auth   | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Signed-in users go to dashboard, including `/auth/invite`. The loader reads the session through `getSessionFn` |
+| App    | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx)   | Missing session → `/auth/signin`. The loader reads the session through `getSessionFn`                          |
 
 There are no tenant-context guards. Admin navigation hides congregations and users from non-admin users. Those UI choices are not authorization. Server functions still reject callers without the required session. The router `defaultErrorComponent` is the app route error page. When an admin server function rejects a signed-in person, that page says they do not have permission to view this page and should request permissions from an administrator. It stays inside the app shell, so the header, sidebar, and home link remain. Anonymous visitors are still redirected to sign-in by the app loader.
 

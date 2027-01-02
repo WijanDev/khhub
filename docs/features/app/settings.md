@@ -12,6 +12,7 @@ Let the signed-in user manage profile name, language, password, Google or Apple 
 | Layer | Path |
 | --- | --- |
 | Page | [`src/features/settings/presentation/pages/settings.tsx`](../../../src/features/settings/presentation/pages/settings.tsx) |
+| Google mark | [`src/shared/infrastructure/ui/google-icon.tsx`](../../../src/shared/infrastructure/ui/google-icon.tsx) |
 | Routing | [`src/routes/app.settings.tsx`](../../../src/routes/app.settings.tsx) |
 | Language switcher | [`src/shared/infrastructure/ui/language-switcher.tsx`](../../../src/shared/infrastructure/ui/language-switcher.tsx) |
 | Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`updateUser`, `changePassword`, `deleteUser`, `linkSocial`, `listAccounts`) |

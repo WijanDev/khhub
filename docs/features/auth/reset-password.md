@@ -25,6 +25,7 @@ Set a new password from a reset token delivered by email.
 - New password must be 8–128 characters and match confirmation
 - Submit calls `resetPassword({ newPassword, token })`
 - Reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
+- A signed-in visitor who opens `/auth/reset-password` is redirected to `/app/dashboard`
 
 ## Gaps
 

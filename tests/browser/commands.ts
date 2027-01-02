@@ -262,3 +262,140 @@ export const openLocalApp: BrowserCommand<[string], LocalAppVisit> = async (ctx,
     await page.close();
   }
 };
+
+export type AuthVisit = {
+  url: string;
+  status: number;
+  bodyText: string;
+  screenshotBase64: string;
+};
+
+export type SignInGoogleControl = {
+  googleConfigured: boolean;
+  accessibleName: string | null;
+  visibleText: string;
+  dataSize: string | null;
+  dataVariant: string | null;
+  hasIcon: boolean;
+  appleVisibleText: string | null;
+  socialHintVisible: boolean;
+  screenshotBase64: string;
+};
+
+async function withIsolatedPage<T>(
+  ctx: Parameters<BrowserCommand>[0],
+  run: (page: Awaited<ReturnType<typeof ctx.context.newPage>>) => Promise<T>,
+): Promise<T> {
+  if (ctx.provider.name !== 'playwright') {
+    throw new Error(`KH-86 browser commands require the Playwright provider, got ${ctx.provider.name}`);
+  }
+
+  const browser = ctx.context.browser();
+  if (!browser) {
+    throw new Error('KH-86 browser commands need a Playwright browser');
+  }
+
+  const isolated = await browser.newContext();
+  const page = await isolated.newPage();
+  try {
+    return await run(page);
+  } finally {
+    await isolated.close();
+  }
+}
+
+async function signInWithLocalAdmin(
+  page: Awaited<ReturnType<Parameters<BrowserCommand>[0]['context']['newPage']>>,
+) {
+  await page.goto(new URL('/auth/signin', localAppOrigin).toString(), {
+    waitUntil: 'networkidle',
+    timeout: 30_000,
+  });
+  if (!/\/app\//.test(page.url())) {
+    await page.locator('#email').waitFor({ timeout: 15_000 });
+    await page.fill('#email', readDevVar('BOOTSTRAP_ADMIN_EMAIL'));
+    await page.fill('#password', readDevVar('BOOTSTRAP_ADMIN_PASSWORD'));
+    await Promise.all([
+      page.waitForURL(/\/app\//, { timeout: 20_000 }),
+      page.click('button[type="submit"]'),
+    ]);
+  }
+}
+
+export const visitSignedOutAuthPage: BrowserCommand<[string], AuthVisit> = async (ctx, path) =>
+  withIsolatedPage(ctx, async (page) => {
+    const response = await page.goto(new URL(path, localAppOrigin).toString(), {
+      waitUntil: 'load',
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => document.body.innerText.trim().length > 0, undefined, {
+      timeout: 15_000,
+    });
+    const screenshot = await page.screenshot({ encoding: 'base64', fullPage: true });
+    return {
+      url: page.url(),
+      status: response?.status() ?? 0,
+      bodyText: (await page.locator('body').innerText()).trim(),
+      screenshotBase64: typeof screenshot === 'string' ? screenshot : screenshot.toString('base64'),
+    };
+  });
+
+export const visitSignedInAuthPage: BrowserCommand<[string], AuthVisit> = async (ctx, path) =>
+  withIsolatedPage(ctx, async (page) => {
+    await signInWithLocalAdmin(page);
+    const response = await page.goto(new URL(path, localAppOrigin).toString(), {
+      waitUntil: 'load',
+      timeout: 30_000,
+    });
+    await page.waitForURL(/\/app\/dashboard/, { timeout: 20_000 });
+    const screenshot = await page.screenshot({ encoding: 'base64', fullPage: true });
+    return {
+      url: page.url(),
+      status: response?.status() ?? 0,
+      bodyText: (await page.locator('body').innerText()).trim(),
+      screenshotBase64: typeof screenshot === 'string' ? screenshot : screenshot.toString('base64'),
+    };
+  });
+
+export const inspectSignedOutSignInGoogleControl: BrowserCommand<[], SignInGoogleControl> = async (
+  ctx,
+) =>
+  withIsolatedPage(ctx, async (page) => {
+    await page.goto(new URL('/auth/signin', localAppOrigin).toString(), {
+      waitUntil: 'networkidle',
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => document.body.innerText.trim().length > 0, undefined, {
+      timeout: 15_000,
+    });
+
+    const googleButton = page.getByRole('button', {
+      name: /Continue with Google|Continuar con Google|Continua amb Google/,
+    });
+    try {
+      await googleButton.waitFor({ timeout: 5_000 });
+    } catch {
+      // Google stays hidden when its secrets are missing.
+    }
+    const googleConfigured = (await googleButton.count()) > 0;
+    const appleButton = page.getByRole('button', {
+      name: /Continue with Apple|Continuar con Apple|Continua amb Apple/,
+    });
+    const screenshot = await page.screenshot({ encoding: 'base64', fullPage: true });
+
+    return {
+      googleConfigured,
+      accessibleName: googleConfigured ? await googleButton.getAttribute('aria-label') : null,
+      visibleText: googleConfigured ? ((await googleButton.innerText()) ?? '').trim() : '',
+      dataSize: googleConfigured ? await googleButton.getAttribute('data-size') : null,
+      dataVariant: googleConfigured ? await googleButton.getAttribute('data-variant') : null,
+      hasIcon: googleConfigured ? (await googleButton.locator('svg').count()) > 0 : false,
+      appleVisibleText:
+        (await appleButton.count()) > 0 ? ((await appleButton.innerText()) ?? '').trim() : null,
+      socialHintVisible:
+        /Social sign-in works only|El acceso social solo funciona|L'accés social només funciona/.test(
+          await page.locator('body').innerText(),
+        ),
+      screenshotBase64: typeof screenshot === 'string' ? screenshot : screenshot.toString('base64'),
+    };
+  });

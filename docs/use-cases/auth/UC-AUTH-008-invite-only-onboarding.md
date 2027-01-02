@@ -29,6 +29,7 @@ A global admin or a congregation coordinator invites a person. The invited perso
 - Coordinator invite as `coordinator` → server rejects
 - Expired, unknown, or already accepted token → server rejects
 - Person already in a congregation → server rejects acceptance
+- Signed-in visitor opens `/auth/invite` → redirect to `/app/dashboard`
 
 ## Authorization
 
