@@ -10,14 +10,14 @@ Let a user request a password-reset email.
 
 ## Code
 
-| Layer | Path |
-| --- | --- |
-| Page | [`src/features/auth/presentation/pages/forgot-password.tsx`](../../../src/features/auth/presentation/pages/forgot-password.tsx) |
-| Client | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`requestPasswordReset`) |
-| Shared schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ForgotPasswordSchema` — page uses a local `z.email` instead) |
-| Server handler | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`sendResetPassword`) |
-| Template | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`passwordReset`) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
+| Layer          | Path                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Page           | [`src/features/auth/presentation/pages/forgot-password.tsx`](../../../src/features/auth/presentation/pages/forgot-password.tsx)  |
+| Client         | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`requestPasswordReset`) |
+| Shared schema  | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`ForgotPasswordSchema` — page uses a local `z.email` instead)   |
+| Server handler | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`sendResetPassword`)                                |
+| Template       | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`passwordReset`)              |
+| Tests          | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx)                                                            |
 
 ## Behavior
 
@@ -31,3 +31,4 @@ Let a user request a password-reset email.
 
 - Page does not reuse `ForgotPasswordSchema` from `src/shared`
 - Reset email copy says the link expires in 1 hour; actual expiry is Better Auth’s default unless configured otherwise
+- Reset mail uses the recipient's saved language, with Spanish when none is saved

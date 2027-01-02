@@ -106,9 +106,10 @@ describe('KH-030 rewrite docs for the unified Start app', () => {
       }
 
       if (/\bHono\b/.test(file.text)) {
-        expect(file.text, `${file.path} mentions Hono without saying it is gone or leftover`).toMatch(
-          goneStatement,
-        );
+        expect(
+          file.text,
+          `${file.path} mentions Hono without saying it is gone or leftover`
+        ).toMatch(goneStatement);
       }
     }
   });
@@ -127,8 +128,12 @@ describe('KH-030 rewrite docs for the unified Start app', () => {
     for (const file of features) {
       const text = readFileSync(file, 'utf8');
       const relativePath = relative(repoRoot, file).replaceAll('\\', '/');
-      expect(text, `${relativePath} still links deleted apps/ files`).not.toMatch(/\]\([^)]*apps\//);
-      expect(text, `${relativePath} still names deleted apps/ paths`).not.toMatch(/apps\/(api|web)/);
+      expect(text, `${relativePath} still links deleted apps/ files`).not.toMatch(
+        /\]\([^)]*apps\//
+      );
+      expect(text, `${relativePath} still names deleted apps/ paths`).not.toMatch(
+        /apps\/(api|web)/
+      );
     }
   });
 
@@ -166,13 +171,13 @@ describe('KH-030 rewrite docs for the unified Start app', () => {
 
   it('keeps the Start server-function and server-route boundary', () => {
     expect(readRepoFile('src/features/public/presentation/pages/home.tsx')).toMatch(
-      /from ['"]@\/functions\/hello['"]/,
+      /from ['"]@\/functions\/hello['"]/
     );
     expect(readRepoFile('src/shared/infrastructure/lib/queries/users.ts')).toMatch(
-      /from ['"]@\/functions\//,
+      /from ['"]@\/functions\//
     );
     expect(readRepoFile('src/shared/infrastructure/lib/queries/tenants.ts')).toMatch(
-      /from ['"]@\/functions\//,
+      /from ['"]@\/functions\//
     );
     expect(existsSync(join(repoRoot, 'src/routes/api/auth/$.ts'))).toBe(true);
     expect(existsSync(join(repoRoot, 'src/routes/api/storage'))).toBe(true);
@@ -189,7 +194,7 @@ describe('KH-030 rewrite docs for the unified Start app', () => {
     expect(existsSync(join(repoRoot, 'src/features/storage'))).toBe(false);
     expect(readRepoFile('src/functions/admin.ts')).not.toMatch(/userTenants|tenant membership/i);
     expect(readRepoFile('wrangler.jsonc')).not.toMatch(/khhub\.app/);
-    expect(readRepoFile('src/features/public/presentation/pages/about.tsx')).toMatch(/Hono/);
+    expect(readRepoFile('src/features/public/presentation/pages/about.tsx')).not.toMatch(/Hono/);
   });
 
   it('leaves historical evidence outside the current-state docs scan', () => {

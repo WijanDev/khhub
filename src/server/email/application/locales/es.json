@@ -1,0 +1,43 @@
+{
+  "layoutFooter": "Este correo lo ha enviado KH Hub. Si tienes preguntas, contacta con soporte.",
+  "passwordReset": {
+    "subject": "Restablece tu contraseña - KH Hub",
+    "title": "Restablece tu contraseña",
+    "heading": "Restablece tu contraseña",
+    "greeting": "Hola {{name}},",
+    "body": "Hemos recibido una solicitud para restablecer tu contraseña. Pulsa el botón para elegir una nueva.",
+    "action": "Restablecer contraseña",
+    "ignore": "Si no pediste esto, puedes ignorar este correo. El enlace caduca en 1 hora."
+  },
+  "welcome": {
+    "subject": "Bienvenido a KH Hub",
+    "title": "Bienvenido a KH Hub",
+    "heading": "Bienvenido, {{name}}!",
+    "body": "Gracias por unirte a KH Hub. Nos alegra tenerte aquí.",
+    "action": "Empezar"
+  },
+  "emailVerification": {
+    "subject": "Verifica tu correo - KH Hub",
+    "title": "Verifica tu correo",
+    "heading": "Verifica tu correo",
+    "greeting": "Hola {{name}},",
+    "body": "Verifica tu dirección de correo pulsando el botón.",
+    "action": "Verificar correo",
+    "ignore": "Si no creaste una cuenta, puedes ignorar este correo."
+  },
+  "invitation": {
+    "subject": "Te han invitado a KH Hub",
+    "title": "Te han invitado a KH Hub",
+    "heading": "Te han invitado a KH Hub",
+    "body": "Te han invitado a unirte a una congregación en KH Hub. Pulsa el botón para aceptar la invitación y entrar.",
+    "action": "Aceptar invitación",
+    "ignore": "Si no esperabas esta invitación, puedes ignorar este correo. El enlace caduca en 7 días."
+  },
+  "accountDeleted": {
+    "subject": "Tu cuenta de KH Hub ha sido eliminada",
+    "title": "Cuenta eliminada",
+    "heading": "Tu cuenta ha sido eliminada",
+    "greeting": "Hola {{name}},",
+    "body": "Tu cuenta de KH Hub ha sido eliminada. Si no pediste esto, contacta con soporte de inmediato."
+  }
+}

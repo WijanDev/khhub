@@ -2,8 +2,8 @@
 
 ## Tools
 
-| Provider | Adapter | Transport |
-| --- | --- | --- |
+| Provider                 | Adapter                                                                         | Transport                                                |
+| ------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | Cloudflare Email Sending | [`cloudflare.ts`](../../src/server/email/infrastructure/adapters/cloudflare.ts) | Worker `send_email` binding `EMAIL` (`env.EMAIL.send()`) |
 
 Shared interface: [`src/server/email/domain/types.ts`](../../src/server/email/domain/types.ts).  
@@ -43,14 +43,14 @@ Official API: [Email Sending Workers API](https://developers.cloudflare.com/emai
 
 [`src/server/email/application/templates.ts`](../../src/server/email/application/templates.ts):
 
-| Template | Used? |
-| --- | --- |
+| Template            | Used?                               |
+| ------------------- | ----------------------------------- |
 | `emailVerification` | Configured; public signup is closed |
-| `invitation` | Yes, on invitation send |
-| `passwordReset` | Yes, forgot-password |
-| `accountDeleted` | Yes, user delete |
-| `welcome` | Defined, never sent |
+| `invitation`        | Yes, on invitation send             |
+| `passwordReset`     | Yes, forgot-password                |
+| `accountDeleted`    | Yes, user delete                    |
+| `welcome`           | Defined, never sent                 |
 
-HTML interpolates `name` and URLs without escaping.
+HTML escapes `name`, interpolated URLs, and template titles. Subjects and bodies use the recipient's saved language, with Spanish when none is saved.
 
 See [../features/email/providers.md](../features/email/providers.md) and [../features/email/templates.md](../features/email/templates.md).

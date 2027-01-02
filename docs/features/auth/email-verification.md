@@ -10,15 +10,15 @@ Confirm ownership of the account email before password sign-in is allowed. Invit
 
 ## Code
 
-| Layer | Path |
-| --- | --- |
-| Verify page | [`src/features/auth/presentation/pages/verify-email.tsx`](../../../src/features/auth/presentation/pages/verify-email.tsx) |
-| Resend card | [`src/shared/infrastructure/ui/email-verification-card.tsx`](../../../src/shared/infrastructure/ui/email-verification-card.tsx) |
+| Layer          | Path                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Verify page    | [`src/features/auth/presentation/pages/verify-email.tsx`](../../../src/features/auth/presentation/pages/verify-email.tsx)                        |
+| Resend card    | [`src/shared/infrastructure/ui/email-verification-card.tsx`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)                  |
 | Client helpers | [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts) (`verifyEmail`, `sendVerificationEmail`) |
-| Server | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`emailVerification`, `requireEmailVerification`) |
-| Template | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`emailVerification`) |
-| Tokens table | [`src/server/db/schema.ts`](../../../src/server/db/schema.ts) (`verification`) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx) |
+| Server         | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) (`emailVerification`, `requireEmailVerification`)                    |
+| Template       | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) (`emailVerification`)                          |
+| Tokens table   | [`src/server/db/schema.ts`](../../../src/server/db/schema.ts) (`verification`)                                                                   |
+| Tests          | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx)                                                                            |
 
 ## Behavior
 
@@ -31,4 +31,4 @@ Confirm ownership of the account email before password sign-in is allowed. Invit
 ## Gaps
 
 - `WEB_APP_URL` must be set or verification links break
-- Template HTML does not escape the user name
+- Verification mail uses the recipient's saved language, with Spanish when none is saved

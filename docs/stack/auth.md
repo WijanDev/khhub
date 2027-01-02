@@ -2,12 +2,12 @@
 
 ## Tools
 
-| Side | Library | How it is used |
-| --- | --- | --- |
-| API | `better-auth` `^1.7.32` | Email/password, email verification, password reset, sessions, admin plugin, Google and Apple social linking |
-| API | `better-auth/adapters/drizzle` | Persists to D1 via Drizzle tables `user`, `session`, `account`, `verification` |
-| Web | `better-auth/react` | `createAuthClient`, `useSession`, sign-in/up helpers |
-| Web | `better-auth/client/plugins` `adminClient` | Registered; no admin UI calls it yet |
+| Side | Library                                    | How it is used                                                                                              |
+| ---- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| API  | `better-auth` `^1.7.32`                    | Email/password, email verification, password reset, sessions, admin plugin, Google and Apple social linking |
+| API  | `better-auth/adapters/drizzle`             | Persists to D1 via Drizzle tables `user`, `session`, `account`, `verification`                              |
+| Web  | `better-auth/react`                        | `createAuthClient`, `useSession`, sign-in/up helpers                                                        |
+| Web  | `better-auth/client/plugins` `adminClient` | Registered; no admin UI calls it yet                                                                        |
 
 ## API configuration
 
@@ -28,6 +28,7 @@ Source: [`src/server/auth/better-auth.ts`](../../src/server/auth/better-auth.ts)
 - Better Auth `baseURL` is the Start origin (`WEB_APP_URL`, local `http://localhost:3000`). `trustedOrigins` includes that Start origin. When Apple is configured, `trustedOrigins` also includes `https://appleid.apple.com`
 - Session cookies are first-party: `HttpOnly`, `SameSite=Lax`, path `/`, and `Secure` in production. Cross-subdomain cookies stay off
 - Verification and reset emails go through the email feature; links use `WEB_APP_URL`
+- `user.language` is a Better Auth additional field. A signed-in `updateUser` can persist `es`, `en`, or `ca`
 
 A new Better Auth instance is created per request. Start `getStartAuth()` requires a strong `AUTH_SECRET` in local and production: at least 32 characters, and not a documented placeholder.
 

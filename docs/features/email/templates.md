@@ -9,26 +9,30 @@ Render branded HTML for account emails.
 
 ## Code
 
-| Layer | Path |
-| --- | --- |
-| Templates | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts) |
-| Tests | [`tests/server/email/templates.test.ts`](../../../tests/server/email/templates.test.ts) |
-| Call sites | [`better-auth.ts`](../../../src/server/auth/better-auth.ts), [`invitations.ts`](../../../src/server/invitations/invitations.ts), [`delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
+| Layer         | Path                                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Templates     | [`src/server/email/application/templates.ts`](../../../src/server/email/application/templates.ts)                                                                                                                                     |
+| HTML escape   | [`src/server/email/application/html.ts`](../../../src/server/email/application/html.ts)                                                                                                                                               |
+| Mail language | [`src/server/email/application/mail-language.ts`](../../../src/server/email/application/mail-language.ts), [`mail-i18n.ts`](../../../src/server/email/application/mail-i18n.ts)                                                       |
+| Tests         | [`tests/server/email/templates.test.ts`](../../../tests/server/email/templates.test.ts), [`tests/server/email/mail-language.test.ts`](../../../tests/server/email/mail-language.test.ts)                                              |
+| Call sites    | [`better-auth.ts`](../../../src/server/auth/better-auth.ts), [`invitations.ts`](../../../src/server/invitations/invitations.ts), [`delete-user.use-case.ts`](../../../src/server/users/application/use-cases/delete-user.use-case.ts) |
 
 ## Templates
 
-| Name | Trigger |
-| --- | --- |
+| Name                | Trigger                              |
+| ------------------- | ------------------------------------ |
 | `emailVerification` | Unused while public signup is closed |
-| `invitation` | Invitation send |
-| `passwordReset` | Forgot password |
-| `accountDeleted` | User delete |
-| `welcome` | Never sent |
+| `invitation`        | Invitation send                      |
+| `passwordReset`     | Forgot password                      |
+| `accountDeleted`    | User delete                          |
+| `welcome`           | Never sent                           |
 
-Layout is a dark branded HTML email. Subjects are English.
+Layout is a dark branded HTML email. Subjects and bodies use the recipient's saved language (`es`, `en`, or `ca`). Missing or unknown language uses Spanish. An invitation address with no user row uses Spanish.
+
+User-controlled `name` values, interpolated `href` URLs, and template titles are HTML-escaped before they enter the message. A normal name remains readable text.
+
+Mail rendering uses a Worker-safe translator with imported locale JSON. It does not reuse the browser i18n singleton.
 
 ## Gaps
 
-- User-controlled `name` is interpolated without HTML escaping
-- No localization of email bodies (UI has es/en/ca)
 - Welcome mail is unused while public signup is closed

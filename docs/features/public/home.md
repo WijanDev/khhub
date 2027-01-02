@@ -9,14 +9,14 @@ Public landing page for KH Hub, with a live status check.
 
 ## Code
 
-| Layer | Path |
-| --- | --- |
-| Page | [`src/features/public/presentation/pages/home.tsx`](../../../src/features/public/presentation/pages/home.tsx) |
-| Routing | [`src/routes/_public.index.tsx`](../../../src/routes/_public.index.tsx) |
-| Layout | [`src/features/public/presentation/ui/public-layout.tsx`](../../../src/features/public/presentation/ui/public-layout.tsx) |
-| Status | [`src/functions/hello.ts`](../../../src/functions/hello.ts) public Start server function |
-| Copy | [`src/shared/infrastructure/i18n/locales/`](../../../src/shared/infrastructure/i18n/locales/) (`landing`) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/functions/remove-hono-client.test.ts`](../../../tests/functions/remove-hono-client.test.ts) |
+| Layer   | Path                                                                                                                                                                       |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page    | [`src/features/public/presentation/pages/home.tsx`](../../../src/features/public/presentation/pages/home.tsx)                                                              |
+| Routing | [`src/routes/_public.index.tsx`](../../../src/routes/_public.index.tsx)                                                                                                    |
+| Layout  | [`src/features/public/presentation/ui/public-layout.tsx`](../../../src/features/public/presentation/ui/public-layout.tsx)                                                  |
+| Status  | [`src/functions/hello.ts`](../../../src/functions/hello.ts) public Start server function                                                                                   |
+| Copy    | [`src/shared/infrastructure/i18n/locales/`](../../../src/shared/infrastructure/i18n/locales/) (`landing`)                                                                  |
+| Tests   | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/functions/remove-hono-client.test.ts`](../../../tests/functions/remove-hono-client.test.ts) |
 
 ## Behavior
 
@@ -31,4 +31,4 @@ Public landing page for KH Hub, with a live status check.
 ## Gaps
 
 - Feature cards describe product intent more than shipped congregation modules
-- Some chrome strings on related public pages are still English-only
+- The home `View on GitHub` label remains English

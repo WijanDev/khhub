@@ -1,0 +1,43 @@
+{
+  "layoutFooter": "Aquest correu l'ha enviat KH Hub. Si tens preguntes, contacta amb suport.",
+  "passwordReset": {
+    "subject": "Restableix la contrasenya - KH Hub",
+    "title": "Restableix la contrasenya",
+    "heading": "Restableix la contrasenya",
+    "greeting": "Hola {{name}},",
+    "body": "Hem rebut una sol·licitud per restablir la teva contrasenya. Prem el botó per triar-ne una de nova.",
+    "action": "Restablir la contrasenya",
+    "ignore": "Si no ho has demanat, pots ignorar aquest correu. L'enllaç caduca d'aquí a 1 hora."
+  },
+  "welcome": {
+    "subject": "Benvingut a KH Hub",
+    "title": "Benvingut a KH Hub",
+    "heading": "Benvingut, {{name}}!",
+    "body": "Gràcies per unir-te a KH Hub. Ens alegra tenir-te aquí.",
+    "action": "Començar"
+  },
+  "emailVerification": {
+    "subject": "Verifica el teu correu - KH Hub",
+    "title": "Verifica el teu correu",
+    "heading": "Verifica el teu correu",
+    "greeting": "Hola {{name}},",
+    "body": "Verifica la teva adreça de correu prement el botó.",
+    "action": "Verificar el correu",
+    "ignore": "Si no has creat un compte, pots ignorar aquest correu."
+  },
+  "invitation": {
+    "subject": "T'han convidat a KH Hub",
+    "title": "T'han convidat a KH Hub",
+    "heading": "T'han convidat a KH Hub",
+    "body": "T'han convidat a unir-te a una congregació a KH Hub. Prem el botó per acceptar la invitació i entrar.",
+    "action": "Acceptar la invitació",
+    "ignore": "Si no esperaves aquesta invitació, pots ignorar aquest correu. L'enllaç caduca d'aquí a 7 dies."
+  },
+  "accountDeleted": {
+    "subject": "El teu compte de KH Hub s'ha eliminat",
+    "title": "Compte eliminat",
+    "heading": "El teu compte s'ha eliminat",
+    "greeting": "Hola {{name}},",
+    "body": "El teu compte de KH Hub s'ha eliminat. Si no ho has demanat, contacta amb suport immediatament."
+  }
+}

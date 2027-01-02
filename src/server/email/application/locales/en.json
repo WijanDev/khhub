@@ -1,0 +1,43 @@
+{
+  "layoutFooter": "This email was sent by KH Hub. If you have questions, contact support.",
+  "passwordReset": {
+    "subject": "Reset your password - KH Hub",
+    "title": "Reset your password",
+    "heading": "Reset your password",
+    "greeting": "Hi {{name}},",
+    "body": "We received a request to reset your password. Click the button below to choose a new password.",
+    "action": "Reset Password",
+    "ignore": "If you didn't request this, you can safely ignore this email. The link will expire in 1 hour."
+  },
+  "welcome": {
+    "subject": "Welcome to KH Hub",
+    "title": "Welcome to KH Hub",
+    "heading": "Welcome, {{name}}!",
+    "body": "Thank you for joining KH Hub. We're excited to have you on board!",
+    "action": "Get Started"
+  },
+  "emailVerification": {
+    "subject": "Verify your email - KH Hub",
+    "title": "Verify your email",
+    "heading": "Verify your email address",
+    "greeting": "Hi {{name}},",
+    "body": "Please verify your email address by clicking the button below.",
+    "action": "Verify Email",
+    "ignore": "If you didn't create an account, you can safely ignore this email."
+  },
+  "invitation": {
+    "subject": "You are invited to KH Hub",
+    "title": "You are invited to KH Hub",
+    "heading": "You are invited to KH Hub",
+    "body": "You have been invited to join a congregation on KH Hub. Click the button below to accept the invitation and enter.",
+    "action": "Accept invitation",
+    "ignore": "If you were not expecting this invitation, you can ignore this email. The link expires in 7 days."
+  },
+  "accountDeleted": {
+    "subject": "Your KH Hub account has been deleted",
+    "title": "Account Deleted",
+    "heading": "Your account has been deleted",
+    "greeting": "Hi {{name}},",
+    "body": "Your KH Hub account has been deleted. If you didn't request this, please contact support immediately."
+  }
+}
