@@ -28,7 +28,7 @@ Keep one congregation's publisher records. A publisher may have no login. A same
 - States are `active` and `inactive`. Maintain means list, create, edit, and mark inactive
 - A publisher with no login stays a valid congregation record
 - The coordinator of that congregation, or a global admin, may list, create, edit, mark inactive, link, and unlink
-- A signed-in `member` cannot use this module
+- A signed-in `member` cannot use this module. After the server rejects that caller, `/app/publishers` shows the access-denied page
 - The coordinator of an inactive congregation may maintain publishers. A publisher member of an inactive congregation cannot
 - An archived congregation stays closed for every non-admin member, including the coordinator
 - A login link is allowed only inside the same congregation. At most one login per publisher and one publisher per login

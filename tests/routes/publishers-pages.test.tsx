@@ -1,10 +1,23 @@
 // @vitest-environment jsdom
+import { Component, type ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+class CatchRenderError extends Component<{ children: ReactNode }, { message: string }> {
+  state = { message: '' };
+
+  static getDerivedStateFromError(error: Error) {
+    return { message: error.message };
+  }
+
+  render() {
+    return this.state.message ? <p>{this.state.message}</p> : this.props.children;
+  }
+}
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -182,5 +195,34 @@ describe('publishers screens', () => {
     expect(await screen.findByRole('button', { name: 'app.publishers.unlink' })).toBeDefined();
     await userEvent.click(screen.getByRole('button', { name: 'app.publishers.unlink' }));
     expect(unlinkPublisherLoginFn).toHaveBeenCalled();
+  });
+
+  it('shows access denied when a signed-in member with a congregation is rejected', async () => {
+    useSession.mockReturnValue({
+      data: { user: { id: 'member-acme', role: 'user', name: 'Acme Publisher' } },
+      isPending: false,
+    });
+    getCurrentTenantFn.mockResolvedValue({
+      tenant: { id: 'tenant-001', name: 'Acme Corp', status: 'active' },
+      membership: { tenantId: 'tenant-001', role: 'member' },
+      isAdmin: false,
+    });
+    listPublishersFn.mockRejectedValue(new Error('Forbidden: coordinator required'));
+    listPublisherLoginsFn.mockRejectedValue(new Error('Forbidden: coordinator required'));
+
+    const { PublishersPage } = await import(
+      '@/features/publishers/presentation/pages/publishers'
+    );
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <CatchRenderError>
+        <PublishersPage />
+      </CatchRenderError>,
+    );
+
+    expect(await screen.findByText('Forbidden: coordinator required')).toBeDefined();
+    expect(screen.queryByText('app.publishers.create')).toBeNull();
+    expect(screen.queryByLabelText('app.publishers.displayName')).toBeNull();
+    consoleError.mockRestore();
   });
 });

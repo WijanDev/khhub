@@ -112,8 +112,12 @@ export function PublishersPage() {
     return <p className="text-muted-foreground">{t('common.loading')}</p>;
   }
 
+  if (error.startsWith('Forbidden') || error === 'Unauthorized') {
+    throw new Error(error === 'Unauthorized' ? 'Forbidden: coordinator required' : error);
+  }
+
   if (error && publishers.length === 0 && !tenantId) {
-    throw new Error(error.startsWith('Forbidden') || error === 'Unauthorized' ? error : 'Forbidden: coordinator required');
+    throw new Error('Forbidden: coordinator required');
   }
 
   return (
