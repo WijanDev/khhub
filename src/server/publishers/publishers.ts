@@ -338,7 +338,7 @@ function optionalEmail(value: string | null | undefined): string | null {
 
 function optionalText(value: string | null | undefined): string | null {
   const text = value?.trim() ?? '';
-  return text ? text : null;
+  return text || null;
 }
 
 function toPublisher(row: Record<string, unknown>): PublisherRecord {
@@ -359,5 +359,5 @@ function toPublisher(row: Record<string, unknown>): PublisherRecord {
 
 function optionalStored(value: unknown): string | null {
   const text = sqlText(value);
-  return text ? text : null;
+  return text || null;
 }
