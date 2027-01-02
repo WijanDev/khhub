@@ -500,6 +500,113 @@ describe('publishers module', () => {
     expect(linked).toHaveLength(0);
   });
 
+  it('covers remaining publisher validation, tenant, and login-list paths', async () => {
+    const publishers = await import('../../src/server/publishers/publishers');
+    const client = await createMigratedClient();
+    clients.push(client);
+    const tenants = await tenantIds(client);
+    await seedCongregationPeople(client, tenants);
+    await setTenantStatus(client, tenants.acme, 'active');
+
+    await expect(
+      publishers.createPublisher(client, coordinatorActor(), {
+        tenantId: tenants.acme,
+        displayName: 'A'.repeat(101),
+      }),
+    ).rejects.toThrow(/100 characters/);
+    await expect(
+      publishers.createPublisher(client, coordinatorActor(), {
+        tenantId: tenants.acme,
+        displayName: 'Fake Invalid Email',
+        email: 'not-an-email',
+      }),
+    ).rejects.toThrow(/Email is invalid/);
+
+    const created = await publishers.createPublisher(client, coordinatorActor(), {
+      tenantId: tenants.acme,
+      displayName: 'Fake Optional Fields',
+      email: '  ',
+      phone: '  ',
+      notes: '  ',
+    });
+    expect(created.email).toBeNull();
+    expect(created.phone).toBeNull();
+    expect(created.notes).toBeNull();
+
+    const updated = await publishers.updatePublisher(client, coordinatorActor(), {
+      tenantId: tenants.acme,
+      id: created.id,
+      email: 'fake.optional@example.test',
+      phone: '600000009',
+    });
+    expect(updated.email).toBe('fake.optional@example.test');
+    expect(updated.phone).toBe('600000009');
+
+    await expect(
+      publishers.linkPublisherLogin(client, coordinatorActor(), {
+        tenantId: tenants.acme,
+        publisherId: created.id,
+        userId: '   ',
+      }),
+    ).rejects.toThrow(/Login is required/);
+
+    const linked = await publishers.linkPublisherLogin(client, coordinatorActor(), {
+      tenantId: tenants.acme,
+      publisherId: created.id,
+      userId: 'member-acme',
+    });
+    const relinked = await publishers.linkPublisherLogin(client, coordinatorActor(), {
+      tenantId: tenants.acme,
+      publisherId: created.id,
+      userId: 'member-acme',
+    });
+    expect(relinked.linkedUserId).toBe(linked.linkedUserId);
+
+    const logins = await publishers.listPublisherLogins(client, coordinatorActor(), {
+      tenantId: tenants.acme,
+    });
+    expect(logins.map((login) => login.userId)).toEqual(
+      expect.arrayContaining(['coord-acme', 'member-acme']),
+    );
+
+    const current = await publishers.listPublishers(client, coordinatorActor());
+    expect(current.map((row) => row.id)).toContain(created.id);
+
+    await insertUser(client, {
+      id: 'loner-1',
+      email: 'loner@example.test',
+      name: 'Loner',
+      role: 'user',
+    });
+    await expect(
+      publishers.listPublishers(client, { id: 'loner-1', role: 'user', banned: false }),
+    ).rejects.toThrow(/Tenant is required/);
+    await expect(
+      publishers.listPublishers(client, coordinatorActor(), { tenantId: 'missing-congregation' }),
+    ).rejects.toThrow(/Congregation not found/);
+
+    await setTenantStatus(client, tenants.acme, 'suspended');
+    await expect(
+      publishers.listPublishers(client, coordinatorActor(), { tenantId: tenants.acme }),
+    ).rejects.toThrow(/congregation is closed/);
+
+    const unknownStatusClient = {
+      execute: async (statement: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof statement === 'string' ? statement : statement.sql;
+        if (sql.includes('FROM tenants')) {
+          return { rows: [{ id: tenants.acme, status: 'paused' }] };
+        }
+        if (sql.includes('user_tenants')) {
+          return { rows: [{ user_id: 'coord-acme', role: 'coordinator', tenant_id: tenants.acme }] };
+        }
+        return { rows: [] };
+      },
+    };
+    await expect(
+      publishers.listPublishers(unknownStatusClient, coordinatorActor(), { tenantId: tenants.acme }),
+    ).rejects.toThrow(/congregation is closed/);
+  });
+
   it('reads and writes publishers through the tenant-scoped data layer', () => {
     const source = readRepoFile('src/server/publishers/publishers.ts');
     expect(source).toMatch(/createTenantScopedData/);
