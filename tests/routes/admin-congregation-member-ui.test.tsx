@@ -115,7 +115,7 @@ describe('admin congregation member surfaces', () => {
     );
     expect(screen.getAllByText('app.sidebar.tenants').length).toBeGreaterThan(0);
     expect(screen.getAllByText('app.sidebar.users').length).toBeGreaterThan(0);
-    expect(screen.getByText('app.sidebar.congregation')).toBeDefined();
+    await waitFor(() => expect(screen.getByText('app.sidebar.congregation')).toBeDefined());
   });
 
   it('does not show the waiting screen on the dashboard when the admin congregation is inactive', async () => {

@@ -278,7 +278,8 @@
       "users": "Users",
       "invitations": "Invitations",
       "congregation": "Congregation",
-      "settings": "Settings"
+      "settings": "Settings",
+      "publishers": "Publishers"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -438,6 +439,35 @@
         "appleNotLinked": "Apple is not linked yet.",
         "linkError": "The social provider could not be linked."
       }
+    },
+    "publishers": {
+      "title": "Publishers",
+      "description": "Keep this congregation publisher records, including publishers who have no login.",
+      "congregation": "Congregation",
+      "createTitle": "Add publisher",
+      "editTitle": "Edit publisher",
+      "formDescription": "Display name is required. Email, phone, and notes are optional. Fake data only.",
+      "displayName": "Display name",
+      "email": "Email",
+      "phone": "Phone",
+      "notes": "Notes",
+      "create": "Add publisher",
+      "save": "Save publisher",
+      "listTitle": "Congregation publishers",
+      "listDescription": "Active and inactive records stay on this congregation. Hard delete is not offered.",
+      "empty": "No publishers yet.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "linked": "Login linked",
+      "noLogin": "No login",
+      "edit": "Edit",
+      "markInactive": "Mark inactive",
+      "linkLogin": "Link login",
+      "chooseLogin": "Choose a login",
+      "link": "Link",
+      "unlink": "Unlink",
+      "loadError": "Publishers could not be loaded.",
+      "saveError": "The publisher change could not be saved."
     }
   }
 }

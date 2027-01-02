@@ -278,7 +278,8 @@
       "users": "Usuarios",
       "invitations": "Invitaciones",
       "congregation": "Congregación",
-      "settings": "Configuración"
+      "settings": "Configuración",
+      "publishers": "Publicadores"
     },
     "dashboard": {
       "title": "Panel",
@@ -438,6 +439,35 @@
         "appleNotLinked": "Apple aún no está vinculado.",
         "linkError": "No se pudo vincular el proveedor social."
       }
+    },
+    "publishers": {
+      "title": "Publicadores",
+      "description": "Mantén los registros de publicadores de esta congregación, incluidos quienes no tienen acceso.",
+      "congregation": "Congregación",
+      "createTitle": "Añadir publicador",
+      "editTitle": "Editar publicador",
+      "formDescription": "El nombre visible es obligatorio. El correo, el teléfono y las notas son opcionales. Solo datos ficticios.",
+      "displayName": "Nombre visible",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "notes": "Notas",
+      "create": "Añadir publicador",
+      "save": "Guardar publicador",
+      "listTitle": "Publicadores de la congregación",
+      "listDescription": "Los registros activos e inactivos permanecen en esta congregación. No se ofrece el borrado definitivo.",
+      "empty": "Todavía no hay publicadores.",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "linked": "Acceso vinculado",
+      "noLogin": "Sin acceso",
+      "edit": "Editar",
+      "markInactive": "Marcar inactivo",
+      "linkLogin": "Vincular acceso",
+      "chooseLogin": "Elige un acceso",
+      "link": "Vincular",
+      "unlink": "Desvincular",
+      "loadError": "No se pudieron cargar los publicadores.",
+      "saveError": "No se pudo guardar el cambio del publicador."
     }
   }
 }

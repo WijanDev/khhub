@@ -19,6 +19,8 @@ user    1──* session
 user    1──* account
 user    1──* invitations
 tenants 1──* invitations
+tenants 1──* publishers
+user    1──o publishers
 verification   (standalone tokens)
 ```
 
@@ -63,6 +65,10 @@ Membership of a user in a tenant with role `owner` / `coordinator` / `member` / 
 
 Pending invite for one email and one congregation. `token_hash` stores a SHA-256 hash of the accept token. `membership_role` is `member` or `coordinator`. Status is `pending`, `accepted`, or `revoked`.
 
+### `publishers`
+
+Congregation publisher records. Required `display_name`; optional `email`, `phone`, `notes`, and `linked_user_id`; `tenant_id`; `status` `active` or `inactive`; text timestamps. A unique partial index keeps at most one publisher per linked login.
+
 ## Migration history and leftover seed
 
 | Step | Effect on data                                                                                                                |
@@ -77,6 +83,7 @@ Pending invite for one email and one congregation. `token_hash` stores a SHA-256
 | 0008 | Adds archived congregation status, defaults new congregations to inactive, and keeps at most one coordinator per congregation |
 | 0009 | Adds `user_tenants.is_elder` and marks existing coordinators as elders                                                        |
 | 0010 | Adds nullable `user.language` for account-mail localization                                                                   |
+| 0011 | Adds congregation `publishers` records with optional login link                                                               |
 
 After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 may contain earlier accounts. Create the first admin with `npm run bootstrap:admin`. New accounts come from invitations.
 
@@ -101,4 +108,4 @@ R2 is not relational. Isolation is by key prefix and congregation membership. St
 
 Product scope: one tenant is one congregation. Publishers are congregation records. A login user may link to a publisher. Not every publisher has an account. The product includes publishers, families, groups, meetings, territories, field service reports, and assignments.
 
-There are no tables for publishers, families, groups, meetings, territories, field service reports, or assignments. Each congregation module will add the tables that module needs. The current schema is the generic tenant and user admin platform underneath. Congregation reads and writes go through the tenant-scoped data layer on central D1 `khhub-start-db`, bound by `tenant_id`. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.
+The `publishers` table stores congregation publisher records: required display name; optional email, phone, notes, and linked user id; `tenant_id`; `active` or `inactive`; and timestamps. There are no tables yet for families, groups, meetings, territories, field service reports, or assignments. Each congregation module adds the tables that module needs. Congregation reads and writes go through the tenant-scoped data layer on central D1 `khhub-start-db`, bound by `tenant_id`. A later hybrid keeps that D1 as the control plane and gives each congregation its own database. Migration stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are kept from the start.

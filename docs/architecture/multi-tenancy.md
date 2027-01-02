@@ -29,7 +29,7 @@ That control plane can host many congregations. Congregation records start on th
 | Membership writes | Implemented as global admin server functions and invitation acceptance. Stored tenant management role is `coordinator` |
 | Invite-only onboarding | Implemented. Public signup is closed |
 | Opening a tenant database | Not implemented (`TenantDbManager.createClient` returns the connection string only) |
-| Congregation tables in central D1 | Not implemented. Each module will add its own tables |
+| Congregation tables in central D1 | Publishers table implemented. Other modules will add their own tables |
 | Tenant-scoped data layer | Implemented. Callers do not pass SQL. The layer injects the scoped `tenant_id` on every congregation read and write |
 | Hybrid per-congregation databases | Later; not implemented |
 | Active tenant in the web app | No switcher |
@@ -62,4 +62,4 @@ Before publisher or report modules can hold real data, the platform needs:
 
 A later hybrid can move each congregation’s records to its own database while central D1 stays the control plane. That move stays bounded if `tenant_id`, the access layer, and tenant-bound R2 keys are already in place.
 
-Current-tenant resolution, membership checks, and the tenant-scoped data layer are in place. Congregation module tables are still missing. Until those tables exist, congregation records cannot hold real data. Real congregation personal data stays off. Local and development environments use fake data only.
+Current-tenant resolution, membership checks, the tenant-scoped data layer, and the publishers table are in place. Other congregation module tables are still missing. Real congregation personal data stays off. Local and development environments use fake data only.

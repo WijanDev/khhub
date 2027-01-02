@@ -18,7 +18,7 @@ Each factory:
 3. Instantiates repositories and use cases
 4. For user deletion, also creates the email service from env
 
-Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Congregation admin operations use the congregation domain after an admin session check. Congregation activation and coordinator replacement use that domain after a signed-in session check. Invitation create uses the invitation domain after a signed-in admin or coordinator check. Invitation context uses the invitation domain after a signed-in, non-banned session check. Invitation preview and accept use the invitation domain after a valid invitation token. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
+Root Start server functions in [`src/functions`](../../src/functions) call the same factories after an admin session check. Congregation admin operations use the congregation domain after an admin session check. Congregation activation and coordinator replacement use that domain after a signed-in session check. Invitation create uses the invitation domain after a signed-in admin or coordinator check. Invitation context uses the invitation domain after a signed-in, non-banned session check. Invitation preview and accept use the invitation domain after a valid invitation token. Publishers server functions use the publishers domain after a signed-in, non-banned session check. Storage server routes call `getStorageUseCases(env)` after session checks. Auth does not use use cases. [`getStartAuth`](../../src/server/auth/better-auth.ts) takes `{ env, req.url }` and requires a strong `AUTH_SECRET`.
 
 ## Feature module shape
 
@@ -65,7 +65,7 @@ A signed-in member resolves their single congregation. A global admin with membe
 
 Layer: [`src/server/tenancy/tenant-data.ts`](../../src/server/tenancy/tenant-data.ts).
 
-Congregation reads and writes on central D1 go through `createTenantScopedData`. Callers do not pass SQL. The layer builds `select`, `insert`, `update`, and `batchUpdate` statements and injects the scoped `tenant_id`. Congregation file keys are built as `tenants/{tenantId}/files/{filename}`. Control-plane tenant CRUD stays on the unscoped client.
+Congregation reads and writes on central D1 go through `createTenantScopedData`. Callers do not pass SQL. The layer builds `select`, `insert`, `update`, and `batchUpdate` statements and injects the scoped `tenant_id`. Publishers reads and writes use that layer. Congregation file keys are built as `tenants/{tenantId}/files/{filename}`. Control-plane tenant CRUD stays on the unscoped client.
 
 ## Tenants
 

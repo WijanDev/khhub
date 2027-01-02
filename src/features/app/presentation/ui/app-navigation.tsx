@@ -2,11 +2,11 @@ import { Button } from "@/shared/infrastructure/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LayoutDashboard, Building2, Users, Settings, MailPlus, Landmark } from "lucide-react";
+import { LayoutDashboard, Building2, Users, Settings, MailPlus, Landmark, BookUser } from "lucide-react";
 import { useAppStore } from "@/shared/application/stores/app-store";
 import { useSession } from "@/shared/infrastructure/lib/auth-client";
 import { getCurrentTenantFn } from "@/functions/tenancy";
-import { isGlobalAdminRole } from "@/shared/types/roles";
+import { isGlobalAdminRole, isTenantCoordinatorRole } from "@/shared/types/roles";
 
 export function AppNavigation() {
     const { closeSidebar } = useAppStore();
@@ -14,17 +14,26 @@ export function AppNavigation() {
     const { data: session } = useSession();
     const isAdmin = isGlobalAdminRole(session?.user?.role);
     const [hasMembership, setHasMembership] = useState(false);
+    const [isCoordinator, setIsCoordinator] = useState(false);
 
     useEffect(() => {
         if (!session?.user) {
             setHasMembership(false);
+            setIsCoordinator(false);
             return;
         }
         getCurrentTenantFn()
-            .then((current) => setHasMembership(Boolean(current.membership ?? current.tenant)))
-            .catch(() => setHasMembership(false));
+            .then((current) => {
+                setHasMembership(Boolean(current.membership ?? current.tenant));
+                setIsCoordinator(isTenantCoordinatorRole(current.membership?.role));
+            })
+            .catch(() => {
+                setHasMembership(false);
+                setIsCoordinator(false);
+            });
     }, [session]);
 
+    const canMaintainPublishers = isAdmin || isCoordinator;
     const sidebarLinks = [
         { to: '/app/dashboard', label: t('app.sidebar.dashboard'), icon: LayoutDashboard },
         ...(isAdmin
@@ -36,6 +45,9 @@ export function AppNavigation() {
                     : []),
             ]
             : [{ to: '/app/congregation' as const, label: t('app.sidebar.congregation'), icon: Landmark }]),
+        ...(canMaintainPublishers
+            ? [{ to: '/app/publishers' as const, label: t('app.sidebar.publishers'), icon: BookUser }]
+            : []),
         { to: '/app/invitations', label: t('app.sidebar.invitations'), icon: MailPlus },
         { to: '/app/settings', label: t('app.sidebar.settings'), icon: Settings },
     ];

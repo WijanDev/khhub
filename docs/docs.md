@@ -54,14 +54,14 @@ The implemented domain is still the **generic multi-tenant admin platform** unde
 
 - Public landing and about pages
 - Email/password authentication with verification, password reset, invite-only onboarding, and explicit Google or Apple linking after sign-in
-- Authenticated app shell (dashboard, users, invitations, congregations, congregation status, settings). A signed-in person without permission sees an access-denied page in that shell
+- Authenticated app shell (dashboard, users, invitations, congregations, congregation status, publishers, settings). A signed-in person without permission sees an access-denied page in that shell
 - Global admin module for congregation create, edit, archive, coordinator assignment, activation, invitations, and account ban, delete, and admin naming. A global admin who belongs to a congregation keeps that module and also enters the congregation as a member
-- Server functions for users, tenants, tenant database connections, cache purge, invitations, congregation lifecycle, and current-tenant resolution
+- Server functions for users, tenants, tenant database connections, cache purge, invitations, congregation lifecycle, publishers, and current-tenant resolution
 - Authenticated storage server routes for tenant files and avatars. Tenant files require congregation membership, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator
 - Email delivery through Cloudflare Email Sending
 - English, Spanish, and Catalan UI strings
 
-Congregation modules (publishers, families, groups, meetings, territories, field service reports, and assignments) are **not implemented**. Congregation reads and writes that already exist go through the tenant-scoped data layer on central D1. Each module will add its own tables. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`). Local and development data must stay fake.
+Publishers are implemented: a coordinator or global admin can list, create, edit, and mark publishers inactive, and can link or unlink a same-congregation login. Other congregation modules (families, groups, meetings, territories, field service reports, and assignments) are **not implemented**. Congregation reads and writes go through the tenant-scoped data layer on central D1. Each module adds its own tables. Seed data is leftover demo tenants (`Acme Corp`, `Stark Industries`). Local and development data must stay fake.
 
 Treat this `docs/` tree as the current description of the TypeScript/Cloudflare app. Agents start at [`../AGENTS.md`](../AGENTS.md).
 
@@ -150,6 +150,10 @@ The Start app listens on `localhost:3000` with `npm run dev`. It serves the curr
 - [Global admin module](./features/admin/global-admin-module.md)
 - [Congregation access](./features/congregations/congregation-access.md)
 
+### Publishers
+
+- [Publishers](./features/publishers/publishers.md)
+
 ### App shell
 
 - [Dashboard](./features/app/dashboard.md)
@@ -203,8 +207,8 @@ Useful scripts are listed in [stack/monorepo.md](./stack/monorepo.md). Deploymen
 | Role edit, membership UI | Coordinator assignment is on the congregation admin page |
 | Settings save / password / delete account | Implemented. Profile name, language, password change, and self-delete use Better Auth. Self-delete is blocked for the current coordinator and the last global admin |
 | Storage API | Implemented; no web UI. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. Inactive coordinator access is allowed. Archived files stay closed for non-admin members |
-| Congregation domain | Modules not started. Tenant-scoped data layer is implemented on central D1. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
-| API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator. Avatar writes require the owner or an admin |
+| Congregation domain | Publishers module implemented. Families, groups, meetings, territories, field service reports, and assignments are not started. Tenant-scoped data layer is implemented on central D1. Product includes publishers, families, groups, meetings, territories, field service reports, and assignments. First slice is publishers and groups |
+| API authorization on business routes | Users, tenants, connections, cache purge, and congregation admin operations require an admin session. Congregation activation requires the assigned coordinator or an admin. Congregation access and current-tenant resolution require a signed-in, non-banned session. Invitation create requires a signed-in admin or coordinator. Invitation context requires a signed-in, non-banned session. Invitation preview and accept use a valid invitation token. Publishers server functions require a signed-in, non-banned coordinator of that congregation, or a global admin. A signed-in person without permission sees the access-denied page; anonymous visitors redirect to sign-in. Start storage routes require a session. Tenant files require membership of that congregation, or a global admin. The coordinator of an inactive congregation may use those files before activation. Publisher members of an inactive congregation cannot. Archived congregation files stay closed for every non-admin member, including the coordinator. Avatar writes require the owner or an admin |
 
 ## Tickets
 

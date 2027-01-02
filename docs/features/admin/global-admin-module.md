@@ -38,4 +38,4 @@ Give the global `admin` a reserved module to create, edit, and archive congregat
 ## Gaps
 
 - Current-tenant resolution and membership enforcement on other requests remain a later change
-- Congregation publisher, profile, and responsibility records are not implemented. The elder mark is not a full profile
+- Congregation profile and responsibility records are not implemented. The elder mark is not a full profile. Publishers are a separate congregation module

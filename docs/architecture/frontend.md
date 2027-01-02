@@ -32,6 +32,7 @@ root
     ├── /app/invitations
     ├── /app/tenants
     ├── /app/congregation
+    ├── /app/publishers
     └── /app/settings
 ```
 
@@ -58,7 +59,7 @@ TanStack Query is provided in the router `Wrap` and integrated with SSR Query.
 | Client           | File                                                                                                                                                                                                                                                                                                             | Used for                                                                            |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Better Auth      | [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/infrastructure/lib/auth-client.ts)                                                                                                                                                                                                             | Same-origin session and auth mutations at `/api/auth`                               |
-| Server functions | [`src/functions/hello.ts`](../../src/functions/hello.ts), [`src/functions/users.ts`](../../src/functions/users.ts), [`src/functions/tenants.ts`](../../src/functions/tenants.ts), [`src/functions/cache.ts`](../../src/functions/cache.ts), [`src/functions/invitations.ts`](../../src/functions/invitations.ts) | Public home status, admin users, tenants, connections, cache purge, and invitations |
+| Server functions | [`src/functions/hello.ts`](../../src/functions/hello.ts), [`src/functions/users.ts`](../../src/functions/users.ts), [`src/functions/tenants.ts`](../../src/functions/tenants.ts), [`src/functions/cache.ts`](../../src/functions/cache.ts), [`src/functions/invitations.ts`](../../src/functions/invitations.ts), [`src/functions/publishers.ts`](../../src/functions/publishers.ts) | Public home status, admin users, tenants, connections, cache purge, invitations, and publishers |
 | Storage routes   | [`src/routes/api/storage`](../../src/routes/api/storage)                                                                                                                                                                                                                                                         | Authenticated tenant files and avatars; no page calls them yet                      |
 | Query hooks      | [`src/shared/infrastructure/lib/queries/users.ts`](../../src/shared/infrastructure/lib/queries/users.ts), [`src/shared/infrastructure/lib/queries/tenants.ts`](../../src/shared/infrastructure/lib/queries/tenants.ts)                                                                                           | Lists, detail, and mutations through those server functions                         |
 
@@ -87,6 +88,7 @@ See [../stack/front.md](../stack/front.md). Default language is Spanish. Users d
 | Dashboard    | Session name, resolved congregation, waiting state, and role-appropriate links | Congregation activity modules are not started |
 | Users        | List, delete, cache purge, invite link to `/app/invitations`                   | —                                             |
 | Invitations  | Invite form for admin and coordinator                                          | —                                             |
+| Publishers   | List, create, edit, mark inactive, link and unlink a same-congregation login   | —                                             |
 | Tenants      | List                                                                           | Create, detail, connections                   |
 | Settings     | Profile name, language, password change, self-delete                           | Avatar upload                                 |
 

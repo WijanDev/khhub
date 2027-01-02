@@ -643,9 +643,9 @@ describe('global admin congregation module', () => {
     expect(stored?.status).toBe('inactive');
   });
 
-  it('does not build publisher, profile, or responsibility modules', () => {
+  it('does not build profile or responsibility modules', () => {
     expect(readRepoFile('docs/docs.md')).toMatch(/publishers, families, groups/);
-    expect(readRepoFile('docs/docs.md')).toMatch(/not implemented/);
-    expect(readRepoFile('src/server/db/schema.ts')).not.toMatch(/publishers|responsibilities/);
+    expect(readRepoFile('src/server/db/schema.ts')).toMatch(/publishers/);
+    expect(readRepoFile('src/server/db/schema.ts')).not.toMatch(/responsibilities/);
   });
 });

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, congregations, users, invitations, congregation status, and settings.
+Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, congregations, users, invitations, congregation status, publishers, and settings.
 
 ## Code
 
@@ -26,7 +26,7 @@ Authenticated chrome: header, sidebar, mobile drawer, and links to dashboard, co
 ## Behavior
 
 - Anonymous `/app/*` redirects to `/auth/signin`
-- Sidebar shows the signed-in user. Admin sees congregations and users. Other signed-in people see congregation status. An admin who belongs to a congregation also sees congregation status. Invitations and settings stay available. Server checks remain the authorization boundary
+- Sidebar shows the signed-in user. Admin sees congregations and users. Other signed-in people see congregation status. An admin who belongs to a congregation also sees congregation status. A coordinator or global admin sees publishers. Invitations and settings stay available. Server checks remain the authorization boundary
 - Header, sidebar, and cards use solid paper surfaces in the shared light style
 - Mobile: overlay + toggle stored in Zustand
 - [`src/routes/app.index.tsx`](../../../src/routes/app.index.tsx) redirects `/app` to `/app/dashboard`

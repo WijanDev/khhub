@@ -31,6 +31,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - A person who already belongs to a congregation cannot accept another invitation
 - Authorization is on the server. Anonymous, banned, and publisher callers cannot create invitations
 - Invitation writes for one congregation, and the membership insert on accept, go through the tenant-scoped data layer
+- Invitation acceptance does not auto-link the new login to a publisher
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`
 - Invitation mail uses the recipient's saved language when a user row exists, otherwise Spanish
 - `/auth/invite` and the invitation email use the shared light paper style

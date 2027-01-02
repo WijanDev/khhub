@@ -3,6 +3,7 @@ import { playwright } from 'vite-plus/test/browser-playwright';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import {
+  exercisePublishersFlow,
   measurePublicHeaderFit,
   measureUsersListFit,
   openLocalApp,
@@ -57,6 +58,7 @@ export default defineConfig({
               requestLocalApp,
               measurePublicHeaderFit,
               measureUsersListFit,
+              exercisePublishersFlow,
             },
           },
         },
