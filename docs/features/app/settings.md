@@ -22,6 +22,7 @@ Let the signed-in user manage profile name, language, password, Google or Apple 
 ## Behavior
 
 - Route: `/app/settings`
+- Settings cards use the shared light paper surfaces
 - Shows session name and email (email disabled)
 - Language switcher works. The language label is translated
 - Saving the profile updates the signed-in person's name through Better Auth `updateUser`

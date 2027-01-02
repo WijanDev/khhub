@@ -288,7 +288,7 @@ describe('uncovered auth and app pages', () => {
     await user.click(screen.getByTitle('app.users.refresh'));
     const deleteButtons = screen
       .getAllByRole('button')
-      .filter((button) => button.className.includes('text-red-500'));
+      .filter((button) => button.className.includes('text-[#7a2e2e]'));
     await user.click(deleteButtons[0]!);
     await waitFor(() => expect(mutateAsync).toHaveBeenCalled());
 

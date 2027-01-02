@@ -18,6 +18,7 @@ Landing page after sign-in. Greets the signed-in person, shows the resolved cong
 ## Behavior
 
 - Route: `/app/dashboard` (parent `/app` requires a session)
+- Dashboard cards use the shared light paper surfaces
 - Greets the user with the session name
 - Shows the resolved current congregation for a signed-in member, including a global admin who belongs to a congregation
 - A member of an inactive congregation sees that registration is complete and that the congregation is not yet active

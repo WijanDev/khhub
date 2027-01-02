@@ -20,6 +20,7 @@ Public registration is closed. `/auth/signup` tells a visitor that KH Hub is inv
 ## Behavior
 
 - Route: `/auth/signup`
+- The invite-only notice uses the same light paper auth card as sign-in
 - The page does not collect name, email, or password
 - Better Auth email sign-up is disabled, so `POST /api/auth/sign-up/email` does not create an account
 - Google and Apple sign-up are also disabled. Email `disableSignUp` does not close social registration by itself

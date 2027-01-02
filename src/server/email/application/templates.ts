@@ -8,13 +8,14 @@ import { mailText } from './mail-i18n';
 import { resolveMailLanguage } from './mail-language';
 
 const LAYOUT = {
-  backgroundColor: '#0a0a0f',
-  textColor: '#e8e8f0',
-  cardBackground: 'linear-gradient(135deg, #15151f 0%, #1a1a28 100%)',
-  accentGradient: 'linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ff006a 100%)',
-  mutedColor: '#9090a0',
-  secondaryMutedColor: '#606070',
-  borderColor: 'rgba(255, 255, 255, 0.06)',
+  backgroundColor: '#f6f1e8',
+  textColor: '#2c2a28',
+  cardBackground: '#fbf8f3',
+  accentColor: '#2c4460',
+  accentForeground: '#fbf8f3',
+  mutedColor: '#5a564f',
+  secondaryMutedColor: '#5a564f',
+  borderColor: '#c4bbb0',
 };
 
 /**
@@ -29,9 +30,9 @@ function wrapTemplate(title: string, content: string, language: unknown): string
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: ${LAYOUT.backgroundColor}; color: ${LAYOUT.textColor}; padding: 40px 20px;">
-  <div style="max-width: 480px; margin: 0 auto; background: ${LAYOUT.cardBackground}; border-radius: 12px; padding: 40px; border: 1px solid ${LAYOUT.borderColor};">
-    <h1 style="margin: 0 0 24px; font-size: 24px; background: ${LAYOUT.accentGradient}; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+<body style="font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: ${LAYOUT.backgroundColor}; color: ${LAYOUT.textColor}; padding: 40px 20px;">
+  <div style="max-width: 480px; margin: 0 auto; background: ${LAYOUT.cardBackground}; border-radius: 8px; padding: 40px; border: 1px solid ${LAYOUT.borderColor};">
+    <h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 600; color: ${LAYOUT.accentColor};">
       KH Hub
     </h1>
     ${content}
@@ -46,7 +47,7 @@ function wrapTemplate(title: string, content: string, language: unknown): string
 }
 
 function actionButton(url: string, label: string): string {
-  return `<a href="${escapeHtml(url)}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+  return `<a href="${escapeHtml(url)}" style="display: inline-block; background: ${LAYOUT.accentColor}; color: ${LAYOUT.accentForeground}; text-decoration: none; padding: 12px 32px; border-radius: 6px; font-weight: 600; font-size: 14px;">
       ${escapeHtml(label)}
     </a>`;
 }
@@ -59,7 +60,7 @@ export const EmailTemplates = {
     const lng = resolveMailLanguage(language);
     const safeName = escapeHtml(name);
     const content = `
-    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600; color: ${LAYOUT.textColor};">
       ${escapeHtml(mailText(lng, 'passwordReset.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
@@ -81,7 +82,7 @@ export const EmailTemplates = {
     const lng = resolveMailLanguage(language);
     const safeName = escapeHtml(name);
     const content = `
-    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600; color: ${LAYOUT.textColor};">
       ${mailText(lng, 'welcome.heading', { name: safeName })}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
@@ -99,7 +100,7 @@ export const EmailTemplates = {
     const lng = resolveMailLanguage(language);
     const safeName = escapeHtml(name);
     const content = `
-    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600; color: ${LAYOUT.textColor};">
       ${escapeHtml(mailText(lng, 'emailVerification.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
@@ -120,7 +121,7 @@ export const EmailTemplates = {
   invitation(inviteUrl: string, language?: unknown): string {
     const lng = resolveMailLanguage(language);
     const content = `
-    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600; color: ${LAYOUT.textColor};">
       ${escapeHtml(mailText(lng, 'invitation.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
@@ -141,7 +142,7 @@ export const EmailTemplates = {
     const lng = resolveMailLanguage(language);
     const safeName = escapeHtml(name);
     const content = `
-    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
+    <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600; color: ${LAYOUT.textColor};">
       ${escapeHtml(mailText(lng, 'accountDeleted.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">

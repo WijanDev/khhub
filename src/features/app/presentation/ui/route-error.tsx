@@ -64,7 +64,7 @@ function RouteMessage({
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col" data-testid={testId}>
-      <Card className="border-border/50 bg-card/50">
+      <Card className="border-border bg-card">
         <CardHeader>
           <div className="bg-primary/10 text-primary mb-2 flex h-12 w-12 items-center justify-center rounded-full">
             {icon}

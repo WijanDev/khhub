@@ -27,6 +27,7 @@ Show every user account to an administrator.
 - The list server function returns `{ users: User[] }` with Better Auth fields (`image`, `role`, `banned`, `emailVerified`)
 - List is cached in KV for 15 minutes
 - UI shows avatar/initial, email verification, role, banned/active
+- On a narrow viewport the users list stacks and wraps so Spanish, English, and Catalan labels stay fully visible
 - The displayed global role uses `roles.*` labels. Spanish shows `admin` as «administrador». Stored `user.role` stays `user` or `admin`
 - Refresh invalidates the query; the users page calls the `purgeCache` server function
 - Admin can ban, unban, delete, and name another `admin` from this page

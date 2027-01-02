@@ -24,6 +24,7 @@ Authenticate an existing user with email and password, then send them to the app
 ## Behavior
 
 - Route: `/auth/signin`
+- The form sits on a solid paper auth card in the shared light style, with visible keyboard focus on the fields and buttons
 - Form: TanStack Form + `SignInSchema` (email, password 8–128)
 - Submit calls `signIn.email`
 - Unverified email shows [`EmailVerificationCard`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)
