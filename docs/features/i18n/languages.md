@@ -28,6 +28,7 @@ Serve the web UI in Spanish, English, and Catalan.
 - The access-denied page uses `app.accessDenied` in Spanish, English, and Catalan
 - Root sets `<html lang>`
 - Spanish, English, and Catalan labels stay on the shared light layout
+- The public header wraps on a narrow viewport so translated labels stay fully visible
 - A signed-in language change writes `user.language` through Better Auth `updateUser`. Anonymous changes stay in the browser stores
 - Account mail reads that saved language. Missing or unknown values use Spanish
 

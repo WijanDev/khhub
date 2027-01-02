@@ -45,6 +45,67 @@ export const requestLocalApp: BrowserCommand<[LocalAppRequest], LocalAppResponse
   };
 };
 
+export type PublicHeaderFit = {
+  language: string;
+  innerWidth: number;
+  scrollWidth: number;
+  overflow: number;
+  clippedLabels: string[];
+};
+
+export const measurePublicHeaderFit: BrowserCommand<[string], PublicHeaderFit> = async (
+  ctx,
+  language,
+) => {
+  if (ctx.provider.name !== 'playwright') {
+    throw new Error(
+      `measurePublicHeaderFit requires the Playwright provider, got ${ctx.provider.name}`,
+    );
+  }
+
+  const page = await ctx.context.newPage();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(new URL('/', localAppOrigin).toString(), {
+      waitUntil: 'load',
+      timeout: 30_000,
+    });
+    await page.evaluate((code) => {
+      localStorage.setItem('khhub-language', code);
+    }, language);
+    await page.reload({ waitUntil: 'load', timeout: 30_000 });
+    const expectedSignIn =
+      language === 'en' ? 'Sign in' : language === 'ca' ? 'Iniciar sessió' : 'Iniciar sesión';
+    await page.waitForFunction(
+      (label) => document.querySelector('header')?.innerText.includes(label) ?? false,
+      expectedSignIn,
+      { timeout: 15_000 },
+    );
+
+    return await page.evaluate((code) => {
+      const header = document.querySelector('header');
+      const clippedLabels = [...(header?.querySelectorAll('a, button') ?? [])]
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          const text = (element.textContent || '').trim() || element.getAttribute('aria-label') || '';
+          const clipped = rect.right > window.innerWidth + 0.5 || rect.left < -0.5;
+          return clipped ? text || '(unlabeled control)' : '';
+        })
+        .filter(Boolean);
+
+      return {
+        language: code,
+        innerWidth: window.innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        clippedLabels,
+      };
+    }, language);
+  } finally {
+    await page.close();
+  }
+};
+
 export const openLocalApp: BrowserCommand<[string], LocalAppVisit> = async (ctx, path) => {
   if (ctx.provider.name !== 'playwright') {
     throw new Error(`openLocalApp requires the Playwright provider, got ${ctx.provider.name}`);

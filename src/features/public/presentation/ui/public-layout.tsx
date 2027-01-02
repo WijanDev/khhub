@@ -25,17 +25,17 @@ function PublicHeader({ isAuthRoute }: Readonly<{ isAuthRoute: boolean }>) {
 
     return (
         <header className="sticky top-0 z-50 border-b border-border bg-background">
-            <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
                 <Link
                     to="/"
-                    className="text-xl font-semibold tracking-tight text-primary"
+                    className="shrink-0 text-xl font-semibold tracking-tight text-primary"
                 >
                     KH Hub
                 </Link>
-                <div className="flex items-center gap-1">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1">
                     {!isAuthRoute && (
                         <>
-                            <Button variant="ghost" size="sm" asChild>
+                            <Button variant="ghost" size="sm" className="whitespace-nowrap" asChild>
                                 <Link
                                     to="/"
                                     activeProps={{ className: 'bg-accent text-accent-foreground' }}
@@ -43,7 +43,7 @@ function PublicHeader({ isAuthRoute }: Readonly<{ isAuthRoute: boolean }>) {
                                     {t('nav.home')}
                                 </Link>
                             </Button>
-                            <Button variant="ghost" size="sm" asChild>
+                            <Button variant="ghost" size="sm" className="whitespace-nowrap" asChild>
                                 <Link
                                     to="/about"
                                     activeProps={{ className: 'bg-accent text-accent-foreground' }}
@@ -61,15 +61,15 @@ function PublicHeader({ isAuthRoute }: Readonly<{ isAuthRoute: boolean }>) {
                     {!isPending && (
                         <>
                             {session ? (
-                                <Button variant="default" size="sm" asChild>
+                                <Button variant="default" size="sm" className="whitespace-nowrap" asChild>
                                     <Link to={'/app/dashboard'}>{t('nav.goToDashboard')}</Link>
                                 </Button>
                             ) : (
                                 <>
-                                    <Button variant="ghost" size="sm" asChild>
+                                    <Button variant="ghost" size="sm" className="whitespace-nowrap" asChild>
                                         <Link to={'/auth/signin'}>{t('nav.signIn')}</Link>
                                     </Button>
-                                    <Button variant="default" size="sm" asChild>
+                                    <Button variant="default" size="sm" className="whitespace-nowrap" asChild>
                                         <Link to={'/auth/signin'}>{t('nav.signIn')}</Link>
                                     </Button>
                                 </>
