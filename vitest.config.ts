@@ -2,7 +2,12 @@ import { defineConfig } from 'vite-plus';
 import { playwright } from 'vite-plus/test/browser-playwright';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
-import { measurePublicHeaderFit, openLocalApp, requestLocalApp } from './tests/browser/commands';
+import {
+  measurePublicHeaderFit,
+  measureUsersListFit,
+  openLocalApp,
+  requestLocalApp,
+} from './tests/browser/commands';
 
 const alias = {
   '@': path.resolve(__dirname, './src'),
@@ -51,6 +56,7 @@ export default defineConfig({
               openLocalApp,
               requestLocalApp,
               measurePublicHeaderFit,
+              measureUsersListFit,
             },
           },
         },

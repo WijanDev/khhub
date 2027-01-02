@@ -106,12 +106,12 @@ export function UsersListPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-3xl font-bold tracking-tight">{t('app.users.title')}</h1>
           <p className="text-muted-foreground">{t('app.users.description')}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             size="icon"
@@ -174,10 +174,10 @@ export function UsersListPage() {
                 return (
                   <div
                     key={user.id}
-                    className="flex items-center justify-between rounded-lg border border-border p-4"
+                    className="flex flex-col gap-4 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <div className="flex min-w-0 items-center gap-4">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         {user.image ? (
                           <img
                             src={user.image}
@@ -188,12 +188,12 @@ export function UsersListPage() {
                           user.name?.charAt(0).toUpperCase() || '?'
                         )}
                       </div>
-                      <div>
-                        <p className="font-medium">{user.name}</p>
-                        <p className="text-sm text-muted-foreground">{user.email}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium break-words">{user.name}</p>
+                        <p className="text-sm break-all text-muted-foreground">{user.email}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-2">
                       <div
                         className="flex items-center gap-2"
                         title={
