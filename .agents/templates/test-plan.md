@@ -20,7 +20,7 @@
 
 | Case | Proof |
 | --- | --- |
-| T1 | Put tests, HTTP transcript, screenshot, or other artifact on the pull request linked to the Jira ticket |
+| T1 | Put tests, HTTP transcript, screenshot, or other artifact on the pull request linked to the Linear issue |
 
 ## Out of scope
 

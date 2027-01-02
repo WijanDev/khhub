@@ -10,10 +10,10 @@ KH Hub is an internal congregation manager. One tenant is one congregation. The 
 - Use cases: [docs/use-cases/README.md](docs/use-cases/README.md)
 - Agent workflow: [AGENTS.md](AGENTS.md)
 - Feature entry skill: [.agents/skills/plan-feature/SKILL.md](.agents/skills/plan-feature/SKILL.md)
-- Tickets: [Jira project KH](https://wijandev.atlassian.net/projects/KH). Jira is the only ticket store.
-- Feature plans: Jira work item and orchestrator handoff. Do not commit plans to git
+- Tickets: [Linear team KH Hub](https://linear.app/kingdom-hall-hub/team/KH/overview). Linear is the only ticket store.
+- Feature plans: Linear issue and orchestrator handoff. Do not commit plans to git
 - Unification process: [roadmap/unify-tanstack-start.md](roadmap/unify-tanstack-start.md)
-- Git flow: [.agents/git-flow.md](.agents/git-flow.md). `main` is the live integration line. Ticket branches are `feat/KH-<jira-key>-slug`. Pull requests target `main`.
+- Git flow: [.agents/git-flow.md](.agents/git-flow.md). `main` is the live integration line. Ticket branches are `feat/KH-<linear-key>-slug`. Pull requests target `main`.
 
 ## Local development
 

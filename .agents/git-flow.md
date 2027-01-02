@@ -9,10 +9,10 @@ KH Hub uses a trunk-based flow. `main` is the live integration line. Public host
 | Ref | Role |
 | --- | --- |
 | `main` | Only long-lived branch. GitHub default branch and live integration line |
-| `feat/KH-<jira-key>-slug` | One Jira work item, one branch, opened from `main` |
+| `feat/KH-<linear-key>-slug` | One Linear issue, one branch, opened from `main` |
 
 ```
-feat/KH-<jira-key>-slug
+feat/KH-<linear-key>-slug
         |
         v
    pull request  →  required checks
@@ -27,29 +27,30 @@ feat/KH-<jira-key>-slug
 
 ## Rules
 
-- Open ticket work on `feat/KH-<jira-key>-slug` from `main`
-- Put the unpadded Jira key on the branch name, the commit message, and the pull request title so GitHub for Atlassian links the work item. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` does not link
-- The `Jira key` check fails when the pull request title or a commit message has no unpadded Jira key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink. This is a check, not an autolink
+- Open ticket work on `feat/KH-<linear-key>-slug` from `main`
+- Put the unpadded Linear key on the branch name, the commit message, and the pull request title so Linear links the issue from `KH-n` in the branch name or title. Commit messages and pull request titles use `KH-N`. Cloud `cursor/` branches may use lowercase `kh-n`. `KH-021` does not link. Do not create `kh-n` labels
+- The `Linear key` check fails when the pull request title or a commit message has no unpadded Linear key. A pull request whose author is `dependabot[bot]` passes without a `KH-N` key. Human and other bot pull requests still need the key. GitHub Free does not autolink. This is a check, not an autolink
 - The synchronizer commits if needed, pushes, and opens a PR against `main`
-- Fill the pull request body from the repository template [`.github/pull_request_template.md`](../.github/pull_request_template.md). The filled body includes the Jira ticket and how to test
+- Fill the pull request body from the repository template [`.github/pull_request_template.md`](../.github/pull_request_template.md). The filled body includes the Linear issue and how to test
 - No agent merges its own pull request, and no agent runs `gh pr merge`
 - GitHub auto-merge queues a low or medium risk pull request and merges it after the required checks are green and no review requests changes
 - Nobody can bypass the required checks
 - Sensitive paths still need a human merge: auth and session, D1 migrations, `.github/workflows/**`, Wrangler and secrets config, and agent permissions and branch rules
-- Evidence presence is not a required check. Ticket proof stays on the pull request linked to the Jira ticket
-- Do not commit ticket evidence, feature plans, or review files. Put future evidence on the pull request linked to the Jira ticket
-- Planning starts: move the work item to En curso. Implementation starts: Branch created moves it to En curso
-- A linked pull request that opens against `main` moves the work item to En revisión
-- Jira Automation moves the work item to Finalizado only when that pull request merges to `main` and no linked pull request stays open
-- Plan start, branch creation, and CI failure do not move the work item to Finalizado. Agents do not mark Finalizado
-- When CI fails on a linked pull request, Jira Automation comments on the work item and does not change its status
-- The merge to `main` is still required before the work is treated as done. See [`docs/features/jira-status-automation.md`](../docs/features/jira-status-automation.md)
+- Evidence presence is not a required check. Ticket proof stays on the pull request linked to the Linear issue
+- Do not commit ticket evidence, feature plans, or review files. Put future evidence on the pull request linked to the Linear issue
+- Planning starts: move the issue to In Progress. Implementation starts: move it to In Progress if it is still Todo
+- A linked pull request that opens against `main` moves the issue to In Review
+- Linear GitHub rules move the issue to Done only when that pull request merges to `main` and no linked pull request stays open
+- Plan start, branch creation, and CI failure do not move the issue to Done. Agents do not mark Done
+- When CI fails on a linked pull request, the ticket receives no comment and the status stays unchanged
+- The merge to `main` is still required before the work is treated as done. See [`docs/features/linear-status-automation.md`](../docs/features/linear-status-automation.md)
+- Leave GitHub for Atlassian untouched. Do not retire Jira in this contract
 
 ## Current repository state
 
 `main` is the live integration line and the GitHub default branch.
 
-- Ticket branches open as `feat/KH-<jira-key>-slug` from `main`
+- Ticket branches open as `feat/KH-<linear-key>-slug` from `main`
 - Pull requests target `main`
 - CI runs on pushes to `main` and on pull requests
 - [`.github/rulesets/development-shield.json`](../.github/rulesets/development-shield.json) requires a pull request, dismisses stale approvals, and requires `Run Tests & Coverage`, `SonarCloud Code Analysis`, `Typecheck`, and `No failing reviews`

@@ -1,6 +1,6 @@
-## Jira ticket
+## Linear issue
 
-<!-- Unpadded Jira key, for example KH-51 -->
+<!-- Unpadded Linear key, for example KH-51 -->
 
 ## Summary
 

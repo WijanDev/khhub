@@ -16,11 +16,12 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('KH-51 pull request template', () => {
-  it('keeps the repository template and asks for the Jira ticket and how to test', () => {
+  it('keeps the repository template and asks for the Linear issue and how to test', () => {
     expect(existsSync(join(repoRoot, TEMPLATE_PATH))).toBe(true);
 
     const template = readPullRequestTemplate(repoRoot);
-    expect(template).toMatch(/Jira ticket/i);
+    expect(template).toMatch(/Linear issue/i);
+    expect(template).not.toMatch(/Jira ticket/i);
     expect(template).toMatch(/How to test/i);
   });
 
@@ -31,7 +32,7 @@ describe('KH-51 pull request template', () => {
       summary: 'Fill the pull request body from the repository template',
     });
 
-    expect(body).toMatch(/## Jira ticket/);
+    expect(body).toMatch(/## Linear issue/);
     expect(body).toMatch(/KH-51/);
     expect(body).toMatch(/## How to test/);
     expect(body).toMatch(/npm test && npm run typecheck/);
@@ -43,12 +44,12 @@ describe('KH-51 pull request template', () => {
     const result = checkPullRequestBody(template);
 
     expect(result.ok).toBe(false);
-    expect(result.errors.join('\n')).toMatch(/Jira ticket/i);
+    expect(result.errors.join('\n')).toMatch(/Linear issue/i);
     expect(result.errors.join('\n')).toMatch(/how to test/i);
   });
 
-  it('fails when the body has no Jira ticket', () => {
-    const result = checkPullRequestBody(`## Jira ticket
+  it('fails when the body has no Linear issue', () => {
+    const result = checkPullRequestBody(`## Linear issue
 
 ## How to test
 
@@ -56,11 +57,11 @@ npm test
 `);
 
     expect(result.ok).toBe(false);
-    expect(result.errors.join('\n')).toMatch(/Jira ticket/i);
+    expect(result.errors.join('\n')).toMatch(/Linear issue/i);
   });
 
   it('fails when the body has no how to test notes', () => {
-    const result = checkPullRequestBody(`## Jira ticket
+    const result = checkPullRequestBody(`## Linear issue
 
 KH-51
 
@@ -78,11 +79,11 @@ KH-51
     const docs = readRepoFile('docs/features/pull-request-template.md');
 
     expect(sync).toMatch(/pull_request_template\.md/);
-    expect(sync).toMatch(/Jira ticket/);
+    expect(sync).toMatch(/Linear issue/);
     expect(sync).toMatch(/how to test/i);
     expect(gitFlow).toMatch(/pull_request_template\.md/);
     expect(docs).toMatch(/KH-51/);
-    expect(docs).toMatch(/Jira ticket/);
+    expect(docs).toMatch(/Linear issue/);
     expect(docs).toMatch(/how to test/i);
   });
 

@@ -96,13 +96,13 @@ describe('KH-32 wire Vitest browser evidence after Vite+', () => {
     expect(gitignore).toMatch(/^evidence\/$/m);
     expect(gitignore).toMatch(/__screenshots__/);
     expect(existsSync(join(repoRoot, 'evidence'))).toBe(false);
-    expect(capture).toMatch(/pull request linked to the Jira ticket/);
+    expect(capture).toMatch(/pull request linked to the Linear issue/);
     expect(capture).toMatch(/Vitest browser mode/);
     expect(capture).not.toMatch(/Until then, use the available local tools/);
     expect(testing).toMatch(/Vitest browser mode/);
     expect(testing).toMatch(/Playwright/);
     expect(testing).not.toMatch(/Later browser runner on \[KH-32\]/);
-    expect(testing).toMatch(/pull request linked to the Jira ticket/);
+    expect(testing).toMatch(/pull request linked to the Linear issue/);
   });
 
   it('aligns agent docs with the working browser-mode commands', () => {

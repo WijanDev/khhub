@@ -61,7 +61,7 @@ describe('KH-58 ticket artifacts stay out of git', () => {
     }
   });
 
-  it('tells agents to put future evidence on the pull request linked to the Jira ticket', () => {
+  it('tells agents to put future evidence on the pull request linked to the Linear issue', () => {
     const loop = [
       readRepoFile('AGENTS.md'),
       readRepoFile('.agents/workflow.md'),
@@ -69,7 +69,7 @@ describe('KH-58 ticket artifacts stay out of git', () => {
       readRepoFile('.cursor/rules/development-loop.mdc'),
     ].join('\n');
 
-    expect(loop).toMatch(/pull request linked to the Jira ticket/i);
+    expect(loop).toMatch(/pull request linked to the Linear issue/i);
     expect(loop).toMatch(/do not commit|Do not commit|not committed|out of git/i);
     for (const pattern of jiraOrPullRequestEvidence) {
       expect(loop, `loop still matches ${pattern}`).not.toMatch(pattern);
