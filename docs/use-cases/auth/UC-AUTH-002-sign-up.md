@@ -25,6 +25,7 @@ A visitor cannot create an account through public signup. KH Hub is invite-only.
 ## Authorization
 
 - Anonymous: public signup is closed
+- Signed-in visitor: `/auth/signup` redirects to `/app/dashboard`
 - Invited person: see [UC-AUTH-008](./UC-AUTH-008-invite-only-onboarding.md)
 
 ## Acceptance tests

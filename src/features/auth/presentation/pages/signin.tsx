@@ -7,6 +7,7 @@ import { SignInSchema } from '@shared/types/auth';
 import { zodValidator, zodFieldValidator } from '@shared/infrastructure/lib/form-utils';
 import { EmailVerificationCard } from '@shared/infrastructure/ui/email-verification-card';
 import { Button } from '@shared/infrastructure/ui/button';
+import { GoogleIcon } from '@shared/infrastructure/ui/google-icon';
 import { AuthFormSubmit } from '@auth/presentation/ui/auth-form-submit';
 import { BaseAuthForm } from '@auth/presentation/ui/base-auth-form';
 import { BaseAuthField } from '@auth/presentation/ui/base-auth-field';
@@ -126,20 +127,23 @@ export function SignInPage() {
                         submittingLabelKey="auth.signIn.submitting"
                     />
                     {googleEnabled ? (
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="w-full"
-                            onClick={() =>
-                                void signIn.social({
-                                    provider: 'google',
-                                    callbackURL: '/app/dashboard',
-                                    errorCallbackURL: '/auth/signin',
-                                })
-                            }
-                        >
-                            {t('auth.signIn.google')}
-                        </Button>
+                        <div className="flex justify-center">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="icon"
+                                aria-label={t('auth.signIn.google')}
+                                onClick={() =>
+                                    void signIn.social({
+                                        provider: 'google',
+                                        callbackURL: '/app/dashboard',
+                                        errorCallbackURL: '/auth/signin',
+                                    })
+                                }
+                            >
+                                <GoogleIcon />
+                            </Button>
+                        </div>
                     ) : null}
                     {appleEnabled ? (
                         <Button

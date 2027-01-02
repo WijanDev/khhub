@@ -103,6 +103,10 @@ vi.mock('@/functions/social-auth', () => ({
   getSocialAuthConfigFn: vi.fn(async () => ({ google: false })),
 }));
 
+vi.mock('@/functions/session', () => ({
+  getSessionFn: vi.fn(async () => null),
+}));
+
 vi.mock('@/functions/cache', () => ({
   purgeCache: (...args: unknown[]) => purgeCache(...args),
 }));

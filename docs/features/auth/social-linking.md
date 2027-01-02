@@ -25,6 +25,7 @@ Let a person who already accepted an invitation link Google or Apple to that exi
 - Apple is enabled only when `APPLE_CLIENT_ID` and `APPLE_CLIENT_SECRET` are set
 - When a provider's secrets are missing, that provider's icon does not appear in Settings
 - Settings shows the Google and Apple icons side by side, with accessible names for screen readers
+- When Google is configured, `/auth/signin` uses the same icon-only Google control and shared `GoogleIcon` mark, with accessible name `auth.signIn.google`
 - When a configured provider is already linked, Settings shows that provider as linked and hides its icon control
 - Email `disableSignUp` does not close social signup. Google and Apple also set `disableSignUp: true`
 - Social sign-in for a person with no linked account does not create a user

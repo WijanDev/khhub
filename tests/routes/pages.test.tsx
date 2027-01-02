@@ -49,6 +49,10 @@ vi.mock('@/functions/social-auth', () => ({
   getSocialAuthConfigFn: vi.fn(async () => ({ google: false })),
 }));
 
+vi.mock('@/functions/session', () => ({
+  getSessionFn: vi.fn(async () => null),
+}));
+
 vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
   useSession: () => ({ data: null, isPending: false }),
   authClient: { getSession: vi.fn() },

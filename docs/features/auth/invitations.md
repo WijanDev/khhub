@@ -34,6 +34,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`
 - Invitation mail uses the recipient's saved language when a user row exists, otherwise Spanish
 - `/auth/invite` and the invitation email use the shared light paper style
+- A signed-in visitor who opens `/auth/invite` is redirected to `/app/dashboard`. A signed-out visitor still sees the invitation page
 
 ## Gaps
 

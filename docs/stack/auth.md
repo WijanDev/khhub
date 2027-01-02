@@ -47,7 +47,8 @@ Start source: [`src/shared/infrastructure/lib/auth-client.ts`](../../src/shared/
 Route guards:
 
 - `/app/*`: [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) redirects anonymous users to `/auth/signin`
-- `/auth/*`: [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) redirects signed-in users to `/app/dashboard`, except `/auth/invite`
+- `/auth/*`: [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) redirects signed-in users to `/app/dashboard`, including `/auth/invite`
+- Both loaders read the session through [`src/functions/session.ts`](../../src/functions/session.ts), which calls Better Auth `api.getSession` with the request headers
 
 ## Session model
 

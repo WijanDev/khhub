@@ -1,25 +1,18 @@
 import { describe, expect, it, vi, beforeEach } from 'vite-plus/test';
 
-const mockGetSession = vi.fn();
+const mockGetSessionFn = vi.fn();
 
-vi.mock('@/shared/infrastructure/lib/auth-client', () => ({
-  authClient: {
-    getSession: (...args: unknown[]) => mockGetSession(...args),
-  },
+vi.mock('@/functions/session', () => ({
+  getSessionFn: (...args: unknown[]) => mockGetSessionFn(...args),
 }));
 
 vi.mock('@/functions/tenancy', () => ({
   getCurrentTenantFn: vi.fn(async () => ({ tenant: null, membership: null, isAdmin: false })),
 }));
 
-vi.mock('@tanstack/react-start/server', () => ({
-  getRequestHeaders: () => ({}),
-}));
-
 vi.mock('@tanstack/react-router', async () => {
-  const actual = await vi.importActual<typeof import('@tanstack/react-router')>(
-    '@tanstack/react-router',
-  );
+  const actual =
+    await vi.importActual<typeof import('@tanstack/react-router')>('@tanstack/react-router');
   return {
     ...actual,
     redirect: vi.fn((config: { to: string }) => {
@@ -30,69 +23,68 @@ vi.mock('@tanstack/react-router', async () => {
   };
 });
 
-describe('KH-024 session UX guards', () => {
+const authPaths = [
+  '/auth/signin',
+  '/auth/signup',
+  '/auth/invite',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+  '/auth/verify-email',
+] as const;
+
+describe('KH-86 session UX guards', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it('redirects anonymous /app visitors to /auth/signin', async () => {
-    mockGetSession.mockResolvedValue({ data: null });
+    mockGetSessionFn.mockResolvedValue(null);
     const { appLoader } = await import('@/features/app/presentation/layout');
     const { redirect } = await import('@tanstack/react-router');
 
     await expect(appLoader()).rejects.toMatchObject({ to: '/auth/signin' });
     expect(redirect).toHaveBeenCalledWith({ to: '/auth/signin' });
+    expect(mockGetSessionFn).toHaveBeenCalled();
   });
 
   it('returns the session for a signed-in /app visitor', async () => {
     const session = { user: { id: '1', email: 'user@example.com' } };
-    mockGetSession.mockResolvedValue({ data: session });
+    mockGetSessionFn.mockResolvedValue(session);
     const { appLoader } = await import('@/features/app/presentation/layout');
 
     await expect(appLoader()).resolves.toEqual({ session });
+    expect(mockGetSessionFn).toHaveBeenCalled();
   });
 
-  it('redirects a signed-in visitor away from /auth to /app/dashboard', async () => {
-    mockGetSession.mockResolvedValue({ data: { user: { id: '1' } } });
-    const { authLoader } = await import('@/features/auth/presentation/layout');
-    const { redirect } = await import('@tanstack/react-router');
+  it.each(authPaths)(
+    'redirects a signed-in visitor away from %s to /app/dashboard',
+    async (pathname) => {
+      mockGetSessionFn.mockResolvedValue({ user: { id: '1' } });
+      const { authLoader } = await import('@/features/auth/presentation/layout');
+      const { redirect } = await import('@tanstack/react-router');
 
-    await expect(authLoader({ location: { pathname: '/auth/signin' } })).rejects.toMatchObject({
-      to: '/app/dashboard',
-    });
-    expect(redirect).toHaveBeenCalledWith({ to: '/app/dashboard' });
-  });
+      await expect(authLoader({ location: { pathname } })).rejects.toMatchObject({
+        to: '/app/dashboard',
+      });
+      expect(redirect).toHaveBeenCalledWith({ to: '/app/dashboard' });
+      expect(mockGetSessionFn).toHaveBeenCalled();
+    }
+  );
 
-  it('lets a signed-in visitor stay on /auth/invite', async () => {
-    mockGetSession.mockResolvedValue({ data: { user: { id: '1' } } });
-    const { authLoader } = await import('@/features/auth/presentation/layout');
-
-    await expect(authLoader({ location: { pathname: '/auth/invite' } })).resolves.toBeUndefined();
-  });
-
-  it('lets an anonymous visitor stay on /auth', async () => {
-    mockGetSession.mockResolvedValue({ data: null });
+  it.each(authPaths)('lets an anonymous visitor stay on %s', async (pathname) => {
+    mockGetSessionFn.mockResolvedValue(null);
     const { authLoader } = await import('@/features/auth/presentation/layout');
 
-    await expect(authLoader({ location: { pathname: '/auth/signin' } })).resolves.toBeUndefined();
+    await expect(authLoader({ location: { pathname } })).resolves.toBeUndefined();
+    expect(mockGetSessionFn).toHaveBeenCalled();
   });
 
-  it('forwards SSR request headers from the root auth loader', async () => {
-    mockGetSession.mockResolvedValue({ data: null });
+  it('reads the auth-page session through the server session helper', async () => {
+    mockGetSessionFn.mockResolvedValue(null);
     const { authLoader } = await import('@/features/auth/presentation/layout');
 
     await authLoader({ location: { pathname: '/auth/signin' } });
 
-    expect(mockGetSession).toHaveBeenCalled();
-    const [options] = mockGetSession.mock.calls.at(-1) ?? [];
-    if (import.meta.env.SSR) {
-      expect(options).toEqual(
-        expect.objectContaining({
-          fetchOptions: expect.objectContaining({
-            headers: expect.anything(),
-          }),
-        }),
-      );
-    }
+    expect(mockGetSessionFn).toHaveBeenCalledTimes(1);
   });
 });

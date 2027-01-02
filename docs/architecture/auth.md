@@ -29,10 +29,10 @@ Password reset and verification emails contain links back to the Start app (`WEB
 
 | Guard | File | Behavior |
 | --- | --- | --- |
-| App | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in |
-| Auth pages | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard, except `/auth/invite`. The loader forwards SSR cookies |
+| App | [`src/features/app/presentation/layout.tsx`](../../src/features/app/presentation/layout.tsx) | No session → redirect sign-in. The loader reads the session through `getSessionFn` |
+| Auth pages | [`src/features/auth/presentation/layout.tsx`](../../src/features/auth/presentation/layout.tsx) | Session present → redirect dashboard, including `/auth/invite`. The loader reads the session through `getSessionFn` |
 
-These guards are **UI-only**. Start server functions and storage routes load the session themselves. A signed-in non-admin who opens an admin page sees the access-denied page in the app shell. That page explains the missing permission and links home and to the dashboard. It does not replace the server check.
+These guards decide which screen a visitor sees. `getSessionFn` is a Start server function that calls Better Auth `api.getSession` with the request headers. Start server functions and storage routes still load the session themselves. A signed-in non-admin who opens an admin page sees the access-denied page in the app shell. That page explains the missing permission and links home and to the dashboard. It does not replace the server check.
 
 ## Server checks
 

@@ -16,13 +16,14 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Main flow
 
 1. Browser stores the Better Auth session cookie
-2. `/app` loader reads the session
+2. `/app` loader reads the session through the Start server helper `getSessionFn`
 3. Private pages render
 4. Sign-out ([UC-AUTH-006](UC-AUTH-006-sign-out.md)) clears the session and returns to `/`
 
 ## Failure flows
 
 - Missing or expired session on `/app` → redirect to `/auth/signin`
+- Present session on a listed auth page → redirect to `/app/dashboard`
 - Root Start users, tenants, connections, and cache server functions reject a missing session
 - Invitation create and context reject a missing session
 - Root Start storage routes reject a missing session and a banned user. Tenant files require membership of that congregation, or a global admin. Avatar writes require the owner or an admin
@@ -31,8 +32,8 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Authorization
 
 - Anonymous: public and auth pages only
-- Signed-in: app shell
-- Server data boundary enforces the same session rule
+- Signed-in: app shell. Auth pages redirect to the dashboard
+- Auth and app loaders read the session on the server. Private data still needs its own server check
 
 ## Acceptance tests
 
@@ -45,6 +46,9 @@ A signed-in user stays authenticated across page loads until sign-out or expiry.
 ## Code references
 
 - [`src/features/app/presentation/layout.tsx`](../../../src/features/app/presentation/layout.tsx)
+- [`src/features/auth/presentation/layout.tsx`](../../../src/features/auth/presentation/layout.tsx)
+- [`src/functions/session.ts`](../../../src/functions/session.ts)
+- [`src/functions/session.server.ts`](../../../src/functions/session.server.ts)
 - [`src/shared/infrastructure/lib/auth-client.ts`](../../../src/shared/infrastructure/lib/auth-client.ts)
 - [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts)
 - [`src/functions/admin.ts`](../../../src/functions/admin.ts)

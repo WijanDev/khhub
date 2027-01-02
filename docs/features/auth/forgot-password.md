@@ -28,6 +28,7 @@ Let a user request a password-reset email.
 - Reset links use the Start `WEB_APP_URL` (`http://localhost:3000` locally)
 - UI shows a success state after the request (it does not reveal whether the email exists)
 - Reset mail uses the recipient's saved language, with Spanish when none is saved
+- A signed-in visitor who opens `/auth/forgot-password` is redirected to `/app/dashboard`
 
 ## Gaps
 

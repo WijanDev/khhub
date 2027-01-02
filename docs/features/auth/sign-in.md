@@ -19,7 +19,7 @@ Authenticate an existing user with email and password, then send them to the app
 | Start server route | [`src/routes/api/auth/$.ts`](../../../src/routes/api/auth/$.ts) |
 | Schema | [`src/shared/types/auth.ts`](../../../src/shared/types/auth.ts) (`SignInSchema`) |
 | Server config | [`src/server/auth/better-auth.ts`](../../../src/server/auth/better-auth.ts) |
-| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx) |
+| Tests | [`tests/routes/pages.test.tsx`](../../../tests/routes/pages.test.tsx), [`tests/auth/same-origin-better-auth.test.ts`](../../../tests/auth/same-origin-better-auth.test.ts), [`tests/routes/social-auth-ui.test.tsx`](../../../tests/routes/social-auth-ui.test.tsx), [`tests/routes/guards.test.ts`](../../../tests/routes/guards.test.ts), [`tests/browser/kh-86-auth-redirect.browser.test.ts`](../../../tests/browser/kh-86-auth-redirect.browser.test.ts) |
 
 ## Behavior
 
@@ -29,10 +29,12 @@ Authenticate an existing user with email and password, then send them to the app
 - Submit calls `signIn.email`
 - Unverified email shows [`EmailVerificationCard`](../../../src/shared/infrastructure/ui/email-verification-card.tsx)
 - Success navigates to `/app/dashboard`
-- When Google is configured, the page also offers Google sign-in for an account that was already linked
-- When Apple is configured, the page also offers Apple sign-in for an account that was already linked
+- When Google is configured, the page offers an icon-only Google sign-in control for an account that was already linked. The control matches the Settings Google button: shared `Button` `variant="outline"` `size="icon"`, the shared `GoogleIcon` mark, accessible name `auth.signIn.google`, and no visible label text
+- When Apple is configured, the page also offers Apple sign-in as the current full-width text button for an account that was already linked
+- The invite-only sentence and `auth.signIn.socialHint` stay on the page
 - Social sign-in does not create an account and does not auto-link a matching email
-- Already signed-in visitors hitting `/auth/*` are redirected to the dashboard, except `/auth/invite`
+- Already signed-in visitors hitting `/auth/signin`, `/auth/signup`, `/auth/invite`, `/auth/forgot-password`, `/auth/reset-password`, or `/auth/verify-email` are redirected to `/app/dashboard`
+- A signed-out visitor still sees those auth pages
 - Sign-in talks to `/api/auth` on port 3000
 
 ## Gaps

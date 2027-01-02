@@ -1,22 +1,9 @@
 import { Outlet, redirect } from '@tanstack/react-router';
-import { authClient } from '@/shared/infrastructure/lib/auth-client';
+import { getSessionFn } from '@/functions/session';
 
-export const authLoader = async ({ location }: { location: { pathname: string } }) => {
-    let headers: HeadersInit | undefined;
-
-    // Only fetch headers on the server
-    if (import.meta.env.SSR) {
-        const { getRequestHeaders } = await import('@tanstack/react-start/server');
-        headers = getRequestHeaders();
-    }
-
-    // If user is already logged in, redirect to app
-    const { data: session } = await authClient.getSession({
-        fetchOptions: {
-            headers,
-        },
-    });
-    if (session && !location.pathname.startsWith('/auth/invite')) {
+export const authLoader = async (_opts?: { location: { pathname: string } }) => {
+    const session = await getSessionFn();
+    if (session) {
         throw redirect({ to: '/app/dashboard' });
     }
 };

@@ -3,10 +3,13 @@ import { playwright } from 'vite-plus/test/browser-playwright';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import {
+  inspectSignedOutSignInGoogleControl,
   measurePublicHeaderFit,
   measureUsersListFit,
   openLocalApp,
   requestLocalApp,
+  visitSignedInAuthPage,
+  visitSignedOutAuthPage,
 } from './tests/browser/commands';
 
 const alias = {
@@ -57,6 +60,9 @@ export default defineConfig({
               requestLocalApp,
               measurePublicHeaderFit,
               measureUsersListFit,
+              visitSignedInAuthPage,
+              visitSignedOutAuthPage,
+              inspectSignedOutSignInGoogleControl,
             },
           },
         },

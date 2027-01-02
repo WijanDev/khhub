@@ -158,15 +158,24 @@ describe('KH-025 same-origin Better Auth', () => {
     expect(typeof createAuth).toBe('function');
   });
 
-  it('forwards SSR cookies in the root auth loader and keeps authClient session reads', () => {
+  it('reads auth and app sessions through a Start server function and Better Auth api.getSession', () => {
     const authLayout = readRepoFile('src/features/auth/presentation/layout.tsx');
     const appLayout = readRepoFile('src/features/app/presentation/layout.tsx');
+    const sessionFn = readRepoFile('src/functions/session.ts');
+    const sessionServer = readRepoFile('src/functions/session.server.ts');
 
-    expect(authLayout).toMatch(/getRequestHeaders/);
-    expect(authLayout).toMatch(/authClient\.getSession/);
-    expect(authLayout).not.toMatch(/createServerFn/);
-    expect(appLayout).toMatch(/authClient\.getSession/);
-    expect(appLayout).not.toMatch(/createServerFn/);
+    expect(authLayout).toMatch(/getSessionFn/);
+    expect(authLayout).not.toMatch(/authClient\.getSession/);
+    expect(authLayout).not.toMatch(/getStartAuth/);
+    expect(appLayout).toMatch(/getSessionFn/);
+    expect(appLayout).not.toMatch(/authClient\.getSession/);
+    expect(appLayout).not.toMatch(/getStartAuth/);
+    expect(sessionFn).toMatch(/createServerFn/);
+    expect(sessionFn).toMatch(/getRequestHeaders/);
+    expect(sessionFn).toMatch(/getWorkerEnv/);
+    expect(sessionServer).toMatch(/getStartAuth/);
+    expect(sessionServer).toMatch(/api\.getSession/);
+    expect(authLayout).not.toMatch(/\/auth\/invite/);
   });
 
   it('does not add storage routes, extra JSON server routes, Hono routes, or a public deploy script', () => {

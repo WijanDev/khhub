@@ -29,6 +29,7 @@ Confirm ownership of the account email before password sign-in is allowed. Invit
 - Verify and resend cards use the shared light paper style
 - Users can request another verification email from the sign-in UI when an existing unverified account signs in
 - Verification mail uses the recipient's saved language, with Spanish when none is saved
+- A signed-in visitor who opens `/auth/verify-email` is redirected to `/app/dashboard`
 
 ## Gaps
 

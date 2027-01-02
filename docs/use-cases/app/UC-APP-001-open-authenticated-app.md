@@ -16,7 +16,7 @@ A signed-in user opens `/app` and can navigate dashboard, invitations, settings,
 ## Main flow
 
 1. User opens an `/app` URL
-2. Session is resolved
+2. Session is resolved through the Start server helper `getSessionFn`
 3. Shell renders sidebar and page
 4. User can sign out
 
