@@ -53,7 +53,7 @@
     "search": "Cercar",
     "noResults": "No s'han trobat resultats",
     "backToHome": "Tornar a l'inici",
-    "copyright": "© {{year}} KH Hub. Construït amb Hono + TanStack Start."
+    "copyright": "© {{year}} KH Hub. Construït amb TanStack Start."
   },
   "nav": {
     "home": "Inici",
@@ -100,11 +100,52 @@
     "description": "Construint el futur de la gestió de dades multi-tenant",
     "techStack": {
       "title": "Stack Tecnològic",
-      "description": "Construït amb tecnologies modernes a l'edge"
+      "description": "Construït amb tecnologies modernes a l'edge",
+      "items": {
+        "start": {
+          "name": "TanStack Start",
+          "category": "Aplicació",
+          "description": "Aplicació full-stack amb React i SSR"
+        },
+        "d1": {
+          "name": "Cloudflare D1",
+          "category": "Base de dades",
+          "description": "Base de dades SQLite a l'edge"
+        },
+        "kv": {
+          "name": "Cloudflare KV",
+          "category": "Memòria cau",
+          "description": "Emmagatzematge clau-valor global"
+        },
+        "r2": {
+          "name": "Cloudflare R2",
+          "category": "Fitxers",
+          "description": "Emmagatzematge d'objectes compatible amb S3"
+        },
+        "drizzle": {
+          "name": "Drizzle ORM",
+          "category": "ORM",
+          "description": "ORM centrat en TypeScript"
+        },
+        "auth": {
+          "name": "Better Auth",
+          "category": "Autenticació",
+          "description": "Autenticació moderna"
+        },
+        "ui": {
+          "name": "shadcn/ui",
+          "category": "Interfície",
+          "description": "Components d'interfície"
+        }
+      }
     },
     "mission": {
       "title": "La Nostra Missió",
       "description": "Proporcionar una infraestructura de dades segura, escalable i eficient per a equips moderns."
+    },
+    "projectStructure": {
+      "title": "Estructura del projecte",
+      "tree": "khhub/\n├── src/                 # Aplicació TanStack Start, UI compartida i domini de servidor\n│   ├── routes/          # Adaptadors de rutes de fitxer\n│   ├── features/        # UI de producte\n│   ├── functions/       # Funcions de servidor\n│   ├── shared/          # Esquemes Zod, kit d'UI, i18n i clients\n│   └── server/          # Drizzle, casos d'ús, correu, KV, R2 i Better Auth\n├── migrations/          # SQL de D1 escrit a mà\n├── tests/               # Proves compartides, de servidor, de rutes i de navegador\n├── vite.config.ts\n├── cloudflare.config.ts # Configuració del Worker\n└── wrangler.jsonc       # Migracions D1 i bindings del Worker"
     }
   },
   "auth": {
@@ -327,7 +368,9 @@
       "unban": "Treure el bandeig",
       "banError": "No s'ha pogut actualitzar el bandeig.",
       "nameAdmin": "Nomenar admin",
-      "adminError": "No s'ha pogut nomenar un altre admin."
+      "adminError": "No s'ha pogut nomenar un altre admin.",
+      "deleteConfirm": "Segur que vols eliminar {{name}}? Se li enviarà un correu d'avís.",
+      "deleteError": "No s'ha pogut eliminar l'usuari. Torna-ho a provar."
     },
     "invitations": {
       "title": "Invitacions",
@@ -398,4 +441,3 @@
     }
   }
 }
-

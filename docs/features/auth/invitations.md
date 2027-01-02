@@ -10,15 +10,15 @@ Invite a person into one congregation and let that person accept the invitation 
 
 ## Code
 
-| Layer | Path |
-| --- | --- |
-| Domain | [`src/server/invitations/invitations.ts`](../../../src/server/invitations/invitations.ts) |
-| Server functions | [`src/functions/invitations.ts`](../../../src/functions/invitations.ts) |
-| Session check | [`src/functions/invitations-auth.ts`](../../../src/functions/invitations-auth.ts) |
-| Invite UI | [`src/features/invitations/presentation/pages/invitations.tsx`](../../../src/features/invitations/presentation/pages/invitations.tsx) |
-| Accept UI | [`src/features/auth/presentation/pages/invite.tsx`](../../../src/features/auth/presentation/pages/invite.tsx) |
-| Table | [`invitations`](../../../src/server/db/schema.ts) |
-| Tests | [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts), [`tests/functions/invitations-authz.test.ts`](../../../tests/functions/invitations-authz.test.ts), [`tests/functions/invitations-coverage.test.ts`](../../../tests/functions/invitations-coverage.test.ts), [`tests/routes/invitation-pages.test.tsx`](../../../tests/routes/invitation-pages.test.tsx) |
+| Layer            | Path                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain           | [`src/server/invitations/invitations.ts`](../../../src/server/invitations/invitations.ts)                                                                                                                                                                                                                                                                                                                  |
+| Server functions | [`src/functions/invitations.ts`](../../../src/functions/invitations.ts)                                                                                                                                                                                                                                                                                                                                    |
+| Session check    | [`src/functions/invitations-auth.ts`](../../../src/functions/invitations-auth.ts)                                                                                                                                                                                                                                                                                                                          |
+| Invite UI        | [`src/features/invitations/presentation/pages/invitations.tsx`](../../../src/features/invitations/presentation/pages/invitations.tsx)                                                                                                                                                                                                                                                                      |
+| Accept UI        | [`src/features/auth/presentation/pages/invite.tsx`](../../../src/features/auth/presentation/pages/invite.tsx)                                                                                                                                                                                                                                                                                              |
+| Table            | [`invitations`](../../../src/server/db/schema.ts)                                                                                                                                                                                                                                                                                                                                                          |
+| Tests            | [`tests/auth/invite-only-onboarding.test.ts`](../../../tests/auth/invite-only-onboarding.test.ts), [`tests/functions/invitations-authz.test.ts`](../../../tests/functions/invitations-authz.test.ts), [`tests/functions/invitations-coverage.test.ts`](../../../tests/functions/invitations-coverage.test.ts), [`tests/routes/invitation-pages.test.tsx`](../../../tests/routes/invitation-pages.test.tsx) |
 
 ## Behavior
 
@@ -32,6 +32,7 @@ Invite a person into one congregation and let that person accept the invitation 
 - Authorization is on the server. Anonymous, banned, and publisher callers cannot create invitations
 - Invitation writes for one congregation, and the membership insert on accept, go through the tenant-scoped data layer
 - Spanish UI shows stored `coordinator` as «coordinador». Global admin stays `admin`
+- Invitation mail uses the recipient's saved language when a user row exists, otherwise Spanish
 
 ## Gaps
 

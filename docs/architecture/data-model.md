@@ -2,11 +2,11 @@
 
 ## Stores
 
-| Store | Technology | Contents |
-| --- | --- | --- |
-| Primary DB | D1 `khhub-start-db` | Control plane: tenants, connections, Better Auth, memberships. Congregation reads and writes go through the tenant-scoped data layer, bound by `tenant_id` |
-| Cache | KV `CACHE` | JSON read models |
-| Files | R2 `khhub-start-storage` | Tenant files and user avatars |
+| Store      | Technology               | Contents                                                                                                                                                   |
+| ---------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary DB | D1 `khhub-start-db`      | Control plane: tenants, connections, Better Auth, memberships. Congregation reads and writes go through the tenant-scoped data layer, bound by `tenant_id` |
+| Cache      | KV `CACHE`               | JSON read models                                                                                                                                           |
+| Files      | R2 `khhub-start-storage` | Tenant files and user avatars                                                                                                                              |
 
 Schema source: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).
 
@@ -26,30 +26,30 @@ verification   (standalone tokens)
 
 ### `tenants`
 
-| Column | Type | Notes |
-| --- | --- | --- |
-| `id` | text PK | UUID default in Drizzle |
-| `name` | text | |
-| `slug` | text unique | Create-only; update schema cannot change slug |
-| `status` | text | `active` / `inactive` / `suspended` / `archived`. New congregations default to `inactive` |
-| `created_at`, `updated_at` | text | SQL `datetime('now')` |
+| Column                     | Type        | Notes                                                                                     |
+| -------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `id`                       | text PK     | UUID default in Drizzle                                                                   |
+| `name`                     | text        |                                                                                           |
+| `slug`                     | text unique | Create-only; update schema cannot change slug                                             |
+| `status`                   | text        | `active` / `inactive` / `suspended` / `archived`. New congregations default to `inactive` |
+| `created_at`, `updated_at` | text        | SQL `datetime('now')`                                                                     |
 
 ### `tenant_connections`
 
-| Column | Notes |
-| --- | --- |
-| `tenant_id` | FK cascade |
-| `name` | Connection label |
-| `db_type` | `postgresql` / `mysql` / `sqlite` / `d1` |
+| Column              | Notes                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tenant_id`         | FK cascade                                                                                                                                                 |
+| `name`              | Connection label                                                                                                                                           |
+| `db_type`           | `postgresql` / `mysql` / `sqlite` / `d1`                                                                                                                   |
 | `connection_string` | Encrypted in D1 with a key derived from `AUTH_SECRET`. Seed rows from `0001` remain legacy plaintext until updated. KV and Start responses omit the string |
-| `is_primary` | boolean |
-| `status` | `active` / `inactive` / `error` |
+| `is_primary`        | boolean                                                                                                                                                    |
+| `status`            | `active` / `inactive` / `error`                                                                                                                            |
 
 Migration `0001` also has unique `(tenant_id, name)`. Drizzle schema does not declare that unique index.
 
 ### `user` (Better Auth)
 
-Identity, email, verification, image, global `role` (`user`/`admin`), ban fields. Timestamps are integers (`mode: 'timestamp'`).
+Identity, email, verification, image, global `role` (`user`/`admin`), ban fields, optional `language` (`es` / `en` / `ca`). Timestamps are integers (`mode: 'timestamp'`).
 
 ### `session`, `account`, `verification`
 
@@ -65,17 +65,18 @@ Pending invite for one email and one congregation. `token_hash` stores a SHA-256
 
 ## Migration history and leftover seed
 
-| Step | Effect on data |
-| --- | --- |
-| 0001 | Demo tenants, placeholder connections, old `users` rows |
-| 0002 | Drops old users/sessions; seeds `admin-001` / `admin@example.com` without a password account |
-| 0003 | Drops auth tables and memberships again; **admin seed is gone** |
-| 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation |
-| 0005 | Recreates `user_tenants` so membership `admin` becomes stored `coordinator`. Global `user.role` stays `user` / `admin` |
-| 0006 | Converts a leftover stored `coordinador` identifier to `coordinator` |
-| 0007 | Adds `invitations` and a unique congregation membership per user |
+| Step | Effect on data                                                                                                                |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 0001 | Demo tenants, placeholder connections, old `users` rows                                                                       |
+| 0002 | Drops old users/sessions; seeds `admin-001` / `admin@example.com` without a password account                                  |
+| 0003 | Drops auth tables and memberships again; **admin seed is gone**                                                               |
+| 0004 | Adds optional `account.id_token` for Better Auth 1.7 schema validation                                                        |
+| 0005 | Recreates `user_tenants` so membership `admin` becomes stored `coordinator`. Global `user.role` stays `user` / `admin`        |
+| 0006 | Converts a leftover stored `coordinador` identifier to `coordinator`                                                          |
+| 0007 | Adds `invitations` and a unique congregation membership per user                                                              |
 | 0008 | Adds archived congregation status, defaults new congregations to inactive, and keeps at most one coordinator per congregation |
-| 0009 | Adds `user_tenants.is_elder` and marks existing coordinators as elders |
+| 0009 | Adds `user_tenants.is_elder` and marks existing coordinators as elders                                                        |
+| 0010 | Adds nullable `user.language` for account-mail localization                                                                   |
 
 After a clean migrate, the database has demo tenants and **no users**. Local databases that were used after 0003 may contain earlier accounts. Create the first admin with `npm run bootstrap:admin`. New accounts come from invitations.
 

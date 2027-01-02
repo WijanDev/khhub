@@ -53,7 +53,7 @@
     "search": "Search",
     "noResults": "No results found",
     "backToHome": "Back to home",
-    "copyright": "© {{year}} KH Hub. Built with Hono + TanStack Start."
+    "copyright": "© {{year}} KH Hub. Built with TanStack Start."
   },
   "nav": {
     "home": "Home",
@@ -100,11 +100,52 @@
     "description": "Building the future of multi-tenant data management",
     "techStack": {
       "title": "Tech Stack",
-      "description": "Built with modern edge technologies"
+      "description": "Built with modern edge technologies",
+      "items": {
+        "start": {
+          "name": "TanStack Start",
+          "category": "Application",
+          "description": "Full-stack React app with SSR"
+        },
+        "d1": {
+          "name": "Cloudflare D1",
+          "category": "Database",
+          "description": "Edge SQLite database"
+        },
+        "kv": {
+          "name": "Cloudflare KV",
+          "category": "Cache",
+          "description": "Global key-value storage"
+        },
+        "r2": {
+          "name": "Cloudflare R2",
+          "category": "Storage",
+          "description": "S3-compatible object storage"
+        },
+        "drizzle": {
+          "name": "Drizzle ORM",
+          "category": "ORM",
+          "description": "TypeScript-first ORM"
+        },
+        "auth": {
+          "name": "Better Auth",
+          "category": "Auth",
+          "description": "Modern auth solution"
+        },
+        "ui": {
+          "name": "shadcn/ui",
+          "category": "UI",
+          "description": "UI components"
+        }
+      }
     },
     "mission": {
       "title": "Our Mission",
       "description": "Provide secure, scalable, and efficient data infrastructure for modern teams."
+    },
+    "projectStructure": {
+      "title": "Project Structure",
+      "tree": "khhub/\n├── src/                 # TanStack Start app, shared UI, and server domain\n│   ├── routes/          # Thin file-route adapters\n│   ├── features/        # Product UI\n│   ├── functions/       # Server functions\n│   ├── shared/          # Zod schemas, UI kit, i18n, and clients\n│   └── server/          # Drizzle, use cases, email, KV, R2, and Better Auth\n├── migrations/          # Handwritten D1 SQL\n├── tests/               # Shared, server, route, and browser tests\n├── vite.config.ts\n├── cloudflare.config.ts # Worker config\n└── wrangler.jsonc       # Wrangler D1 migrations and Worker bindings"
     }
   },
   "auth": {
@@ -327,7 +368,9 @@
       "unban": "Unban",
       "banError": "The ban could not be updated.",
       "nameAdmin": "Name admin",
-      "adminError": "Another admin could not be named."
+      "adminError": "Another admin could not be named.",
+      "deleteConfirm": "Are you sure you want to delete {{name}}? This will send them an email notification.",
+      "deleteError": "Failed to delete user. Please try again."
     },
     "invitations": {
       "title": "Invitations",
@@ -398,4 +441,3 @@
     }
   }
 }
-

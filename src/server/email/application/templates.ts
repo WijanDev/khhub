@@ -3,6 +3,10 @@
  * Provider-agnostic HTML templates
  */
 
+import { escapeHtml } from './html';
+import { mailText } from './mail-i18n';
+import { resolveMailLanguage } from './mail-language';
+
 const LAYOUT = {
   backgroundColor: '#0a0a0f',
   textColor: '#e8e8f0',
@@ -16,14 +20,14 @@ const LAYOUT = {
 /**
  * Wraps content in the shared email HTML structure
  */
-function wrapTemplate(title: string, content: string): string {
+function wrapTemplate(title: string, content: string, language: unknown): string {
   return `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
+  <title>${escapeHtml(title)}</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: ${LAYOUT.backgroundColor}; color: ${LAYOUT.textColor}; padding: 40px 20px;">
   <div style="max-width: 480px; margin: 0 auto; background: ${LAYOUT.cardBackground}; border-radius: 12px; padding: 40px; border: 1px solid ${LAYOUT.borderColor};">
@@ -33,7 +37,7 @@ function wrapTemplate(title: string, content: string): string {
     ${content}
     <hr style="margin: 32px 0; border: none; border-top: 1px solid ${LAYOUT.borderColor};">
     <p style="margin: 0; color: ${LAYOUT.secondaryMutedColor}; font-size: 12px;">
-      This email was sent by KH Hub. If you have questions, contact support.
+      ${escapeHtml(mailText(language, 'layoutFooter'))}
     </p>
   </div>
 </body>
@@ -41,104 +45,110 @@ function wrapTemplate(title: string, content: string): string {
 `;
 }
 
+function actionButton(url: string, label: string): string {
+  return `<a href="${escapeHtml(url)}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+      ${escapeHtml(label)}
+    </a>`;
+}
+
 export const EmailTemplates = {
   /**
    * Password reset email HTML template
    */
-  passwordReset(name: string, resetUrl: string): string {
+  passwordReset(name: string, resetUrl: string, language?: unknown): string {
+    const lng = resolveMailLanguage(language);
+    const safeName = escapeHtml(name);
     const content = `
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
-      Reset your password
+      ${escapeHtml(mailText(lng, 'passwordReset.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
-      Hi ${name},<br><br>
-      We received a request to reset your password. Click the button below to choose a new password.
+      ${mailText(lng, 'passwordReset.greeting', { name: safeName })}<br><br>
+      ${escapeHtml(mailText(lng, 'passwordReset.body'))}
     </p>
-    <a href="${resetUrl}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
-      Reset Password
-    </a>
+    ${actionButton(resetUrl, mailText(lng, 'passwordReset.action'))}
     <p style="margin: 24px 0 0; color: ${LAYOUT.secondaryMutedColor}; font-size: 13px; line-height: 1.6;">
-      If you didn't request this, you can safely ignore this email. The link will expire in 1 hour.
+      ${escapeHtml(mailText(lng, 'passwordReset.ignore'))}
     </p>
     `;
-    return wrapTemplate('Reset your password', content);
+    return wrapTemplate(mailText(lng, 'passwordReset.title'), content, lng);
   },
 
   /**
    * Welcome email HTML template
    */
-  welcome(name: string, loginUrl: string): string {
+  welcome(name: string, loginUrl: string, language?: unknown): string {
+    const lng = resolveMailLanguage(language);
+    const safeName = escapeHtml(name);
     const content = `
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
-      Welcome, ${name}!
+      ${mailText(lng, 'welcome.heading', { name: safeName })}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
-      Thank you for joining KH Hub. We're excited to have you on board!
+      ${escapeHtml(mailText(lng, 'welcome.body'))}
     </p>
-    <a href="${loginUrl}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
-      Get Started
-    </a>
+    ${actionButton(loginUrl, mailText(lng, 'welcome.action'))}
     `;
-    return wrapTemplate('Welcome to KH Hub', content);
+    return wrapTemplate(mailText(lng, 'welcome.title'), content, lng);
   },
 
   /**
    * Email verification HTML template
    */
-  emailVerification(name: string, verificationUrl: string): string {
+  emailVerification(name: string, verificationUrl: string, language?: unknown): string {
+    const lng = resolveMailLanguage(language);
+    const safeName = escapeHtml(name);
     const content = `
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
-      Verify your email address
+      ${escapeHtml(mailText(lng, 'emailVerification.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
-      Hi ${name},<br><br>
-      Please verify your email address by clicking the button below.
+      ${mailText(lng, 'emailVerification.greeting', { name: safeName })}<br><br>
+      ${escapeHtml(mailText(lng, 'emailVerification.body'))}
     </p>
-    <a href="${verificationUrl}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
-      Verify Email
-    </a>
+    ${actionButton(verificationUrl, mailText(lng, 'emailVerification.action'))}
     <p style="margin: 24px 0 0; color: ${LAYOUT.secondaryMutedColor}; font-size: 13px; line-height: 1.6;">
-      If you didn't create an account, you can safely ignore this email.
+      ${escapeHtml(mailText(lng, 'emailVerification.ignore'))}
     </p>
     `;
-    return wrapTemplate('Verify your email', content);
+    return wrapTemplate(mailText(lng, 'emailVerification.title'), content, lng);
   },
 
   /**
    * Invitation email HTML template. The invite URL is interpolated as provided.
    */
-  invitation(inviteUrl: string): string {
+  invitation(inviteUrl: string, language?: unknown): string {
+    const lng = resolveMailLanguage(language);
     const content = `
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
-      You are invited to KH Hub
+      ${escapeHtml(mailText(lng, 'invitation.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
-      You have been invited to join a congregation on KH Hub. Click the button below to accept the invitation and enter.
+      ${escapeHtml(mailText(lng, 'invitation.body'))}
     </p>
-    <a href="${inviteUrl}" style="display: inline-block; background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); color: #0a0a0f; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-weight: 600; font-size: 14px;">
-      Accept invitation
-    </a>
+    ${actionButton(inviteUrl, mailText(lng, 'invitation.action'))}
     <p style="margin: 24px 0 0; color: ${LAYOUT.secondaryMutedColor}; font-size: 13px; line-height: 1.6;">
-      If you were not expecting this invitation, you can ignore this email. The link expires in 7 days.
+      ${escapeHtml(mailText(lng, 'invitation.ignore'))}
     </p>
     `;
-    return wrapTemplate('You are invited to KH Hub', content);
+    return wrapTemplate(mailText(lng, 'invitation.title'), content, lng);
   },
 
   /**
    * Account deleted email HTML template
    */
-  accountDeleted(name: string): string {
+  accountDeleted(name: string, language?: unknown): string {
+    const lng = resolveMailLanguage(language);
+    const safeName = escapeHtml(name);
     const content = `
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 600;">
-      Your account has been deleted
+      ${escapeHtml(mailText(lng, 'accountDeleted.heading'))}
     </h2>
     <p style="margin: 0 0 24px; color: ${LAYOUT.mutedColor}; line-height: 1.6;">
-      Hi ${name},<br><br>
-      Your KH Hub account has been deleted. If you didn't request this, please contact support immediately.
+      ${mailText(lng, 'accountDeleted.greeting', { name: safeName })}<br><br>
+      ${escapeHtml(mailText(lng, 'accountDeleted.body'))}
     </p>
     `;
-    return wrapTemplate('Account Deleted', content);
+    return wrapTemplate(mailText(lng, 'accountDeleted.title'), content, lng);
   },
 };
-

@@ -53,7 +53,7 @@
     "search": "Buscar",
     "noResults": "No se encontraron resultados",
     "backToHome": "Volver al inicio",
-    "copyright": "© {{year}} KH Hub. Construido con Hono + TanStack Start."
+    "copyright": "© {{year}} KH Hub. Construido con TanStack Start."
   },
   "nav": {
     "home": "Inicio",
@@ -100,11 +100,52 @@
     "description": "Construyendo el futuro de la gestión de datos multi-tenant",
     "techStack": {
       "title": "Stack Tecnológico",
-      "description": "Construido con tecnologías modernas en el edge"
+      "description": "Construido con tecnologías modernas en el edge",
+      "items": {
+        "start": {
+          "name": "TanStack Start",
+          "category": "Aplicación",
+          "description": "Aplicación full-stack con React y SSR"
+        },
+        "d1": {
+          "name": "Cloudflare D1",
+          "category": "Base de datos",
+          "description": "Base de datos SQLite en el edge"
+        },
+        "kv": {
+          "name": "Cloudflare KV",
+          "category": "Caché",
+          "description": "Almacenamiento clave-valor global"
+        },
+        "r2": {
+          "name": "Cloudflare R2",
+          "category": "Archivos",
+          "description": "Almacenamiento de objetos compatible con S3"
+        },
+        "drizzle": {
+          "name": "Drizzle ORM",
+          "category": "ORM",
+          "description": "ORM centrado en TypeScript"
+        },
+        "auth": {
+          "name": "Better Auth",
+          "category": "Autenticación",
+          "description": "Autenticación moderna"
+        },
+        "ui": {
+          "name": "shadcn/ui",
+          "category": "Interfaz",
+          "description": "Componentes de interfaz"
+        }
+      }
     },
     "mission": {
       "title": "Nuestra Misión",
       "description": "Proporcionar una infraestructura de datos segura, escalable y eficiente para equipos modernos."
+    },
+    "projectStructure": {
+      "title": "Estructura del proyecto",
+      "tree": "khhub/\n├── src/                 # Aplicación TanStack Start, UI compartida y dominio de servidor\n│   ├── routes/          # Adaptadores de rutas de archivo\n│   ├── features/        # UI de producto\n│   ├── functions/       # Funciones de servidor\n│   ├── shared/          # Esquemas Zod, kit de UI, i18n y clientes\n│   └── server/          # Drizzle, casos de uso, correo, KV, R2 y Better Auth\n├── migrations/          # SQL de D1 escrito a mano\n├── tests/               # Pruebas compartidas, de servidor, de rutas y de navegador\n├── vite.config.ts\n├── cloudflare.config.ts # Configuración del Worker\n└── wrangler.jsonc       # Migraciones D1 y bindings del Worker"
     }
   },
   "auth": {
@@ -327,7 +368,9 @@
       "unban": "Quitar baneo",
       "banError": "No se pudo actualizar el baneo.",
       "nameAdmin": "Nombrar admin",
-      "adminError": "No se pudo nombrar a otro admin."
+      "adminError": "No se pudo nombrar a otro admin.",
+      "deleteConfirm": "¿Seguro que quieres eliminar a {{name}}? Se le enviará un correo de aviso.",
+      "deleteError": "No se pudo eliminar el usuario. Inténtalo de nuevo."
     },
     "invitations": {
       "title": "Invitaciones",
@@ -398,4 +441,3 @@
     }
   }
 }
-

@@ -1,6 +1,8 @@
 import { hashPassword } from 'better-auth/crypto';
 import type { EmailService } from '../email/domain/types';
 import { EmailTemplates } from '../email/application/templates';
+import { mailSubject } from '../email/application/mail-i18n';
+import { readRecipientLanguageByEmail } from '../email/application/recipient-language';
 import { isGlobalAdminRole, isTenantCoordinatorRole } from '../../shared/types/roles';
 import type { InvitationSqlClient } from './sql';
 import { isValidEmail, sqlText } from '../sql-text';
@@ -66,7 +68,7 @@ export interface InvitationContext {
 export async function createInvitation(
   client: InvitationSqlClient,
   emailService: EmailService,
-  input: CreateInvitationInput,
+  input: CreateInvitationInput
 ): Promise<CreateInvitationResult> {
   const actor = requireActor(input.actor);
   const email = normalizeEmail(input.email);
@@ -132,11 +134,12 @@ export async function createInvitation(
   });
 
   const inviteUrl = `${input.webAppUrl.replace(/\/$/, '')}/auth/invite?token=${token}`;
+  const language = await readRecipientLanguageByEmail(client, email);
   try {
     const sendResult = await emailService.sendEmail({
       to: email,
-      subject: 'You are invited to KH Hub',
-      html: EmailTemplates.invitation(inviteUrl),
+      subject: mailSubject(language, 'invitation'),
+      html: EmailTemplates.invitation(inviteUrl, language),
     });
     if (sendResult?.status === 'failed') {
       throw new Error(sendResult.error || 'Invitation email was not sent');
@@ -161,7 +164,7 @@ export async function createInvitation(
 
 export async function previewInvitation(
   client: InvitationSqlClient,
-  token: string,
+  token: string
 ): Promise<InvitationPreview> {
   const invitation = await loadValidInvitation(client, token);
   const tenant = await client.execute({
@@ -184,7 +187,7 @@ export async function previewInvitation(
 
 export async function acceptInvitation(
   client: InvitationSqlClient,
-  input: AcceptInvitationInput,
+  input: AcceptInvitationInput
 ): Promise<AcceptInvitationResult> {
   const invitation = await loadValidInvitation(client, input.token);
   const existing = await client.execute({
@@ -257,7 +260,7 @@ export async function acceptInvitation(
 
 export async function getInvitationContext(
   client: InvitationSqlClient,
-  actor: InvitationActorInput | null,
+  actor: InvitationActorInput | null
 ): Promise<InvitationContext> {
   if (!actor) {
     throw new Error('Unauthorized');
@@ -268,7 +271,7 @@ export async function getInvitationContext(
 
   if (isGlobalAdminRole(actor.role)) {
     const tenants = await client.execute(
-      `SELECT id, name, slug FROM tenants WHERE status != 'archived' ORDER BY name`,
+      `SELECT id, name, slug FROM tenants WHERE status != 'archived' ORDER BY name`
     );
     return {
       canInvite: true,
@@ -319,7 +322,7 @@ async function resolveInviteRole(
   client: InvitationSqlClient,
   actor: InvitationActorInput,
   tenantId: string,
-  requestedRole: InvitationMembershipRole | undefined,
+  requestedRole: InvitationMembershipRole | undefined
 ): Promise<InvitationMembershipRole> {
   if (isGlobalAdminRole(actor.role)) {
     return requestedRole === 'coordinator' ? 'coordinator' : 'member';
@@ -342,7 +345,7 @@ async function resolveInviteRole(
 
 async function loadValidInvitation(
   client: InvitationSqlClient,
-  token: string,
+  token: string
 ): Promise<{
   id: string;
   email: string;
@@ -386,7 +389,7 @@ async function createInvitedUser(
   client: InvitationSqlClient,
   email: string,
   name: string,
-  password: string,
+  password: string
 ): Promise<string> {
   const userId = crypto.randomUUID();
   const now = Math.floor(Date.now() / 1000);

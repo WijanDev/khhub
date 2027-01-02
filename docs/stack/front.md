@@ -4,23 +4,23 @@ Current product UI: the root TanStack Start app. It serves the current product U
 
 ## Frameworks and libraries
 
-| Concern | Tool | Declared version |
-| --- | --- | --- |
-| UI runtime | React / React DOM | `^19.3.1` |
-| App framework | TanStack Start | `1.170.3` |
-| Routing | TanStack Router file-based routing | `1.172.1` |
-| Server state | TanStack Query + Router SSR Query | `^5.108.9` / `^1.167.4` |
-| Forms | TanStack Form | `^1.33.6` |
-| Validation | Zod 4 in root `src/shared` | `4.6.7` |
-| Auth client | Better Auth React + admin plugin | `^1.7.32` |
-| Data path | Start server functions and same-origin `/api/auth` | |
-| Styling | Tailwind CSS 4 via `@tailwindcss/vite` | `^4.3.5` |
-| Primitives | Radix UI (checkbox, label, separator, slot) | see [`package.json`](../../package.json) |
-| Icons | lucide-react, flag-icons | |
-| i18n | i18next, react-i18next, browser language detector | |
-| Client UI state | Zustand (persisted) | `^5.1.1` |
-| Bundler | Vite+ 1.12 (Vite 8 core) | `vite-plus@1.12.0` |
-| Cloudflare | `@cloudflare/vite-plugin` 2.x, `cf`, Wrangler | |
+| Concern         | Tool                                               | Declared version                         |
+| --------------- | -------------------------------------------------- | ---------------------------------------- |
+| UI runtime      | React / React DOM                                  | `^19.3.1`                                |
+| App framework   | TanStack Start                                     | `1.170.3`                                |
+| Routing         | TanStack Router file-based routing                 | `1.172.1`                                |
+| Server state    | TanStack Query + Router SSR Query                  | `^5.108.9` / `^1.167.4`                  |
+| Forms           | TanStack Form                                      | `^1.33.6`                                |
+| Validation      | Zod 4 in root `src/shared`                         | `4.6.7`                                  |
+| Auth client     | Better Auth React + admin plugin                   | `^1.7.32`                                |
+| Data path       | Start server functions and same-origin `/api/auth` |                                          |
+| Styling         | Tailwind CSS 4 via `@tailwindcss/vite`             | `^4.3.5`                                 |
+| Primitives      | Radix UI (checkbox, label, separator, slot)        | see [`package.json`](../../package.json) |
+| Icons           | lucide-react, flag-icons                           |                                          |
+| i18n            | i18next, react-i18next, browser language detector  |                                          |
+| Client UI state | Zustand (persisted)                                | `^5.1.1`                                 |
+| Bundler         | Vite+ 1.12 (Vite 8 core)                           | `vite-plus@1.12.0`                       |
+| Cloudflare      | `@cloudflare/vite-plugin` 2.x, `cf`, Wrangler      |                                          |
 
 shadcn/ui is used as a **style convention**, not as a generated component tree. Actual UI files live under [`src/shared/infrastructure/ui/`](../../src/shared/infrastructure/ui/).
 
@@ -61,7 +61,7 @@ Query helpers in [`src/shared/infrastructure/lib/queries/users.ts`](../../src/sh
 
 [`src/shared/infrastructure/i18n/index.ts`](../../src/shared/infrastructure/i18n/index.ts) initializes i18next with `es` (default), `en`, `ca`. Detection order: `localStorage` (`khhub-language`), navigator, `htmlTag`. Zustand persist (`app-storage`) also stores language, so two stores exist.
 
-The about page still lists Hono and still prints the deleted `apps/` / `packages/` tree. Footer i18n still says the product is built with Hono + TanStack Start. Those leftover UI strings stay out of this docs rewrite.
+The about page describes the current TanStack Start app and the root layout. Footer copyright names TanStack Start.
 
 ## Deploy config
 

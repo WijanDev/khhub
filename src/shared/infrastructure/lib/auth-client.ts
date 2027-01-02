@@ -1,5 +1,5 @@
 import { createAuthClient } from 'better-auth/react';
-import { adminClient } from 'better-auth/client/plugins';
+import { adminClient, inferAdditionalFields } from 'better-auth/client/plugins';
 
 function getStartAuthBaseUrl(): string {
   if (typeof window !== 'undefined') {
@@ -14,7 +14,16 @@ function getStartAuthBaseUrl(): string {
 export const authClient = createAuthClient({
   baseURL: getStartAuthBaseUrl(),
   basePath: '/api/auth',
-  plugins: [adminClient()],
+  plugins: [
+    adminClient(),
+    inferAdditionalFields({
+      user: {
+        language: {
+          type: 'string',
+        },
+      },
+    }),
+  ],
 });
 
 // Export hooks for convenience

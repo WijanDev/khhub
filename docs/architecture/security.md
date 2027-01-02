@@ -40,19 +40,19 @@ The web app hides congregations and users from non-admin signed-in users. The se
 
 ## Secrets and sensitive fields
 
-| Secret / field | Handling |
-| --- | --- |
+| Secret / field                                                                                                                   | Handling                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Email API keys, `AUTH_SECRET`, optional `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_CLIENT_ID`, and `APPLE_CLIENT_SECRET` | Root `.dev.vars` locally; production uses a Cloudflare Worker secret from the dashboard or Wrangler. Hosting stays parked. A social provider stays off unless both of its secrets are set |
-| Tenant `connection_string` | Encrypted in D1 with a key derived from `AUTH_SECRET`. KV cache entries and Start function responses omit `connectionString` |
-| Session tokens | D1 `session.token` |
-| Seed connections | `0001` inserts localhost URLs with `user:pass`. Those rows stay legacy plaintext until updated |
-| R2 objects | Server-only `STORAGE` binding. No R2 access keys in git or the client |
+| Tenant `connection_string`                                                                                                       | Encrypted in D1 with a key derived from `AUTH_SECRET`. KV cache entries and Start function responses omit `connectionString`                                                              |
+| Session tokens                                                                                                                   | D1 `session.token`                                                                                                                                                                        |
+| Seed connections                                                                                                                 | `0001` inserts localhost URLs with `user:pass`. Those rows stay legacy plaintext until updated                                                                                            |
+| R2 objects                                                                                                                       | Server-only `STORAGE` binding. No R2 access keys in git or the client                                                                                                                     |
 
 Connection strings are credentials. The Worker encrypts them at rest. Dashboard and Wrangler still configure D1, KV, and R2 bindings, the required `AUTH_SECRET` Worker secret, and the optional Google and Apple Worker secrets. Those values stay out of git.
 
 ## Input and content risks
 
-- Email templates interpolate user `name` into HTML without escaping
+- Email templates HTML-escape user `name`, interpolated URLs, and titles before they enter the message
 - Start uploads drop path segments and replace unsafe characters
 - Start storage download, info, and delete stay inside `tenants/{tenantId}/files/`
 - Mutating Start storage routes use `createCsrfMiddleware()`

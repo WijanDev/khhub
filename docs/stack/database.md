@@ -2,13 +2,13 @@
 
 ## Tools
 
-| Tool | Role |
-| --- | --- |
-| Cloudflare D1 | Primary SQLite database, Worker binding `DB`, database name `khhub-start-db` |
-| Drizzle ORM `^0.45.4` | Typed queries and schema |
-| Drizzle Kit `^0.31.11` | Studio / generate (migrations in repo are handwritten SQL) |
+| Tool                       | Role                                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Cloudflare D1              | Primary SQLite database, Worker binding `DB`, database name `khhub-start-db`             |
+| Drizzle ORM `^0.45.4`      | Typed queries and schema                                                                 |
+| Drizzle Kit `^0.31.11`     | Studio / generate (migrations in repo are handwritten SQL)                               |
 | `@libsql/client` `^0.18.0` | Development SQLite driver so `db:studio` can open the local Miniflare file after `npm i` |
-| Wrangler D1 migrations | Applies root `migrations/*.sql` locally |
+| Wrangler D1 migrations     | Applies root `migrations/*.sql` locally                                                  |
 
 Schema: [`src/server/db/schema.ts`](../../src/server/db/schema.ts).  
 Client factory: [`src/server/db/index.ts`](../../src/server/db/index.ts).  
@@ -26,17 +26,18 @@ Local development stores D1 under root `.wrangler/state/v3/d1/` for `khhub-start
 
 Handwritten files, applied in order:
 
-| File | Purpose |
-| --- | --- |
-| [`0001_initial_schema.sql`](../../migrations/0001_initial_schema.sql) | Original tenants, connections, users, memberships, sessions + demo seed |
-| [`0002_better_auth.sql`](../../migrations/0002_better_auth.sql) | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account |
-| [`0003_auth_timestamps.sql`](../../migrations/0003_auth_timestamps.sql) | Recreates auth tables with integer timestamps; **does not re-seed** the admin user |
-| [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql) | Adds optional `account.id_token` required by Better Auth 1.7 schema validation |
-| [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator` |
-| [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator` |
-| [`0007_invitations.sql`](../../migrations/0007_invitations.sql) | Adds hashed invitation records and one congregation membership per user |
+| File                                                                          | Purpose                                                                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`0001_initial_schema.sql`](../../migrations/0001_initial_schema.sql)         | Original tenants, connections, users, memberships, sessions + demo seed                                                       |
+| [`0002_better_auth.sql`](../../migrations/0002_better_auth.sql)               | Replaces auth tables with Better Auth schema; seeds `admin@example.com` without a password account                            |
+| [`0003_auth_timestamps.sql`](../../migrations/0003_auth_timestamps.sql)       | Recreates auth tables with integer timestamps; **does not re-seed** the admin user                                            |
+| [`0004_account_id_token.sql`](../../migrations/0004_account_id_token.sql)     | Adds optional `account.id_token` required by Better Auth 1.7 schema validation                                                |
+| [`0005_tenant_coordinador.sql`](../../migrations/0005_tenant_coordinador.sql) | Recreates `user_tenants` and stores the tenant management role as `coordinator`                                               |
+| [`0006_tenant_coordinator.sql`](../../migrations/0006_tenant_coordinator.sql) | Converts a leftover stored `coordinador` identifier to `coordinator`                                                          |
+| [`0007_invitations.sql`](../../migrations/0007_invitations.sql)               | Adds hashed invitation records and one congregation membership per user                                                       |
 | [`0008_congregation_admin.sql`](../../migrations/0008_congregation_admin.sql) | Adds archived congregation status, defaults new congregations to inactive, and keeps at most one coordinator per congregation |
-| [`0009_congregation_elder.sql`](../../migrations/0009_congregation_elder.sql) | Adds `user_tenants.is_elder` and marks existing coordinators as elders |
+| [`0009_congregation_elder.sql`](../../migrations/0009_congregation_elder.sql) | Adds `user_tenants.is_elder` and marks existing coordinators as elders                                                        |
+| [`0010_user_language.sql`](../../migrations/0010_user_language.sql)           | Adds nullable `user.language` (`es` / `en` / `ca`) for account mail                                                           |
 
 There is no `migrations/meta/_journal.json`. `db:generate` is available but current SQL is not Drizzle Kit output.
 
@@ -48,16 +49,16 @@ npm run db:migrate
 
 ## Current tables
 
-| Table | Owner | Notes |
-| --- | --- | --- |
-| `tenants` | App | `name`, unique `slug`, `status`, text timestamps |
-| `tenant_connections` | App | Per-tenant external DB descriptors. New `connection_string` values are encrypted at rest |
-| `user` | Better Auth | email, verification, `image`, `role` (`user`/`admin`), ban fields, integer timestamps |
-| `session` | Better Auth | token, expiry, ip, user agent, impersonation |
-| `account` | Better Auth | provider accounts, optional `id_token`, and password hash |
-| `verification` | Better Auth | email verify / reset tokens |
-| `user_tenants` | App | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. `is_elder` is the minimal elder mark used to assign or replace the coordinator. Global `admin` stays on `user.role`. One membership per user |
-| `invitations` | App | hashed invite token, congregation, membership role, expiry |
+| Table                | Owner       | Notes                                                                                                                                                                                                                                               |
+| -------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tenants`            | App         | `name`, unique `slug`, `status`, text timestamps                                                                                                                                                                                                    |
+| `tenant_connections` | App         | Per-tenant external DB descriptors. New `connection_string` values are encrypted at rest                                                                                                                                                            |
+| `user`               | Better Auth | email, verification, `image`, `role` (`user`/`admin`), ban fields, optional `language`, integer timestamps                                                                                                                                          |
+| `session`            | Better Auth | token, expiry, ip, user agent, impersonation                                                                                                                                                                                                        |
+| `account`            | Better Auth | provider accounts, optional `id_token`, and password hash                                                                                                                                                                                           |
+| `verification`       | Better Auth | email verify / reset tokens                                                                                                                                                                                                                         |
+| `user_tenants`       | App         | membership role `owner`/`coordinator`/`member`/`viewer`. Tenant management is stored as `coordinator`. `is_elder` is the minimal elder mark used to assign or replace the coordinator. Global `admin` stays on `user.role`. One membership per user |
+| `invitations`        | App         | hashed invite token, congregation, membership role, expiry                                                                                                                                                                                          |
 
 Details and drift vs migrations: [../architecture/data-model.md](../architecture/data-model.md).
 
